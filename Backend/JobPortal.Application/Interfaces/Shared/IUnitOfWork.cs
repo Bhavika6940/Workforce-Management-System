@@ -1,0 +1,16 @@
+﻿using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Application.Interfaces.Jobs;
+using JobPortal.Application.Interfaces.Users;
+
+namespace JobPortal.Application.Interfaces.Shared
+{
+    public interface IUnitOfWork : IDisposable
+    {
+        IMasterCodeRepository MasterCodes { get; }
+        IAuthRepository Auths { get; }
+        IUserRepository Users { get; }
+        IJobRepository Jobs { get; }
+
+        Task<int> SaveChangesAsync();
+    }
+}

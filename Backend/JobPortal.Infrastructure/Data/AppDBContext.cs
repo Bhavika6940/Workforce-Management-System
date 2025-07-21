@@ -1,0 +1,109 @@
+﻿using JobPortal.Domain.Entities.Job;
+using JobPortal.Domain.Entities.Shared;
+using JobPortal.Domain.Entities.User;
+using Microsoft.EntityFrameworkCore;
+
+namespace JobPortal.Infrastructure.Data
+{
+    public class AppDBContext : DbContext
+    {
+        public AppDBContext(DbContextOptions<AppDBContext> options) : base(options) { }
+        
+        public DbSet<MasterCode> MasterCodes { get; set; }
+        public DbSet<User> Users { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<UserRoleMapping> UserRoleMappings { get; set; }
+        public DbSet<Job> Jobs { get; set; }
+        public DbSet<JobStatusMapping> JobStatusMapping { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+
+            base.OnModelCreating(modelBuilder);
+
+            //Seeding Roles
+            modelBuilder.Entity<Role>().HasData(
+                new Role { Id = 1, Name = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 2, Name = "HRManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 3, Name = "HiringManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
+            );
+            
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.HasIndex(u => u.Username).IsUnique();
+            });
+
+            //Seeding Admin User & UserRoleMapping 
+            modelBuilder.Entity<User>().HasData(
+                new User {
+                    Id = 1,
+                    Username = "admin",
+                    FirstName = "FNadmin",
+                    LastName = "LNadmin",
+                    Password = BCrypt.Net.BCrypt.HashPassword("admin123"),
+                    Email = "admin@jobportal.com",
+                    CreatedBy = 1,
+                    CreatedOn = DateTime.Now,
+                    ModifiedBy = 1,
+                    ModifiedOn = DateTime.Now,
+                    IsActive = true
+            });
+
+            modelBuilder.Entity<UserRoleMapping>().HasData(
+                new UserRoleMapping { 
+                    Id = 1, 
+                    RoleId = 1, 
+                    UserId = 1, 
+                    CreatedBy = 1, 
+                    CreatedOn = DateTime.Now, 
+                    ModifiedBy = 1, 
+                    ModifiedOn = DateTime.Now 
+            });
+
+            modelBuilder.Entity<Job>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(j => j.CreatedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Job>(entity => {
+                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
+            });
+
+            modelBuilder.Entity<UserRoleMapping>()
+                 .HasKey(urm => new { urm.Id });
+
+            modelBuilder.Entity<UserRoleMapping>()
+                .HasOne(urm => urm.User)
+                .WithMany(u => u.UserRoleMapping)
+                .HasForeignKey(urm => urm.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<UserRoleMapping>()
+                .HasOne(urm => urm.Role)
+                .WithMany(r => r.UserRoleMapping)
+                .HasForeignKey(urm => urm.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<JobStatusMapping>()
+                .HasOne(jm => jm.Job)
+                .WithMany(j => j.JobStatusMappings)
+                .HasForeignKey(jm => jm.JobId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<JobStatusMapping>()
+                .HasOne(jm => jm.MasterCode)
+                .WithMany()
+                .HasForeignKey(jm => jm.MasterCodeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            //Seeding data for MasterCodes
+            modelBuilder.Entity<MasterCode>().HasData(
+                new MasterCode { Id = 101, CodeType = "JobStatus", CodeName = "Open", DisplayName= "Open", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
+                new MasterCode { Id = 102, CodeType = "JobStatus", CodeName = "Closed", DisplayName = "Closed", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
+                new MasterCode { Id = 103, CodeType = "JobStatus", CodeName = "OnHold", DisplayName = "OnHold", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
+            );
+        }
+    }
+}
