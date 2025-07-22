@@ -1,6 +1,9 @@
 # Ignore build results
 bin/
 obj/
+/Backend/bin/
+/Backend/obj/
 
 # Ignore Visual Studio folder
 .vs/
+/Backend/.vs/
