@@ -15,8 +15,7 @@ obj/
 .idea/
  
 # Logs
-*.logs
-*.log
+logs/
  
 # Temporary files
 *.tmp
