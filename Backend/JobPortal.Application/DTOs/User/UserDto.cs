@@ -1,4 +1,5 @@
-﻿using JobPortal.Domain.Entities.User;
+﻿using JobPortal.Application.DTOs.Role;
+using JobPortal.Domain.Entities.User;
 
 namespace JobPortal.Application.DTOs.User
 {
@@ -15,7 +16,7 @@ namespace JobPortal.Application.DTOs.User
         public DateTime CreatedOn { get; set; }
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; }
-        public ICollection<UserRoleMapping> UserRoleMapping { get; set; }
+        public List<RoleDto> Roles { get; set; }
 
     }
 }

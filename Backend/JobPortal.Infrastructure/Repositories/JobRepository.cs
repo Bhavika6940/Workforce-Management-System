@@ -1,4 +1,5 @@
-﻿using JobPortal.Application.Interfaces.Jobs;
+﻿using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Infrastructure.Data;
@@ -18,6 +19,28 @@ namespace JobPortal.Infrastructure.Repositories
         {
             return await _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(sm => sm.MasterCode)
                 .Where(j => j.IsActive == true).ToListAsync();
+        }
+
+        public async Task<IEnumerable<Job>> GetAllWithFilterAsync(JobFilterDto jobFilterDto)
+        {
+            var query = _dbContext.Jobs.AsQueryable();
+
+            if(!string.IsNullOrWhiteSpace(jobFilterDto.Title))
+                query = query.Where(j =>  j.Title.Contains(jobFilterDto.Title));
+
+            if (!string.IsNullOrWhiteSpace(jobFilterDto.Department))
+                query = query.Where(j => j.Department.Contains(jobFilterDto.Department));
+
+            if (!string.IsNullOrWhiteSpace(jobFilterDto.Location))
+                query = query.Where(j => j.Location.Contains(jobFilterDto.Location));
+
+            if (!string.IsNullOrWhiteSpace(jobFilterDto.JobDescription))
+                query = query.Where(j => j.JobDescription.Contains(jobFilterDto.JobDescription));
+
+            if (jobFilterDto.Salary.HasValue)
+                query = query.Where(j => j.Salary == jobFilterDto.Salary.Value);
+
+            return await query.ToListAsync(); 
         }
 
         public async Task<Job> GetByIdAsync(int id)

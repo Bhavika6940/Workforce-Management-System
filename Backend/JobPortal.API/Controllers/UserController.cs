@@ -1,9 +1,8 @@
-﻿using JobPortal.Application.DTOs.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace JobPortal.API.Controllers
 {
@@ -12,82 +11,120 @@ namespace JobPortal.API.Controllers
     [Authorize(Roles = "Admin")]
     public class UserController : ControllerBase
     {
+        private readonly ILogger<UserController> _logger;
         private readonly IUserService _userService;
 
-        public UserController(IUserService userService)
+        public UserController(ILogger<UserController> logger, IUserService userService)
         {
+            _logger = logger;
             _userService = userService;
         }
 
-        [HttpGet]
+        [HttpGet("get")]
         public async Task<IActionResult> GetAllUsers()
         {
-            
             try
             {
-                var users = await _userService.GetAllAsync();
-                return Ok(ApiResponse<IEnumerable<UserListDto>>.SuccessResponse(users, "Users retrieved successfully..!!!"));
+                _logger.LogInformation("Received request to get all users");
+                var result = await _userService.GetAllAsync();
+                return Ok(ApiResponse<IEnumerable<UserListDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetch all users : "  + ex.Message);
+                return BadRequest(ApiResponse<UserListDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all users request completed.");
             }
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("get/{id}")]
         public async Task<IActionResult> GetByUserId(int id)
         {
-
             try
             {
-                var user = await _userService.GetByUserIdAsync(id);
-                return Ok(ApiResponse<UserDto>.SuccessResponse(user, "User retrieved successfully..!!!"));
+                var result = await _userService.GetByUserIdAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<UserDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<UserDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetching user by id : " + ex.Message);
+                return BadRequest(ApiResponse<UserDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get user by id request completed for user {id}", id);
             }
         }
 
-        [HttpPost]
+        [HttpPost("add")]
         public async Task<IActionResult> AddUser([FromBody] CreateUserDto createUserDto)
         {
             try
             {
-                await _userService.AddUserAsync(createUserDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "User added successfully.."));
+                var result = await _userService.AddUserAsync(createUserDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while creating new user : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Create user request completed for username : {Username}", createUserDto.Username);
             }
         }
 
-        [HttpPut]
+        [HttpPut("update")]
         public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto updateUserDto)
         {
             try
             {
-                await _userService.UpdateUserAsync(updateUserDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "User updated successfully.."));
+                var result = await _userService.UpdateUserAsync(updateUserDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while updating user : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update user request completed for userId : {Id}", updateUserDto.Id);
             }
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteUser(int id)
         {
             try
             {
-                await _userService.DeleteUsersync(id);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "User deleted successfully.."));
+                var result = await _userService.DeleteUsersync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while deleting user : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Delete user request completed for userId : {Id}", id);
             }
         }
     }

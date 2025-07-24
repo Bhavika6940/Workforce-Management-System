@@ -1,13 +1,13 @@
-﻿using JobPortal.Application.DTOs.Auth;
-using JobPortal.Application.DTOs.Common;
-using JobPortal.Application.DTOs.User;
+﻿using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Auth;
+
 
 namespace JobPortal.Application.Interfaces.Auth
 {
     public interface IAuthService
     {
-        Task<LoginResponseDto> LoginAsync(LoginDto loginDto);
-        Task LogoutAsync();
-        Task ResetPasswordAsync(ResetPasswordDto resetPasswordDto);
+        Task<Result<LoginResponseDto>> LoginAsync(LoginDto loginDto);
+        Task<Result<string>> LogoutAsync();
+        Task<Result<string>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto);
     }
 }

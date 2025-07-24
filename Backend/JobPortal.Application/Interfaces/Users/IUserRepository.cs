@@ -10,5 +10,6 @@ namespace JobPortal.Application.Interfaces.Users
         Task AddAsync(User user);
         Task UpdateAsync(User user);
         Task DeleteAsync(User user);
+        Task RemoveUserRoleMappingsAsync(int id);
     }
 }

@@ -1,25 +1,28 @@
 ﻿using AutoMapper;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Domain.Entities.User;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
 namespace JobPortal.Application.Services
 {
     public class UserService : IUserService
     {
+        private readonly ILogger<UserService> _logger;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
 
-        public UserService(IPasswordHasher passwordHasher, IHttpContextAccessor httpContextAccessor, 
-            IUnitOfWork uow, IMapper mapper)
+        public UserService(ILogger<UserService> logger, IPasswordHasher passwordHasher, 
+            IHttpContextAccessor httpContextAccessor, IUnitOfWork uow, IMapper mapper)
         {
+            _logger = logger;
             _passwordHasher = passwordHasher;
             _httpContextAccessor = httpContextAccessor;
             _mapper = mapper;
@@ -28,97 +31,144 @@ namespace JobPortal.Application.Services
 
         private int GetCurrentUserId()
         {
+            //Find logged in user id 
             var userIdString = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
-        public async Task<IEnumerable<UserListDto>> GetAllAsync()
+        public async Task<Result<IEnumerable<UserListDto>>> GetAllAsync()
         {
+            _logger.LogInformation("Get all users called.");
             var users = await _uow.Users.GetAllAsync();
-            return _mapper.Map<IEnumerable<UserListDto>>(users);
+            var result = _mapper.Map<IEnumerable<UserListDto>>(users);
+
+            return Result<IEnumerable<UserListDto>>.Success(result, "Users retrieved successfully.");
         }
 
-        public async Task<UserDto> GetByUsernameAsync(string username)
+        public async Task<Result<UserDto>> GetByUsernameAsync(string username)
         {
+            //Find user data using username
             var user = await _uow.Users.GetByUsernameAsync(username);
             if (user == null)
             {
-                throw new Exception("User not found.");
+                _logger.LogWarning("User not found in GetByUsername with username : {username}", username);
+                return Result<UserDto>.Fail("User not found");
             }
 
-            return _mapper.Map<UserDto>(user);
+            var result = _mapper.Map<UserDto>(user);
+            return Result<UserDto>.Success(result, "User by username retrieved successfully."); 
         }
 
-        public async Task<UserDto> GetByUserIdAsync(int id)
+        public async Task<Result<UserDto>> GetByUserIdAsync(int id)
         {
+            //Find user data using id
             var user = await _uow.Users.GetByIdAsync(id);
-            if (user == null && !user.IsActive)
+            if (user == null)
             {
-                throw new Exception("User not found.");
+                _logger.LogWarning("User not found in GetByUserId with id : {id}", id);
+                return Result<UserDto>.Fail("User not found");
             }
 
-            return _mapper.Map<UserDto>(user);
+            //Map user and roles with id and name
+            var result = _mapper.Map<UserDto>(user);
+            return Result<UserDto>.Success(result, "User by userid retrieved successfully.");
         }
 
-        public async Task AddUserAsync(CreateUserDto createUserDto)
+        public async Task<Result<int>> AddUserAsync(CreateUserDto createUserDto)
         {
+            //Find user data using username
             var existingUser = await _uow.Users.GetByUsernameAsync(createUserDto.Username);
             if (existingUser != null)
-                throw new Exception("Username is already taken.");
-
+            {
+                _logger.LogWarning("Username is already taken by another user : {Username}", createUserDto.Username);
+                return Result<int>.Fail("Username is already taken.");
+            }
+            
+            //Get current user id and date for user creation
             var currentUserId = GetCurrentUserId();
+            var date = DateTime.Now;
 
+            //Add current user details and encrypt password  
             var user = _mapper.Map<User>(createUserDto);
             user.Password = _passwordHasher.Hash(createUserDto.Password);
             user.CreatedBy = currentUserId;
-            user.CreatedOn = DateTime.Now;
+            user.CreatedOn = date;
             user.ModifiedBy = currentUserId;
-            user.ModifiedOn = DateTime.Now;
+            user.ModifiedOn = date;
+
+            //Map user with role id in the UserRoleMapping table
             user.UserRoleMapping = createUserDto.RoleIds.Select(roleId =>
                 new UserRoleMapping
                 {
                     RoleId = roleId,
                     CreatedBy = currentUserId,
-                    CreatedOn = DateTime.Now,
+                    CreatedOn = date,
                     ModifiedBy = currentUserId,
-                    ModifiedOn = DateTime.Now
+                    ModifiedOn = date
                 }).ToList();
 
             await _uow.Users.AddAsync(user);
             await _uow.SaveChangesAsync();
+            return Result<int>.Success(user.Id, "User added successfully.");
         }
 
-        public async Task UpdateUserAsync(UpdateUserDto updateUserDto)
+        public async Task<Result<int>> UpdateUserAsync(UpdateUserDto updateUserDto)
         {
+            //Find user data using id
             var user = await _uow.Users.GetByIdAsync(updateUserDto.Id);
             if (user == null)
-                throw new Exception("User not found.");
-
+            {
+                _logger.LogWarning("User not found while updating user with Id : {Id}", updateUserDto.Id);
+                return Result<int>.Fail("User not found");
+            }
             _mapper.Map(updateUserDto, user);
 
+            //Add current user details and encrypt password
             var currentUserId = GetCurrentUserId();
+            var date = DateTime.Now;
             user.Password = _passwordHasher.Hash(updateUserDto.Password);
             user.ModifiedBy = currentUserId;
             user.ModifiedOn = DateTime.Now;
 
+            //Remove existing role ids and add new in UserRoleMappings
+            await _uow.Users.RemoveUserRoleMappingsAsync(updateUserDto.Id);
+            user.UserRoleMapping = updateUserDto.RoleIds.Select(roleId =>
+                new UserRoleMapping
+                {
+                    RoleId = roleId,
+                    CreatedBy = currentUserId,
+                    CreatedOn = date,
+                    ModifiedBy = currentUserId,
+                    ModifiedOn = date
+                }).ToList();
+
             await _uow.Users.UpdateAsync(user);
             await _uow.SaveChangesAsync();
+
+            return Result<int>.Success(user.Id,"User updated successfully.");
         }
 
-        public async Task DeleteUsersync(int userId)
+        public async Task<Result<int>> DeleteUsersync(int userId)
         {
+            //Get user by user id and check if exists
             var user = await _uow.Users.GetByIdAsync(userId);
-            if (user == null)
-                throw new Exception("User not found.");
+            if (user == null) 
+            {
+                _logger.LogWarning("User not found for deleting user with Id : {Id}", userId);
+                return Result<int>.Fail("User not found");
+            }
 
+            //Check if user has created any jobs 
             var hasCreatedJobs = await _uow.Jobs.HasJobsCreatedByUserAsync(userId);
             if(hasCreatedJobs)
             {
-                throw new InvalidOperationException("Cannot delete user: User has created jobs.");
+                _logger.LogWarning("User created job cannot delete user with user id: {userId}", userId);
+                return Result<int>.Fail("Cannot delete user: User has created jobs.");
             }
 
             await _uow.Users.DeleteAsync(user);
             await _uow.SaveChangesAsync();
+            return Result<int>.Success(user.Id, "User deleted successfully.");
         }
     }
 }

@@ -1,12 +1,8 @@
-﻿using JobPortal.Application.DTOs.Auth;
-using JobPortal.Application.DTOs.Common;
+﻿using JobPortal.API.Common;
+using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 
 namespace JobPortal.API.Controllers
 {
@@ -14,9 +10,12 @@ namespace JobPortal.API.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
+        private readonly ILogger<AuthController> _logger;
         private readonly IAuthService _authService;
 
-        public AuthController(IAuthService authService) { 
+        public AuthController(ILogger<AuthController> logger,IAuthService authService) 
+        {
+            _logger = logger;
             _authService = authService;
         }
 
@@ -25,12 +24,22 @@ namespace JobPortal.API.Controllers
         {
             try
             {
+                _logger.LogInformation("Received login user request from username : {Username}", loginDto.Username);
+ 
                 var result = await _authService.LoginAsync(loginDto);
-                return Ok(ApiResponse<LoginResponseDto>.SuccessResponse(result, "Login Successfull."));
+                if(!result.IsSuccess)
+                    return Unauthorized(ApiResponse<LoginResponseDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<LoginResponseDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return Unauthorized(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while login attempt for user : " + loginDto.Username);
+                return BadRequest(ApiResponse<LoginResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Login attempt completed for user: {Username}", loginDto.Username);
             }
         }
 
@@ -39,11 +48,16 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                return Ok(ApiResponse<string>.SuccessResponse(null, "User Logged Out Successfully..!!!"));
+                return Ok(ApiResponse<string>.SuccessResponse("User Logged Out Successfully..!!!"));
             }
             catch (Exception ex) 
             {
+                _logger.LogError("Exception occured while logout attempt");
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("logout method called..");
             }
         }
 
@@ -53,12 +67,22 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                await _authService.ResetPasswordAsync(resetPasswordDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Password Updated Successfully..!!!"));
+                _logger.LogInformation("Received reset pasword request from username : {Username}", resetPasswordDto.Username);
+
+                var result = await _authService.ResetPasswordAsync(resetPasswordDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<string>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while resset passowrd attempt for user : " + resetPasswordDto.Username);
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("reset password attempt completed for user: {Username}", resetPasswordDto.Username);
             }
         }
     }

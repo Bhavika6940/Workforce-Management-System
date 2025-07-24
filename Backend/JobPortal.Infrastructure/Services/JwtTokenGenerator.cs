@@ -21,12 +21,14 @@ namespace JobPortal.Infrastructure.Services
 
         public string GenerateToken(User user, List<string> roleNames)
         {
+            //Add claims name identifier for user id 
             var claims = new List<Claim>
             {
                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                new Claim(ClaimTypes.Name, user.Username),
             };
 
+            //Add roles in claims 
             if (roleNames != null)
             {
                 foreach (var role in roleNames)
@@ -35,6 +37,7 @@ namespace JobPortal.Infrastructure.Services
                 }
             }
 
+            //Get jwt settings to generate token from appsettings.json
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var expiry = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);

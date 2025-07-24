@@ -8,5 +8,6 @@
         public string Password { get; set; }
         public string Email { get; set; }
         public bool IsActive { get; set; }
+        public List<int> RoleIds { get; set; }
     }
 }

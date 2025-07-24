@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Application.DTOs.User
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace JobPortal.Application.DTOs.User
 {
     public class CreateUserDto
     {

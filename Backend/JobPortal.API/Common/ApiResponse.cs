@@ -1,9 +1,17 @@
-﻿namespace JobPortal.Application.DTOs.Common
+﻿namespace JobPortal.API.Common
 {
-    public class ApiResponse<T>
+    public class ApiResponse
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
+
+        public static ApiResponse Ok(string message) => new ApiResponse { Success = true, Message = message };
+        public static ApiResponse Fail(string message) => new ApiResponse { Success = false, Message = message };
+
+    }
+
+    public class ApiResponse<T> : ApiResponse
+    {
         public T Data { get; set; }
 
         public static ApiResponse<T> SuccessResponse(T data, string message = "")

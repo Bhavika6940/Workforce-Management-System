@@ -1,15 +1,15 @@
-﻿using JobPortal.Application.DTOs.Auth;
+﻿using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
 
 namespace JobPortal.Application.Interfaces.Users
 {
     public interface IUserService
     {
-        Task<IEnumerable<UserListDto>> GetAllAsync();
-        Task<UserDto> GetByUsernameAsync(string username);
-        Task<UserDto> GetByUserIdAsync(int id);
-        Task AddUserAsync(CreateUserDto createUserDto);
-        Task UpdateUserAsync(UpdateUserDto updateUserDto);
-        Task DeleteUsersync(int userId);
+        Task<Result<IEnumerable<UserListDto>>> GetAllAsync();
+        Task<Result<UserDto>> GetByUsernameAsync(string username);
+        Task<Result<UserDto>> GetByUserIdAsync(int id);
+        Task<Result<int>> AddUserAsync(CreateUserDto createUserDto);
+        Task<Result<int>> UpdateUserAsync(UpdateUserDto updateUserDto);
+        Task<Result<int>> DeleteUsersync(int userId);
     }
 }

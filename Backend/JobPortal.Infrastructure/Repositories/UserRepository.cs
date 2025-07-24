@@ -21,7 +21,8 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<User> GetByIdAsync(int id)
         {
-            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+                .FirstOrDefaultAsync(u => u.Id == id);
         }
 
         public async Task<IEnumerable<User>> GetAllAsync()
@@ -46,6 +47,12 @@ namespace JobPortal.Infrastructure.Repositories
             var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == user.Id);
             _dbContext.UserRoleMappings.RemoveRange(userRoles);
             _dbContext.Users.Remove(user);
+        }
+
+        public async Task RemoveUserRoleMappingsAsync (int userId)
+        {
+            var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == userId);
+            _dbContext.UserRoleMappings.RemoveRange(userRoles);
         }
     }
 }
