@@ -1,4 +1,5 @@
 ﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
@@ -21,41 +22,22 @@ namespace JobPortal.API.Controllers
         }
 
         [HttpGet("get")]
-        public async Task<IActionResult> GetAllJobs()
-        {
-            try
-            {
-                _logger.LogInformation("Get all jobs called.");
-
-                var result = await _jobService.GetAllJobsAsync();
-                return Ok(ApiResponse<IEnumerable<JobListDto>>.SuccessResponse(result.Data, result.Message));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError("Exception occured while fetching all jobs : " + ex.Message);
-                return BadRequest(ApiResponse<JobListDto>.FailResponse(ex.Message));
-            }
-            finally
-            {
-                _logger.LogInformation("Get all jobs request completed.");
-            }
-        }
-
-        [HttpGet("get/filter")]
         public async Task<IActionResult> GetAllFilterJobOpening([FromQuery] JobFilterDto jobFilterDto)
         {
             try
             {
+                _logger.LogInformation("Received request to get all jobs");
+
                 var result = await _jobService.GetAllFilterJobOpeningAsync(jobFilterDto);
                 if(!result.IsSuccess)
-                    return NotFound(ApiResponse<IEnumerable<JobListDto>>.FailResponse(result.Message));
+                    return NotFound(ApiResponse<PaginatedResponse<JobListDto>>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<IEnumerable<JobListDto>>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<PaginatedResponse<JobListDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occured while fetching all jobs with filter : " + ex.Message);
-                return BadRequest(ApiResponse<JobListDto>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<PaginatedResponse<JobListDto>>.FailResponse(ex.Message));
             }
             finally
             {

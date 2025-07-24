@@ -1,4 +1,5 @@
 ﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Users;
 using Microsoft.AspNetCore.Authorization;
@@ -21,18 +22,22 @@ namespace JobPortal.API.Controllers
         }
 
         [HttpGet("get")]
-        public async Task<IActionResult> GetAllUsers()
+        public async Task<IActionResult> GetAllUsers([FromQuery] UserFiltersDto userFiltersDto)
         {
             try
             {
                 _logger.LogInformation("Received request to get all users");
-                var result = await _userService.GetAllAsync();
-                return Ok(ApiResponse<IEnumerable<UserListDto>>.SuccessResponse(result.Data, result.Message));
+                
+                var result = await _userService.GetAllAsync(userFiltersDto);
+                if(!result.IsSuccess)
+                    return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<UserListDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetch all users : "  + ex.Message);
-                return BadRequest(ApiResponse<UserListDto>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetch all users : " + ex.Message);
+                return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(ex.Message));
             }
             finally
             {

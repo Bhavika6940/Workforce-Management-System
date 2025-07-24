@@ -36,13 +36,22 @@ namespace JobPortal.Application.Services
             return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
-        public async Task<Result<IEnumerable<UserListDto>>> GetAllAsync()
+        public async Task<Result<PaginatedResponse<UserListDto>>> GetAllAsync(UserFiltersDto userFiltersDto)
         {
             _logger.LogInformation("Get all users called.");
-            var users = await _uow.Users.GetAllAsync();
-            var result = _mapper.Map<IEnumerable<UserListDto>>(users);
+            var (users, totalCount) = await _uow.Users.GetAllAsync(userFiltersDto);
+            var userDtos = _mapper.Map<List<UserListDto>>(users);
 
-            return Result<IEnumerable<UserListDto>>.Success(result, "Users retrieved successfully.");
+            var result = new PaginatedResponse<UserListDto>(userDtos, totalCount, 
+                userFiltersDto.PageNumber, userFiltersDto.PageSize);
+
+            if (result == null)
+            {
+                _logger.LogWarning("User not found");
+                return Result<PaginatedResponse<UserListDto>>.Fail("Users not found");
+            }
+
+            return Result<PaginatedResponse<UserListDto>>.Success(result, "Users retrieved successfully.");
         }
 
         public async Task<Result<UserDto>> GetByUsernameAsync(string username)

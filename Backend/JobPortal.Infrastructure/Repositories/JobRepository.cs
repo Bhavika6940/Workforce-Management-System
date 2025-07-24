@@ -1,4 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
@@ -15,32 +16,41 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dBContext;
         }
 
-        public async Task<IEnumerable<Job>> GetAllAsync()
+        public async Task<(List<Job>, int count)> GetAllWithFilterAsync(JobFilterDto jobFilterDto)
         {
-            return await _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(sm => sm.MasterCode)
-                .Where(j => j.IsActive == true).ToListAsync();
-        }
+            var query = _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(urm => urm.MasterCode)
+            .Where(j => j.IsActive == true).AsQueryable();
 
-        public async Task<IEnumerable<Job>> GetAllWithFilterAsync(JobFilterDto jobFilterDto)
-        {
-            var query = _dbContext.Jobs.AsQueryable();
+            //Filtering jobs
+            if (!string.IsNullOrWhiteSpace(jobFilterDto.SearchTerm))
+            {
+                var search = jobFilterDto.SearchTerm.ToLower();
+                query = query.Where(j =>
+                 j.Title.ToLower().Contains(search) ||
+                 j.Department.ToLower().Contains(search) ||
+                 j.JobDescription.ToLower().Contains(search) ||
+                 j.Location.ToLower().Contains(search)
+                );
+            }
 
-            if(!string.IsNullOrWhiteSpace(jobFilterDto.Title))
-                query = query.Where(j =>  j.Title.Contains(jobFilterDto.Title));
+            //Sorting jobs
+            bool isDesc = jobFilterDto.SortDirection?.ToLower() == "desc";
+            query = jobFilterDto.SortBy?.ToLower() switch
+            {
+                "email" => isDesc ? query.OrderByDescending(j => j.Title) : query.OrderBy(j => j.Title),
+                _ => isDesc ? query.OrderByDescending(j => j.Department) : query.OrderBy(j => j.Department),
+            };
 
-            if (!string.IsNullOrWhiteSpace(jobFilterDto.Department))
-                query = query.Where(j => j.Department.Contains(jobFilterDto.Department));
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
 
-            if (!string.IsNullOrWhiteSpace(jobFilterDto.Location))
-                query = query.Where(j => j.Location.Contains(jobFilterDto.Location));
+            //Pagination
+            var jobs = await query
+                .Skip((jobFilterDto.PageNumber - 1) * jobFilterDto.PageSize)
+                .Take(jobFilterDto.PageSize)
+                .ToListAsync();
 
-            if (!string.IsNullOrWhiteSpace(jobFilterDto.JobDescription))
-                query = query.Where(j => j.JobDescription.Contains(jobFilterDto.JobDescription));
-
-            if (jobFilterDto.Salary.HasValue)
-                query = query.Where(j => j.Salary == jobFilterDto.Salary.Value);
-
-            return await query.ToListAsync(); 
+            return (jobs, totalCount);
         }
 
         public async Task<Job> GetByIdAsync(int id)

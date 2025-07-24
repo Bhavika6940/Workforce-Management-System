@@ -5,7 +5,7 @@ namespace JobPortal.Application.Interfaces.Users
 {
     public interface IUserService
     {
-        Task<Result<IEnumerable<UserListDto>>> GetAllAsync();
+        Task<Result<PaginatedResponse<UserListDto>>> GetAllAsync(UserFiltersDto userFiltersDto);
         Task<Result<UserDto>> GetByUsernameAsync(string username);
         Task<Result<UserDto>> GetByUserIdAsync(int id);
         Task<Result<int>> AddUserAsync(CreateUserDto createUserDto);

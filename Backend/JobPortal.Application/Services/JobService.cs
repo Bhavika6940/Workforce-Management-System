@@ -33,31 +33,21 @@ namespace JobPortal.Application.Services
             return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
-        public async Task<Result<IEnumerable<JobListDto>>> GetAllJobsAsync()
-        {
-            var jobs = await _uow.Jobs.GetAllAsync();
-            var result = _mapper.Map<IEnumerable<JobListDto>>(jobs);
-            return Result<IEnumerable<JobListDto>>.Success(result, "Jobs retrieved successfully.");
-        }
-
-        public async Task<Result<IEnumerable<JobListDto>>> GetAllFilterJobOpeningAsync(JobFilterDto jobFilterRequest)
+        public async Task<Result<PaginatedResponse<JobListDto>>> GetAllFilterJobOpeningAsync(JobFilterDto jobFilterRequest)
         {
             //Find all jobs with filters
-            var jobs = await _uow.Jobs.GetAllWithFilterAsync(jobFilterRequest);
-            if (jobs == null)
+            var (jobs, totalCount) = await _uow.Jobs.GetAllWithFilterAsync(jobFilterRequest);
+            var jobsDto = _mapper.Map<List<JobListDto>>(jobs);
+
+            var result = new PaginatedResponse<JobListDto>(jobsDto, totalCount,
+                jobFilterRequest.PageNumber, jobFilterRequest.PageSize);
+            if (result == null)
             {
-                _logger.LogWarning("Job not found in GetAllFilterJobs");
-                return Result<IEnumerable<JobListDto>>.Fail("Job not found.");
+                _logger.LogWarning("Job not found.");
+                return Result<PaginatedResponse<JobListDto>>.Fail("Job not found");
             }
 
-            if (jobs != null && !jobs.Any())
-            {
-                _logger.LogWarning("Jobs not found with applied filters.");
-                return Result<IEnumerable<JobListDto>>.Fail("Cannot found jobs with applied filters.");
-            }
-
-            var result = _mapper.Map<IEnumerable<JobListDto>>(jobs);
-            return Result<IEnumerable<JobListDto>>.Success(result, "Jobs retrieved successfully.");
+            return Result<PaginatedResponse<JobListDto>>.Success(result, "Jobs retrieved successfully.");
         }
 
         public async Task<Result<JobDto>> GetJobByIdAsync(int id) 
