@@ -1,9 +1,28 @@
-# Ignore build results
-bin/
-obj/
-/Backend/bin/
-/Backend/obj/
-
 # Ignore Visual Studio folder
 .vs/
-/Backend/.vs/
+
+# Build results
+bin/
+obj/
+ 
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+ 
+# Rider settings
+.idea/
+ 
+# Logs
+*.logs
+*.log
+ 
+# Temporary files
+*.tmp
+*.bak
+*.swp
+ 
+# OS-specific files
+Thumbs.db
+.DS_Store
