@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<messages>
+	<!--User Field -->
+	<UsernameIsRequired>Username field is required.</UsernameIsRequired>
+	<UsernameLengthInvalid>Username must be between 3 and 30 characters.</UsernameLengthInvalid>
+	
+	<FirstNameIsRequired>FirstName field is required.</FirstNameIsRequired>
+	<FirstNameLengthInvalid>FirstName must not exceed 200 characters.</FirstNameLengthInvalid>
+
+	<LastNameIsRequired>LastName field is required.</LastNameIsRequired>
+	<LastNameLengthInvalid>LastName must not exceed 200 characters.</LastNameLengthInvalid>
+
+	<EmailIsRequired>Email adress field is required.</EmailIsRequired>
+	<EmailLengthInvalid>Email length must not exceed 200 characters.</EmailLengthInvalid>
+	<EmailFormatInvalid>Invalid email format.</EmailFormatInvalid>
+
+	<PasswordIsRequired>Password field is required.</PasswordIsRequired>
+	<NewPasswordIsRequired>New password field is required.</NewPasswordIsRequired>
+	<RoleIdIsRequired>Atleast one role must be assigned.</RoleIdIsRequired>
+
+	<!--Job Field -->
+	<JobTitleIsRequired>Job title field is required.</JobTitleIsRequired>
+	<JobTitleLengthInvalid>Job title length must not exceed 200 characters.</JobTitleLengthInvalid>
+
+	<JobDeptIsRequired>Job department field is required.</JobDeptIsRequired>
+	<JobDeptLengthInvalid>Job department length must not exceed 200 characters.</JobDeptLengthInvalid>
+
+	<JobLocIsRequired>Job location field is required.</JobLocIsRequired>
+	<JobLocLengthInvalid>Job location length must not exceed 200 characters.</JobLocLengthInvalid>
+
+	<JobDescIsRequired>Job description field is required.</JobDescIsRequired>
+	<JobStatusIdIsRequired>Job status id cannot be null or empty.</JobStatusIdIsRequired>
+	<JobStatusTypeIsRequired>Job status code type cannot be null or empty.</JobStatusTypeIsRequired>
+</messages>

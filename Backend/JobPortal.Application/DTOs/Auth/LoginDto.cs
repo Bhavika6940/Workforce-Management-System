@@ -4,10 +4,10 @@ namespace JobPortal.Application.DTOs.Auth
 {
     public class LoginDto
     {
-        [Required]
+        [Required(ErrorMessage = "UsernameIsRequired")]
         public string Username { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "PasswordIsRequired")]
         public string Password { get; set; } = string.Empty;
     }
 }

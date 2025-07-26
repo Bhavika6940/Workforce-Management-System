@@ -1,3 +1,4 @@
+#region using Directives
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -14,74 +15,49 @@ using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Mappings;
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Services;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using JobPortal.API.Common;
+#endregion
 
 var builder = WebApplication.CreateBuilder(args);
 
-//jwt configuration
-var jwt = builder.Configuration.GetSection("Jwt");
-builder.Services.Configure<JwtSettings>(jwt);
-var jwtSettings = jwt.Get<JwtSettings>();
+//Configure services 
+ConfigureJwt(builder);
+ConfigureLogging(builder);
+ConfigureCors(builder);
 
-//serilog configuration
-Log.Logger = new LoggerConfiguration()
-    .ReadFrom.Configuration(builder.Configuration)
-    .Enrich.FromLogContext()
-    .CreateLogger();
-builder.Host.UseSerilog();
-
+#region Configure services
 builder.Services.AddDbContext<AppDBContext>(options =>
      options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
 ));
 
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-})
-.AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuer = true,
-        ValidateAudience = true,
-        ValidateLifetime = true,
-        ValidateIssuerSigningKey = true,
-        ValidIssuer = jwtSettings.Issuer,
-        ValidAudience = jwtSettings.Audience,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
-        ClockSkew = TimeSpan.Zero
-    };
-});
-
-builder.Services.AddAuthorization();
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddSwaggerGen();
-builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
-
-//External services injection
+//Services and Repositories injection
+builder.Services.AddSingleton<IXmlLocalizationProvider, XmlLocalizationProvider>();
+builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidationAttributeAdapterProvider>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-//Repositores injection
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
-
-//Services injection
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
 
-//App configuration
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
+builder.Services.AddControllers().AddDataAnnotationsLocalization();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
 
+#endregion
+
+#region Middleware pipeline
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
-app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {
@@ -93,6 +69,67 @@ if (app.Environment.IsDevelopment())
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseSerilogRequestLogging();
+app.UseCors("_allowSpecificOrigins");
 app.MapControllers();
 
 app.Run();
+
+#endregion
+
+/// Created a separate method to Configure the JWT token 
+/// Pass the builder object from the main part.
+void ConfigureJwt(WebApplicationBuilder builder)
+{
+    var jwt = builder.Configuration.GetSection("Jwt");
+    builder.Services.Configure<JwtSettings>(jwt);
+    var jwtSettings = jwt.Get<JwtSettings>();
+
+    builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtSettings.Issuer,
+            ValidAudience = jwtSettings.Audience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+    builder.Services.AddAuthorization();
+}
+
+/// Created a separate method to Configure Logging
+/// Pass the builder object from the main part.
+void ConfigureLogging(WebApplicationBuilder builder)
+{
+    Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .Enrich.FromLogContext()
+    .CreateLogger();
+    builder.Host.UseSerilog();
+}
+
+/// Created a separate method to Configure Cors
+/// Pass the builder object from the main part.
+void ConfigureCors(WebApplicationBuilder builder)
+{
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("_allowSpecificOrigins", policy =>
+        {
+            policy.WithOrigins("https://localhost:4200") //for frontend
+                   .AllowAnyHeader()
+                   .AllowAnyMethod();
+        });
+    });
+}

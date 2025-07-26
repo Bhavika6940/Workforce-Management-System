@@ -1,6 +1,7 @@
 ﻿using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Domain.Entities.User;
+using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Data
@@ -18,8 +19,12 @@ namespace JobPortal.Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new RoleEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new MasterCodeConfiguration());
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
@@ -29,10 +34,6 @@ namespace JobPortal.Infrastructure.Data
                 new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
             );
             
-            modelBuilder.Entity<User>(entity =>
-            {
-                entity.HasIndex(u => u.Username).IsUnique();
-            });
 
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(

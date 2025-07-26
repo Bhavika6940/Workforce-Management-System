@@ -13,8 +13,8 @@ namespace JobPortal.Domain.Entities.Job
         public MasterCode MasterCode { get; set; }
 
         public int CreatedBy { get; set; }
-        public DateTime CreatedOn { get; set; }
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
-        public DateTime ModifiedOn { get; set; }
+        public DateTime ModifiedOn { get; set; } = DateTime.Now;
     }
 }

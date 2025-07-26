@@ -2,10 +2,12 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
@@ -19,6 +21,15 @@ namespace JobPortal.API.Controllers
             _authService = authService;
         }
 
+        #region Authentication Endpoints
+
+        /// <summary>
+        /// Authenticates the user and return a JWT access token.
+        /// </summary>
+        /// <param name="loginDto">The login credentials username and password.</param>
+        /// <returns>
+        /// Generate a JWT token if authentication is successful; otherwise unauthorized result.
+        /// </returns>
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
@@ -43,6 +54,10 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Logs the user out and revokes the current referesh token.
+        /// </summary>
+        /// <returns>Status indicating successful logout.</returns>
         [HttpPost("logout")]
         public IActionResult Logout()
         {
@@ -61,6 +76,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Sets a new password of the user.
+        /// </summary>
+        /// <param name="resetPasswordDto">The username and new password data</param>
+        /// <returns>Returns id the existing user if found; otherwise not found.</returns>
         [HttpPost("reset-password")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ResetPassword(ResetPasswordDto resetPasswordDto)
@@ -71,19 +91,21 @@ namespace JobPortal.API.Controllers
 
                 var result = await _authService.ResetPasswordAsync(resetPasswordDto);
                 if (!result.IsSuccess)
-                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<string>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occured while resset passowrd attempt for user : " + resetPasswordDto.Username);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
             {
                 _logger.LogInformation("reset password attempt completed for user: {Username}", resetPasswordDto.Username);
             }
         }
+
+        #endregion
     }
 }

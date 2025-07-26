@@ -1,0 +1,30 @@
+﻿using JobPortal.Domain.Entities.User;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace JobPortal.Infrastructure.Configurations
+{
+    public class RoleEntityConfiguration : IEntityTypeConfiguration<Role>
+    {
+        public void Configure(EntityTypeBuilder<Role> builder)
+        {
+            //Required and length validation
+            builder.Property(r => r.Name)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            builder.Property(r => r.CreatedBy)
+                .IsRequired();
+
+            builder.Property(r => r.CreatedOn)
+                .IsRequired();
+
+            builder.Property(r => r.IsActive)
+                .IsRequired();
+
+            //unique constraints
+            builder.HasIndex(r => r.Name)
+                .IsUnique();
+        }
+    }
+}

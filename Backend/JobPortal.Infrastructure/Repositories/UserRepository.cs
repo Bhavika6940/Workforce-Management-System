@@ -67,19 +67,19 @@ namespace JobPortal.Infrastructure.Repositories
             await _dbContext.Users.AddAsync(user);
         }
 
-        public async Task UpdateAsync(User user)
+        public void UpdateAsync(User user)
         {
             _dbContext.Users.Update(user);
         }
 
-        public async Task DeleteAsync(User user)
+        public void DeleteAsync(User user)
         {
             var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == user.Id);
             _dbContext.UserRoleMappings.RemoveRange(userRoles);
             _dbContext.Users.Remove(user);
         }
 
-        public async Task RemoveUserRoleMappingsAsync (int userId)
+        public void RemoveUserRoleMappingsAsync (int userId)
         {
             var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == userId);
             _dbContext.UserRoleMappings.RemoveRange(userRoles);

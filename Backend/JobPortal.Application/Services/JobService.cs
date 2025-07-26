@@ -76,14 +76,11 @@ namespace JobPortal.Application.Services
 
             //Get current user id and date for job creation
             var currentUserId = GetCurrentUserId();
-            var date = DateTime.Now;
 
             //Add current job details and map to dto
             var job = _mapper.Map<Job>(createJobDto);
             job.CreatedBy = currentUserId;
-            job.CreatedOn = date;
             job.ModifiedBy = currentUserId;
-            job.ModifiedOn = date;
 
             //Map job with master code id for status in JobStatusMapping table
             job.JobStatusMappings = new List<JobStatusMapping>
@@ -92,9 +89,7 @@ namespace JobPortal.Application.Services
                 {
                     MasterCodeId = createJobDto.StatusId,
                     CreatedBy = GetCurrentUserId(),
-                    CreatedOn = date,
                     ModifiedBy = GetCurrentUserId(),
-                    ModifiedOn = date,
                 }
             };
 
@@ -118,21 +113,14 @@ namespace JobPortal.Application.Services
             var currentUserId = GetCurrentUserId();
             var date = DateTime.Now;
 
-
             //Add current job details and map to dto
             _mapper.Map(updateJobDto, job);
             job.ModifiedBy = currentUserId;
             job.ModifiedOn = date;
-            //var newJobStatus = new SetJobStatusDto
-            //{
-            //    Id = updateJobDto.Id,
-            //    StatusId = updateJobDto.StatusId,
-            //};
 
-            await _uow.Jobs.UpdateAsync(job);
-            //await SetJobStatusAsync(newJobStatus);
+            _uow.Jobs.UpdateAsync(job);
+            await _uow.SaveChangesAsync();
             return Result<int>.Success(job.Id, "Job updated successfully");
-
         }
 
         public async Task<Result<int>> DeleteJobAsync(int id)
@@ -145,7 +133,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Job Not Found");
             }
 
-            await _uow.Jobs.DeleteAsync(job);
+            _uow.Jobs.DeleteAsync(job);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(job.Id, "Job deleted successfully");
         }
@@ -176,7 +164,6 @@ namespace JobPortal.Application.Services
             {
                 //Get current user id and date for job status update
                 var currentUserId = GetCurrentUserId();
-                var date = DateTime.Now;
 
                 var newJobStatus = new JobStatusMapping
                 {
@@ -185,7 +172,7 @@ namespace JobPortal.Application.Services
                     CreatedBy = job.CreatedBy,
                     CreatedOn = job.CreatedOn,
                     ModifiedBy = GetCurrentUserId(),
-                    ModifiedOn = date
+                    ModifiedOn = DateTime.Now
                 };
                 await _uow.Jobs.SetJobStatusMappingAsync(newJobStatus);
             }

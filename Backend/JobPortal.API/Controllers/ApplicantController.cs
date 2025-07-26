@@ -2,10 +2,12 @@
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.Interfaces.Applicant;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = "Admin, HiringManager")]

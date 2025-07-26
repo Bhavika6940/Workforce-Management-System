@@ -9,8 +9,8 @@ namespace JobPortal.Application.Interfaces.Users
         Task<User> GetByIdAsync(int id);
         Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
         Task AddAsync(User user);
-        Task UpdateAsync(User user);
-        Task DeleteAsync(User user);
-        Task RemoveUserRoleMappingsAsync(int id);
+        void UpdateAsync(User user);
+        void DeleteAsync(User user);
+        void RemoveUserRoleMappingsAsync(int id);
     }
 }

@@ -3,10 +3,12 @@ using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Users;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = "Admin")]
@@ -14,13 +16,20 @@ namespace JobPortal.API.Controllers
     {
         private readonly ILogger<UserController> _logger;
         private readonly IUserService _userService;
-
+    
         public UserController(ILogger<UserController> logger, IUserService userService)
         {
             _logger = logger;
             _userService = userService;
         }
 
+        #region User Endpoints
+
+        /// <summary>
+        /// Get a paginated, sortable and searchable list of users. 
+        /// </summary>
+        /// <param name="userFiltersDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of users with metadata.</returns>
         [HttpGet("get")]
         public async Task<IActionResult> GetAllUsers([FromQuery] UserFiltersDto userFiltersDto)
         {
@@ -45,6 +54,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Get a user by their unique ID.
+        /// </summary>
+        /// <param name="id">User ID.</param>
+        /// <returns>User details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
         public async Task<IActionResult> GetByUserId(int id)
         {
@@ -67,6 +81,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Create a new user.
+        /// </summary>
+        /// <param name="createUserDto">User data to create.</param>
+        /// <returns>Created user id.</returns>
         [HttpPost("add")]
         public async Task<IActionResult> AddUser([FromBody] CreateUserDto createUserDto)
         {
@@ -89,6 +108,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Updates an existing user.
+        /// </summary>
+        /// <param name="updateUserDto">Updated user data</param>
+        /// <returns>Updated user id if user exits; otherwise not found result.</returns>
         [HttpPut("update")]
         public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto updateUserDto)
         {
@@ -111,6 +135,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Deletes a user by ID.
+        /// </summary>
+        /// <param name="id">ID of the user to delete</param>
+        /// <returns>Deleted user id if user exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteUser(int id)
         {
@@ -132,5 +161,7 @@ namespace JobPortal.API.Controllers
                 _logger.LogInformation("Delete user request completed for userId : {Id}", id);
             }
         }
+
+        #endregion
     }
 }

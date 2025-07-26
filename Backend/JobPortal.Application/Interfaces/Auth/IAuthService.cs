@@ -8,6 +8,6 @@ namespace JobPortal.Application.Interfaces.Auth
     {
         Task<Result<LoginResponseDto>> LoginAsync(LoginDto loginDto);
         Task<Result<string>> LogoutAsync();
-        Task<Result<string>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto);
+        Task<Result<int>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto);
     }
 }

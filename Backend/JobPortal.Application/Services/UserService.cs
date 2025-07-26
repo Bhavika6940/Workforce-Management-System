@@ -92,18 +92,19 @@ namespace JobPortal.Application.Services
                 _logger.LogWarning("Username is already taken by another user : {Username}", createUserDto.Username);
                 return Result<int>.Fail("Username is already taken.");
             }
-            
-            //Get current user id and date for user creation
-            var currentUserId = GetCurrentUserId();
-            var date = DateTime.Now;
+
+            if (createUserDto.RoleIds == null || !createUserDto.RoleIds.Any())
+            {
+                _logger.LogWarning("Atleast one role must be assigned.");
+                return Result<int>.Fail("Atleast one role must be assigned..");
+            }
 
             //Add current user details and encrypt password  
+            var currentUserId = GetCurrentUserId();
             var user = _mapper.Map<User>(createUserDto);
             user.Password = _passwordHasher.Hash(createUserDto.Password);
             user.CreatedBy = currentUserId;
-            user.CreatedOn = date;
             user.ModifiedBy = currentUserId;
-            user.ModifiedOn = date;
 
             //Map user with role id in the UserRoleMapping table
             user.UserRoleMapping = createUserDto.RoleIds.Select(roleId =>
@@ -111,9 +112,7 @@ namespace JobPortal.Application.Services
                 {
                     RoleId = roleId,
                     CreatedBy = currentUserId,
-                    CreatedOn = date,
                     ModifiedBy = currentUserId,
-                    ModifiedOn = date
                 }).ToList();
 
             await _uow.Users.AddAsync(user);
@@ -123,6 +122,12 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateUserAsync(UpdateUserDto updateUserDto)
         {
+            if (updateUserDto.RoleIds == null || !updateUserDto.RoleIds.Any())
+            {
+                _logger.LogWarning("Atleast one role must be assigned.");
+                return Result<int>.Fail("Atleast one role must be assigned..");
+            }
+
             //Find user data using id
             var user = await _uow.Users.GetByIdAsync(updateUserDto.Id);
             if (user == null)
@@ -135,23 +140,22 @@ namespace JobPortal.Application.Services
             //Add current user details and encrypt password
             var currentUserId = GetCurrentUserId();
             var date = DateTime.Now;
+
             user.Password = _passwordHasher.Hash(updateUserDto.Password);
             user.ModifiedBy = currentUserId;
-            user.ModifiedOn = DateTime.Now;
+            user.ModifiedOn = date;
 
             //Remove existing role ids and add new in UserRoleMappings
-            await _uow.Users.RemoveUserRoleMappingsAsync(updateUserDto.Id);
+            _uow.Users.RemoveUserRoleMappingsAsync(updateUserDto.Id);
             user.UserRoleMapping = updateUserDto.RoleIds.Select(roleId =>
                 new UserRoleMapping
                 {
                     RoleId = roleId,
-                    CreatedBy = currentUserId,
-                    CreatedOn = date,
                     ModifiedBy = currentUserId,
                     ModifiedOn = date
                 }).ToList();
 
-            await _uow.Users.UpdateAsync(user);
+            _uow.Users.UpdateAsync(user);
             await _uow.SaveChangesAsync();
 
             return Result<int>.Success(user.Id,"User updated successfully.");
@@ -175,7 +179,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Cannot delete user: User has created jobs.");
             }
 
-            await _uow.Users.DeleteAsync(user);
+            _uow.Users.DeleteAsync(user);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(user.Id, "User deleted successfully.");
         }

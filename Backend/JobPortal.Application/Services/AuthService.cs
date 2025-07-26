@@ -2,23 +2,34 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
+using System.Security.Claims;
 
 namespace JobPortal.Application.Services
 {
     public class AuthService : IAuthService
     {
         private readonly ILogger<AuthService> _logger;
+        private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IUnitOfWork _uow;
 
-        public AuthService(ILogger<AuthService> logger, IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
+        public AuthService(ILogger<AuthService> logger, IHttpContextAccessor httpContextAccessor ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
         {
             _logger = logger;
+            _httpContextAccessor = httpContextAccessor;
             _passwordHasher = passwordHasher;
             _jwtTokenGenerator = jwtTokenGenerator;
             _uow = uow;
+        }
+
+        private int GetCurrentUserId()
+        {
+            //Find logged in user id 
+            var userIdString = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
         public async Task<Result<LoginResponseDto>> LoginAsync(LoginDto loginDto)
@@ -58,23 +69,25 @@ namespace JobPortal.Application.Services
             throw new NotImplementedException();
         }
 
-        public async Task<Result<string>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto)
+        public async Task<Result<int>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto)
         {
             var user = await _uow.Auths.GetByUsernameAsync(resetPasswordDto.Username);
             if (user == null)
             {
                 _logger.LogWarning($"User with username {resetPasswordDto.Username} not found");
-                return Result<string>.Fail($"User with username {resetPasswordDto.Username} not found");
+                return Result<int>.Fail($"User with username {resetPasswordDto.Username} not found");
             }
 
             //Encrypt user password before adding
+            var currentUserId = GetCurrentUserId();
             user.Password = _passwordHasher.Hash(resetPasswordDto.NewPassword);
+            user.ModifiedBy = currentUserId;
             user.ModifiedOn = DateTime.Now;
-            
+
             await _uow.Auths.UpdateAsync(user);
             await _uow.SaveChangesAsync();
 
-            return Result<string>.Success(null, $"Password reset successfully for username {resetPasswordDto.Username}");
+            return Result<int>.Success(currentUserId, $"Password reset successfully for username {resetPasswordDto.Username}");
         }
     }
 }

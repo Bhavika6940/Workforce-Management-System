@@ -63,12 +63,12 @@ namespace JobPortal.Infrastructure.Repositories
             await _dbContext.Jobs.AddAsync(job);
         }
 
-        public async Task UpdateAsync(Job job)
+        public void UpdateAsync(Job job)
         {
             _dbContext.Jobs.Update(job);
         }
 
-        public async Task DeleteAsync(Job job)
+        public void DeleteAsync(Job job)
         {
             _dbContext.Jobs.Remove(job);
         }
