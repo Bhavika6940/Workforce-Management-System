@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
+using JobPortal.Domain.Entities.Applicant;
 using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.User;
 
@@ -25,6 +27,7 @@ namespace JobPortal.Application.Mappings
              opt => opt.MapFrom(src => src.JobStatusMappings.OrderByDescending(sm => sm.ModifiedOn).FirstOrDefault().MasterCode.DisplayName));
             CreateMap<JobFilterDto, Job>();
 
+            CreateMap<CreateApplicantDto, Applicant>();
         }
     }
 }

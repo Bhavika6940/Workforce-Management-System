@@ -1,6 +1,7 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.Interfaces.Applicant;
+using JobPortal.Application.DTOs.Resume;
+using JobPortal.Application.Interfaces.Applicants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -77,17 +78,37 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        [HttpPost("upload-resume")]
+        public async Task<IActionResult> UploadResume([FromForm] ResumeUploadDto resumeUploadDto)
+        {
+            try
+            {
+                var result = await _applicantService.UploadResumeAsync(resumeUploadDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+        }
+
         [HttpPost("add")]
         public async Task<IActionResult> AddApplicant([FromBody] CreateApplicantDto createApplicantDto)
         {
             try
             {
-                await _applicantService.AddApplicantAsync(createApplicantDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Applicant added successfully.."));
+                var result = await _applicantService.AddApplicantAsync(createApplicantDto);
+                if(!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
         }
 

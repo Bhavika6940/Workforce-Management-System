@@ -1,19 +1,20 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Applicant
 {
     public class Applicant
     {
         public int Id { get; set; }
-        public string FirstName { get; set; }
-        public string MiddleName { get; set; }
-        public string LastName { get; set; }
-        public string Email { get; set; }
-        public string Phone { get; set; }
-        public string TechnologyStack { get; set; } //Store this in comma separated
-        public Resume Resume { get; set; } 
-
-        //public ICollection<JobApplicant> JobApplications { get; set; };
-
+        public string FirstName { get; set; } = string.Empty;
+        public string MiddleName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public string TechnologyStack { get; set; } = string.Empty;
+        public decimal TotalExperience { get; set; } = 0.0m;
+        public int CreatedBy { get; set; }
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
+        public int ModifiedBy { get; set; }
+        public DateTime ModifiedOn { get; set; } = DateTime.Now;
+        public bool IsActive { get; set; }
+        public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
     }
 }

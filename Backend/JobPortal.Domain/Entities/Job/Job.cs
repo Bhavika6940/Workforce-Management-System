@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace JobPortal.Domain.Entities.Job
+﻿namespace JobPortal.Domain.Entities.Job
 {
     public class Job
     {

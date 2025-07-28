@@ -11,6 +11,6 @@ namespace JobPortal.Application.DTOs.Applicant
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string TechnologyStack { get; set; } = string.Empty; //Store this in comma separated
-        public IFormFile ResumeFile { get; set; } 
+        public int ResumeId { get; set; } 
     }
 }
