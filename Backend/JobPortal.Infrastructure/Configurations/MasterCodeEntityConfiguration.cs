@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace JobPortal.Infrastructure.Configurations
 {
-    public class MasterCodeConfiguration : IEntityTypeConfiguration<MasterCode>
+    public class MasterCodeEntityConfiguration : IEntityTypeConfiguration<MasterCode>
     {
         public void Configure(EntityTypeBuilder<MasterCode> builder)
         {

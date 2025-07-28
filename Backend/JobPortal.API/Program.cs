@@ -12,6 +12,7 @@ using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Application.Interfaces.Jobs;
+using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Mappings;
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Services;
@@ -41,9 +42,11 @@ builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
+builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
+builder.Services.AddScoped<IApplicantService, ApplicantService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
@@ -53,6 +56,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+ApplyMigrationOnStartup(app);
 #endregion
 
 #region Middleware pipeline
@@ -132,4 +136,13 @@ void ConfigureCors(WebApplicationBuilder builder)
                    .AllowAnyMethod();
         });
     });
+}
+
+void ApplyMigrationOnStartup(WebApplication app)
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDBContext>();
+        db.Database.Migrate();
+    }
 }

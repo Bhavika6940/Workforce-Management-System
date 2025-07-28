@@ -1,4 +1,5 @@
-﻿using JobPortal.Domain.Entities.Job;
+﻿using JobPortal.Domain.Entities.Applicant;
+using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Domain.Entities.User;
 using JobPortal.Infrastructure.Configurations;
@@ -16,6 +17,9 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<UserRoleMapping> UserRoleMappings { get; set; }
         public DbSet<Job> Jobs { get; set; }
         public DbSet<JobStatusMapping> JobStatusMapping { get; set; }
+        public DbSet<Applicant> Applicants { get; set; }
+        public DbSet<Resume> Resumes { get; set; }
+        public DbSet<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -24,7 +28,9 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
             modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
             modelBuilder.ApplyConfiguration(new RoleEntityConfiguration());
-            modelBuilder.ApplyConfiguration(new MasterCodeConfiguration());
+            modelBuilder.ApplyConfiguration(new MasterCodeEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
@@ -34,7 +40,6 @@ namespace JobPortal.Infrastructure.Data
                 new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
             );
             
-
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(
                 new User {
@@ -102,6 +107,26 @@ namespace JobPortal.Infrastructure.Data
                 .WithMany()
                 .HasForeignKey(jm => jm.MasterCodeId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            //Applicant
+            modelBuilder.Entity<ApplicantResumeMapping>()
+                .HasKey(arm => new {arm.ApplicantId, arm.ResumeId});
+
+            modelBuilder.Entity<ApplicantResumeMapping>()
+                .HasOne(arm => arm.applicant)
+                .WithMany(a => a.ApplicantResumeMappings)
+                .HasForeignKey(arm => arm.ApplicantId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ApplicantResumeMapping>()
+                .HasOne(arm => arm.resume)
+                .WithMany(r => r.ApplicantResumeMappings)
+                .HasForeignKey(arm => arm.ResumeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Applicant>(entity => {
+                entity.Property(a => a.TotalExperience).HasColumnType("decimal(18,2)");
+            });
 
             //Seeding data for MasterCodes
             //For JobStatus

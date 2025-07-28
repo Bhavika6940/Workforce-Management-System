@@ -1,4 +1,5 @@
-﻿using JobPortal.Application.Interfaces.Auth;
+﻿using JobPortal.Application.Interfaces.Applicants;
+using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Users;
 
@@ -10,6 +11,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IAuthRepository Auths { get; }
         IUserRepository Users { get; }
         IJobRepository Jobs { get; }
+        IApplicantRepository Applicants { get; }
 
         Task<int> SaveChangesAsync();
     }
