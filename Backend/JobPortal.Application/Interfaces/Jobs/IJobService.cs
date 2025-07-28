@@ -1,15 +1,17 @@
-﻿using JobPortal.Application.DTOs;
+﻿using JobPortal.Application.Common;
+using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.DTOs.User;
 
 namespace JobPortal.Application.Interfaces.Jobs
 {
     public interface IJobService
     {
-        Task<IEnumerable<JobListDto>> GetAllJobsAsync();
-        Task<JobDto> GetJobByIdAsync(int id);
-        Task AddJobAsync(CreateJobDto dto);
-        Task UpdateJobAsync(UpdateJobDto dto);
-        Task DeleteJobAsync(int id);
-        Task SetJobStatusAsync(SetJobStatusDto dto);
+        Task<Result<PaginatedResponse<JobListDto>>> GetAllFilterJobOpeningAsync(JobFilterDto jobFilterDto);
+        Task<Result<JobDto>> GetJobByIdAsync(int id);
+        Task<Result<int>> AddJobAsync(CreateJobDto dto);
+        Task<Result<int>> UpdateJobAsync(UpdateJobDto dto);
+        Task<Result<int>> DeleteJobAsync(int id);
+        Task<Result<int>> SetJobStatusAsync(SetJobStatusDto dto);
     }
 }

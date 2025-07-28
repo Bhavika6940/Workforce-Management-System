@@ -1,4 +1,6 @@
-﻿using JobPortal.Application.Interfaces.Jobs;
+﻿using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.DTOs.User;
+using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Infrastructure.Data;
@@ -14,10 +16,41 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dBContext;
         }
 
-        public async Task<IEnumerable<Job>> GetAllAsync()
+        public async Task<(List<Job>, int count)> GetAllWithFilterAsync(JobFilterDto jobFilterDto)
         {
-            return await _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(sm => sm.MasterCode)
-                .Where(j => j.IsActive == true).ToListAsync();
+            var query = _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(urm => urm.MasterCode)
+            .Where(j => j.IsActive == true).AsQueryable();
+
+            //Filtering jobs
+            if (!string.IsNullOrWhiteSpace(jobFilterDto.SearchTerm))
+            {
+                var search = jobFilterDto.SearchTerm.ToLower();
+                query = query.Where(j =>
+                 j.Title.ToLower().Contains(search) ||
+                 j.Department.ToLower().Contains(search) ||
+                 j.JobDescription.ToLower().Contains(search) ||
+                 j.Location.ToLower().Contains(search)
+                );
+            }
+
+            //Sorting jobs
+            bool isDesc = jobFilterDto.SortDirection?.ToLower() == "desc";
+            query = jobFilterDto.SortBy?.ToLower() switch
+            {
+                "email" => isDesc ? query.OrderByDescending(j => j.Title) : query.OrderBy(j => j.Title),
+                _ => isDesc ? query.OrderByDescending(j => j.Department) : query.OrderBy(j => j.Department),
+            };
+
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
+
+            //Pagination
+            var jobs = await query
+                .Skip((jobFilterDto.PageNumber - 1) * jobFilterDto.PageSize)
+                .Take(jobFilterDto.PageSize)
+                .ToListAsync();
+
+            return (jobs, totalCount);
         }
 
         public async Task<Job> GetByIdAsync(int id)
@@ -30,12 +63,12 @@ namespace JobPortal.Infrastructure.Repositories
             await _dbContext.Jobs.AddAsync(job);
         }
 
-        public async Task UpdateAsync(Job job)
+        public void UpdateAsync(Job job)
         {
             _dbContext.Jobs.Update(job);
         }
 
-        public async Task DeleteAsync(Job job)
+        public void DeleteAsync(Job job)
         {
             _dbContext.Jobs.Remove(job);
         }

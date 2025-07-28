@@ -1,108 +1,198 @@
-﻿using JobPortal.Application.DTOs;
-using JobPortal.Application.DTOs.Common;
+﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
+using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     public class JobController : ControllerBase
     {
+        private readonly ILogger<JobController> _logger;
         private readonly IJobService _jobService;
 
-        public JobController(IJobService jobService)
+        public JobController(ILogger<JobController> logger,IJobService jobService)
         {
+            _logger = logger;
             _jobService = jobService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAllJobs()
+        #region Job Endpoints
+
+        /// <summary>
+        /// Get a paginated, sortable and searchable list of jobs. 
+        /// </summary>
+        /// <param name="jobFilterDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of jobs with metadata.</returns>
+        [HttpGet("get")]
+        public async Task<IActionResult> GetAllFilterJobOpening([FromQuery] JobFilterDto jobFilterDto)
         {
             try
             {
-                var jobs = await _jobService.GetAllJobsAsync();
-                return Ok(ApiResponse<IEnumerable<JobListDto>>.SuccessResponse(jobs, "Jobs retrieved successfully..!!!"));
+                _logger.LogInformation("Received request to get all jobs");
+
+                var result = await _jobService.GetAllFilterJobOpeningAsync(jobFilterDto);
+                if(!result.IsSuccess)
+                    return NotFound(ApiResponse<PaginatedResponse<JobListDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<JobListDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetching all jobs with filter : " + ex.Message);
+                return BadRequest(ApiResponse<PaginatedResponse<JobListDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all jobs with filter request completed.");
             }
         }
 
-        [HttpGet("{id}")]
+        /// <summary>
+        /// Get the details of a specific job by ID.
+        /// </summary>
+        /// <param name="id">The unique ID of the job.</param>
+        /// <returns>Job details if found; otherwise not found result.</returns>
+        [HttpGet("get/{id}")]
         public async Task<IActionResult> GetJobById(int id)
         {
             try
             {
-                var job = await _jobService.GetJobByIdAsync(id);
-                return Ok(ApiResponse<JobDto>.SuccessResponse(job, "Job retrieved successfully..!!!"));
+                var result = await _jobService.GetJobByIdAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<JobDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<JobDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while get job by id : " + ex.Message);
+                return BadRequest(ApiResponse<JobDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get job by id request completed.");
             }
         }
 
+        /// <summary>
+        /// Create a new job opening.
+        /// </summary>
+        /// <param name="createJobDto">The job data to create.</param>
+        /// <returns>The created job with its assgined ID.</returns>
         [Authorize(Roles = "Admin,HRManager")]
-        [HttpPost]
+        [HttpPost("add")]
         public async Task<IActionResult> AddJobs([FromBody] CreateJobDto createJobDto)
         {
             try
             {
-                await _jobService.AddJobAsync(createJobDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Job added successfully.."));
+                var result = await _jobService.AddJobAsync(createJobDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while adding new job : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Add job request completed.");
             }
         }
 
+        /// <summary>
+        /// Update an existing job opening.
+        /// </summary>
+        /// <param name="updateJobDto">The updated job data.</param>
+        /// <returns>The updated job ID if exists; otherwise not found.</returns>
         [Authorize(Roles = "Admin,HRManager")]
-        [HttpPut]
+        [HttpPut("update")]
         public async Task<IActionResult> UpdateJobs([FromBody] UpdateJobDto updateJobDto)
         {
             try
             {
-                await _jobService.UpdateJobAsync(updateJobDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Job updated successfully.."));
+                var result = await _jobService.UpdateJobAsync(updateJobDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while updating job : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update job request completed.");
             }
         }
 
+        /// <summary>
+        /// Deletes a job by its ID.
+        /// </summary>
+        /// <param name="id">The ID of the job to delete.</param>
+        /// <returns>The deleted job ID if exists; otherwise not found.</returns>
         [Authorize(Roles = "Admin,HRManager")]
-        [HttpDelete("{id}")]
+        [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteJobs(int id)
         {
             try
             {
-                await _jobService.DeleteJobAsync(id);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Job deleted successfully.."));
+                var result = await _jobService.DeleteJobAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while deleting job : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Delete job request completed.");
             }
         }
 
-        [HttpPatch("{set-status}")]
+        /// <summary>
+        /// Updates only job status by status id and type.
+        /// </summary>
+        /// <param name="setJobStatusDto">The status id and type data.</param>
+        /// <returns>Updates job status if found; otherwise not found.</returns>
+        [Authorize(Roles = "Admin,HiringManager")]
+        [HttpPatch("set-status")]
         public async Task<IActionResult> SetJobStatus([FromBody] SetJobStatusDto setJobStatusDto)
         {
             try
             {
-                await _jobService.SetJobStatusAsync(setJobStatusDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Job status changed successfully.."));
+                var result = await _jobService.SetJobStatusAsync(setJobStatusDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while set job status : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Set job status request completed.");
             }
         }
+
+        #endregion
     }
 }

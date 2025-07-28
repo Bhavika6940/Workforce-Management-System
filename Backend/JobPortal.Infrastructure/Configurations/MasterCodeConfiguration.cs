@@ -1,0 +1,33 @@
+﻿using JobPortal.Domain.Entities.Shared;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace JobPortal.Infrastructure.Configurations
+{
+    public class MasterCodeConfiguration : IEntityTypeConfiguration<MasterCode>
+    {
+        public void Configure(EntityTypeBuilder<MasterCode> builder)
+        {
+            //Required and length validation
+            builder.Property(m => m.CodeName)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            builder.Property(m => m.CodeType)
+                .IsRequired();
+
+            builder.Property(m => m.DisplayName)
+                .IsRequired();
+
+            builder.Property(m => m.CreatedBy)
+                .IsRequired();
+
+            builder.Property(m => m.CreatedOn)
+                .IsRequired();
+
+            builder.Property(m => m.IsActive)
+                .IsRequired();
+        }
+
+    }
+}

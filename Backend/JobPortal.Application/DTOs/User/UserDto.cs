@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.User;
+﻿using JobPortal.Application.DTOs.Role;
 
 namespace JobPortal.Application.DTOs.User
 {
@@ -12,10 +12,10 @@ namespace JobPortal.Application.DTOs.User
         public string Email { get; set; } = string.Empty;
         public bool IsActive  { get; set; }
         public int CreatedBy { get; set; }
-        public DateTime CreatedOn { get; set; }= DateTime.Now;
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
-        public DateTime ModifiedOn { get; set; }=DateTime.Now;
-        public ICollection<UserRoleMapping> UserRoleMapping { get; set; } = new List<UserRoleMapping>();
+        public DateTime ModifiedOn { get; set; } = DateTime.Now;
+        public List<RoleDto> Roles { get; set; } = new List<RoleDto>();
 
     }
 }

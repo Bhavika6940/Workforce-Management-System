@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.User;
@@ -11,7 +12,9 @@ namespace JobPortal.Application.Mappings
         public AutoMapperProfile() {
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
-            CreateMap<User, UserDto>();
+            CreateMap<User, UserDto>().ForMember(dest => dest.Roles,
+             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, Name = urm.Role.Name}).ToList()));
+
             CreateMap<User, UserListDto>().ForMember(dest => dest.RoleNames,
              opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.Name).ToList()));
 
@@ -19,7 +22,9 @@ namespace JobPortal.Application.Mappings
             CreateMap<UpdateJobDto, Job>();
             CreateMap<Job, JobDto>();
             CreateMap<Job, JobListDto>().ForMember(dest => dest.Status,
-                opt => opt.MapFrom(src => src.JobStatusMappings.OrderByDescending(sm => sm.ModifiedOn).FirstOrDefault().MasterCode.DisplayName));
+             opt => opt.MapFrom(src => src.JobStatusMappings.OrderByDescending(sm => sm.ModifiedOn).FirstOrDefault().MasterCode.DisplayName));
+            CreateMap<JobFilterDto, Job>();
+
         }
     }
 }

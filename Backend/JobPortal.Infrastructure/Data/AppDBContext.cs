@@ -1,6 +1,7 @@
 ﻿using JobPortal.Domain.Entities.Job;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Domain.Entities.User;
+using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Data
@@ -18,8 +19,12 @@ namespace JobPortal.Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new RoleEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new MasterCodeConfiguration());
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
@@ -29,10 +34,6 @@ namespace JobPortal.Infrastructure.Data
                 new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
             );
             
-            modelBuilder.Entity<User>(entity =>
-            {
-                entity.HasIndex(u => u.Username).IsUnique();
-            });
 
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(
@@ -75,6 +76,10 @@ namespace JobPortal.Infrastructure.Data
                  .HasKey(urm => new { urm.Id });
 
             modelBuilder.Entity<UserRoleMapping>()
+                .HasIndex(urm => new { urm.UserId, urm.RoleId })
+                .IsUnique();
+
+            modelBuilder.Entity<UserRoleMapping>()
                 .HasOne(urm => urm.User)
                 .WithMany(u => u.UserRoleMapping)
                 .HasForeignKey(urm => urm.UserId)
@@ -99,10 +104,20 @@ namespace JobPortal.Infrastructure.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             //Seeding data for MasterCodes
+            //For JobStatus
             modelBuilder.Entity<MasterCode>().HasData(
                 new MasterCode { Id = 101, CodeType = "JobStatus", CodeName = "Open", DisplayName= "Open", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
                 new MasterCode { Id = 102, CodeType = "JobStatus", CodeName = "Closed", DisplayName = "Closed", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
                 new MasterCode { Id = 103, CodeType = "JobStatus", CodeName = "OnHold", DisplayName = "OnHold", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
+            );
+
+            //For ApplicationStatus
+            modelBuilder.Entity<MasterCode>().HasData(
+                new MasterCode { Id = 104, CodeType = "ApplicationStatus", CodeName = "Applied", DisplayName = "Applied", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
+                new MasterCode { Id = 105, CodeType = "ApplicationStatus", CodeName = "Interviewing", DisplayName = "Interviewing", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
+                new MasterCode { Id = 106, CodeType = "ApplicationStatus", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
+                new MasterCode { Id = 107, CodeType = "ApplicationStatus", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
+                new MasterCode { Id = 108, CodeType = "ApplicationStatus", CodeName = "OfferSent", DisplayName = "Offer Sent", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 }
             );
         }
     }

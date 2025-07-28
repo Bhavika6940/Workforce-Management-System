@@ -1,33 +1,39 @@
 #region using Directives
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Serilog;
 using JobPortal.API.Middleware;
-using JobPortal.Application.DTOs.Auth;
-using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Application.Interfaces.Jobs;
-using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Application.Interfaces.Users;
-using JobPortal.Application.Mappings;
-using JobPortal.Application.Services;
 using JobPortal.Infrastructure.Data;
 using JobPortal.Infrastructure.Repositories;
 using JobPortal.Infrastructure.Services;
-
+using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Application.Interfaces.Users;
+using JobPortal.Application.Interfaces.Jobs;
+using JobPortal.Application.Mappings;
+using JobPortal.Application.DTOs.Auth;
+using JobPortal.Application.Services;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using JobPortal.API.Common;
 #endregion
-
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configure JWT
+//Configure services 
 ConfigureJwt(builder);
+ConfigureLogging(builder);
+ConfigureCors(builder);
 
 #region Configure services
 builder.Services.AddDbContext<AppDBContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
+));
 
+//Services and Repositories injection
+builder.Services.AddSingleton<IXmlLocalizationProvider, XmlLocalizationProvider>();
+builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidationAttributeAdapterProvider>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -41,7 +47,7 @@ builder.Services.AddScoped<IJobService, JobService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddDataAnnotationsLocalization();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -55,26 +61,29 @@ app.UseHttpsRedirection();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseDeveloperExceptionPage();
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseDeveloperExceptionPage();
 }
 
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseSerilogRequestLogging();
+app.UseCors("_allowSpecificOrigins");
 app.MapControllers();
+
 app.Run();
 
 #endregion
 
 /// Created a separate method to Configure the JWT token 
-/// Pass the builder boject from the main part.
+/// Pass the builder object from the main part.
 void ConfigureJwt(WebApplicationBuilder builder)
 {
-    var jwtSection = builder.Configuration.GetSection("Jwt");
-    builder.Services.Configure<JwtSettings>(jwtSection);
-    var jwtSettings = jwtSection.Get<JwtSettings>();
+    var jwt = builder.Configuration.GetSection("Jwt");
+    builder.Services.Configure<JwtSettings>(jwt);
+    var jwtSettings = jwt.Get<JwtSettings>();
 
     builder.Services.AddAuthentication(options =>
     {
@@ -97,4 +106,30 @@ void ConfigureJwt(WebApplicationBuilder builder)
     });
 
     builder.Services.AddAuthorization();
+}
+
+/// Created a separate method to Configure Logging
+/// Pass the builder object from the main part.
+void ConfigureLogging(WebApplicationBuilder builder)
+{
+    Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .Enrich.FromLogContext()
+    .CreateLogger();
+    builder.Host.UseSerilog();
+}
+
+/// Created a separate method to Configure Cors
+/// Pass the builder object from the main part.
+void ConfigureCors(WebApplicationBuilder builder)
+{
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("_allowSpecificOrigins", policy =>
+        {
+            policy.WithOrigins("https://localhost:4200") //for frontend
+                   .AllowAnyHeader()
+                   .AllowAnyMethod();
+        });
+    });
 }

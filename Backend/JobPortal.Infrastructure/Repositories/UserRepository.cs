@@ -1,4 +1,5 @@
-﻿using JobPortal.Application.Interfaces.Users;
+﻿using JobPortal.Application.DTOs.User;
+using JobPortal.Application.Interfaces.Users;
 using JobPortal.Domain.Entities.User;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -21,14 +22,44 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<User> GetByIdAsync(int id)
         {
-            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+                .FirstOrDefaultAsync(u => u.Id == id);
         }
 
-        public async Task<IEnumerable<User>> GetAllAsync()
+        public async Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto)
         {
-            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
-                .Where(u => u.IsActive == true)
+            var query = _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+                .Where(u => u.IsActive == true).AsQueryable();
+
+            //Filtering users
+            if (!string.IsNullOrWhiteSpace(userFiltersDto.SearchTerm))
+            {
+                var search = userFiltersDto.SearchTerm.ToLower();
+                query = query.Where(u =>
+                 u.FirstName.ToLower().Contains(search) ||
+                 u.LastName.ToLower().Contains(search) ||
+                 u.Email.ToLower().Contains(search)
+                );
+            }
+
+            //Sorting users
+            bool isDesc = userFiltersDto.SortDirection?.ToLower() == "desc";
+            query = userFiltersDto.SortBy?.ToLower() switch
+            {
+                "email" => isDesc ? query.OrderByDescending(u => u.Email) : query.OrderBy(u => u.Email),
+                _ => isDesc ? query.OrderByDescending(u => u.FirstName) : query.OrderBy(u => u.FirstName),
+            };
+
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
+
+            //Pagination
+            var users = await query
+                .Skip((userFiltersDto.PageNumber - 1) * userFiltersDto.PageSize)
+                .Take(userFiltersDto.PageSize)
                 .ToListAsync();
+
+            return (users,  totalCount);
         }
 
         public async Task AddAsync(User user)
@@ -36,16 +67,22 @@ namespace JobPortal.Infrastructure.Repositories
             await _dbContext.Users.AddAsync(user);
         }
 
-        public async Task UpdateAsync(User user)
+        public void UpdateAsync(User user)
         {
             _dbContext.Users.Update(user);
         }
 
-        public async Task DeleteAsync(User user)
+        public void DeleteAsync(User user)
         {
             var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == user.Id);
             _dbContext.UserRoleMappings.RemoveRange(userRoles);
             _dbContext.Users.Remove(user);
+        }
+
+        public void RemoveUserRoleMappingsAsync (int userId)
+        {
+            var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == userId);
+            _dbContext.UserRoleMappings.RemoveRange(userRoles);
         }
     }
 }

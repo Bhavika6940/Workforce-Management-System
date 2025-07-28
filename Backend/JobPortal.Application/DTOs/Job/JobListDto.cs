@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Application.DTOs.Job
+﻿using JobPortal.Domain.Entities;
+
+namespace JobPortal.Application.DTOs.Job
 {
     public class JobListDto
     {
@@ -7,7 +9,7 @@
         public string Department { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;
         public string JobDescription { get; set; } = string.Empty;
-        public decimal Salary { get; set; } = 0.00m;
+        public decimal? Salary { get; set; }
         public string Status { get; set; } = string.Empty;
         public int CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;

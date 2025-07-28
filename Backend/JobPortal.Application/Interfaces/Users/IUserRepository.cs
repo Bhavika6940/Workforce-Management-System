@@ -1,4 +1,5 @@
-﻿using JobPortal.Domain.Entities.User;
+﻿using JobPortal.Application.DTOs.User;
+using JobPortal.Domain.Entities.User;
 
 namespace JobPortal.Application.Interfaces.Users
 {
@@ -6,9 +7,10 @@ namespace JobPortal.Application.Interfaces.Users
     {
         Task<User> GetByUsernameAsync(string username);
         Task<User> GetByIdAsync(int id);
-        Task<IEnumerable<User>> GetAllAsync();
+        Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
         Task AddAsync(User user);
-        Task UpdateAsync(User user);
-        Task DeleteAsync(User user);
+        void UpdateAsync(User user);
+        void DeleteAsync(User user);
+        void RemoveUserRoleMappingsAsync(int id);
     }
 }

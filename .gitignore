@@ -1,0 +1,27 @@
+# Ignore Visual Studio folder
+.vs/
+
+# Build results
+bin/
+obj/
+ 
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+ 
+# Rider settings
+.idea/
+ 
+# Logs
+logs/
+ 
+# Temporary files
+*.tmp
+*.bak
+*.swp
+ 
+# OS-specific files
+Thumbs.db
+.DS_Store
