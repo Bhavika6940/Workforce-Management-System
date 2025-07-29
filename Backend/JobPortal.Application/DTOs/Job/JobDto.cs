@@ -5,6 +5,7 @@ namespace JobPortal.Application.DTOs.Job
     public class JobDto
     {
         public int Id { get; set; }
+        public string JobCode { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public string Department { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;
