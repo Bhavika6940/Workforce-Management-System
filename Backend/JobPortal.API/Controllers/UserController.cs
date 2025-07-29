@@ -45,7 +45,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetch all users : " + ex.Message);
+                _logger.LogError("Exception occured while fetching all users : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(ex.Message));
             }
             finally

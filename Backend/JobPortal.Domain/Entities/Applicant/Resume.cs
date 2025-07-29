@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Applicant
 {
     public class Resume
     {

@@ -1,6 +1,8 @@
-﻿using JobPortal.Application.Interfaces.Applicants;
+﻿using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Entities.Applicant;
 using JobPortal.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Repositories
 {
@@ -11,6 +13,47 @@ namespace JobPortal.Infrastructure.Repositories
         public ApplicantRepository(AppDBContext dBContext) 
         {
             _dbContext = dBContext;
+        }
+
+        public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
+        {
+            var query = _dbContext.Applicants.Where(a => a.IsActive == true).AsQueryable();
+
+            //Filtering applicants
+            if (!string.IsNullOrWhiteSpace(applicantFilterDto.SearchTerm))
+            {
+                var search = applicantFilterDto.SearchTerm.ToLower();
+                query = query.Where(a =>
+                 a.FirstName.ToLower().Contains(search) ||
+                 a.MiddleName.ToLower().Contains(search) ||
+                 a.LastName.ToLower().Contains(search) ||
+                 a.Email.ToLower().Contains(search) 
+                );
+            }
+
+            //Sorting applicants
+            bool isDesc = applicantFilterDto.SortDirection?.ToLower() == "desc";
+            query = applicantFilterDto.SortBy?.ToLower() switch
+            {
+                "firstname" => isDesc ? query.OrderByDescending(a => a.FirstName) : query.OrderBy(a => a.FirstName),
+                _ => isDesc ? query.OrderByDescending(a => a.LastName) : query.OrderBy(a => a.LastName),
+            };
+
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
+
+            //Pagination
+            var applicants = await query
+                .Skip((applicantFilterDto.PageNumber - 1) * applicantFilterDto.PageSize)
+                .Take(applicantFilterDto.PageSize)
+                .ToListAsync();
+
+            return (applicants, totalCount);
+        }
+
+        public async Task<Applicant> GetByIdAsync(int id)
+        {
+            return await _dbContext.Applicants.Include(a => a.ApplicantResumeMappings).FirstOrDefaultAsync(a => a.Id == id);
         }
 
         public async Task ResumeUploadAsync(Resume resume)
@@ -30,8 +73,9 @@ namespace JobPortal.Infrastructure.Repositories
 
         public void DeleteAsync(Applicant applicant)
         {
+            var resumeMappings = _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicant.Id);
+            _dbContext.ApplicantResumeMappings.RemoveRange(resumeMappings);
             _dbContext.Applicants.Remove(applicant);
         }
-
     }
 }

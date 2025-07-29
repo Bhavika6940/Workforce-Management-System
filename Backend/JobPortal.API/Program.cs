@@ -18,6 +18,7 @@ using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Services;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using JobPortal.API.Common;
+using JobPortal.Application.Common;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,8 @@ builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidat
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<ICommon, Common>();
+builder.Services.AddScoped<IFileStorageService, FileStorageService>();
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();

@@ -14,23 +14,16 @@ namespace JobPortal.Application.Services
     public class JobService : IJobService
     {
         private readonly ILogger<JobService> _logger;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ICommon _common;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _uow;
 
-        public JobService(ILogger<JobService> logger,IHttpContextAccessor httpContextAccessor, IMapper mapper, IUnitOfWork uow) 
+        public JobService(ILogger<JobService> logger, ICommon common, IMapper mapper, IUnitOfWork uow) 
         { 
             _logger = logger;
-            _httpContextAccessor = httpContextAccessor;
+            _common = common;
             _mapper = mapper;
             _uow = uow;
-        }
-
-        private int GetCurrentUserId()
-        {
-            //Find logged in user id 
-            var userIdString = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
         public async Task<Result<PaginatedResponse<JobListDto>>> GetAllFilterJobOpeningAsync(JobFilterDto jobFilterRequest)
@@ -75,7 +68,7 @@ namespace JobPortal.Application.Services
             }
 
             //Get current user id and date for job creation
-            var currentUserId = GetCurrentUserId();
+            var currentUserId = _common.GetCurrentUserId();
 
             //Add current job details and map to dto
             var job = _mapper.Map<Job>(createJobDto);
@@ -88,8 +81,8 @@ namespace JobPortal.Application.Services
                 new JobStatusMapping
                 {
                     MasterCodeId = createJobDto.StatusId,
-                    CreatedBy = GetCurrentUserId(),
-                    ModifiedBy = GetCurrentUserId(),
+                    CreatedBy = currentUserId,
+                    ModifiedBy = currentUserId,
                 }
             };
 
@@ -110,7 +103,7 @@ namespace JobPortal.Application.Services
             }
 
             //Get current user id and date for job update
-            var currentUserId = GetCurrentUserId();
+            var currentUserId = _common.GetCurrentUserId();
             var date = DateTime.Now;
 
             //Add current job details and map to dto
@@ -163,7 +156,7 @@ namespace JobPortal.Application.Services
             if (lastJobStatus != setJobStatusDto.StatusId)
             {
                 //Get current user id and date for job status update
-                var currentUserId = GetCurrentUserId();
+                var currentUserId = _common.GetCurrentUserId();
 
                 var newJobStatus = new JobStatusMapping
                 {
@@ -171,7 +164,7 @@ namespace JobPortal.Application.Services
                     MasterCodeId = setJobStatusDto.StatusId,
                     CreatedBy = job.CreatedBy,
                     CreatedOn = job.CreatedOn,
-                    ModifiedBy = GetCurrentUserId(),
+                    ModifiedBy = currentUserId,
                     ModifiedOn = DateTime.Now
                 };
                 await _uow.Jobs.SetJobStatusMappingAsync(newJobStatus);

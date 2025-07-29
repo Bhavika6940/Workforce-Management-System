@@ -28,6 +28,9 @@ namespace JobPortal.Application.Mappings
             CreateMap<JobFilterDto, Job>();
 
             CreateMap<CreateApplicantDto, Applicant>();
+            CreateMap<UpdateApplicantDto, Applicant>();
+            CreateMap<Applicant, ApplicantDto>();
+            CreateMap<Applicant, ApplicantListDto>();
         }
     }
 }

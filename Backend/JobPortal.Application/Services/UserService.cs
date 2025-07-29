@@ -15,25 +15,18 @@ namespace JobPortal.Application.Services
     {
         private readonly ILogger<UserService> _logger;
         private readonly IPasswordHasher _passwordHasher;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ICommon _common;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
 
         public UserService(ILogger<UserService> logger, IPasswordHasher passwordHasher, 
-            IHttpContextAccessor httpContextAccessor, IUnitOfWork uow, IMapper mapper)
+            ICommon common, IUnitOfWork uow, IMapper mapper)
         {
             _logger = logger;
             _passwordHasher = passwordHasher;
-            _httpContextAccessor = httpContextAccessor;
+            _common = common;
             _mapper = mapper;
             _uow = uow;
-        }
-
-        private int GetCurrentUserId()
-        {
-            //Find logged in user id 
-            var userIdString = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
         public async Task<Result<PaginatedResponse<UserListDto>>> GetAllAsync(UserFiltersDto userFiltersDto)
@@ -100,7 +93,7 @@ namespace JobPortal.Application.Services
             }
 
             //Add current user details and encrypt password  
-            var currentUserId = GetCurrentUserId();
+            var currentUserId = _common.GetCurrentUserId();
             var user = _mapper.Map<User>(createUserDto);
             user.Password = _passwordHasher.Hash(createUserDto.Password);
             user.CreatedBy = currentUserId;
@@ -138,7 +131,7 @@ namespace JobPortal.Application.Services
             _mapper.Map(updateUserDto, user);
 
             //Add current user details and encrypt password
-            var currentUserId = GetCurrentUserId();
+            var currentUserId = _common.GetCurrentUserId();
             var date = DateTime.Now;
 
             user.Password = _passwordHasher.Hash(updateUserDto.Password);

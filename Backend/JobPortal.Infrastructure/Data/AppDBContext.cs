@@ -110,16 +110,13 @@ namespace JobPortal.Infrastructure.Data
 
             //Applicant
             modelBuilder.Entity<ApplicantResumeMapping>()
-                .HasKey(arm => new {arm.ApplicantId, arm.ResumeId});
-
-            modelBuilder.Entity<ApplicantResumeMapping>()
-                .HasOne(arm => arm.applicant)
+                .HasOne(arm => arm.Applicant)
                 .WithMany(a => a.ApplicantResumeMappings)
                 .HasForeignKey(arm => arm.ApplicantId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ApplicantResumeMapping>()
-                .HasOne(arm => arm.resume)
+                .HasOne(arm => arm.Resume)
                 .WithMany(r => r.ApplicantResumeMappings)
                 .HasForeignKey(arm => arm.ResumeId)
                 .OnDelete(DeleteBehavior.Restrict);
