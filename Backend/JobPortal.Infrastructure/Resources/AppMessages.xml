@@ -19,6 +19,9 @@
 	<RoleIdIsRequired>Atleast one role must be assigned.</RoleIdIsRequired>
 
 	<!--Job Field -->
+	<JobCodeIsRequired>Job code field is required.</JobCodeIsRequired>
+	<JobCodeLengthInvalid>Job code length must not exceed 50 characters.</JobCodeLengthInvalid>
+	
 	<JobTitleIsRequired>Job title field is required.</JobTitleIsRequired>
 	<JobTitleLengthInvalid>Job title length must not exceed 200 characters.</JobTitleLengthInvalid>
 

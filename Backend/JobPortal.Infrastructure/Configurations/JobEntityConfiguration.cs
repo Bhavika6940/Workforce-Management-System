@@ -9,6 +9,10 @@ namespace JobPortal.Infrastructure.Configurations
         public void Configure(EntityTypeBuilder<Job> builder)
         {
             //Required and length validation
+            builder.Property(j => j.JobCode)
+                .IsRequired()
+                .HasMaxLength(50);
+
             builder.Property(j => j.Title)
                 .IsRequired()
                 .HasMaxLength(200);
@@ -32,6 +36,10 @@ namespace JobPortal.Infrastructure.Configurations
 
             builder.Property(j => j.IsActive)
                 .IsRequired();
+
+            //unique constraints
+            builder.HasIndex(j => j.JobCode)
+                .IsUnique();
         }
     }
 }
