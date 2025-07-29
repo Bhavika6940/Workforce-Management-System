@@ -122,9 +122,10 @@ namespace JobPortal.Infrastructure.Migrations
                 name: "ApplicantResumeMappings",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     ApplicantId = table.Column<int>(type: "int", nullable: false),
                     ResumeId = table.Column<int>(type: "int", nullable: false),
-                    Id = table.Column<int>(type: "int", nullable: false),
                     CreatedBy = table.Column<int>(type: "int", nullable: false),
                     CreatedOn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ModifiedBy = table.Column<int>(type: "int", nullable: false),
@@ -132,7 +133,7 @@ namespace JobPortal.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ApplicantResumeMappings", x => new { x.ApplicantId, x.ResumeId });
+                    table.PrimaryKey("PK_ApplicantResumeMappings", x => x.Id);
                     table.ForeignKey(
                         name: "FK_ApplicantResumeMappings_Applicants_ApplicantId",
                         column: x => x.ApplicantId,
@@ -240,14 +241,14 @@ namespace JobPortal.Infrastructure.Migrations
                 columns: new[] { "Id", "CodeName", "CodeType", "CreatedBy", "CreatedOn", "DisplayName", "IsActive", "ModifiedBy", "ModifiedOn", "SortOrder" },
                 values: new object[,]
                 {
-                    { 101, "Open", "JobStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3072), "Open", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3073), 10 },
-                    { 102, "Closed", "JobStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3077), "Closed", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3078), 20 },
-                    { 103, "OnHold", "JobStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3080), "OnHold", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3080), 30 },
-                    { 104, "Applied", "ApplicationStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3114), "Applied", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3115), 10 },
-                    { 105, "Interviewing", "ApplicationStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3117), "Interviewing", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3117), 20 },
-                    { 106, "Selected", "ApplicationStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3119), "Selected", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3120), 30 },
-                    { 107, "Rejected", "ApplicationStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3122), "Rejected", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3122), 40 },
-                    { 108, "OfferSent", "ApplicationStatus", 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3124), "Offer Sent", true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 599, DateTimeKind.Local).AddTicks(3125), 50 }
+                    { 101, "Open", "JobStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6514), "Open", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6517), 10 },
+                    { 102, "Closed", "JobStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6526), "Closed", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6529), 20 },
+                    { 103, "OnHold", "JobStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6537), "OnHold", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6539), 30 },
+                    { 104, "Applied", "ApplicationStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6636), "Applied", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6639), 10 },
+                    { 105, "Interviewing", "ApplicationStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6647), "Interviewing", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6649), 20 },
+                    { 106, "Selected", "ApplicationStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6656), "Selected", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6669), 30 },
+                    { 107, "Rejected", "ApplicationStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6685), "Rejected", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6687), 40 },
+                    { 108, "OfferSent", "ApplicationStatus", 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6695), "Offer Sent", true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 587, DateTimeKind.Local).AddTicks(6697), 50 }
                 });
 
             migrationBuilder.InsertData(
@@ -255,21 +256,26 @@ namespace JobPortal.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedBy", "CreatedOn", "IsActive", "ModifiedBy", "ModifiedOn", "Name" },
                 values: new object[,]
                 {
-                    { 1, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6168), true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6169), "Admin" },
-                    { 2, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6173), true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6173), "HRManager" },
-                    { 3, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6175), true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6176), "HiringManager" },
-                    { 4, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6178), true, 1, new DateTime(2025, 7, 28, 21, 0, 58, 396, DateTimeKind.Local).AddTicks(6178), "Interviewer" }
+                    { 1, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4901), true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4903), "Admin" },
+                    { 2, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4908), true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4910), "HRManager" },
+                    { 3, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4914), true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4915), "HiringManager" },
+                    { 4, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4918), true, 1, new DateTime(2025, 7, 29, 17, 48, 0, 228, DateTimeKind.Local).AddTicks(4919), "Interviewer" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Users",
                 columns: new[] { "Id", "CreatedBy", "CreatedOn", "Email", "FirstName", "IsActive", "LastName", "ModifiedBy", "ModifiedOn", "Password", "Username" },
-                values: new object[] { 1, 1, new DateTime(2025, 7, 28, 21, 0, 58, 597, DateTimeKind.Local).AddTicks(4158), "admin@jobportal.com", "FNadmin", true, "LNadmin", 1, new DateTime(2025, 7, 28, 21, 0, 58, 597, DateTimeKind.Local).AddTicks(4178), "$2a$11$v2sH8laJxUrV0.QPNeoN1eGQjNnbWMKuyLYl/.uEi2HMSthdP0sWa", "admin" });
+                values: new object[] { 1, 1, new DateTime(2025, 7, 29, 17, 48, 0, 581, DateTimeKind.Local).AddTicks(1471), "admin@jobportal.com", "FNadmin", true, "LNadmin", 1, new DateTime(2025, 7, 29, 17, 48, 0, 581, DateTimeKind.Local).AddTicks(1480), "$2a$11$5KDboCmr/qywLG0rf4hYkeFZq1HHWrAHULfVe.zTRXCpR7vaYkwsy", "admin" });
 
             migrationBuilder.InsertData(
                 table: "UserRoleMappings",
                 columns: new[] { "Id", "CreatedBy", "CreatedOn", "ModifiedBy", "ModifiedOn", "RoleId", "UserId" },
-                values: new object[] { 1, 1, new DateTime(2025, 7, 28, 21, 0, 58, 597, DateTimeKind.Local).AddTicks(4576), 1, new DateTime(2025, 7, 28, 21, 0, 58, 597, DateTimeKind.Local).AddTicks(4577), 1, 1 });
+                values: new object[] { 1, 1, new DateTime(2025, 7, 29, 17, 48, 0, 581, DateTimeKind.Local).AddTicks(3118), 1, new DateTime(2025, 7, 29, 17, 48, 0, 581, DateTimeKind.Local).AddTicks(3123), 1, 1 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ApplicantResumeMappings_ApplicantId",
+                table: "ApplicantResumeMappings",
+                column: "ApplicantId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ApplicantResumeMappings_ResumeId",

@@ -1,6 +1,7 @@
 ﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.Resume;
+using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
@@ -14,39 +15,70 @@ namespace JobPortal.API.Controllers
     [Authorize(Roles = "Admin, HiringManager")]
     public class ApplicantController : Controller
     {
-
+        private readonly ILogger<ApplicantController> _logger;
         private readonly IApplicantService _applicantService;
 
-        public ApplicantController(IApplicantService applicantService)
+        public ApplicantController(ILogger<ApplicantController> logger, IApplicantService applicantService)
         {
+            _logger = logger;
             _applicantService = applicantService;
         }
 
+        #region Applicant Endpoints
+
+        /// <summary>
+        /// Get a paginated, sortable and searchable list of applicants. 
+        /// </summary>
+        /// <param name="applicantFilterDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of users with metadata.</returns>
         [HttpGet("get")]
-        public async Task<IActionResult> GetAllApplicants()
+        public async Task<IActionResult> GetAllApplicants([FromQuery] ApplicantFilterDto applicantFilterDto)
         {
             try
             {
-                var jobs = await _applicantService.GetAllApplicantsAsync();
-                return Ok(ApiResponse<IEnumerable<ApplicantListDto>>.SuccessResponse(jobs, "Applicants retrieved successfully..!!!"));
+                _logger.LogInformation("Received request to get all applicants");
+
+                var result = await _applicantService.GetAllApplicantsAsync(applicantFilterDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<PaginatedResponse<ApplicantListDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<ApplicantListDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetching all applicants : " + ex.Message);
+                return BadRequest(ApiResponse<PaginatedResponse<ApplicantListDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all applicant request completed.");
             }
         }
 
+        /// <summary>
+        /// Get a applicant by their unique ID.
+        /// </summary>
+        /// <param name="id">Applicant ID.</param>
+        /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
         public async Task<IActionResult> GetApplicantById(int id)
         {
             try
             {
-                var applicant = await _applicantService.GetApplicantByIdAsync(id);
-                return Ok(ApiResponse<ApplicantDto>.SuccessResponse(applicant, "Applicant retrieved successfully..!!!"));
+                var result = await _applicantService.GetApplicantByIdAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<ApplicantDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while get applicant by id : " + ex.Message);
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get applicant by id request completed.");
             }
         }
 
@@ -60,7 +92,12 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while track applicant by id : " + ex.Message);
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Track applicant progress request completed.");
             }
         }
 
@@ -74,16 +111,21 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while link applicant to id : " + ex.Message);
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Link applicant progress request completed.");
             }
         }
 
         [HttpPost("upload-resume")]
-        public async Task<IActionResult> UploadResume([FromForm] ResumeUploadDto resumeUploadDto)
+        public async Task<IActionResult> UploadAsync([FromForm] FileUploadDto resumeUploadDto)
         {
             try
             {
-                var result = await _applicantService.UploadResumeAsync(resumeUploadDto);
+                var result = await _applicantService.UploadAsync(resumeUploadDto);
                 if (!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 
@@ -91,53 +133,96 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while uploading resume : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Upload resume request completed.");
             }
         }
 
+        /// <summary>
+        /// Create a new applicant.
+        /// </summary>
+        /// <param name="createApplicantDto">Applicant data to create</param>
+        /// <returns>Created applicant id.</returns>
         [HttpPost("add")]
-        public async Task<IActionResult> AddApplicant([FromBody] CreateApplicantDto createApplicantDto)
+        public async Task<IActionResult> AddApplicant([FromForm] CreateApplicantDto createApplicantDto)
         {
             try
             {
                 var result = await _applicantService.AddApplicantAsync(createApplicantDto);
-                if(!result.IsSuccess)
+                if (!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 
                 return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Create applicant profile request completed.");
             }
         }
 
+        /// <summary>
+        /// Updates an existing applicant.
+        /// </summary>
+        /// <param name="updateApplicantDto">Updated applicant data.</param>
+        /// <returns>Updated applicant id if applicant exits; otherwise not found result.</returns>
         [HttpPut("update")]
         public async Task<IActionResult> UpdateApplicant([FromBody] UpdateApplicantDto updateApplicantDto)
         {
             try
             {
-                await _applicantService.UpdateApplicantAsync(updateApplicantDto);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Applicant updated successfully.."));
+                var result = await _applicantService.UpdateApplicantAsync(updateApplicantDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while updating existing applicant : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update applicant profile request completed.");
             }
         }
 
+        /// <summary>
+        /// Deletes a applicant by ID.
+        /// </summary>
+        /// <param name="id">ID of applicant to delete.</param>
+        /// <returns>Deleted applicant id if applicant exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteApplicant(int id)
         {
             try
             {
-                await _applicantService.DeleteApplicantAsync(id);
-                return Ok(ApiResponse<string>.SuccessResponse(null, "Applicant deleted successfully.."));
+                var result = await _applicantService.DeleteApplicantAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while deleting existing applicant : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Delete applicant profile request completed.");
             }
         }
+
+        #endregion
     }
 }

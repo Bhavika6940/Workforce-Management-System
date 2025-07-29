@@ -11,25 +11,18 @@ namespace JobPortal.Application.Services
     public class AuthService : IAuthService
     {
         private readonly ILogger<AuthService> _logger;
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ICommon _common;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IUnitOfWork _uow;
 
-        public AuthService(ILogger<AuthService> logger, IHttpContextAccessor httpContextAccessor ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
+        public AuthService(ILogger<AuthService> logger, ICommon common ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
         {
             _logger = logger;
-            _httpContextAccessor = httpContextAccessor;
+            _common = common;
             _passwordHasher = passwordHasher;
             _jwtTokenGenerator = jwtTokenGenerator;
             _uow = uow;
-        }
-
-        private int GetCurrentUserId()
-        {
-            //Find logged in user id 
-            var userIdString = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return int.TryParse(userIdString, out var id) ? id : throw new UnauthorizedAccessException();
         }
 
         public async Task<Result<LoginResponseDto>> LoginAsync(LoginDto loginDto)
@@ -79,10 +72,11 @@ namespace JobPortal.Application.Services
             }
 
             //Encrypt user password before adding
-            var currentUserId = GetCurrentUserId();
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
             user.Password = _passwordHasher.Hash(resetPasswordDto.NewPassword);
             user.ModifiedBy = currentUserId;
-            user.ModifiedOn = DateTime.Now;
+            user.ModifiedOn = date;
 
             await _uow.Auths.UpdateAsync(user);
             await _uow.SaveChangesAsync();

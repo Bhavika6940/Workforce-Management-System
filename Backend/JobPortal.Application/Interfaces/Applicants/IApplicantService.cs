@@ -1,16 +1,18 @@
 ﻿using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.Resume;
+using JobPortal.Application.DTOs.File;
+using Microsoft.AspNetCore.Http;
 
 namespace JobPortal.Application.Interfaces.Applicants
 {
     public interface IApplicantService
     {
-        Task<IEnumerable<ApplicantListDto>> GetAllApplicantsAsync();
-        Task<ApplicantDto> GetApplicantByIdAsync(int id);
+        Task<Result<PaginatedResponse<ApplicantListDto>>> GetAllApplicantsAsync(ApplicantFilterDto applicantFilterDto);
+        Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id);
         Task<TrackApplicantDto> TrackApplicantProgressAsync(int id);
         Task LinkApplicantAsync(int id);
-        Task<Result<int>> UploadResumeAsync(ResumeUploadDto resumeUploadDto);
+        Task<Result<int>> UploadAsync(FileUploadDto resumeUploadDto);
+        Task<Result<int>> ResumeFileUploadAsync(IFormFile formFile);
         Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto);
         Task<Result<int>> UpdateApplicantAsync(UpdateApplicantDto updateApplicantDto);
         Task<Result<int>> DeleteApplicantAsync(int id);
