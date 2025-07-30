@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Applicants
 {
     public class Resume
     {

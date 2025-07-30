@@ -2,9 +2,10 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
+using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities.Applicant;
+using JobPortal.Domain.Entities.Applicants;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
@@ -61,14 +62,46 @@ namespace JobPortal.Application.Services
             return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
         }
 
-        public Task LinkApplicantAsync(int id)
+        public async Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto)
         {
-            throw new NotImplementedException();
+            //Check if applicant exists
+            var applicant = await _uow.Applicants.GetByIdAsync(linkApplicantDto.ApplicantId);
+            if (applicant == null)
+            {
+                _logger.LogWarning("Applicant profile not found in GetById with id : {id}", linkApplicantDto.ApplicantId);
+                return Result<int>.Fail("Applicant profile not found");
+            }
+
+            //Check if job exists or is job inactive
+            var job = await _uow.Jobs.GetByIdAsync(linkApplicantDto.JobId);
+            if (job == null || !job.IsActive)
+            {
+                _logger.LogWarning("Job not found in GetByUsername with id : {id}", linkApplicantDto.JobId);
+                return Result<int>.Fail("Job not found.");
+            }
+
+            var currentUserId = _common.GetCurrentUserId();
+            var jobApplicant = _mapper.Map<ApplicantJobMapping>(linkApplicantDto);
+            jobApplicant.CreatedBy = currentUserId;
+            jobApplicant.ModifiedBy = currentUserId;
+
+            await _uow.Applicants.LinkApplicantAsync(jobApplicant);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(linkApplicantDto.JobId, "Applicant linked successfully to the job.");
         }
 
-        public Task<TrackApplicantDto> TrackApplicantProgressAsync(int id)
+        public async Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id)
         {
-            throw new NotImplementedException();
+            //Check if applicant details exist with applicants
+            var appJobMapping = await _uow.Applicants.TrackApplicantStatusAsync(id);
+            if (appJobMapping == null)
+            {
+                _logger.LogWarning("Applicant profile not found in GetById with id : {id}", id);
+                return Result<TrackApplicantDto>.Fail("Applicant profile not found");
+            }
+
+            var result = _mapper.Map<TrackApplicantDto>(appJobMapping);
+            return Result<TrackApplicantDto>.Success(result, "Applicant status tracked successfully.");
         }
 
         public async Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto)
@@ -79,6 +112,7 @@ namespace JobPortal.Application.Services
             var resumeUploadId = await ResumeFileUploadAsync(createApplicantDto.Resume);
             if(!resumeUploadId.IsSuccess)
             {
+                _logger.LogWarning("Resume file upload failed");
                 return Result<int>.Fail("Resume file upload failed.");
             }
 

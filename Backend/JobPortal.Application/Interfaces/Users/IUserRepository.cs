@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.DTOs.User;
-using JobPortal.Domain.Entities.User;
+using JobPortal.Domain.Entities.Users;
 
 namespace JobPortal.Application.Interfaces.Users
 {

@@ -141,6 +141,8 @@ void ConfigureCors(WebApplicationBuilder builder)
     });
 }
 
+/// Created a separate method to migrate or create database
+/// Pass the Application object from the main part.
 void ApplyMigrationOnStartup(WebApplication app)
 {
     using (var scope = app.Services.CreateScope())

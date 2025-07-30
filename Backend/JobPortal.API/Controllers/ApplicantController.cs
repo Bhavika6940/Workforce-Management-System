@@ -87,8 +87,11 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                var applicant = await _applicantService.TrackApplicantProgressAsync(id);
-                return Ok(ApiResponse<TrackApplicantDto>.SuccessResponse(applicant, "Applicant progress retrieved successfully..!!!"));
+                var result = await _applicantService.TrackApplicantProgressAsync(id);
+                if(!result.IsSuccess)
+                    return BadRequest(ApiResponse<TrackApplicantDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<TrackApplicantDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
@@ -101,18 +104,21 @@ namespace JobPortal.API.Controllers
             }
         }
 
-        [HttpPost("link-applicant/{id}")]
-        public async Task<IActionResult> LinkApplicant(int id)
+        [HttpPost("link-applicant")]
+        public async Task<IActionResult> LinkApplicant(LinkApplicantDto linkApplicantDto)
         {
             try
             {
-                await _applicantService.LinkApplicantAsync(id);
-                return Ok(ApiResponse<ApplicantDto>.SuccessResponse(null, "Applicant linked to job successfully..!!!"));
+                var result = await _applicantService.LinkApplicantAsync(linkApplicantDto);
+                if(!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occured while link applicant to id : " + ex.Message);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
             {

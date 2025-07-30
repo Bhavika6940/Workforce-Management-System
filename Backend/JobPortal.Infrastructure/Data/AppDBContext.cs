@@ -1,7 +1,7 @@
-﻿using JobPortal.Domain.Entities.Applicant;
-using JobPortal.Domain.Entities.Job;
+﻿using JobPortal.Domain.Entities.Applicants;
+using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.Shared;
-using JobPortal.Domain.Entities.User;
+using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +20,7 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<Applicant> Applicants { get; set; }
         public DbSet<Resume> Resumes { get; set; }
         public DbSet<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
+        public DbSet<ApplicantJobMapping> ApplicantJobMappings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -124,6 +125,32 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.Entity<Applicant>(entity => {
                 entity.Property(a => a.TotalExperience).HasColumnType("decimal(18,2)");
             });
+
+            modelBuilder.Entity<ApplicantJobMapping>()
+                .HasKey(ajm => ajm.Id);
+
+            modelBuilder.Entity<ApplicantJobMapping>()
+                .HasIndex(jam => new { jam.ApplicantId, jam.JobId})
+                .IsUnique();
+
+            modelBuilder.Entity<ApplicantJobMapping>()
+                .HasOne(ajm => ajm.Applicant)
+                .WithMany(a => a.ApplicantJobMappings)
+                .HasForeignKey(ajm => ajm.ApplicantId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ApplicantJobMapping>()
+                .HasOne(ajm => ajm.Job)
+                .WithMany(a => a.ApplicantJobMappings)
+                .HasForeignKey(ajm => ajm.JobId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ApplicantJobMapping>()
+                .HasOne(ajm => ajm.MasterCode)
+                .WithMany()
+                .HasForeignKey(ajm => ajm.StatusCodeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
 
             //Seeding data for MasterCodes
             //For JobStatus

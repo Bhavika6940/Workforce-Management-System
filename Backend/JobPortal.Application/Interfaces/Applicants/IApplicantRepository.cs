@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Domain.Entities.Applicant;
+using JobPortal.Domain.Entities.Applicants;
 
 namespace JobPortal.Application.Interfaces.Applicants
 {
@@ -7,6 +7,8 @@ namespace JobPortal.Application.Interfaces.Applicants
     {
         Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto);
         Task<Applicant> GetByIdAsync(int id);
+        Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
+        Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
         Task ResumeUploadAsync(Resume resume);
         Task AddAsync(Applicant applicant);
         void UpdateAsync(Applicant applicant);

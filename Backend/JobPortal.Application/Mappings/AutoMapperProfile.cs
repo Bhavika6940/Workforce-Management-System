@@ -3,9 +3,9 @@ using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
-using JobPortal.Domain.Entities.Applicant;
-using JobPortal.Domain.Entities.Job;
-using JobPortal.Domain.Entities.User;
+using JobPortal.Domain.Entities.Applicants;
+using JobPortal.Domain.Entities.Jobs;
+using JobPortal.Domain.Entities.Users;
 
 namespace JobPortal.Application.Mappings
 {
@@ -31,6 +31,8 @@ namespace JobPortal.Application.Mappings
             CreateMap<UpdateApplicantDto, Applicant>();
             CreateMap<Applicant, ApplicantDto>();
             CreateMap<Applicant, ApplicantListDto>();
+            CreateMap<LinkApplicantDto, ApplicantJobMapping>();
+            CreateMap<ApplicantJobMapping, TrackApplicantDto>();
         }
     }
 }

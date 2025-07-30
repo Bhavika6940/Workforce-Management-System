@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Domain.Entities.Job
+﻿using JobPortal.Domain.Entities.Applicants;
+
+namespace JobPortal.Domain.Entities.Jobs
 {
     public class Job
     {
@@ -15,5 +17,7 @@
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
         public bool IsActive { get; set; }
         public ICollection<JobStatusMapping> JobStatusMappings { get; set; }
+        public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
+
     }
 }

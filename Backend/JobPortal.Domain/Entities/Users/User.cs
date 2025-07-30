@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Domain.Entities.User
+﻿namespace JobPortal.Domain.Entities.Users
 {
     public class User
     {

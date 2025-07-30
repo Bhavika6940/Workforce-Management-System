@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Domain.Entities.User;
+using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 

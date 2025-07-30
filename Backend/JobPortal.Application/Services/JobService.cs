@@ -4,10 +4,8 @@ using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities.Job;
-using Microsoft.AspNetCore.Http;
+using JobPortal.Domain.Entities.Jobs;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
 
 namespace JobPortal.Application.Services
 {

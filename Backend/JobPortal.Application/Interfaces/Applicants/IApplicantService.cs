@@ -9,8 +9,8 @@ namespace JobPortal.Application.Interfaces.Applicants
     {
         Task<Result<PaginatedResponse<ApplicantListDto>>> GetAllApplicantsAsync(ApplicantFilterDto applicantFilterDto);
         Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id);
-        Task<TrackApplicantDto> TrackApplicantProgressAsync(int id);
-        Task LinkApplicantAsync(int id);
+        Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id);
+        Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto);
         Task<Result<int>> UploadAsync(FileUploadDto resumeUploadDto);
         Task<Result<int>> ResumeFileUploadAsync(IFormFile formFile);
         Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto);

@@ -1,6 +1,6 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.Interfaces.Applicants;
-using JobPortal.Domain.Entities.Applicant;
+using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -54,6 +54,16 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<Applicant> GetByIdAsync(int id)
         {
             return await _dbContext.Applicants.Include(a => a.ApplicantResumeMappings).FirstOrDefaultAsync(a => a.Id == id);
+        }
+
+        public async Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping)
+        {
+           await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);
+        }
+
+        public async Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id)
+        {
+            return await _dbContext.ApplicantJobMappings.FirstOrDefaultAsync(a => a.ApplicantId == id);
         }
 
         public async Task ResumeUploadAsync(Resume resume)

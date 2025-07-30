@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Applicants
 {
     public class Applicant
     {
@@ -16,5 +16,7 @@
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
         public bool IsActive { get; set; }
         public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
+        public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
+
     }
 }
