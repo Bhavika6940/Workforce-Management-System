@@ -94,6 +94,7 @@ namespace JobPortal.Application.Services
         {
             //Check if applicant details exist with applicants
             var appJobMapping = await _uow.Applicants.TrackApplicantStatusAsync(id);
+            
             if (appJobMapping == null)
             {
                 _logger.LogWarning("Applicant profile not found in GetById with id : {id}", id);

@@ -32,7 +32,11 @@ namespace JobPortal.Application.Mappings
             CreateMap<Applicant, ApplicantDto>();
             CreateMap<Applicant, ApplicantListDto>();
             CreateMap<LinkApplicantDto, ApplicantJobMapping>();
-            CreateMap<ApplicantJobMapping, TrackApplicantDto>();
+            CreateMap<ApplicantJobMapping, TrackApplicantDto>()
+                .ForMember(dest => dest.ApplicantId, opt => opt.MapFrom(src => src.ApplicantId))
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.MasterCode.CodeName));
         }
     }
 }

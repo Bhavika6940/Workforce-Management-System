@@ -63,7 +63,15 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id)
         {
-            return await _dbContext.ApplicantJobMappings.FirstOrDefaultAsync(a => a.ApplicantId == id);
+            var appJobMapping = await _dbContext.ApplicantJobMappings
+                .Include(aj => aj.Applicant)
+                .Include(aj => aj.Job)
+                .Include(aj => aj.MasterCode)
+                .Where(aj => aj.ApplicantId == id)
+                .OrderByDescending(aj => aj.ModifiedOn)
+                .FirstOrDefaultAsync();
+
+            return appJobMapping;
         }
 
         public async Task ResumeUploadAsync(Resume resume)
