@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Application.DTOs.Applicant
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace JobPortal.Application.DTOs.Applicant
 {
     public class TrackApplicantDto
     {

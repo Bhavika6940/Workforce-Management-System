@@ -47,7 +47,7 @@ namespace JobPortal.Infrastructure.Services
         public async Task<FileResponseDto> SaveFileAsync(IFormFile file, string subFolder)
         {
             //Get directory and file path
-            var uploadsRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "uploads", subFolder);
+            var uploadsRoot = Path.Combine(_env.ContentRootPath, _settings.BaseUploadpath, subFolder);
             if (!Directory.Exists(uploadsRoot))
                 Directory.CreateDirectory(uploadsRoot);
 
@@ -64,7 +64,7 @@ namespace JobPortal.Infrastructure.Services
             return new FileResponseDto
             {
                 FileName = newFileName,
-                FilePath = filePath,
+                FilePath = Path.GetFullPath(filePath),
                 ContentType = file.ContentType,
                 FileType = extension,
             };

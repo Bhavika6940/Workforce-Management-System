@@ -123,6 +123,7 @@ namespace JobPortal.Application.Services
 
             var resume = await AddResumeAsync(fileUploadDto);
             var filePath = resume.Data.FilePath;
+
             //Add applicant details map with resume
             if (!resume.IsSuccess)
             {
@@ -148,7 +149,6 @@ namespace JobPortal.Application.Services
 
                 await _uow.Applicants.AddAsync(applicant);
                 await _uow.SaveChangesAsync();
-
                 await _uow.CommitTransactionAsync();
                 return Result<int>.Success(applicant.Id, "Applicant created successfully");
             }
