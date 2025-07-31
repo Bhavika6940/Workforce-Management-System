@@ -19,6 +19,7 @@ using JobPortal.Application.Services;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using JobPortal.API.Common;
 using JobPortal.Application.Common;
+using JobPortal.Infrastructure.Settings;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +28,7 @@ var builder = WebApplication.CreateBuilder(args);
 ConfigureJwt(builder);
 ConfigureLogging(builder);
 ConfigureCors(builder);
+ConfigureFileSettings(builder);
 
 #region Configure services
 builder.Services.AddDbContext<AppDBContext>(options =>
@@ -40,7 +42,7 @@ builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ICommon, Common>();
-builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -139,6 +141,14 @@ void ConfigureCors(WebApplicationBuilder builder)
                    .AllowAnyMethod();
         });
     });
+}
+
+/// Created a separate method to Configure file settings
+/// Pass the builder object from the main part.
+void ConfigureFileSettings(WebApplicationBuilder builder)
+{
+    builder.Services.Configure<FileStorageSettings>(
+        builder.Configuration.GetSection("FileStorageSettings"));
 }
 
 /// Created a separate method to migrate or create database

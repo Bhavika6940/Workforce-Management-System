@@ -6,6 +6,5 @@ namespace JobPortal.Application.DTOs.File
     {
         public int ApplicantId { get; set; }
         public IFormFile File {  get; set; }
-        public string Type { get; set; }
     }
 }

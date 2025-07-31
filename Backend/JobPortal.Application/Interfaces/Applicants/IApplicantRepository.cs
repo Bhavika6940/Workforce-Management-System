@@ -7,13 +7,16 @@ namespace JobPortal.Application.Interfaces.Applicants
     {
         Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto);
         Task<Applicant> GetByIdAsync(int id);
-        Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
         Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
-        Task ResumeAddAsync(Resume resume);
-        void ResumeUpdateAsync(Resume resume);
-        Task<ApplicantResumeMapping> GetResumeFileAsync(int applicantId);
+        Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
+        Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int resumeId);
+
         Task AddAsync(Applicant applicant);
         void UpdateAsync(Applicant applicant);
-        void DeleteAsync(Applicant applicant);
+        Task DeleteAsync(Applicant applicant);
+
+        Task ResumeAddAsync(Resume resume);
+        void ResumeUpdateAsync(Resume resume);
+        Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId);
     }
 }

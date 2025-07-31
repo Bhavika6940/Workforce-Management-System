@@ -1,5 +1,4 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
@@ -9,12 +8,14 @@ namespace JobPortal.Infrastructure.Repositories
 {
     public class ApplicantRepository : IApplicantRepository
     {
-        private readonly AppDBContext _dbContext; 
-        
-        public ApplicantRepository(AppDBContext dBContext) 
+        private readonly AppDBContext _dbContext;
+
+        public ApplicantRepository(AppDBContext dBContext)
         {
             _dbContext = dBContext;
         }
+
+        #region Applicant db operations
 
         public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
         {
@@ -28,7 +29,7 @@ namespace JobPortal.Infrastructure.Repositories
                  a.FirstName.ToLower().Contains(search) ||
                  a.MiddleName.ToLower().Contains(search) ||
                  a.LastName.ToLower().Contains(search) ||
-                 a.Email.ToLower().Contains(search) 
+                 a.Email.ToLower().Contains(search)
                 );
             }
 
@@ -57,9 +58,15 @@ namespace JobPortal.Infrastructure.Repositories
             return await _dbContext.Applicants.Include(a => a.ApplicantResumeMappings).FirstOrDefaultAsync(a => a.Id == id);
         }
 
+        public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
+        {
+            return await _dbContext.ApplicantJobMappings
+                .AnyAsync(ajm => ajm.ApplicantId == applicantId && ajm.JobId == jobId);
+        }
+
         public async Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping)
         {
-           await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);
+            await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);
         }
 
         public async Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id)
@@ -75,25 +82,6 @@ namespace JobPortal.Infrastructure.Repositories
             return appJobMapping;
         }
 
-        public async Task ResumeAddAsync(Resume resume)
-        {
-            await _dbContext.Resumes.AddAsync(resume);
-        }
-
-        public void ResumeUpdateAsync(Resume resume)
-        {
-            _dbContext.Resumes.Update(resume);
-        }
-
-        public async Task<ApplicantResumeMapping> GetResumeFileAsync(int applicantId)
-        {
-            return await _dbContext.ApplicantResumeMappings
-                .Include(r => r.Resume).FirstOrDefaultAsync(arm => arm.ApplicantId == applicantId);
-            
-            //if(applicantResumeMapping != null)
-            //    await _dbContext.Resumes.FirstOrDefaultAsync(r => r.Id == applicantResumeMapping.ResumeId);
-        }
-
         public async Task AddAsync(Applicant applicant)
         {
             await _dbContext.Applicants.AddAsync(applicant);
@@ -104,11 +92,42 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext.Applicants.Update(applicant);
         }
 
-        public void DeleteAsync(Applicant applicant)
+        public async Task DeleteAsync(Applicant applicant)
         {
-            var resumeMappings = _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicant.Id);
-            _dbContext.ApplicantResumeMappings.RemoveRange(resumeMappings);
+            var appResumeMappings = await _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicant.Id).ToListAsync();
+            _dbContext.ApplicantResumeMappings.RemoveRange(appResumeMappings);
+
+            foreach (var mapping in appResumeMappings)
+            {
+                _dbContext.Resumes.RemoveRange(mapping.Resume);
+            }
             _dbContext.Applicants.Remove(applicant);
         }
+
+        #endregion
+
+        #region Resume database operations
+
+        public async Task ResumeAddAsync(Resume resume)
+        {
+            await _dbContext.Resumes.AddAsync(resume);
+        }
+
+        public void ResumeUpdateAsync(Resume resume)
+        {
+            _dbContext.Resumes.Update(resume);
+        }
+
+        public async Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId)
+        {
+            var result = await _dbContext.ApplicantResumeMappings
+                .Include(arm => arm.Resume)
+                .Include(arm => arm.Applicant)
+                .FirstOrDefaultAsync(arm => arm.ApplicantId == applicantId);
+
+            return result;
+        }
+
+        #endregion
     }
 }

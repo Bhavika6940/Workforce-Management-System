@@ -2,11 +2,9 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
-using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Entities.Applicants;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -18,8 +16,8 @@ namespace JobPortal.Application.Services
         private readonly IUnitOfWork _uow;
         private readonly IFileStorageService _fileStorageService;
         private readonly ICommon _common;
-        public ApplicantService(ICommon common, ILogger<ApplicantService> logger, IMapper mapper, 
-            IUnitOfWork uow, IFileStorageService fileStorageService) 
+        public ApplicantService(ICommon common, ILogger<ApplicantService> logger, IMapper mapper,
+            IUnitOfWork uow, IFileStorageService fileStorageService)
         {
             _common = common;
             _logger = logger;
@@ -28,6 +26,7 @@ namespace JobPortal.Application.Services
             _fileStorageService = fileStorageService;
         }
 
+        #region Applicant related operations 
         public async Task<Result<PaginatedResponse<ApplicantListDto>>> GetAllApplicantsAsync(ApplicantFilterDto applicantFilterDto)
         {
             {
@@ -80,6 +79,13 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Job not found.");
             }
 
+            bool isApplicantLinkedToJob = await _uow.Applicants.IsApplicantLinkedToJobAsync(linkApplicantDto.ApplicantId, linkApplicantDto.JobId);
+            if (isApplicantLinkedToJob)
+            {
+                _logger.LogWarning("Applicant is already linked to the same job id : {id} ", linkApplicantDto.JobId);
+                return Result<int>.Fail("Applicant is already linked to the same job.");
+            }
+
             var currentUserId = _common.GetCurrentUserId();
             var jobApplicant = _mapper.Map<ApplicantJobMapping>(linkApplicantDto);
             jobApplicant.CreatedBy = currentUserId;
@@ -94,7 +100,7 @@ namespace JobPortal.Application.Services
         {
             //Check if applicant details exist with applicants
             var appJobMapping = await _uow.Applicants.TrackApplicantStatusAsync(id);
-            
+
             if (appJobMapping == null)
             {
                 _logger.LogWarning("Applicant profile not found in GetById with id : {id}", id);
@@ -108,7 +114,15 @@ namespace JobPortal.Application.Services
         public async Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto)
         {
             await _uow.BeginTransactionAsync();
-            var resume = await ResumeFileUploadAsync(0, createApplicantDto.Resume);
+
+            var fileUploadDto = new FileUploadDto
+            {
+                ApplicantId = 0,
+                File = createApplicantDto.Resume
+            };
+
+            var resume = await AddResumeAsync(fileUploadDto);
+            var filePath = resume.Data.FilePath;
             //Add applicant details map with resume
             if (!resume.IsSuccess)
             {
@@ -138,16 +152,16 @@ namespace JobPortal.Application.Services
                 await _uow.CommitTransactionAsync();
                 return Result<int>.Success(applicant.Id, "Applicant created successfully");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 await _uow.RollbackTransactionAsync();
-                if(resume != null && File.Exists(resume.Data.FilePath))
+                if (resume != null)
                 {
-                    File.Delete(resume.Data.FilePath);
-                    _logger.LogError($"Deleted orphaned resume file : {resume.Data.FilePath}");
+                    _fileStorageService.DeleteFileAsync(filePath);
+                    _logger.LogError($"Deleted orphaned resume file : {filePath}");
                 }
 
-                _logger.LogError("Add applicant failed : " +  ex.Message);
+                _logger.LogError("Add applicant failed : " + ex.Message);
                 return Result<int>.Fail(ex.Message);
             }
         }
@@ -166,9 +180,9 @@ namespace JobPortal.Application.Services
             var currentUserId = _common.GetCurrentUserId();
 
             //Update applicant details map with applicant fetched by id 
-           _mapper.Map(updateApplicantDto, applicant);
+            _mapper.Map(updateApplicantDto, applicant);
             applicant.ModifiedBy = currentUserId;
-            applicant.ModifiedOn = DateTime.Now; 
+            applicant.ModifiedOn = DateTime.Now;
 
             _uow.Applicants.UpdateAsync(applicant);
             await _uow.SaveChangesAsync();
@@ -185,19 +199,29 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant not found.");
             }
 
-            _uow.Applicants.DeleteAsync(applicant);
+            //Get resume file path to delete
+            var resume = await _uow.Applicants.GetResumeMappingAsync(applicant.Id);
+            var filepath = resume.Resume.FilePath;
+
+            await _uow.Applicants.DeleteAsync(applicant);
             await _uow.SaveChangesAsync();
+            
+            //Delete files after save changes
+            _fileStorageService.DeleteFileAsync(filepath);
+
             return Result<int>.Success(applicant.Id, "Applicant deleted successfully.");
         }
 
-        public async Task<Result<Resume>> ResumeFileUploadAsync(int applicantId, IFormFile uploadfile)
+        #endregion
+
+        #region Resume related operations
+        public async Task<Result<Resume>> AddResumeAsync(FileUploadDto fileUploadDto)
         {
             var currentUserId = _common.GetCurrentUserId();
-            var file = await _fileStorageService.SaveFileAsync(uploadfile, "resumes");
-
+            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
+            
             var resume = new Resume
             {
-                Id = applicantId,
                 FilePath = file.FilePath,
                 FileName = file.FileName,
                 CreatedBy = currentUserId,
@@ -205,48 +229,66 @@ namespace JobPortal.Application.Services
                 ContentType = file.ContentType,
             };
 
-            if (applicantId == 0)
-                await _uow.Applicants.ResumeAddAsync(resume);
-            else
-                _uow.Applicants.ResumeUpdateAsync(resume);
-
+            await _uow.Applicants.ResumeAddAsync(resume);
             await _uow.SaveChangesAsync();
 
             _logger.LogInformation("Resume file uploaded successfully.");
-            return Result<Resume>.Success(resume, "Resume file uploaded successfully");
+            return Result<Resume>.Success(resume, "Resume file uploaded successfully.");
         }
 
-        public async Task<Result<int>> UploadAsync(FileUploadDto fileUploadDto)
+        public async Task<Result<Resume>> UpdateResumeAsync(FileUploadDto fileUploadDto)
+        {
+            var currentUserId = _common.GetCurrentUserId();
+            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
+
+            var resume = new Resume
+            {
+                Id = fileUploadDto.ApplicantId,
+                FilePath = file.FilePath,
+                FileName = file.FileName,
+                CreatedBy = currentUserId,
+                ModifiedBy = currentUserId,
+                ContentType = file.ContentType,
+            };
+
+            _uow.Applicants.ResumeUpdateAsync(resume);
+            await _uow.SaveChangesAsync();
+
+            _logger.LogInformation("Resume file uploaded successfully.");
+            return Result<Resume>.Success(resume, "Resume file uploaded successfully.");
+        }
+
+        public async Task<Result<int>> UploadResumeFileAsync(FileUploadDto fileUploadDto)
         {
             var currentUserId = _common.GetCurrentUserId();
             var applicant = _uow.Applicants.GetByIdAsync(fileUploadDto.ApplicantId);
 
-            if (fileUploadDto.Type.Contains("resume"))
-            {
-                var resume = await ResumeFileUploadAsync(applicant.Id, fileUploadDto.File);
+            var result = await UpdateResumeAsync(fileUploadDto);
+            if (!result.IsSuccess)
+                return Result<int>.Fail("File not uploaded.");
 
-                _logger.LogInformation("files uploaded successfully.");
-                return Result<int>.Success(resume.Data.Id, "files uploaded successfully");
-            }
-          
-            return Result<int>.Fail("Upload file failed.");
+            _logger.LogInformation("File uploaded successfully.");
+            return Result<int>.Success(result.Data.Id, "File uploaded successfully.");
         }
 
-        public async Task<Result<FileResponseDto>> GetFileAsync(FileDto fileDto)
+        public async Task<Result<FileResponseDto>> GetResumeFileAsync(int applicantId)
         {
-            if (fileDto.fileType.Contains("resume"))
-            {
-                var appResumeMapping = await _uow.Applicants.GetResumeFileAsync(fileDto.ApplicantId);
+            var appResumeMapping = await _uow.Applicants.GetResumeMappingAsync(applicantId);
+            var resume = appResumeMapping.Resume;
+            var applicant = appResumeMapping.Applicant;
 
-                if(appResumeMapping != null)
-                {
-                    var result = _mapper.Map<FileResponseDto>(appResumeMapping.Resume);
-                    _logger.LogInformation("files fetched successfully.");
-                    return Result<FileResponseDto>.Success(result, "files fetched successfully");
-                }    
+            if (appResumeMapping != null)
+            {
+                var result = await _fileStorageService.GetFileAsync(resume.FileName, resume.FilePath);
+                result.FileName = $"{applicant.FirstName}_{applicant.MiddleName}_{applicant.LastName}_resume";
+                _logger.LogInformation("File fetched successfully.");
+                return Result<FileResponseDto>.Success(result, "File fetched successfully.");
             }
 
+            _logger.LogError("File fetched failed.");
             return Result<FileResponseDto>.Fail("File fetch failed.");
         }
+        
+        #endregion
     }
 }
