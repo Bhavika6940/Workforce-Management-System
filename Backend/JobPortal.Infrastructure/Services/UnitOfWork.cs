@@ -4,12 +4,14 @@ using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace JobPortal.Infrastructure.Services
 {
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDBContext _dbContext;
+        private IDbContextTransaction _transaction;
 
         public IMasterCodeRepository MasterCodes { get; private set; }
         public IAuthRepository Auths { get; private set; }
@@ -33,8 +35,24 @@ namespace JobPortal.Infrastructure.Services
             return await _dbContext.SaveChangesAsync();
         }
 
+        public async Task BeginTransactionAsync()
+        {
+            _transaction = await _dbContext.Database.BeginTransactionAsync();
+        }
+
+        public async Task CommitTransactionAsync()
+        {
+            await _transaction.CommitAsync();
+        }
+
+        public async Task RollbackTransactionAsync()
+        {
+            await _transaction.RollbackAsync();
+        }
+
         public void Dispose()
         {
+            _transaction?.Dispose();
             _dbContext.Dispose();
         }
     }

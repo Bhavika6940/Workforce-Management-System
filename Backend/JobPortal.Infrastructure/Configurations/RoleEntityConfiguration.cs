@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.User;
+﻿using JobPortal.Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

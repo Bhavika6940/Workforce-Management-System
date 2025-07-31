@@ -5,7 +5,6 @@ namespace JobPortal.Application.DTOs.File
     public class FileUploadDto
     {
         public int ApplicantId { get; set; }
-        public IFormFile Resume {  get; set; }
-        public IFormFile CoverLetter { get; set; }
+        public IFormFile File {  get; set; }
     }
 }

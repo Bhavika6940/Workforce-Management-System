@@ -30,7 +30,7 @@ namespace JobPortal.Application.DTOs.Job
 
         [Required(ErrorMessage = "JobStatusTypeIsRequired")]
         public string StatusCodeType { get; set; } = string.Empty;
-        
-        public bool IsActive { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }

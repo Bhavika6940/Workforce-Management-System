@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Job;
-using JobPortal.Domain.Entities.Job;
+using JobPortal.Domain.Entities.Jobs;
 
 namespace JobPortal.Application.Interfaces.Jobs
 {

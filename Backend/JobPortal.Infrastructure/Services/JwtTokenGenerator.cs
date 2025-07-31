@@ -1,7 +1,6 @@
 ﻿using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Domain.Entities.User;
-using Microsoft.Extensions.Configuration;
+using JobPortal.Domain.Entities.Users;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;

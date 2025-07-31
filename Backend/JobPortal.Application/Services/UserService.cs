@@ -4,7 +4,7 @@ using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
-using JobPortal.Domain.Entities.User;
+using JobPortal.Domain.Entities.Users;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;

@@ -1,6 +1,6 @@
 ﻿using JobPortal.Domain.Entities.Shared;
 
-namespace JobPortal.Domain.Entities.Job
+namespace JobPortal.Domain.Entities.Jobs
 {
     public class JobStatusMapping
     {

@@ -4,6 +4,9 @@
 # Build results
 bin/
 obj/
+
+# Ignore uploaded files
+wwwroot/uploads
  
 # User-specific files
 *.user

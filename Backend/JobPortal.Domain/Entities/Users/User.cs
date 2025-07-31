@@ -1,20 +1,18 @@
-﻿namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Users
 {
-    public class Applicant
+    public class User
     {
         public int Id { get; set; }
+        public string Username { get; set; } = string.Empty;
         public string FirstName { get; set; } = string.Empty;
-        public string MiddleName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
-        public string Phone { get; set; } = string.Empty;
-        public string TechnologyStack { get; set; } = string.Empty;
-        public decimal TotalExperience { get; set; } = 0.0m;
         public int CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
         public bool IsActive { get; set; }
-        public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
+        public ICollection <UserRoleMapping> UserRoleMapping { get; set; } = new List<UserRoleMapping>();
     }
 }

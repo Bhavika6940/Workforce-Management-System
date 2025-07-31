@@ -82,18 +82,26 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        ///  Track applicant progress by their unique ID.
+        /// </summary>
+        /// <param name="id">Applican id</param>
+        /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("track-applicant/{id}")]
         public async Task<IActionResult> TrackApplicantProgress(int id)
         {
             try
             {
-                var applicant = await _applicantService.TrackApplicantProgressAsync(id);
-                return Ok(ApiResponse<TrackApplicantDto>.SuccessResponse(applicant, "Applicant progress retrieved successfully..!!!"));
+                var result = await _applicantService.TrackApplicantProgressAsync(id);
+                if(!result.IsSuccess)
+                    return NotFound(ApiResponse<TrackApplicantDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<TrackApplicantDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occured while track applicant by id : " + ex.Message);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<TrackApplicantDto>.FailResponse(ex.Message));
             }
             finally
             {
@@ -101,44 +109,30 @@ namespace JobPortal.API.Controllers
             }
         }
 
-        [HttpPost("link-applicant/{id}")]
-        public async Task<IActionResult> LinkApplicant(int id)
+        /// <summary>
+        /// Link a applicant to specific job opening
+        /// </summary>
+        /// <param name="linkApplicantDto">Applicant id, job id and the status code</param>
+        /// <returns>Linked applicant job id</returns>
+        [HttpPost("link-applicant")]
+        public async Task<IActionResult> LinkApplicant(LinkApplicantDto linkApplicantDto)
         {
             try
             {
-                await _applicantService.LinkApplicantAsync(id);
-                return Ok(ApiResponse<ApplicantDto>.SuccessResponse(null, "Applicant linked to job successfully..!!!"));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError("Exception occured while link applicant to id : " + ex.Message);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
-            }
-            finally
-            {
-                _logger.LogInformation("Link applicant progress request completed.");
-            }
-        }
-
-        [HttpPost("upload-resume")]
-        public async Task<IActionResult> UploadAsync([FromForm] FileUploadDto resumeUploadDto)
-        {
-            try
-            {
-                var result = await _applicantService.UploadAsync(resumeUploadDto);
-                if (!result.IsSuccess)
+                var result = await _applicantService.LinkApplicantAsync(linkApplicantDto);
+                if(!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 
                 return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while uploading resume : " + ex.Message);
+                _logger.LogError("Exception occured while link applicant to id : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("Upload resume request completed.");
+                _logger.LogInformation("Link applicant progress request completed.");
             }
         }
 
@@ -220,6 +214,179 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Delete applicant profile request completed.");
+            }
+        }
+
+        #endregion
+
+        #region Resume endpoints
+
+        /// <summary>
+        /// Upload resume file
+        /// </summary>
+        /// <param name="resumeUploadDto">Upload resume</param>
+        /// <returns>Upload resume file id</returns>
+        [HttpPost("resume/upload")]
+        public async Task<IActionResult> UploadResume([FromForm] FileUploadDto fileUploadDto)
+        {
+            try
+            {
+                var result = await _applicantService.UpdateResumeAsync(fileUploadDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while uploading resume file : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Upload resume request completed.");
+            }
+        }
+
+        /// <summary>
+        /// View resume file 
+        /// </summary>
+        /// <param name="applicantId">Applicant id</param>
+        /// <returns>Resume file and filename in headers; otherwise return not found</returns>
+        [HttpGet("resume/view/{applicantId}")]
+        public async Task<IActionResult> ViewResume(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantService.GetResumeFileAsync(applicantId);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<FileResponseDto>.FailResponse(result.Message));
+
+                Response.Headers.Append("Content-Disposition", $"inline; fileName={result.Data.FileName}");
+                return File(result.Data.Content, result.Data.ContentType);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching resume file : " + ex.Message);
+                return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("View resume request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Download resume
+        /// </summary>
+        /// <param name="applicantId">Applicant id</param>
+        /// <returns>Downloads resume, get file name in header; otherwise return not found</returns>
+        [HttpGet("resume/download/{applicantId}")]
+        public async Task<IActionResult> DownloadResume(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantService.GetResumeFileAsync(applicantId);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<FileResponseDto>.FailResponse(result.Message));
+
+                Response.Headers.Append("Content-Disposition", $"attachment; fileName={result.Data.FileName}");
+                return File(result.Data.Content, result.Data.ContentType);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while resume fetching file : " + ex.Message);
+                return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Download resume request completed.");
+            }
+        }
+
+        #endregion
+
+        #region Cover Letter Enpoints
+        /// <summary>
+        /// Upload CoverLetter file and view
+        /// </summary>
+        /// <param name="resumeUploadDto">Upload CoverLetter</param>
+        /// <returns>Uploaded cover letter file id</returns>
+        [HttpPost("coverletter/upload")]
+        public async Task<IActionResult> UploadCoverLetter([FromForm] FileUploadDto fileUploadDto)
+        {
+            try
+            {
+                var result = await _applicantService.UpdateCoverLetterAsync(fileUploadDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while uploading CoverLetter file : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Upload CoverLetter request completed.");
+            }
+        }
+
+        /// <summary>
+        /// View Cover letter file 
+        /// </summary>
+        /// <param name="applicantId">Applicant id</param>
+        /// <returns>Cover letter file and filename in headers; otherwise return not found</returns>
+        [HttpGet("coverletter/view/{applicantId}")]
+        public async Task<IActionResult> ViewCoverLetter(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantService.GetCoverLetterFileAsync(applicantId);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<FileResponseDto>.FailResponse(result.Message));
+
+                Response.Headers.Append("Content-Disposition", $"inline; fileName={result.Data.FileName}");
+                return File(result.Data.Content, result.Data.ContentType);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching CoverLetter file : " + ex.Message);
+                return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("View CoverLetter request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Download Cover Letter
+        /// </summary>
+        /// <param name="applicantId">Applicant id</param>
+        /// <returns>Downloads cover letter, get file name in header; otherwise return not found</returns>
+        [HttpGet("coverletter/download/{applicantId}")]
+        public async Task<IActionResult> DownloadCoverLetter(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantService.GetCoverLetterFileAsync(applicantId);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<FileResponseDto>.FailResponse(result.Message));
+
+                Response.Headers.Append("Content-Disposition", $"attachment; fileName={result.Data.FileName}");
+                return File(result.Data.Content, result.Data.ContentType);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching CoverLetter file : " + ex.Message);
+                return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Download CoverLetter request completed.");
             }
         }
 

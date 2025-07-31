@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.Applicant;
+﻿using JobPortal.Domain.Entities.Applicants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -14,7 +14,8 @@ namespace JobPortal.Infrastructure.Configurations
                 .HasMaxLength(200);
 
             builder.Property(a => a.MiddleName)
-                .HasMaxLength(200);
+                .HasMaxLength(200)
+                .IsRequired(false);
 
             builder.Property(a => a.LastName)
                 .IsRequired()
@@ -32,6 +33,13 @@ namespace JobPortal.Infrastructure.Configurations
 
             builder.Property(a => a.IsActive)
                 .IsRequired();
+
+            //unique constraints
+            builder.HasIndex(a => a.Email)
+                .IsUnique();
+
+            builder.HasIndex(a => a.Phone)
+             .IsUnique();
         }
     }
 }

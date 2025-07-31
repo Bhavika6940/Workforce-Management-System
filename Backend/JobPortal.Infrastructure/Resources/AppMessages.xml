@@ -4,14 +4,14 @@
 	<UsernameIsRequired>Username field is required.</UsernameIsRequired>
 	<UsernameLengthInvalid>Username must be between 3 and 30 characters.</UsernameLengthInvalid>
 	
-	<FirstNameIsRequired>FirstName field is required.</FirstNameIsRequired>
-	<FirstNameLengthInvalid>FirstName must not exceed 200 characters.</FirstNameLengthInvalid>
+	<FirstNameIsRequired>User firstname field is required.</FirstNameIsRequired>
+	<FirstNameLengthInvalid>User firstname must not exceed 200 characters.</FirstNameLengthInvalid>
 
-	<LastNameIsRequired>LastName field is required.</LastNameIsRequired>
-	<LastNameLengthInvalid>LastName must not exceed 200 characters.</LastNameLengthInvalid>
+	<LastNameIsRequired>User Lastname field is required.</LastNameIsRequired>
+	<LastNameLengthInvalid>User Lastname must not exceed 200 characters.</LastNameLengthInvalid>
 
-	<EmailIsRequired>Email adress field is required.</EmailIsRequired>
-	<EmailLengthInvalid>Email length must not exceed 200 characters.</EmailLengthInvalid>
+	<EmailIsRequired>User email adress field is required.</EmailIsRequired>
+	<EmailLengthInvalid>User email address length must not exceed 200 characters.</EmailLengthInvalid>
 	<EmailFormatInvalid>Invalid email format.</EmailFormatInvalid>
 
 	<PasswordIsRequired>Password field is required.</PasswordIsRequired>
@@ -34,4 +34,22 @@
 	<JobDescIsRequired>Job description field is required.</JobDescIsRequired>
 	<JobStatusIdIsRequired>Job status id cannot be null or empty.</JobStatusIdIsRequired>
 	<JobStatusTypeIsRequired>Job status code type cannot be null or empty.</JobStatusTypeIsRequired>
+	
+	<!--Applicant Field-->
+	<AppFirstNameIsRequired>Applicant firstname field is required.</AppFirstNameIsRequired>
+	<AppFirstNameLengthInvalid>Applicant firstname must not exceed 200 characters.</AppFirstNameLengthInvalid>
+	 
+	<AppLastNameIsRequired>Applicant lastname field is required.</AppLastNameIsRequired>
+	<AppLastNameLengthInvalid>Applicant lastname must not exceed 200 characters.</AppLastNameLengthInvalid>
+	 
+	<AppEmailIsRequired>Applicant email address field is required.</AppEmailIsRequired>
+	<AppEmailLengthInvalid>Applicant email length must not exceed 200 characters.</AppEmailLengthInvalid>
+	<AppEmailFormatInvalid>Invalid email format.</AppEmailFormatInvalid>
+
+	<AppPhoneIsRequired>Applicant phone number field is required.</AppPhoneIsRequired>
+	<AppTechStackIsRequired>Applicant technology stack is required.</AppTechStackIsRequired>
+	<AppTotalExpIsRequired>Applicant total experience field is required.</AppTotalExpIsRequired>
+	<AppIdIsRequired>Applicant id is required.</AppIdIsRequired>
+	<JobIdIsRequired>Job id is required.</JobIdIsRequired>
+	<StatusCodeIdIsRequired>Job status code id is required.</StatusCodeIdIsRequired>
 </messages>

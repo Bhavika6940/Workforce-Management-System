@@ -1,14 +1,14 @@
-﻿namespace JobPortal.Domain.Entities.Applicant
+﻿namespace JobPortal.Domain.Entities.Applicants
 {
-    public class ApplicantResumeMapping
+    public class ApplicantCoverLetterMapping
     {
         public int Id { get; set; }
 
         public int ApplicantId { get; set; }
         public Applicant Applicant { get; set; }
 
-        public int ResumeId { get; set; }
-        public Resume Resume { get; set; }
+        public int CoverLetterId { get; set; }
+        public CoverLetter CoverLetter { get; set; }
 
         public int CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;

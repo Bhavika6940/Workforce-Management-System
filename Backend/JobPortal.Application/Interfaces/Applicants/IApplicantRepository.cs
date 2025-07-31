@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Domain.Entities.Applicant;
+using JobPortal.Domain.Entities.Applicants;
 
 namespace JobPortal.Application.Interfaces.Applicants
 {
@@ -7,9 +7,24 @@ namespace JobPortal.Application.Interfaces.Applicants
     {
         Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto);
         Task<Applicant> GetByIdAsync(int id);
-        Task ResumeUploadAsync(Resume resume);
+        Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
+        Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
+        Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int resumeId);
+
         Task AddAsync(Applicant applicant);
         void UpdateAsync(Applicant applicant);
-        void DeleteAsync(Applicant applicant);
+        Task DeleteAsync(Applicant applicant);
+
+        Task<Resume> ResumeGetByIdAsync(int id);
+        Task ResumeAddAsync(Resume resume);
+        void ResumeUpdateAsync(Resume resume);
+        void ResumeDeleteAsync(Resume resume);
+        Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId);
+
+        Task<CoverLetter> CoverLetterGetByIdAsync(int id);
+        Task CoverLetterAddAsync(CoverLetter coverLetter);
+        void CoverLetterUpdateAsync(CoverLetter coverLetter);
+        void CoverLetterDeleteAsync(CoverLetter coverLetter);
+        Task<ApplicantCoverLetterMapping> GetCoverLetterMappingAsync(int applicantId);
     }
 }
