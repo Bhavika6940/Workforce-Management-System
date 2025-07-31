@@ -115,14 +115,15 @@ namespace JobPortal.Application.Services
         {
             await _uow.BeginTransactionAsync();
 
-            var fileUploadDto = new FileUploadDto
+            var resumeFileUploadDto = new FileUploadDto
             {
                 ApplicantId = 0,
                 File = createApplicantDto.Resume
             };
 
-            var resume = await AddResumeAsync(fileUploadDto);
-            var filePath = resume.Data.FilePath;
+            var resume = await AddResumeAsync(resumeFileUploadDto);
+            var resumefilePath = resume.Data.FilePath;
+            var coverLetterFilePath = string.Empty;
 
             //Add applicant details map with resume
             if (!resume.IsSuccess)
@@ -147,6 +148,35 @@ namespace JobPortal.Application.Services
                     }
                 };
 
+         
+                if (createApplicantDto.CoverLetter != null && createApplicantDto.CoverLetter.Length > 0)
+                {
+                    var coverLetterFileUploadDto = new FileUploadDto
+                    {
+                        ApplicantId = 0,
+                        File = createApplicantDto.Resume
+                    };
+
+                    var coverLetter = await AddCoverLetterAsync(coverLetterFileUploadDto);
+                    coverLetterFilePath = coverLetter.Data.FilePath;
+
+                    if (!coverLetter.IsSuccess)
+                    {
+                        _logger.LogWarning("Resume file upload failed");
+                        return Result<int>.Fail("Resume file upload failed.");
+                    }
+
+                    applicant.ApplicantCoverLetterMappings = new List<ApplicantCoverLetterMapping>
+                    {
+                        new ApplicantCoverLetterMapping
+                        {
+                            CoverLetterId = coverLetter.Data.Id,
+                            CreatedBy = currentUserId,
+                            ModifiedBy = currentUserId
+                        }
+                    };
+                }
+
                 await _uow.Applicants.AddAsync(applicant);
                 await _uow.SaveChangesAsync();
                 await _uow.CommitTransactionAsync();
@@ -155,10 +185,16 @@ namespace JobPortal.Application.Services
             catch (Exception ex)
             {
                 await _uow.RollbackTransactionAsync();
-                if (resume != null)
+                if (resumefilePath != null)
                 {
-                    _fileStorageService.DeleteFileAsync(filePath);
-                    _logger.LogError($"Deleted orphaned resume file : {filePath}");
+                    _fileStorageService.DeleteFileAsync(resumefilePath);
+                    _logger.LogError($"Deleted orphaned resume file : {resumefilePath}");
+                }
+
+                if(coverLetterFilePath != null)
+                {
+                    _fileStorageService.DeleteFileAsync(coverLetterFilePath);
+                    _logger.LogError($"Deleted orphaned cover letter file : {coverLetterFilePath}");
                 }
 
                 _logger.LogError("Add applicant failed : " + ex.Message);
@@ -290,7 +326,86 @@ namespace JobPortal.Application.Services
             _logger.LogError("File fetched failed.");
             return Result<FileResponseDto>.Fail("File fetch failed.");
         }
-        
+
+        #endregion
+
+        #region CoverLetter related operations
+        public async Task<Result<CoverLetter>> AddCoverLetterAsync(FileUploadDto fileUploadDto)
+        {
+            var currentUserId = _common.GetCurrentUserId();
+            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
+
+            var coverLetter = new CoverLetter
+            {
+                FilePath = file.FilePath,
+                FileName = file.FileName,
+                CreatedBy = currentUserId,
+                ModifiedBy = currentUserId,
+                ContentType = file.ContentType,
+            };
+
+            await _uow.Applicants.CoverLetterAddAsync(coverLetter);
+            await _uow.SaveChangesAsync();
+
+            _logger.LogInformation("Cover letter file uploaded successfully.");
+            return Result<CoverLetter>.Success(coverLetter, "Cover letter file uploaded successfully.");
+        }
+
+        public async Task<Result<int>> UpdateCoverLetterAsync(FileUploadDto fileUploadDto)
+        {
+            //Get applicant cover letter mapping using applicant id
+            var applicant = await _uow.Applicants.GetCoverLetterMappingAsync(fileUploadDto.ApplicantId);
+            if (applicant == null)
+            {
+                _logger.LogWarning("Applicant not found for deleting applicant with Id : {Id}", fileUploadDto.ApplicantId);
+                return Result<int>.Fail("Applicant not found.");
+            }
+
+            //Save new file details with new GUID and get cover letter file by Id
+            var fileResponseDto = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
+            var oldFilePath = applicant.CoverLetter.FilePath;
+            var coverLetter = await _uow.Applicants.CoverLetterGetByIdAsync(applicant.CoverLetterId);
+            if (coverLetter == null)
+            {
+                _logger.LogWarning("Cover letter not found for ID : {coverletterId}", applicant.CoverLetterId);
+                return Result<int>.Fail("Cover letter not found for the applicant");
+            }
+
+            //Map cover letter to FileResponseDto and apply modified date and current user id
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            _mapper.Map(fileResponseDto, coverLetter);
+            coverLetter.Id = applicant.CoverLetterId;
+            coverLetter.ModifiedBy = currentUserId;
+            coverLetter.ModifiedOn = date;
+
+            _uow.Applicants.CoverLetterUpdateAsync(coverLetter);
+            await _uow.SaveChangesAsync();
+
+            _fileStorageService.DeleteFileAsync(oldFilePath);
+            _logger.LogInformation("Cover letter file uploaded successfully.");
+
+            return Result<int>.Success(coverLetter.Id, "Cover letter file uploaded successfully.");
+        }
+
+        public async Task<Result<FileResponseDto>> GetCoverLetterFileAsync(int applicantId)
+        {
+            var appCoverLetterMapping = await _uow.Applicants.GetCoverLetterMappingAsync(applicantId);
+            var coverLetter = appCoverLetterMapping.CoverLetter;
+            var applicant = appCoverLetterMapping.Applicant;
+
+            if (appCoverLetterMapping != null)
+            {
+                var result = await _fileStorageService.GetFileAsync(coverLetter.FileName, coverLetter.FilePath);
+                result.FileName = $"{applicant.FirstName}_{applicant.MiddleName}_{applicant.LastName}_coverletter";
+                _logger.LogInformation("File fetched successfully.");
+                return Result<FileResponseDto>.Success(result, "File fetched successfully.");
+            }
+
+            _logger.LogError("File fetched failed.");
+            return Result<FileResponseDto>.Fail("File fetch failed.");
+        }
+
         #endregion
     }
 }

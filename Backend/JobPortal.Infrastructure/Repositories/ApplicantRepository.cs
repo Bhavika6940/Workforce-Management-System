@@ -140,5 +140,38 @@ namespace JobPortal.Infrastructure.Repositories
         }
 
         #endregion
+
+        #region CoverLetter database operations
+
+        public async Task<CoverLetter> CoverLetterGetByIdAsync(int id)
+        {
+            return await _dbContext.CoverLetters.FindAsync(id);
+        }
+
+        public async Task CoverLetterAddAsync(CoverLetter coverLetter)
+        {
+            await _dbContext.CoverLetters.AddAsync(coverLetter);
+        }
+
+        public void CoverLetterUpdateAsync(CoverLetter coverLetter)
+        {
+            _dbContext.CoverLetters.Update(coverLetter);
+        }
+
+        public void CoverLetterDeleteAsync(CoverLetter coverLetter)
+        {
+            _dbContext.CoverLetters.RemoveRange(coverLetter);
+        }
+
+        public async Task<ApplicantCoverLetterMapping> GetCoverLetterMappingAsync(int applicantId)
+        {
+            var result = await _dbContext.ApplicantCoverLetterMappings
+                .Include(arm => arm.CoverLetter)
+                .Include(arm => arm.Applicant)
+                .FirstOrDefaultAsync(arm => arm.ApplicantId == applicantId);
+            return result;
+        }
+
+        #endregion
     }
 }

@@ -39,6 +39,8 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.MasterCode.CodeName));
             CreateMap<FileResponseDto, Resume>().ReverseMap();
+            CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
+
         }
     }
 }

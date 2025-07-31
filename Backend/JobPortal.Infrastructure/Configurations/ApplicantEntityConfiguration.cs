@@ -14,7 +14,8 @@ namespace JobPortal.Infrastructure.Configurations
                 .HasMaxLength(200);
 
             builder.Property(a => a.MiddleName)
-                .HasMaxLength(200);
+                .HasMaxLength(200)
+                .IsRequired(false);
 
             builder.Property(a => a.LastName)
                 .IsRequired()

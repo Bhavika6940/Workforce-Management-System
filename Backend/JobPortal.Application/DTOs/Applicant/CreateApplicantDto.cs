@@ -9,7 +9,7 @@ namespace JobPortal.Application.DTOs.Applicant
         [StringLength(200, ErrorMessage = "AppFirstNameLengthInvalid")]
         public string FirstName { get; set; } = string.Empty;
 
-        public string MiddleName { get; set; } = string.Empty;
+        public string? MiddleName { get; set; }
 
         [Required(ErrorMessage = "AppLastNameIsRequired")]
         [StringLength(200, ErrorMessage = "AppLastNameLengthInvalid")]
@@ -29,6 +29,7 @@ namespace JobPortal.Application.DTOs.Applicant
         [Required(ErrorMessage = "AppTotalExpIsRequired")]
         public decimal TotalExperience { get; set; } = 0.0m;
         public IFormFile Resume { get; set; }
+        public IFormFile? CoverLetter { get; set; }
         public bool IsActive { get; set; } = true;
     }
 }

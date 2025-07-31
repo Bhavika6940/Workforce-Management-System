@@ -20,5 +20,11 @@ namespace JobPortal.Application.Interfaces.Applicants
         void ResumeUpdateAsync(Resume resume);
         void ResumeDeleteAsync(Resume resume);
         Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId);
+
+        Task<CoverLetter> CoverLetterGetByIdAsync(int id);
+        Task CoverLetterAddAsync(CoverLetter coverLetter);
+        void CoverLetterUpdateAsync(CoverLetter coverLetter);
+        void CoverLetterDeleteAsync(CoverLetter coverLetter);
+        Task<ApplicantCoverLetterMapping> GetCoverLetterMappingAsync(int applicantId);
     }
 }
