@@ -19,26 +19,29 @@ namespace JobPortal.Infrastructure.Services
             {
                 _logger.LogWarning("file uploaded cannot be emty or null.");
             }
-            var fileName = file.FileName;
-            var extension = Path.GetExtension(fileName);
 
+            //Get directory and file path
             var uploadsRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "uploads", subFolder);
             if (!Directory.Exists(uploadsRoot))
                 Directory.CreateDirectory(uploadsRoot);
 
-            var filepath = Path.Combine(uploadsRoot, Guid.NewGuid().ToString() + Path.GetExtension(fileName));
-            using var stream = new FileStream(filepath, FileMode.Create);
+            var fileName = file.FileName;
+            var extension = Path.GetExtension(fileName);
+            
+            //Create a file name with new guid and get the file extension 
+            var newFileName = Guid.NewGuid().ToString() + Path.GetExtension(fileName);
+            var filePath = Path.Combine(uploadsRoot, newFileName);
+            
+            using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
-            var relativePath = Path.Combine("uploads", subFolder, fileName).Replace("\\", "/");
 
             return new FileResponseDto
             {
-                FileName = fileName,
-                FilePath = relativePath,
+                FileName = newFileName,
+                FilePath = filePath,
                 ContentType = file.ContentType,
                 FileType = subFolder,
             };
         }
-
     }
 }

@@ -130,7 +130,7 @@ namespace JobPortal.Infrastructure.Data
                 .HasKey(ajm => ajm.Id);
 
             modelBuilder.Entity<ApplicantJobMapping>()
-                .HasIndex(jam => new { jam.ApplicantId, jam.JobId})
+                .HasIndex(jam => new { jam.ApplicantId, jam.JobId, jam.StatusCodeId})
                 .IsUnique();
 
             modelBuilder.Entity<ApplicantJobMapping>()

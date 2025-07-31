@@ -82,6 +82,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        ///  Track applicant progress by their unique ID.
+        /// </summary>
+        /// <param name="id">Applican id</param>
+        /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("track-applicant/{id}")]
         public async Task<IActionResult> TrackApplicantProgress(int id)
         {
@@ -89,14 +94,14 @@ namespace JobPortal.API.Controllers
             {
                 var result = await _applicantService.TrackApplicantProgressAsync(id);
                 if(!result.IsSuccess)
-                    return BadRequest(ApiResponse<TrackApplicantDto>.FailResponse(result.Message));
+                    return NotFound(ApiResponse<TrackApplicantDto>.FailResponse(result.Message));
 
                 return Ok(ApiResponse<TrackApplicantDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occured while track applicant by id : " + ex.Message);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<TrackApplicantDto>.FailResponse(ex.Message));
             }
             finally
             {
@@ -104,6 +109,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Link a applicant to specific job opening
+        /// </summary>
+        /// <param name="linkApplicantDto">Applicant id, job id and the status code</param>
+        /// <returns>Linked applicant job id</returns>
         [HttpPost("link-applicant")]
         public async Task<IActionResult> LinkApplicant(LinkApplicantDto linkApplicantDto)
         {
@@ -126,12 +136,17 @@ namespace JobPortal.API.Controllers
             }
         }
 
-        [HttpPost("upload-resume")]
-        public async Task<IActionResult> UploadAsync([FromForm] FileUploadDto resumeUploadDto)
+        /// <summary>
+        /// Upload files and view
+        /// </summary>
+        /// <param name="resumeUploadDto">Upload resume and CV</param>
+        /// <returns>View uploaded files</returns>
+        [HttpPost("upload")]
+        public async Task<IActionResult> Upload([FromForm] FileUploadDto fileUploadDto)
         {
             try
             {
-                var result = await _applicantService.UploadAsync(resumeUploadDto);
+                var result = await _applicantService.UploadAsync(fileUploadDto);
                 if (!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 
@@ -141,6 +156,28 @@ namespace JobPortal.API.Controllers
             {
                 _logger.LogError("Exception occured while uploading resume : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Upload resume request completed.");
+            }
+        }
+
+        [HttpPost("get/file")]
+        public async Task<IActionResult> GetFile(FileDto fileDto)
+        {
+            try
+            {
+                var result = await _applicantService.GetFileAsync(fileDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<FileResponseDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<FileResponseDto>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching file : " + ex.Message);
+                return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
             }
             finally
             {

@@ -14,5 +14,8 @@ namespace JobPortal.Application.Interfaces.Shared
         IApplicantRepository Applicants { get; }
 
         Task<int> SaveChangesAsync();
+        Task BeginTransactionAsync();
+        Task CommitTransactionAsync();
+        Task RollbackTransactionAsync();
     }
 }

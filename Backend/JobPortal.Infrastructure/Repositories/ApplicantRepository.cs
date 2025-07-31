@@ -1,4 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
@@ -74,9 +75,23 @@ namespace JobPortal.Infrastructure.Repositories
             return appJobMapping;
         }
 
-        public async Task ResumeUploadAsync(Resume resume)
+        public async Task ResumeAddAsync(Resume resume)
         {
             await _dbContext.Resumes.AddAsync(resume);
+        }
+
+        public void ResumeUpdateAsync(Resume resume)
+        {
+            _dbContext.Resumes.Update(resume);
+        }
+
+        public async Task<ApplicantResumeMapping> GetResumeFileAsync(int applicantId)
+        {
+            return await _dbContext.ApplicantResumeMappings
+                .Include(r => r.Resume).FirstOrDefaultAsync(arm => arm.ApplicantId == applicantId);
+            
+            //if(applicantResumeMapping != null)
+            //    await _dbContext.Resumes.FirstOrDefaultAsync(r => r.Id == applicantResumeMapping.ResumeId);
         }
 
         public async Task AddAsync(Applicant applicant)

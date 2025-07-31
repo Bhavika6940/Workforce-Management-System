@@ -32,6 +32,13 @@ namespace JobPortal.Infrastructure.Configurations
 
             builder.Property(a => a.IsActive)
                 .IsRequired();
+
+            //unique constraints
+            builder.HasIndex(a => a.Email)
+                .IsUnique();
+
+            builder.HasIndex(a => a.Phone)
+             .IsUnique();
         }
     }
 }

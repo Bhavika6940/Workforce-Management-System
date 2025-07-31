@@ -9,7 +9,9 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task<Applicant> GetByIdAsync(int id);
         Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
         Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
-        Task ResumeUploadAsync(Resume resume);
+        Task ResumeAddAsync(Resume resume);
+        void ResumeUpdateAsync(Resume resume);
+        Task<ApplicantResumeMapping> GetResumeFileAsync(int applicantId);
         Task AddAsync(Applicant applicant);
         void UpdateAsync(Applicant applicant);
         void DeleteAsync(Applicant applicant);
