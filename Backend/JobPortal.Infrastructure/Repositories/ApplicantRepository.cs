@@ -55,7 +55,9 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<Applicant> GetByIdAsync(int id)
         {
-            return await _dbContext.Applicants.Include(a => a.ApplicantResumeMappings).FirstOrDefaultAsync(a => a.Id == id);
+            return await _dbContext.Applicants
+                .Include(a => a.ApplicantResumeMappings)
+                .FirstOrDefaultAsync(a => a.Id == id);
         }
 
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
@@ -108,6 +110,11 @@ namespace JobPortal.Infrastructure.Repositories
 
         #region Resume database operations
 
+        public async Task<Resume> ResumeGetByIdAsync(int id)
+        {
+            return await _dbContext.Resumes.FindAsync(id);
+        }
+
         public async Task ResumeAddAsync(Resume resume)
         {
             await _dbContext.Resumes.AddAsync(resume);
@@ -118,13 +125,17 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext.Resumes.Update(resume);
         }
 
+        public void ResumeDeleteAsync(Resume resume)
+        {
+            _dbContext.Resumes.RemoveRange(resume);
+        }
+
         public async Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId)
         {
             var result = await _dbContext.ApplicantResumeMappings
                 .Include(arm => arm.Resume)
                 .Include(arm => arm.Applicant)
                 .FirstOrDefaultAsync(arm => arm.ApplicantId == applicantId);
-
             return result;
         }
 

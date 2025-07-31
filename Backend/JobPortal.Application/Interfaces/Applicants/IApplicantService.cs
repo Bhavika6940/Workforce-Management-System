@@ -2,7 +2,6 @@
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Domain.Entities.Applicants;
-using Microsoft.AspNetCore.Http;
 
 namespace JobPortal.Application.Interfaces.Applicants
 {
@@ -12,7 +11,7 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id);
         Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id);
         Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto);
-        Task<Result<int>> UploadResumeFileAsync(FileUploadDto fileUploadDto);
+        Task<Result<int>> UpdateResumeAsync(FileUploadDto fileUploadDto);
         Task<Result<FileResponseDto>> GetResumeFileAsync(int applicantId);
         Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto);
         Task<Result<int>> UpdateApplicantAsync(UpdateApplicantDto updateApplicantDto);

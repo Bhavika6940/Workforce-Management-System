@@ -230,7 +230,7 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                var result = await _applicantService.UploadResumeFileAsync(fileUploadDto);
+                var result = await _applicantService.UpdateResumeAsync(fileUploadDto);
                 if (!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 

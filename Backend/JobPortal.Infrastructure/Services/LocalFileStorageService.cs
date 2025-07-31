@@ -61,7 +61,6 @@ namespace JobPortal.Infrastructure.Services
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
-
             return new FileResponseDto
             {
                 FileName = newFileName,

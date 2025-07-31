@@ -19,7 +19,7 @@ namespace JobPortal.Infrastructure.Configurations
 
             builder.Property(r => r.ContentType)
                 .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(100);
 
             builder.Property(r => r.CreatedBy)
                 .IsRequired();

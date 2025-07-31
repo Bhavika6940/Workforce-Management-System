@@ -236,39 +236,41 @@ namespace JobPortal.Application.Services
             return Result<Resume>.Success(resume, "Resume file uploaded successfully.");
         }
 
-        public async Task<Result<Resume>> UpdateResumeAsync(FileUploadDto fileUploadDto)
+        public async Task<Result<int>> UpdateResumeAsync(FileUploadDto fileUploadDto)
         {
-            var currentUserId = _common.GetCurrentUserId();
-            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
-
-            var resume = new Resume
+            //Get applicant resume mapping using applicant id
+            var applicant = await _uow.Applicants.GetResumeMappingAsync(fileUploadDto.ApplicantId);
+            if (applicant == null)
             {
-                Id = fileUploadDto.ApplicantId,
-                FilePath = file.FilePath,
-                FileName = file.FileName,
-                CreatedBy = currentUserId,
-                ModifiedBy = currentUserId,
-                ContentType = file.ContentType,
-            };
+                _logger.LogWarning("Applicant not found for deleting applicant with Id : {Id}", fileUploadDto.ApplicantId);
+                return Result<int>.Fail("Applicant not found.");
+            }
+
+            //Save new file details with new GUID and get resume file by Id
+            var fileResponseDto = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
+            var oldFilePath = applicant.Resume.FilePath;
+            var resume = await _uow.Applicants.ResumeGetByIdAsync(applicant.ResumeId);
+            if(resume == null)
+            {
+                _logger.LogWarning("Resume not found for ID : {resumeId}", applicant.ResumeId);
+                return Result<int>.Fail("Resume not found for the applicant");
+            }
+
+            //Map resume to FileResponseDto and apply modified date and current user id
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            _mapper.Map(fileResponseDto, resume);
+            resume.Id = applicant.ResumeId;
+            resume.ModifiedBy = currentUserId;
+            resume.ModifiedOn = date;
 
             _uow.Applicants.ResumeUpdateAsync(resume);
             await _uow.SaveChangesAsync();
 
+            _fileStorageService.DeleteFileAsync(oldFilePath);
             _logger.LogInformation("Resume file uploaded successfully.");
-            return Result<Resume>.Success(resume, "Resume file uploaded successfully.");
-        }
 
-        public async Task<Result<int>> UploadResumeFileAsync(FileUploadDto fileUploadDto)
-        {
-            var currentUserId = _common.GetCurrentUserId();
-            var applicant = _uow.Applicants.GetByIdAsync(fileUploadDto.ApplicantId);
-
-            var result = await UpdateResumeAsync(fileUploadDto);
-            if (!result.IsSuccess)
-                return Result<int>.Fail("File not uploaded.");
-
-            _logger.LogInformation("File uploaded successfully.");
-            return Result<int>.Success(result.Data.Id, "File uploaded successfully.");
+            return Result<int>.Success(resume.Id, "Resume file uploaded successfully.");
         }
 
         public async Task<Result<FileResponseDto>> GetResumeFileAsync(int applicantId)
