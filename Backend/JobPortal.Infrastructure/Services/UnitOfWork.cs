@@ -1,5 +1,6 @@
 ﻿using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Application.Interfaces.Interview;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
@@ -18,9 +19,11 @@ namespace JobPortal.Infrastructure.Services
         public IUserRepository Users { get; private set; }
         public IJobRepository Jobs { get; private set; }
         public IApplicantRepository Applicants { get; private set; }
-        
+        public IApplicantEvaluationRepository ApplicantEvaluations { get; private set; }
+
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, IAuthRepository auths, 
-            IUserRepository userRepository, IJobRepository jobRepository, IApplicantRepository applicantRepository) 
+            IUserRepository userRepository, IJobRepository jobRepository, IApplicantRepository applicantRepository,
+            IApplicantEvaluationRepository applicantEvaluationRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -28,6 +31,7 @@ namespace JobPortal.Infrastructure.Services
             Users = userRepository;
             Jobs = jobRepository;
             Applicants = applicantRepository;
+            ApplicantEvaluations = applicantEvaluationRepository;
         }
 
         public async Task<int> SaveChangesAsync()

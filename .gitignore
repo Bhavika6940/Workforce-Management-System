@@ -6,7 +6,7 @@ bin/
 obj/
 
 # Ignore uploaded files
-wwwroot/uploads
+wwwroot/uploads/
  
 # User-specific files
 *.user

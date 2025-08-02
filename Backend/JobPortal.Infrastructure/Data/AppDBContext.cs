@@ -1,4 +1,5 @@
-﻿using JobPortal.Domain.Entities.Applicants;
+﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.Shared;
 using JobPortal.Domain.Entities.Users;
@@ -10,6 +11,8 @@ namespace JobPortal.Infrastructure.Data
     public class AppDBContext : DbContext
     {
         public AppDBContext(DbContextOptions<AppDBContext> options) : base(options) { }
+
+        #region All DBSets
         
         public DbSet<MasterCode> MasterCodes { get; set; }
         public DbSet<User> Users { get; set; }
@@ -23,6 +26,9 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
         public DbSet<ApplicantCoverLetterMapping> ApplicantCoverLetterMappings { get; set; }
         public DbSet<ApplicantJobMapping> ApplicantJobMappings { get; set; }
+        public DbSet<ApplicantEvaluation> ApplicantEvaluations { get; set; }
+
+        #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -142,6 +148,7 @@ namespace JobPortal.Infrastructure.Data
                 entity.Property(a => a.TotalExperience).HasColumnType("decimal(18,2)");
             });
 
+            //Applicant Job
             modelBuilder.Entity<ApplicantJobMapping>()
                 .HasKey(ajm => ajm.Id);
 
@@ -167,6 +174,15 @@ namespace JobPortal.Infrastructure.Data
                 .HasForeignKey(ajm => ajm.StatusCodeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            //Interview
+            modelBuilder.Entity<ApplicantEvaluation>()
+                .HasKey(ajm => ajm.Id);
+
+            modelBuilder.Entity<ApplicantEvaluation>()
+                .HasOne(ape => ape.Applicant)
+                .WithMany(a => a.ApplicantEvaluations)
+                .HasForeignKey(ape => ape.ApplicantId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             //Seeding data for MasterCodes
             //For JobStatus
@@ -183,6 +199,13 @@ namespace JobPortal.Infrastructure.Data
                 new MasterCode { Id = 106, CodeType = "ApplicationStatus", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
                 new MasterCode { Id = 107, CodeType = "ApplicationStatus", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
                 new MasterCode { Id = 108, CodeType = "ApplicationStatus", CodeName = "OfferSent", DisplayName = "Offer Sent", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 }
+            );
+
+            //For InterviewDecision
+            modelBuilder.Entity<MasterCode>().HasData(
+                new MasterCode { Id = 109, CodeType = "ApplicantEvaluation", CodeName = "Pending", DisplayName = "Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
+                new MasterCode { Id = 110, CodeType = "ApplicantEvaluation", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
+                new MasterCode { Id = 111, CodeType = "ApplicantEvaluation", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
             );
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Domain.Entities.Applicants
+﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
+
+namespace JobPortal.Domain.Entities.Applicants
 {
     public class Applicant
     {
@@ -18,6 +20,7 @@
         public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
         public ICollection<ApplicantCoverLetterMapping> ApplicantCoverLetterMappings { get; set; }
         public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
+        public ICollection<ApplicantEvaluation> ApplicantEvaluations { get; set; }
 
     }
 }
