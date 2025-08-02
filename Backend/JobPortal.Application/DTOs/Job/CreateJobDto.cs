@@ -24,13 +24,7 @@ namespace JobPortal.Application.DTOs.Job
         public string JobDescription { get; set; } = string.Empty;
 
         public decimal Salary { get; set; } = 0.00m;
-
-        [Required(ErrorMessage = "JobStatusIdIsRequired")]
-        public int StatusId { get; set; }
-
-        [Required(ErrorMessage = "JobStatusTypeIsRequired")]
-        public string StatusCodeType { get; set; } = string.Empty;
-
+        
         public bool IsActive { get; set; } = true;
     }
 }

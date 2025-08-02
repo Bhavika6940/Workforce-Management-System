@@ -4,6 +4,7 @@ using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
@@ -90,6 +91,7 @@ namespace JobPortal.Application.Services
             var jobApplicant = _mapper.Map<ApplicantJobMapping>(linkApplicantDto);
             jobApplicant.CreatedBy = currentUserId;
             jobApplicant.ModifiedBy = currentUserId;
+            jobApplicant.StatusCodeId = ApplicationStatusCodes.Applied;
 
             await _uow.Applicants.LinkApplicantAsync(jobApplicant);
             await _uow.SaveChangesAsync();

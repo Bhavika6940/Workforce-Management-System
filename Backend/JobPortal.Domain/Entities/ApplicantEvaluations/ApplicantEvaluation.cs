@@ -1,6 +1,6 @@
 ﻿using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Jobs;
-using JobPortal.Domain.Entities.Shared;
+using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.Users;
 
 namespace JobPortal.Domain.Entities.ApplicantEvaluations

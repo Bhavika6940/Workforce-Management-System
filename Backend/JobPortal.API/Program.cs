@@ -21,6 +21,7 @@ using JobPortal.API.Common;
 using JobPortal.Application.Common;
 using JobPortal.Infrastructure.Settings;
 using JobPortal.Application.Interfaces.Interview;
+using JobPortal.Application.Interfaces.MasterCodes;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,6 +51,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
 builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
 builder.Services.AddScoped<IApplicantEvaluationRepository, ApplicantEvaluationRepository>();
+builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();

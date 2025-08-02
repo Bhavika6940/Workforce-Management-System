@@ -3,6 +3,7 @@ using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.Interfaces.Interview;
 using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using Microsoft.Extensions.Logging;
@@ -50,6 +51,7 @@ namespace JobPortal.Application.Services
             var applicantEvaluation = _mapper.Map<ApplicantEvaluation>(assignHiringManagerDto);
             applicantEvaluation.CreatedBy = currentUserId;
             applicantEvaluation.ModifiedBy = currentUserId;
+            applicantEvaluation.StatusCodeId = InterviewDecisionCodes.Pending;
 
             await _uow.ApplicantEvaluations.AddAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();

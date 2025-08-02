@@ -13,7 +13,7 @@ namespace JobPortal.API.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = "Admin, HiringManager")]
-    public class ApplicantController : Controller
+    public class ApplicantController : ControllerBase
     {
         private readonly ILogger<ApplicantController> _logger;
         private readonly IApplicantService _applicantService;

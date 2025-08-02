@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.Shared;
+﻿using JobPortal.Domain.Entities.MasterCodes;
 
 namespace JobPortal.Domain.Entities.Jobs
 {

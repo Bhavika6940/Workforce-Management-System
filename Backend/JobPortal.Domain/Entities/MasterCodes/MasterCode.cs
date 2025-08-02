@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace JobPortal.Domain.Entities.Shared
+﻿namespace JobPortal.Domain.Entities.MasterCodes
 {
     public class MasterCode
     {

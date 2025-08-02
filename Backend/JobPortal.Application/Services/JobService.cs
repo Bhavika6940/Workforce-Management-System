@@ -4,6 +4,7 @@ using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Jobs;
 using Microsoft.Extensions.Logging;
 
@@ -57,14 +58,6 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> AddJobAsync(CreateJobDto createJobDto)
         {
-            //Check job status code id in master table is valid or not
-            var isValidCode = await _uow.MasterCodes.IsValidCodeIdAsync(createJobDto.StatusId, createJobDto.StatusCodeType);
-            if (!isValidCode)
-            {
-                _logger.LogWarning("Invalid code id for job status : {id}", createJobDto.StatusId);
-                return Result<int>.Fail("Invalid status code id");
-            }
-
             //Get current user id and date for job creation
             var currentUserId = _common.GetCurrentUserId();
 
@@ -78,7 +71,7 @@ namespace JobPortal.Application.Services
             {
                 new JobStatusMapping
                 {
-                    MasterCodeId = createJobDto.StatusId,
+                    MasterCodeId = JobStatusCodes.Open,
                     CreatedBy = currentUserId,
                     ModifiedBy = currentUserId,
                 }

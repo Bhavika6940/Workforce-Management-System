@@ -1,7 +1,7 @@
 ﻿using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Domain.Entities.Jobs;
-using JobPortal.Domain.Entities.Shared;
+using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 

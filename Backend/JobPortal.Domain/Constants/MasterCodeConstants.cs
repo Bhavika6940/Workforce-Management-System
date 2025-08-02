@@ -1,0 +1,25 @@
+﻿namespace JobPortal.Domain.Constants
+{
+    public static class JobStatusCodes 
+    {
+       public const int Open = 101;
+       public const int Closed = 102;
+       public const int OnHold = 103;
+    }
+
+    public static class ApplicationStatusCodes
+    {
+        public const int Applied = 104;
+        public const int Interviewing = 105;
+        public const int Selected = 106;
+        public const int Rejected = 107;
+        public const int OfferSent = 108;
+    }
+
+    public static class InterviewDecisionCodes
+    {
+        public const int Pending = 109;
+        public const int Selected = 110;
+        public const int Rejected = 111;
+    }
+}

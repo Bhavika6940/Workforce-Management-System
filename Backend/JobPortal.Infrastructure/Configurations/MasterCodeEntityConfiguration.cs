@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.Shared;
+﻿using JobPortal.Domain.Entities.MasterCodes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -1,7 +1,7 @@
 ﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Jobs;
-using JobPortal.Domain.Entities.Shared;
+using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;

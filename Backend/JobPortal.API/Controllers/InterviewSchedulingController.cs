@@ -9,7 +9,7 @@ namespace JobPortal.API.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = "Admin, HRManager")]
-    public class InterviewSchedulingController : Controller
+    public class InterviewSchedulingController : ControllerBase
     {
         private readonly ILogger<InterviewSchedulingController> _logger;
         private readonly IInterviewService _interviewService;
@@ -20,5 +20,9 @@ namespace JobPortal.API.Controllers
             _interviewService = interviewService;
         }
 
+        //public Task<IActionResult> ScheduleInterview()
+        //{
+        //    return null;
+        //}
     }
 }
