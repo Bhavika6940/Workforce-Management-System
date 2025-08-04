@@ -20,6 +20,9 @@ using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using JobPortal.API.Common;
 using JobPortal.Application.Common;
 using JobPortal.Infrastructure.Settings;
+using JobPortal.Application.Interfaces.Interview;
+using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -48,10 +51,14 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
 builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
+builder.Services.AddScoped<IApplicantEvaluationRepository, ApplicantEvaluationRepository>();
+builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<IApplicantService, ApplicantService>();
+builder.Services.AddScoped<IApplicantEvaluationService, ApplicantEvaluationService>();
+builder.Services.AddScoped<IInterviewService, InterviewService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);

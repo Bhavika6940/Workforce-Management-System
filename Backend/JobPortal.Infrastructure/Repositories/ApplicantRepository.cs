@@ -57,6 +57,7 @@ namespace JobPortal.Infrastructure.Repositories
         {
             return await _dbContext.Applicants
                 .Include(a => a.ApplicantResumeMappings)
+                .Include(a => a.ApplicantCoverLetterMappings)
                 .FirstOrDefaultAsync(a => a.Id == id);
         }
 

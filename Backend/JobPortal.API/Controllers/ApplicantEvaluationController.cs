@@ -1,0 +1,161 @@
+﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Mvc;
+
+namespace JobPortal.API.Controllers
+{
+    [EnableCors("_allowSpecificOrigins")]
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize(Roles = "Admin, HRManager")]
+    public class ApplicantEvaluationController : ControllerBase
+    {
+        private readonly ILogger<ApplicantEvaluationController> _logger;
+        private readonly IApplicantEvaluationService _applicantEvaluationService;
+
+        public ApplicantEvaluationController(ILogger<ApplicantEvaluationController> logger, IApplicantEvaluationService applicantEvaluationService)
+        {
+            _logger = logger;
+            _applicantEvaluationService = applicantEvaluationService;
+        }
+
+        /// <summary>
+        /// Get a paginated, sortable and searchable list of applicants. 
+        /// </summary>
+        /// <param name="applicantEvaluationFilterDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of applicants evaluation with metadata</returns>
+        [HttpGet("get")]
+        public async Task<IActionResult> GetAllApplicantEvaluation([FromQuery] ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.GetAllApplicantEvaluationAsync(applicantEvaluationFilterDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching all applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all applicant evaluation attempt completed.");
+            }
+        }
+
+        /// <summary>
+        /// Get applicant evaluation details
+        /// </summary>
+        /// <param name="applicantId">Applicant id</param>
+        /// <returns>Applicant evaluation status and details</returns>
+        [HttpGet("get/{applicantId}")]
+        public async Task<IActionResult> GetApplicantEvaluation(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.GetApplicantEvaluationAsync(applicantId);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<ApplicantEvaluationDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<ApplicantEvaluationDto>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<ApplicantEvaluationDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get applicant evaluation attempt completed for applicant: {applicantId}", applicantId);
+            }
+        }
+
+        /// <summary>
+        /// Assign applicant and job profile to manager for screening 
+        /// </summary>
+        /// <param name="assignHiringManagerDto">Hiring manager id, job id and applicant id</param>
+        /// <returns>Applicant Evaluation assigned id</returns>
+        [HttpPost("assign")]
+        public async Task<IActionResult> AssignHiringManager([FromBody] AssignHiringManagerDto assignHiringManagerDto)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.AssignHiringManagerAsync(assignHiringManagerDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while assign hiring manager fro applicant evaluation: " + ex);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Assign hiring manager attempt completed for applicant: {applicantId}", assignHiringManagerDto.ApplicantId);
+            }
+        }
+
+        /// <summary>
+        /// Update application evaluation status and other details 
+        /// </summary>
+        /// <param name="updateApplicantEvaluation">Id, Applicant id, job id and status</param>
+        /// <returns>Applicant Id of applicant evaluation</returns>
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateApplicantEvaluation(UpdateApplicantEvaluationDto updateApplicantEvaluation)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.UpdateApplicantEvaluationAsync(updateApplicantEvaluation);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while updating applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update applicant evaluation attempt completed for applicant: {applicantId}", updateApplicantEvaluation.Id);
+            }
+        }
+
+        /// <summary>
+        /// Delete applicant evaluation
+        /// </summary>
+        /// <param name="applicantId">Applicant ID</param>
+        /// <returns>Deleted applicant Id</returns>
+        [HttpDelete("delete/{applicantId}")]
+        public async Task<IActionResult> DeleteApplicantEvaluation(int applicantId)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.DeleteApplicantEvaluationAsync(applicantId);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while deleting applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Delete applicant evaluation attempt completed for applicant: {applicantId}", applicantId);
+            }
+        }
+    }
+}

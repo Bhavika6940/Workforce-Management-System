@@ -4,6 +4,7 @@ using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
@@ -29,22 +30,20 @@ namespace JobPortal.Application.Services
         #region Applicant related operations 
         public async Task<Result<PaginatedResponse<ApplicantListDto>>> GetAllApplicantsAsync(ApplicantFilterDto applicantFilterDto)
         {
+            _logger.LogInformation("Get all applicant called.");
+            var (applicants, totalCount) = await _uow.Applicants.GetAllWithFilterAsync(applicantFilterDto);
+            var applicantDtos = _mapper.Map<List<ApplicantListDto>>(applicants);
+
+            var result = new PaginatedResponse<ApplicantListDto>(applicantDtos, totalCount,
+                applicantFilterDto.PageNumber, applicantFilterDto.PageSize);
+
+            if (result == null)
             {
-                _logger.LogInformation("Get all applicant called.");
-                var (applicants, totalCount) = await _uow.Applicants.GetAllWithFilterAsync(applicantFilterDto);
-                var applicantDtos = _mapper.Map<List<ApplicantListDto>>(applicants);
-
-                var result = new PaginatedResponse<ApplicantListDto>(applicantDtos, totalCount,
-                    applicantFilterDto.PageNumber, applicantFilterDto.PageSize);
-
-                if (result == null)
-                {
-                    _logger.LogWarning("Applicant not found");
-                    return Result<PaginatedResponse<ApplicantListDto>>.Fail("Applicants not found");
-                }
-
-                return Result<PaginatedResponse<ApplicantListDto>>.Success(result, "Applicants retrieved successfully.");
+                _logger.LogWarning("Applicant not found");
+                return Result<PaginatedResponse<ApplicantListDto>>.Fail("Applicants not found");
             }
+
+            return Result<PaginatedResponse<ApplicantListDto>>.Success(result, "Applicants retrieved successfully.");
         }
 
         public async Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id)
@@ -90,6 +89,7 @@ namespace JobPortal.Application.Services
             var jobApplicant = _mapper.Map<ApplicantJobMapping>(linkApplicantDto);
             jobApplicant.CreatedBy = currentUserId;
             jobApplicant.ModifiedBy = currentUserId;
+            jobApplicant.StatusCodeId = ApplicationStatusCodes.Applied;
 
             await _uow.Applicants.LinkApplicantAsync(jobApplicant);
             await _uow.SaveChangesAsync();

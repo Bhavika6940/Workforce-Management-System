@@ -10,8 +10,5 @@ namespace JobPortal.Application.DTOs.Applicant
 
         [Required(ErrorMessage = "JobIdIsRequired")]
         public int JobId { get; set; }
-
-        [Required(ErrorMessage = "StatusCodeIdIsRequired")]
-        public int StatusCodeId { get; set; }
     }
 }
