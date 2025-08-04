@@ -34,8 +34,7 @@ namespace JobPortal.Infrastructure.Repositories
                     a.Applicant.LastName.ToLower().Contains(search) ||
                     a.Applicant.Email.ToLower().Contains(search) ||
                     a.Job.JobCode.ToLower().Contains(search) ||
-                    a.Job.Location.ToLower().Contains(search) ||
-                    a.Job.Title.ToLower().Contains(search)
+                    a.StatusCode.DisplayName.ToLower().Contains(search)
                 );
             }
 
@@ -69,6 +68,16 @@ namespace JobPortal.Infrastructure.Repositories
                 .FirstOrDefaultAsync(a => a.ApplicantId == applicantId);
            return query;
         }
+
+        public async Task<ApplicantEvaluation> GetByApplicantandJobAsync(int applicantId, int jobId)
+        {
+            var query = await _dbContext.ApplicantEvaluations
+                .Include(r => r.StatusCode)
+                .FirstOrDefaultAsync(a => a.ApplicantId == applicantId && a.JobId == jobId);
+            return query;
+        }
+
+
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
         {
             return await _dbContext.ApplicantJobMappings

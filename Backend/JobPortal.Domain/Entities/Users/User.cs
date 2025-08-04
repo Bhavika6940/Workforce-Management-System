@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Domain.Entities.Users
+﻿using JobPortal.Domain.Entities.Interview;
+
+namespace JobPortal.Domain.Entities.Users
 {
     public class User
     {
@@ -14,5 +16,6 @@
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
         public bool IsActive { get; set; }
         public ICollection <UserRoleMapping> UserRoleMapping { get; set; } = new List<UserRoleMapping>();
+
     }
 }

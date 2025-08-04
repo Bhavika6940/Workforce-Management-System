@@ -1,0 +1,18 @@
+﻿namespace JobPortal.Application.DTOs.InterviewSchedule
+{
+    public class InterviewRoundDto
+    {
+        public string InterviewerName { get; set; } = string.Empty;
+        public int InterviewRoundNumber { get; set; }
+        public DateTime InterviewDate { get; set; } =  DateTime.Now;
+        public string? InterviewDetails { get; set; }
+        public string? Feedback { get; set; }
+        public int? Rating { get; set; }
+        public string Status { get; set; } = string.Empty;
+
+        public int CreatedBy { get; set; }
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
+        public int ModifiedBy { get; set; }
+        public DateTime ModifiedOn { get; set; } = DateTime.Now;
+    }
+}

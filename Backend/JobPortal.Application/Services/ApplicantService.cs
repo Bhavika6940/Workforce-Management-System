@@ -113,6 +113,7 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto)
         {
+            //BEGIN TRANSACTION
             await _uow.BeginTransactionAsync();
 
             var resumeFileUploadDto = new FileUploadDto
@@ -121,6 +122,8 @@ namespace JobPortal.Application.Services
                 File = createApplicantDto.Resume
             };
 
+
+            //STEP 1: Add Resume
             var resume = await AddResumeAsync(resumeFileUploadDto);
             var resumefilePath = resume.Data.FilePath;
             var coverLetterFilePath = string.Empty;
@@ -157,6 +160,7 @@ namespace JobPortal.Application.Services
                         File = createApplicantDto.Resume
                     };
 
+                    //STEP 2: Add Cover letter if exist
                     var coverLetter = await AddCoverLetterAsync(coverLetterFileUploadDto);
                     coverLetterFilePath = coverLetter.Data.FilePath;
 
@@ -177,13 +181,17 @@ namespace JobPortal.Application.Services
                     };
                 }
 
+                //STEP 3: Add applicant
                 await _uow.Applicants.AddAsync(applicant);
                 await _uow.SaveChangesAsync();
+
+                //COMMIT TRANSACTION
                 await _uow.CommitTransactionAsync();
                 return Result<int>.Success(applicant.Id, "Applicant created successfully");
             }
             catch (Exception ex)
             {
+                //ROLL BACK TRANSACTION
                 await _uow.RollbackTransactionAsync();
                 if (resumefilePath != null)
                 {
