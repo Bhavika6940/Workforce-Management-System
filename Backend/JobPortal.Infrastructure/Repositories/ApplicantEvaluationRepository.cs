@@ -1,4 +1,5 @@
-﻿using JobPortal.Application.Interfaces.Interview;
+﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -14,10 +15,50 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
-        public Task GetAllAsync(ApplicantEvaluation applicantEvaluation)
+        public async Task<(List<ApplicantEvaluation>, int totalCount)> GetAllWithFilterAsync(ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
         {
-            throw new NotImplementedException();
+            var query = _dbContext.ApplicantEvaluations
+                .Include(u => u.HiringManager)
+                .Include(a => a.Applicant)
+                .Include(j => j.Job)
+                .Include(r => r.StatusCode)
+                .AsQueryable();
+
+            //Filtering applicants
+            if (!string.IsNullOrWhiteSpace(applicantEvaluationFilterDto.SearchTerm))
+            {
+                var search = applicantEvaluationFilterDto.SearchTerm.ToLower();
+                query = query.Where(a =>
+                    a.Applicant.FirstName.ToLower().Contains(search) ||
+                    a.Applicant.MiddleName.ToLower().Contains(search) ||
+                    a.Applicant.LastName.ToLower().Contains(search) ||
+                    a.Applicant.Email.ToLower().Contains(search) ||
+                    a.Job.JobCode.ToLower().Contains(search) ||
+                    a.Job.Location.ToLower().Contains(search) ||
+                    a.Job.Title.ToLower().Contains(search)
+                );
+            }
+
+            //Sorting applicants
+            bool isDesc = applicantEvaluationFilterDto.SortDirection?.ToLower() == "desc";
+            query = applicantEvaluationFilterDto.SortBy?.ToLower() switch
+            {
+                "firstname" => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
+                _ => isDesc ? query.OrderByDescending(a => a.Applicant.LastName) : query.OrderBy(a => a.Applicant.LastName),
+            };
+
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
+
+            //Pagination
+            var applicantEvaluations = await query
+                .Skip((applicantEvaluationFilterDto.PageNumber - 1) * applicantEvaluationFilterDto.PageSize)
+                .Take(applicantEvaluationFilterDto.PageSize)
+                .ToListAsync();
+
+            return (applicantEvaluations, totalCount);
         }
+
         public async Task<ApplicantEvaluation> GetByIdAsync(int applicantId)
         {
             var query = await _dbContext.ApplicantEvaluations

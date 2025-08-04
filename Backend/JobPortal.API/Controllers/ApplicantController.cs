@@ -30,7 +30,7 @@ namespace JobPortal.API.Controllers
         /// Get a paginated, sortable and searchable list of applicants. 
         /// </summary>
         /// <param name="applicantFilterDto">Pagination, sorting and search parameters.</param>
-        /// <returns>A paginated list of users with metadata.</returns>
+        /// <returns>A paginated list of applicants with metadata.</returns>
         [HttpGet("get")]
         public async Task<IActionResult> GetAllApplicants([FromQuery] ApplicantFilterDto applicantFilterDto)
         {

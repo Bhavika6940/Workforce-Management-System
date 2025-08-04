@@ -1,6 +1,6 @@
-﻿using JobPortal.Application.Interfaces.Applicants;
+﻿using JobPortal.Application.Interfaces.ApplicantEvaluations;
+using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Application.Interfaces.Interview;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Shared;

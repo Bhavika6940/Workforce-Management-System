@@ -1,7 +1,7 @@
 ﻿using JobPortal.API.Common;
-using JobPortal.Application.DTOs.Interview;
-using JobPortal.Application.Interfaces.Interview;
-using JobPortal.Domain.Entities;
+using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -24,29 +24,29 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
-        /// Assign applicant and job profile to manager for screening 
+        /// Get a paginated, sortable and searchable list of applicants. 
         /// </summary>
-        /// <param name="assignHiringManagerDto">Hiring manager id, job id and applicant id</param>
-        /// <returns>Applicant Evaluation assigned id</returns>
-        [HttpPost("assign")]
-        public async Task<IActionResult> AssignHiringManager([FromBody] AssignHiringManagerDto assignHiringManagerDto)
+        /// <param name="applicantEvaluationFilterDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of applicants evaluation with metadata</returns>
+        [HttpGet("get")]
+        public async Task<IActionResult> GetAllApplicantEvaluation([FromQuery] ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
         {
             try
             {
-                var result = await _applicantEvaluationService.AssignHiringManagerAsync(assignHiringManagerDto);
+                var result = await _applicantEvaluationService.GetAllApplicantEvaluationAsync(applicantEvaluationFilterDto);
                 if (!result.IsSuccess)
-                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+                    return BadRequest(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while assign hiring manager fro applicant evaluation: " + ex);
-                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while fetching all applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("Assign hiring manager attempt completed for applicant: {applicantId}", assignHiringManagerDto.ApplicantId);
+                _logger.LogInformation("Get all applicant evaluation attempt completed.");
             }
         }
 
@@ -74,6 +74,33 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Get applicant evaluation attempt completed for applicant: {applicantId}", applicantId);
+            }
+        }
+
+        /// <summary>
+        /// Assign applicant and job profile to manager for screening 
+        /// </summary>
+        /// <param name="assignHiringManagerDto">Hiring manager id, job id and applicant id</param>
+        /// <returns>Applicant Evaluation assigned id</returns>
+        [HttpPost("assign")]
+        public async Task<IActionResult> AssignHiringManager([FromBody] AssignHiringManagerDto assignHiringManagerDto)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.AssignHiringManagerAsync(assignHiringManagerDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while assign hiring manager fro applicant evaluation: " + ex);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Assign hiring manager attempt completed for applicant: {applicantId}", assignHiringManagerDto.ApplicantId);
             }
         }
 

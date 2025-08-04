@@ -1,5 +1,4 @@
 ﻿using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.Interfaces.Interview;
 using JobPortal.Domain.Entities.Interview;
 

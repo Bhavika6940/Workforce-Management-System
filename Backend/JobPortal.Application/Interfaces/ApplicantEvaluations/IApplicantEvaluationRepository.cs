@@ -1,10 +1,11 @@
-﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
+﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Domain.Entities.ApplicantEvaluations;
 
-namespace JobPortal.Application.Interfaces.Interview
+namespace JobPortal.Application.Interfaces.ApplicantEvaluations
 {
     public interface IApplicantEvaluationRepository
     {
-        Task GetAllAsync(ApplicantEvaluation applicantEvaluation);
+        Task<(List<ApplicantEvaluation>, int totalCount)> GetAllWithFilterAsync(ApplicantEvaluationFilterDto applicantEvaluationFilterDto);
         Task<ApplicantEvaluation> GetByIdAsync(int id);
         Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId);
         Task AddAsync(ApplicantEvaluation applicantEvaluation);

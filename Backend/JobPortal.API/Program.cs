@@ -22,6 +22,7 @@ using JobPortal.Application.Common;
 using JobPortal.Infrastructure.Settings;
 using JobPortal.Application.Interfaces.Interview;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);

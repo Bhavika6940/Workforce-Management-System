@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Domain.Entities
+﻿namespace JobPortal.Application.DTOs.ApplicantEvaluation
 {
     public class UpdateApplicantEvaluationDto
     {

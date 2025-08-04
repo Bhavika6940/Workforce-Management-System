@@ -1,10 +1,9 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Interview;
-using JobPortal.Application.Interfaces.Interview;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
-using JobPortal.Domain.Entities;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using Microsoft.Extensions.Logging;
 
@@ -23,6 +22,24 @@ namespace JobPortal.Application.Services
             _uow = uow;
             _mapper = mapper;
             _common = common;
+        }
+
+        public async Task<Result<PaginatedResponse<ApplicantEvaluationDto>>> GetAllApplicantEvaluationAsync(ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
+        {
+            _logger.LogInformation("Get all applicant evaluations called.");
+            var (applicantsEvaluations, totalCount) = await _uow.ApplicantEvaluations.GetAllWithFilterAsync(applicantEvaluationFilterDto);
+            var applicantsEvaluationDtos = _mapper.Map<List<ApplicantEvaluationDto>>(applicantsEvaluations);
+
+            var result = new PaginatedResponse<ApplicantEvaluationDto>(applicantsEvaluationDtos, totalCount,
+                applicantEvaluationFilterDto.PageNumber, applicantEvaluationFilterDto.PageSize);
+
+            if (result == null)
+            {
+                _logger.LogWarning("Applicant not found");
+                return Result<PaginatedResponse<ApplicantEvaluationDto>>.Fail("Applicants not found");
+            }
+
+            return Result<PaginatedResponse<ApplicantEvaluationDto>>.Success(result, "Applicants retrieved successfully.");
         }
 
         public async Task<Result<ApplicantEvaluationDto>> GetApplicantEvaluationAsync(int applicantId)

@@ -1,12 +1,11 @@
 ﻿using AutoMapper;
 using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.DTOs.File;
-using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.DTOs.MasterCodes;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
-using JobPortal.Domain.Entities;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Jobs;
@@ -55,7 +54,7 @@ namespace JobPortal.Application.Mappings
             //Applicant Evaluation Mapping
             CreateMap<AssignHiringManagerDto, ApplicantEvaluation>();
             CreateMap<ApplicantEvaluation, ApplicantEvaluationDto>()
-                 .ForMember(dest => dest.HiringManagerName, opt => opt.MapFrom(src => $"{src.HiringManager.FirstName} {src.HiringManager.LastName}"))
+                .ForMember(dest => dest.HiringManagerName, opt => opt.MapFrom(src => $"{src.HiringManager.FirstName} {src.HiringManager.LastName}"))
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
                 .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));

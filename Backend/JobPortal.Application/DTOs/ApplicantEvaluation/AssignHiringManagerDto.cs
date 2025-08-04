@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Application.DTOs.Interview
+﻿namespace JobPortal.Application.DTOs.ApplicantEvaluation
 {
     public class AssignHiringManagerDto
     {
