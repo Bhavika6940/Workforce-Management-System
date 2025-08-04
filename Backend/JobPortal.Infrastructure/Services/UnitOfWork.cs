@@ -1,12 +1,16 @@
-﻿using JobPortal.Application.Interfaces.ApplicantEvaluations;
+﻿#region using directives
+using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Application.Interfaces.InterviewRounds;
+using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore.Storage;
+#endregion
 
 namespace JobPortal.Infrastructure.Services
 {
@@ -21,10 +25,13 @@ namespace JobPortal.Infrastructure.Services
         public IJobRepository Jobs { get; private set; }
         public IApplicantRepository Applicants { get; private set; }
         public IApplicantEvaluationRepository ApplicantEvaluations { get; private set; }
+        public IInterviewScheduleRepository InterviewSchedules { get; private set; }
+        public IInterviewRoundRepository InterviewRounds { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, IAuthRepository auths, 
             IUserRepository userRepository, IJobRepository jobRepository, IApplicantRepository applicantRepository,
-            IApplicantEvaluationRepository applicantEvaluationRepository) 
+            IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
+            IInterviewRoundRepository interviewRoundRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -33,6 +40,8 @@ namespace JobPortal.Infrastructure.Services
             Jobs = jobRepository;
             Applicants = applicantRepository;
             ApplicantEvaluations = applicantEvaluationRepository;
+            InterviewSchedules = interviewScheduleRepository;
+            InterviewRounds = interviewRoundRepository;
         }
 
         public async Task<int> SaveChangesAsync()

@@ -1,0 +1,14 @@
+﻿using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Interview;
+using JobPortal.Application.DTOs.InterviewSchedule;
+using JobPortal.Domain.Entities.ApplicantEvaluations;
+
+namespace JobPortal.Application.Interfaces.InterviewSchedules
+{
+    public interface IInterviewScheduleService
+    {
+        Task<Result<InterviewScheduleDto>> GetByApplicantAndJobAsync(RequestInterviewScheduleDto requestInterviewScheduleDto);
+        Task<Result<int>> AddInterviewScheduleAsync(CreateInterviewScheduleDto createInterviewScheduleDto);
+        Task<Result<ApplicantEvaluation>> CheckEvaluationStatus(int applicantId, int JobId);
+    }
+}

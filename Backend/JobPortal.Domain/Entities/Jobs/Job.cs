@@ -1,4 +1,5 @@
 ﻿using JobPortal.Domain.Entities.Applicants;
+using JobPortal.Domain.Entities.Interview;
 
 namespace JobPortal.Domain.Entities.Jobs
 {
@@ -18,6 +19,7 @@ namespace JobPortal.Domain.Entities.Jobs
         public bool IsActive { get; set; }
         public ICollection<JobStatusMapping> JobStatusMappings { get; set; }
         public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
+        public ICollection<InterviewSchedule> InterviewSchedules { get; set; }
 
     }
 }

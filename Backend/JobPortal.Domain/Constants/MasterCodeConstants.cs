@@ -22,4 +22,14 @@
         public const int Selected = 110;
         public const int Rejected = 111;
     }
+
+    public static class InterviewRoundCodes
+    {
+        public const int Pending = 112;
+        public const int Completed = 113;
+        public const int FeedbackSumbitted = 114;
+        public const int Cancelled = 115;
+        public const int Rescheduled = 116;
+        public const int NoShow = 117;
+    }
 }

@@ -1,0 +1,145 @@
+﻿using AutoMapper;
+using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Interview;
+using JobPortal.Application.DTOs.InterviewSchedule;
+using JobPortal.Application.Interfaces.InterviewSchedules;
+using JobPortal.Application.Interfaces.Shared;
+using JobPortal.Domain.Constants;
+using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Interview;
+using JobPortal.Domain.Entities.Interviews;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
+
+namespace JobPortal.Application.Services
+{
+    public class InterviewScheduleService : IInterviewScheduleService
+    {
+        private readonly ILogger<InterviewScheduleService> _logger;
+        private readonly IUnitOfWork _uow;
+        private readonly IMapper _mapper;
+        private readonly ICommon _common;
+
+        public InterviewScheduleService(ILogger<InterviewScheduleService> logger, IUnitOfWork uow, ICommon common, IMapper mapper)
+        {
+            _logger = logger;
+            _uow = uow;
+            _common = common;
+            _mapper = mapper;
+        }
+
+        public async Task<Result<InterviewScheduleDto>> GetByApplicantAndJobAsync(RequestInterviewScheduleDto requestInterviewScheduleDto)
+        {
+
+            var existingSchedule = await _uow.InterviewSchedules.GetScheduleWithRoundAsync(requestInterviewScheduleDto);
+
+            if (existingSchedule == null)
+            {
+                _logger.LogWarning("Not found any schedule with applicant id and job id.");
+                return Result<InterviewScheduleDto>.Fail("Not found any schedule with applicant id and job id.");
+            }
+
+            var result = _mapper.Map<InterviewScheduleDto>(existingSchedule);
+            return Result<InterviewScheduleDto>.Success(result, "Interview scheduled with first round created succesffuly.");
+        }
+
+        public async Task<Result<int>> AddInterviewScheduleAsync(CreateInterviewScheduleDto createInterviewScheduleDto)
+        {
+            //Check if applicant evaluation exists
+            var applicantEvaluation = await CheckEvaluationStatus(createInterviewScheduleDto.ApplicantId,
+                createInterviewScheduleDto.JobId);
+
+            if (!applicantEvaluation.IsSuccess)
+                return Result<int>.Fail(applicantEvaluation.Message);
+
+            var existingSchedule = await _uow.InterviewSchedules.GetScheduleAsync(createInterviewScheduleDto.ApplicantId,
+                createInterviewScheduleDto.JobId);
+
+            var currentUserId = _common.GetCurrentUserId();
+
+            if (existingSchedule == null)
+            { 
+                //BEGIN TRANSACTION  
+                await _uow.BeginTransactionAsync();
+
+                try
+                {
+                    var interviewSchedule = _mapper.Map<InterviewSchedule>(createInterviewScheduleDto);
+
+                    interviewSchedule.CreatedBy = currentUserId;
+                    interviewSchedule.ModifiedBy = currentUserId;
+                    interviewSchedule.ApplicantEvaluationId = applicantEvaluation.Data.Id;
+
+                    //Step 1: Create Interview Schedule
+                    await _uow.InterviewSchedules.AddAsync(interviewSchedule);
+                    await _uow.SaveChangesAsync();
+
+                    //Step 2: Create Interview Round 1 for the applicant
+                    var interviewRound = _mapper.Map<InterviewRound>(createInterviewScheduleDto);
+                    interviewRound.InterviewScheduleId = interviewSchedule.Id;
+                    interviewRound.InterviewRoundNumber = 1;
+                    interviewRound.CreatedBy = currentUserId;
+                    interviewRound.ModifiedBy = currentUserId;
+
+                    await _uow.InterviewRounds.AddAsync(interviewRound);
+                    await _uow.SaveChangesAsync();
+
+                    //COMMIT TRANSACTION
+                    await _uow.CommitTransactionAsync();
+                    return Result<int>.Success(interviewRound.Id, "Interview scheduled with first round created succesffuly.");
+                }
+                catch (Exception ex)
+                {
+                    //ROLL BACK TRANSACTION
+                    await _uow.RollbackTransactionAsync();
+                    _logger.LogWarning("Error occured for scheduling interview." + ex);
+                    return Result<int>.Fail("Error occured for scheduling interview.");
+                }
+            }
+            else
+            {
+                //Create new round if already exists
+                var lastRoundNumber = existingSchedule.InterviewRounds
+                    .OrderByDescending(r => r.InterviewRoundNumber)
+                    .Select(r =>  r.InterviewRoundNumber).FirstOrDefault();
+
+                var interviewRound = _mapper.Map<InterviewRound>(createInterviewScheduleDto);
+                interviewRound.InterviewScheduleId = existingSchedule.Id;
+                interviewRound.InterviewRoundNumber = lastRoundNumber + 1;
+                interviewRound.CreatedBy = currentUserId;
+                interviewRound.ModifiedBy = currentUserId;
+
+                await _uow.InterviewRounds.AddAsync(interviewRound);
+                await _uow.SaveChangesAsync();
+                return Result<int>.Success(interviewRound.Id, "New interview round for existing scheduled created succesffuly.");
+            }
+        }
+
+        public async Task<Result<ApplicantEvaluation>> CheckEvaluationStatus(int applicantId, int JobId)
+        {
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByApplicantandJobAsync(applicantId,
+            JobId);
+
+            if (applicantEvaluation == null)
+            {
+                _logger.LogWarning("Applicant is evaluation can not be found for the applied job.");
+                return Result<ApplicantEvaluation>.Fail("Applicant evaluation can not be found for the applied job and applicant.");
+            }
+
+            if (applicantEvaluation.StatusCode.Id == InterviewDecisionCodes.Pending)
+            {
+                _logger.LogWarning("Applicant evaluation is still in pending state. Please Contact hiring manager for approval.");
+                return Result<ApplicantEvaluation>.Fail("Applicant evaluation is still in pending state. Please Contact hiring manager for approval.");
+            }
+
+            if (applicantEvaluation.StatusCode.Id == InterviewDecisionCodes.Rejected)
+            {
+                _logger.LogWarning("The applicant is rejected you cannot schedule the interview for the same applicant and job.");
+                return Result<ApplicantEvaluation>.Fail("The applicant is rejected you cannot schedule the interview for the same applicant and job.");
+            }
+
+            return Result<ApplicantEvaluation>.Success(applicantEvaluation, "Applicant evaluation fetch successfully.");
+        }
+
+    }
+}

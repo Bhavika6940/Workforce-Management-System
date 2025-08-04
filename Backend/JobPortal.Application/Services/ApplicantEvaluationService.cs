@@ -5,6 +5,7 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -86,6 +87,11 @@ namespace JobPortal.Application.Services
             }
 
             var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(updateApplicantEvaluationDto.ApplicantId);
+            if (applicantEvaluation == null)
+            {
+                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", updateApplicantEvaluationDto.ApplicantId);
+                return Result<int>.Fail("Applicant evaluation not found for applicant.");
+            }
 
             var currentUserId = _common.GetCurrentUserId();
             var date = DateTime.Now;

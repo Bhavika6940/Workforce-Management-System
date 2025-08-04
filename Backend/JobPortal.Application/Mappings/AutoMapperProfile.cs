@@ -2,12 +2,16 @@
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.DTOs.File;
+using JobPortal.Application.DTOs.Interview;
+using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.DTOs.MasterCodes;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
+using JobPortal.Domain.Entities.Interview;
+using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.Users;
@@ -59,6 +63,22 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
+
+
+            //Interview Mapping
+            CreateMap<CreateInterviewScheduleDto, InterviewSchedule>();
+
+            CreateMap<CreateInterviewScheduleDto, InterviewRound>()
+                .ForMember(dest => dest.InterviewerId, opt => opt.MapFrom(src => src.InterviewerId))
+                .ForMember(dest => dest.InterviewDate, opt => opt.MapFrom(src => src.InterviewDate))
+                .ForMember(dest => dest.InterviewDetails, opt => opt.MapFrom(src => src.InterviewDetails));
+
+            CreateMap<InterviewSchedule, InterviewScheduleDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
+            CreateMap<InterviewRound, InterviewRoundDto>()
+                .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
         }
     }
 }

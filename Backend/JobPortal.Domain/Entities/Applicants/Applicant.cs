@@ -1,4 +1,5 @@
 ﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Interview;
 
 namespace JobPortal.Domain.Entities.Applicants
 {
@@ -21,6 +22,7 @@ namespace JobPortal.Domain.Entities.Applicants
         public ICollection<ApplicantCoverLetterMapping> ApplicantCoverLetterMappings { get; set; }
         public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
         public ICollection<ApplicantEvaluation> ApplicantEvaluations { get; set; }
+        public ICollection<InterviewSchedule> InterviewSchedules { get; set; }
 
     }
 }
