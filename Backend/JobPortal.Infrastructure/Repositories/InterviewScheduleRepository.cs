@@ -15,6 +15,52 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
+        public async Task<(List<InterviewSchedule>, int count)> GetAllWithFilterAsync(InterviewFilterDto interviewFilterDto)
+        {
+            var query = _dbContext.InterviewSchedules
+                .Include(a => a.Applicant)
+                .Include(j => j.Job)
+                .Include(ir => ir.InterviewRounds)
+                    .ThenInclude(u => u.Interviewer)
+                .Include(ir => ir.InterviewRounds)
+                    .ThenInclude(m => m.StatusCode)
+                .Where(a => a.IsActive == true)
+                .AsQueryable();
+
+            //Filtering applicants
+            if (!string.IsNullOrWhiteSpace(interviewFilterDto.SearchTerm))
+            {
+                var search = interviewFilterDto.SearchTerm.ToLower();
+                query = query.Where(irs =>
+                 irs.Applicant.FirstName.Contains(search) ||
+                 irs.Applicant.LastName.Contains(search) ||
+                 irs.Applicant.Email.ToLower().Contains(search) ||
+                 irs.Job.JobCode.ToLower().Contains(search) ||
+                 irs.Job.Title.ToLower().Contains(search)
+                );
+            }
+
+            //Sorting applicants
+            bool isDesc = interviewFilterDto.SortDirection?.ToLower() == "desc";
+            query = interviewFilterDto.SortBy?.ToLower() switch
+            {
+                "firstname" => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
+                _ => isDesc ? query.OrderByDescending(a => a.Applicant.LastName) : query.OrderBy(a => a.Applicant.LastName),
+            };
+
+            //Total count before pagination
+            int totalCount = await query.CountAsync();
+
+            //Pagination
+            var interviews = await query
+                .Skip((interviewFilterDto.PageNumber - 1) * interviewFilterDto.PageSize)
+                .Take(interviewFilterDto.PageSize)
+                .ToListAsync();
+
+            return (interviews, totalCount);
+        }
+
+
         public async Task<InterviewSchedule> GetScheduleWithRoundAsync(RequestInterviewScheduleDto requestInterviewScheduleDto)
         {
             var query = await _dbContext.InterviewSchedules

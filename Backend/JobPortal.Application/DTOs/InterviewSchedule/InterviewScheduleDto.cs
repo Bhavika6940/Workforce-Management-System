@@ -1,6 +1,4 @@
-﻿using JobPortal.Domain.Entities.MasterCodes;
-
-namespace JobPortal.Application.DTOs.InterviewSchedule
+﻿namespace JobPortal.Application.DTOs.InterviewSchedule
 {
     public class InterviewScheduleDto
     {

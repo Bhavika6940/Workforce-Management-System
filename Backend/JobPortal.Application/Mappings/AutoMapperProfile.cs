@@ -41,7 +41,7 @@ namespace JobPortal.Application.Mappings
              opt => opt.MapFrom(src => src.JobStatusMappings.OrderByDescending(sm => sm.ModifiedOn).FirstOrDefault().MasterCode.DisplayName));
             CreateMap<JobFilterDto, Job>();
 
-            //ApplicantMapping
+            //Applicant Mapping
             CreateMap<CreateApplicantDto, Applicant>();
             CreateMap<UpdateApplicantDto, Applicant>();
             CreateMap<Applicant, ApplicantDto>();
@@ -64,21 +64,25 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
 
-
-            //Interview Mapping
+            //Interview Schedule
             CreateMap<CreateInterviewScheduleDto, InterviewSchedule>();
+            CreateMap<InterviewSchedule, InterviewScheduleDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
+            CreateMap<InterviewSchedule, InterviewListDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
 
+            //Interview Round
             CreateMap<CreateInterviewScheduleDto, InterviewRound>()
                 .ForMember(dest => dest.InterviewerId, opt => opt.MapFrom(src => src.InterviewerId))
                 .ForMember(dest => dest.InterviewDate, opt => opt.MapFrom(src => src.InterviewDate))
                 .ForMember(dest => dest.InterviewDetails, opt => opt.MapFrom(src => src.InterviewDetails));
-
-            CreateMap<InterviewSchedule, InterviewScheduleDto>()
-                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
-                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
+            CreateMap<AddRoundFeedbackDto, InterviewRound>();
             CreateMap<InterviewRound, InterviewRoundDto>()
                 .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
+        
         }
     }
 }

@@ -26,5 +26,6 @@ namespace JobPortal.Domain.Entities.ApplicantEvaluations
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
+        public bool IsActive { get; set; }
     }
 }

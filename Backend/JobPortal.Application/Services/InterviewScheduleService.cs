@@ -1,14 +1,15 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -26,6 +27,25 @@ namespace JobPortal.Application.Services
             _uow = uow;
             _common = common;
             _mapper = mapper;
+        }
+
+        public async Task<Result<PaginatedResponse<InterviewListDto>>> GetInterviewScheduleAndRoundAsync(InterviewFilterDto interviewFilterDto)
+        {
+             _logger.LogInformation("Get all interview schedule and round called.");
+
+            var (interviews, totalCount) = await _uow.InterviewSchedules.GetAllWithFilterAsync(interviewFilterDto);
+            var interviewsDtos = _mapper.Map<List<InterviewListDto>>(interviews);
+
+             var result = new PaginatedResponse<InterviewListDto>(interviewsDtos, totalCount,
+            interviewFilterDto.PageNumber, interviewFilterDto.PageSize);
+
+            if (result == null)
+            {
+                _logger.LogWarning("Interview schedules and rounds not found");
+                return Result<PaginatedResponse<InterviewListDto>>.Fail("Interview schedules and rounds not found");
+            }
+
+            return Result<PaginatedResponse<InterviewListDto>>.Success(result, "interview schedules and rounds retrieved successfully.");
         }
 
         public async Task<Result<InterviewScheduleDto>> GetByApplicantAndJobAsync(RequestInterviewScheduleDto requestInterviewScheduleDto)
@@ -141,5 +161,30 @@ namespace JobPortal.Application.Services
             return Result<ApplicantEvaluation>.Success(applicantEvaluation, "Applicant evaluation fetch successfully.");
         }
 
+        public async Task<Result<int>> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
+        {
+            //Get interview round details
+            var interviewRound = await _uow.InterviewRounds.GetByApplicantIdAndRoundAsync(addRoundFeedbackDto.ApplicantId,
+                addRoundFeedbackDto.JobId, addRoundFeedbackDto.InterviewRoundNumber);
+            if(interviewRound == null)
+            {
+                _logger.LogWarning("Error occured for updating feedback for interview round.");
+                return Result<int>.Fail("Error occured for updating feedback for interview round.");
+            }
+
+            if(interviewRound.Feedback != null || interviewRound.Rating != null)
+            {
+                _logger.LogWarning("Feedback already submitted for this interview round.");
+                return Result<int>.Fail("Feedback already submitted for this interview round.");
+            }
+
+            //Map feedback and rating 
+            var currentUserId = _common.GetCurrentUserId();
+            interviewRound.ModifiedBy = currentUserId;
+            var result = _mapper.Map(addRoundFeedbackDto, interviewRound);
+            _uow.InterviewRounds.Update(result);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(interviewRound.Id, "Feedback and rating added succesffuly.");
+        }
     }
 }
