@@ -47,9 +47,21 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
 
-            ////Delete
-            //modelBuilder.Entity<Job>()
-            //    .HasQueryFilter(x => !x.IsDeleted);
+            //Soft Delete
+            modelBuilder.Entity<MasterCode>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<UserRoleMapping>().HasQueryFilter(urm => !urm.IsDeleted);
+            modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<JobStatusMapping>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<Applicant>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<Resume>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<CoverLetter>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApplicantResumeMapping>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApplicantCoverLetterMapping>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApplicantJobMapping>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApplicantEvaluation>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<InterviewSchedule>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<InterviewRound>().HasQueryFilter(u => !u.IsDeleted);
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(

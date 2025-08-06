@@ -58,14 +58,14 @@ namespace JobPortal.Infrastructure.Repositories
             return (applicantEvaluations, totalCount);
         }
 
-        public async Task<ApplicantEvaluation> GetByIdAsync(int applicantId)
+        public async Task<ApplicantEvaluation> GetByIdAsync(int id)
         {
             var query = await _dbContext.ApplicantEvaluations
                 .Include(u => u.HiringManager)
                 .Include(a => a.Applicant)
                 .Include(j => j.Job)
                 .Include(r => r.StatusCode)
-                .FirstOrDefaultAsync(a => a.ApplicantId == applicantId);
+                .FirstOrDefaultAsync(a => a.Id == id);
            return query;
         }
 

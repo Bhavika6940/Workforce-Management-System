@@ -17,13 +17,13 @@ namespace JobPortal.Application.Services
         private readonly ILogger<InterviewScheduleService> _logger;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
-        private readonly ICommon _common;
+        private readonly IUserContextService _userContext;
 
-        public InterviewScheduleService(ILogger<InterviewScheduleService> logger, IUnitOfWork uow, ICommon common, IMapper mapper)
+        public InterviewScheduleService(ILogger<InterviewScheduleService> logger, IUnitOfWork uow, IUserContextService userContext, IMapper mapper)
         {
             _logger = logger;
             _uow = uow;
-            _common = common;
+            _userContext = userContext;
             _mapper = mapper;
         }
 
@@ -73,7 +73,7 @@ namespace JobPortal.Application.Services
             var existingSchedule = await _uow.InterviewSchedules.GetScheduleAsync(createInterviewScheduleDto.ApplicantId,
                 createInterviewScheduleDto.JobId);
 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
 
             if (existingSchedule == null)
             { 
@@ -178,7 +178,7 @@ namespace JobPortal.Application.Services
             }
 
             //Map feedback and rating 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;
@@ -202,7 +202,7 @@ namespace JobPortal.Application.Services
             }
 
             //Map interview deatils
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;
@@ -223,7 +223,7 @@ namespace JobPortal.Application.Services
             }
 
             //Soft delete interview round
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;

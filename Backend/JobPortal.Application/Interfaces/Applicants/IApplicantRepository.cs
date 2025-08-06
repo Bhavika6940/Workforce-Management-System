@@ -14,8 +14,6 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task AddAsync(Applicant applicant);
         void Update(Applicant applicant);
         void Delete(Applicant applicant);
-        Task DeleteApplicantResumeMappingAsync(int applicantId);
-        Task DeleteApplicantCoverLetterMappingAsync(int applicantId);
 
         Task<Resume> ResumeGetByIdAsync(int id);
         Task ResumeAddAsync(Resume resume);

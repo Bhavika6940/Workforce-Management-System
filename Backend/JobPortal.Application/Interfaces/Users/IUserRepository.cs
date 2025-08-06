@@ -11,7 +11,6 @@ namespace JobPortal.Application.Interfaces.Users
         Task AddAsync(User user);
         void Update(User user);
         void Delete(User user);
-        void DeleteUserRoleMapping(int id);
         void RemoveUserRoleMappingsAsync(int id);
     }
 }
