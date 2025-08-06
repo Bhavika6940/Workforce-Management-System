@@ -1,6 +1,8 @@
-﻿using JobPortal.Application.Interfaces.Reports;
+﻿using JobPortal.Application.DTOs.Reports;
+using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Jobs;
+using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,21 +17,22 @@ namespace JobPortal.Application.Services
             _dbContext = dbContext;
         }
 
-        public async Task OpenPositionJobsAsync()
+        public async Task<List<OpenJobPositionReportDto>> OpenPositionJobsAsync()
         {
-            await _dbContext.Jobs
+           var query =  await 
+                _dbContext.Jobs
                 .Where(j => j.IsActive)
                 .Where(j => j.JobStatusMappings.Any(m => m.MasterCodeId == JobStatusCodes.Open))
-                .Select(j => new
+                .Select(static j => new OpenJobPositionReportDto
                 {
-                    j.Id,
-                    j.Title,
-                    j.Department,
-                    j.Location,
-                    j.ModifiedBy,
-                    j.ModifiedOn
+                     JobCode = j.JobCode,
+                    Title = j.Title,
+                    Department = j.Department,
+                    Location = j.Location,
+                    ModifiedOn = j.ModifiedOn
                 })
                 .ToListAsync();
+            return query;
         }
     }
 }
