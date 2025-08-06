@@ -80,9 +80,6 @@ ApplyMigrationOnStartup(app);
 #endregion
 
 #region Middleware pipeline
-app.UseMiddleware<ExceptionHandlingMiddleware>();
-app.UseHttpsRedirection();
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -91,10 +88,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
+app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseSerilogRequestLogging();
 app.UseCors("_allowSpecificOrigins");
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseMiddleware<RequestLoggingMiddleware>();
 app.MapControllers();
 
 app.Run();
