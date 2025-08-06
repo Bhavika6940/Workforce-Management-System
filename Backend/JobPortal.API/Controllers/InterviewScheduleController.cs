@@ -98,7 +98,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
+                _logger.LogError("Exception occured while creating interview schedule : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -131,6 +131,55 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Add round feeback and rating");
+            }
+        }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateInterviewRound([FromBody] UpdateInterviewRoundDto updateInterviewRoundDto)
+        {
+            try
+            {
+                var result = await _interviewScheduleService.UpdateInterviewRoundAsync(updateInterviewRoundDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update interview schedule request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Delete interview round
+        /// </summary>
+        /// <param name="id">Interview round id.</param>
+        /// <returns>Deleted interview round id.</returns>
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> DeleteInterviewRound(int id)
+        {
+            try
+            {
+                var result = await _interviewScheduleService.DeleteRoundAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update interview schedule request completed.");
             }
         }
 

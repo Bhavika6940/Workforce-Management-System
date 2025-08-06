@@ -1,13 +1,11 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
-using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
 using Microsoft.Extensions.Logging;
@@ -166,6 +164,7 @@ namespace JobPortal.Application.Services
             //Get interview round details
             var interviewRound = await _uow.InterviewRounds.GetByApplicantIdAndRoundAsync(addRoundFeedbackDto.ApplicantId,
                 addRoundFeedbackDto.JobId, addRoundFeedbackDto.InterviewRoundNumber);
+            
             if(interviewRound == null)
             {
                 _logger.LogWarning("Error occured for updating feedback for interview round.");
@@ -180,11 +179,60 @@ namespace JobPortal.Application.Services
 
             //Map feedback and rating 
             var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
+            interviewRound.ModifiedOn = date;
+            interviewRound.StatusCodeId = InterviewRoundCodes.FeedbackSumbitted;
+
             var result = _mapper.Map(addRoundFeedbackDto, interviewRound);
             _uow.InterviewRounds.Update(result);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(interviewRound.Id, "Feedback and rating added succesffuly.");
+        }
+
+        public async Task<Result<int>> UpdateInterviewRoundAsync(UpdateInterviewRoundDto updateInterviewRoundDto)
+        {
+            //Get interview round details
+            var interviewRound = await _uow.InterviewRounds.GetByIdAsync(updateInterviewRoundDto.Id);
+            
+            if (interviewRound == null)
+            {
+                _logger.LogWarning("Record not found for updating interview round.");
+                return Result<int>.Fail("Record not found for updating interview round.");
+            }
+
+            //Map interview deatils
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            interviewRound.ModifiedBy = currentUserId;
+            interviewRound.ModifiedOn = date;
+
+            var result = _mapper.Map(updateInterviewRoundDto, interviewRound);
+            _uow.InterviewRounds.Update(result);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(interviewRound.Id, "Interview round updated succesffuly.");
+        }
+
+        public async Task<Result<int>> DeleteRoundAsync(int id)
+        {
+            var interviewRound = await _uow.InterviewRounds.GetByIdAsync(id);
+            if (interviewRound == null)
+            {
+                _logger.LogWarning("Record not found for deleteing interview round.");
+                return Result<int>.Fail("Record not found for deleteing interview round.");
+            }
+
+            //Soft delete interview round
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            interviewRound.ModifiedBy = currentUserId;
+            interviewRound.ModifiedOn = date;
+            interviewRound.IsActive = false;
+            interviewRound.IsDeleted = true;
+
+            _uow.InterviewRounds.Delete(interviewRound);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(interviewRound.Id, "Interview round updated succesffuly.");
         }
     }
 }

@@ -17,7 +17,9 @@ namespace JobPortal.Domain.Entities.Applicants
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; } = false;
+
         public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
         public ICollection<ApplicantCoverLetterMapping> ApplicantCoverLetterMappings { get; set; }
         public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }

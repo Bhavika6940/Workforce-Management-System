@@ -79,6 +79,7 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.InterviewDate, opt => opt.MapFrom(src => src.InterviewDate))
                 .ForMember(dest => dest.InterviewDetails, opt => opt.MapFrom(src => src.InterviewDetails));
             CreateMap<AddRoundFeedbackDto, InterviewRound>();
+            CreateMap<UpdateInterviewRoundDto, InterviewRound>();
             CreateMap<InterviewRound, InterviewRoundDto>()
                 .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));

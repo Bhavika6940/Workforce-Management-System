@@ -11,6 +11,8 @@
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
         public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; } = false;
+
         public ICollection<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
     }
 }

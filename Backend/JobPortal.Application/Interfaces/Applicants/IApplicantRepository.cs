@@ -12,8 +12,10 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int resumeId);
 
         Task AddAsync(Applicant applicant);
-        void UpdateAsync(Applicant applicant);
-        Task DeleteAsync(Applicant applicant);
+        void Update(Applicant applicant);
+        void Delete(Applicant applicant);
+        Task DeleteApplicantResumeMappingAsync(int applicantId);
+        Task DeleteApplicantCoverLetterMappingAsync(int applicantId);
 
         Task<Resume> ResumeGetByIdAsync(int id);
         Task ResumeAddAsync(Resume resume);

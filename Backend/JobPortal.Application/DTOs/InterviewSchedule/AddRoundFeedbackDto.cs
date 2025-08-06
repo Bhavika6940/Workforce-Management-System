@@ -7,6 +7,5 @@
         public int InterviewRoundNumber { get; set; }
         public string Feedback { get; set; } = string.Empty;
         public int Rating { get; set; }
-        public DateTime ModifiedOn { get; set; } = DateTime.Now;
     }
 }

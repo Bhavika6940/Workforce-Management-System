@@ -13,6 +13,11 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
+        public async Task<InterviewRound> GetByIdAsync(int Id)
+        {
+          return await _dbContext.InterviewRounds.FirstAsync(x => x.Id == Id); 
+        }
+
         public async Task<InterviewRound> GetByApplicantIdAndRoundAsync(int applicantId, int jobId, int roundNumber)
         {
             var query = await _dbContext.InterviewRounds.Include(irs => irs.InterviewSchedule).FirstOrDefaultAsync(r => r.InterviewSchedule.ApplicantId == applicantId
@@ -32,7 +37,7 @@ namespace JobPortal.Infrastructure.Repositories
 
         public void Delete(InterviewRound interviewRound)
         {
-            _dbContext.InterviewRounds.Remove(interviewRound);
+            _dbContext.InterviewRounds.Update(interviewRound);
         }
     }
 }
