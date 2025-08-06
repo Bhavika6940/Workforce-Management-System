@@ -24,6 +24,7 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.InterviewRounds;
+using JobPortal.Application.Interfaces.Reports;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,7 +40,7 @@ builder.Services.AddDbContext<AppDBContext>(options =>
      options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
 ));
 
-//Services and Repositories injection
+//Services and repositories injection
 builder.Services.AddSingleton<IXmlLocalizationProvider, XmlLocalizationProvider>();
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidationAttributeAdapterProvider>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
@@ -47,6 +48,7 @@ builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ICommon, Common>();
 builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
+
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -55,13 +57,16 @@ builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
 builder.Services.AddScoped<IApplicantEvaluationRepository, ApplicantEvaluationRepository>();
 builder.Services.AddScoped<IInterviewScheduleRepository, InterviewScheduleRepository>();
 builder.Services.AddScoped<IInterviewRoundRepository, InterviewRoundRepository>();
+builder.Services.AddScoped<IReportRepository, ReportRepository>();
 builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<IApplicantService, ApplicantService>();
 builder.Services.AddScoped<IApplicantEvaluationService, ApplicantEvaluationService>();
 builder.Services.AddScoped<IInterviewScheduleService, InterviewScheduleService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);

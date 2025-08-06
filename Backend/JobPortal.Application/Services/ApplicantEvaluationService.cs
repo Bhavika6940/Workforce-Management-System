@@ -115,6 +115,14 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
             }
 
+            //Soft delete applicant evaluations
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            applicantEvaluation.ModifiedBy = currentUserId;
+            applicantEvaluation.ModifiedOn = date;
+            applicantEvaluation.IsActive = false;
+            applicantEvaluation.IsDeleted = true;
+
             _uow.ApplicantEvaluations.DeleteAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(applicantId, "Delete applicant assigned evaluation.");

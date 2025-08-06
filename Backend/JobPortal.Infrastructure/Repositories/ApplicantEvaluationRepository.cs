@@ -93,9 +93,10 @@ namespace JobPortal.Infrastructure.Repositories
         {
             _dbContext.ApplicantEvaluations.Update(applicantEvaluation);
         }
+
         public void DeleteAsync(ApplicantEvaluation applicantEvaluation)
         {
-            _dbContext.ApplicantEvaluations.Remove(applicantEvaluation);
+            _dbContext.ApplicantEvaluations.Update(applicantEvaluation);
         }
 
     }

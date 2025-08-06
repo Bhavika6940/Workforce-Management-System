@@ -42,6 +42,12 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<int>("HiringManagerId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("JobId")
                         .HasColumnType("int");
 
@@ -68,7 +74,7 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("ApplicantId", "JobId")
                         .IsUnique();
 
-                    b.ToTable("ApplicantEvaluations", (string)null);
+                    b.ToTable("ApplicantEvaluations");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.Applicant", b =>
@@ -96,6 +102,9 @@ namespace JobPortal.Infrastructure.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("LastName")
@@ -132,7 +141,7 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Applicants", (string)null);
+                    b.ToTable("Applicants");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.ApplicantCoverLetterMapping", b =>
@@ -167,7 +176,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasIndex("CoverLetterId");
 
-                    b.ToTable("ApplicantCoverLetterMappings", (string)null);
+                    b.ToTable("ApplicantCoverLetterMappings");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.ApplicantJobMapping", b =>
@@ -208,7 +217,7 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("ApplicantId", "JobId", "StatusCodeId")
                         .IsUnique();
 
-                    b.ToTable("ApplicantJobMappings", (string)null);
+                    b.ToTable("ApplicantJobMappings");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.ApplicantResumeMapping", b =>
@@ -243,7 +252,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasIndex("ResumeId");
 
-                    b.ToTable("ApplicantResumeMappings", (string)null);
+                    b.ToTable("ApplicantResumeMappings");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.CoverLetter", b =>
@@ -278,6 +287,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ModifiedBy")
                         .HasColumnType("int");
 
@@ -286,7 +298,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CoverLetters", (string)null);
+                    b.ToTable("CoverLetters");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Applicants.Resume", b =>
@@ -321,6 +333,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ModifiedBy")
                         .HasColumnType("int");
 
@@ -329,7 +344,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Resumes", (string)null);
+                    b.ToTable("Resumes");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Interview.InterviewSchedule", b =>
@@ -352,6 +367,12 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("JobId")
                         .HasColumnType("int");
 
@@ -361,9 +382,6 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<DateTime>("ModifiedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ApplicantEvaluationId");
@@ -372,9 +390,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasIndex("JobId");
 
-                    b.HasIndex("UserId");
-
-                    b.ToTable("InterviewSchedules", (string)null);
+                    b.ToTable("InterviewSchedules");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Interviews.InterviewRound", b =>
@@ -409,6 +425,12 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<int>("InterviewerId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ModifiedBy")
                         .HasColumnType("int");
 
@@ -429,7 +451,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasIndex("StatusCodeId");
 
-                    b.ToTable("InterviewRounds", (string)null);
+                    b.ToTable("InterviewRounds");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Jobs.Job", b =>
@@ -452,6 +474,9 @@ namespace JobPortal.Infrastructure.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("JobCode")
@@ -489,7 +514,7 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("JobCode")
                         .IsUnique();
 
-                    b.ToTable("Jobs", (string)null);
+                    b.ToTable("Jobs");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Jobs.JobStatusMapping", b =>
@@ -524,7 +549,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasIndex("MasterCodeId");
 
-                    b.ToTable("JobStatusMapping", (string)null);
+                    b.ToTable("JobStatusMapping");
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.MasterCodes.MasterCode", b =>
@@ -557,6 +582,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ModifiedBy")
                         .HasColumnType("int");
 
@@ -568,7 +596,7 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("MasterCodes", (string)null);
+                    b.ToTable("MasterCodes");
 
                     b.HasData(
                         new
@@ -577,11 +605,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Open",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5184),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9838),
                             DisplayName = "Open",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5185),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9838),
                             SortOrder = 10
                         },
                         new
@@ -590,11 +619,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Closed",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5188),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9842),
                             DisplayName = "Closed",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5189),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9843),
                             SortOrder = 20
                         },
                         new
@@ -603,11 +633,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "OnHold",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5191),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9845),
                             DisplayName = "OnHold",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5192),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9846),
                             SortOrder = 30
                         },
                         new
@@ -616,11 +647,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Applied",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5231),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9908),
                             DisplayName = "Applied",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5232),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9908),
                             SortOrder = 10
                         },
                         new
@@ -629,11 +661,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Interviewing",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5234),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9911),
                             DisplayName = "Interviewing",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5234),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9911),
                             SortOrder = 20
                         },
                         new
@@ -642,11 +675,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Selected",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5237),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9914),
                             DisplayName = "Selected",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5237),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9932),
                             SortOrder = 30
                         },
                         new
@@ -655,11 +689,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rejected",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5240),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9947),
                             DisplayName = "Rejected",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5241),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9947),
                             SortOrder = 40
                         },
                         new
@@ -668,11 +703,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "OfferSent",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5243),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9950),
                             DisplayName = "Offer Sent",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5244),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9950),
                             SortOrder = 50
                         },
                         new
@@ -681,11 +717,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Pending",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5264),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9978),
                             DisplayName = "Pending",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5265),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9979),
                             SortOrder = 10
                         },
                         new
@@ -694,11 +731,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Selected",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5267),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9981),
                             DisplayName = "Selected",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5268),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9982),
                             SortOrder = 20
                         },
                         new
@@ -707,11 +745,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rejected",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5270),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9984),
                             DisplayName = "Rejected",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5270),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 180, DateTimeKind.Local).AddTicks(9984),
                             SortOrder = 30
                         },
                         new
@@ -720,11 +759,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Pending",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5290),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(8),
                             DisplayName = "Pending",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5290),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(9),
                             SortOrder = 10
                         },
                         new
@@ -733,11 +773,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Completed",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5292),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(12),
                             DisplayName = "Completed",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5293),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(12),
                             SortOrder = 20
                         },
                         new
@@ -746,11 +787,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "FeedbackSumbitted",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5295),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(14),
                             DisplayName = "Feedback Submitted",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5295),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(15),
                             SortOrder = 30
                         },
                         new
@@ -759,11 +801,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Cancelled",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5297),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(17),
                             DisplayName = "Cancelled",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5298),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(18),
                             SortOrder = 40
                         },
                         new
@@ -772,11 +815,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rescheduled",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5300),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(20),
                             DisplayName = "Rescheduled",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5300),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(20),
                             SortOrder = 50
                         },
                         new
@@ -785,11 +829,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "NoShow",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5302),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(22),
                             DisplayName = "No Show",
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 649, DateTimeKind.Local).AddTicks(5303),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 181, DateTimeKind.Local).AddTicks(23),
                             SortOrder = 60
                         });
                 });
@@ -811,6 +856,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ModifiedBy")
                         .HasColumnType("int");
 
@@ -827,47 +875,51 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6101),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4066),
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6102),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4068),
                             Name = "Admin"
                         },
                         new
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6104),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4070),
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6105),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4071),
                             Name = "HRManager"
                         },
                         new
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6107),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4073),
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6107),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4073),
                             Name = "HiringManager"
                         },
                         new
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6109),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4075),
                             IsActive = true,
+                            IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 511, DateTimeKind.Local).AddTicks(6109),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 37, 882, DateTimeKind.Local).AddTicks(4076),
                             Name = "Interviewer"
                         });
                 });
@@ -899,6 +951,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -924,21 +979,22 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 646, DateTimeKind.Local).AddTicks(2098),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 175, DateTimeKind.Local).AddTicks(8298),
                             Email = "admin@jobportal.com",
                             FirstName = "FNadmin",
                             IsActive = true,
+                            IsDeleted = false,
                             LastName = "LNadmin",
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 646, DateTimeKind.Local).AddTicks(2116),
-                            Password = "$2a$11$tq/fRLEztOwEaE8huvxQCuxoGlYdNa0fG4OkVh7AQvrafoWKtUt0u",
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 175, DateTimeKind.Local).AddTicks(8325),
+                            Password = "$2a$11$kVpD/kRHzSUhF0hF2GczquEuZc4XRNdpafdJb7mqwmwng/Hmj3PcS",
                             Username = "admin"
                         });
                 });
@@ -976,16 +1032,16 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("UserId", "RoleId")
                         .IsUnique();
 
-                    b.ToTable("UserRoleMappings", (string)null);
+                    b.ToTable("UserRoleMappings");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 8, 4, 16, 46, 30, 646, DateTimeKind.Local).AddTicks(2584),
+                            CreatedOn = new DateTime(2025, 8, 5, 15, 31, 38, 176, DateTimeKind.Local).AddTicks(721),
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 8, 4, 16, 46, 30, 646, DateTimeKind.Local).AddTicks(2585),
+                            ModifiedOn = new DateTime(2025, 8, 5, 15, 31, 38, 176, DateTimeKind.Local).AddTicks(722),
                             RoleId = 1,
                             UserId = 1
                         });
@@ -1110,10 +1166,6 @@ namespace JobPortal.Infrastructure.Migrations
                         .HasForeignKey("JobId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.HasOne("JobPortal.Domain.Entities.Users.User", null)
-                        .WithMany("InterviewSchedules")
-                        .HasForeignKey("UserId");
 
                     b.Navigation("Applicant");
 
@@ -1240,8 +1292,6 @@ namespace JobPortal.Infrastructure.Migrations
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Users.User", b =>
                 {
-                    b.Navigation("InterviewSchedules");
-
                     b.Navigation("UserRoleMapping");
                 });
 #pragma warning restore 612, 618

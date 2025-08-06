@@ -228,7 +228,7 @@ namespace JobPortal.Application.Services
             applicant.ModifiedBy = currentUserId;
             applicant.ModifiedOn = DateTime.Now;
 
-            _uow.Applicants.UpdateAsync(applicant);
+            _uow.Applicants.Update(applicant);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(applicant.Id, "Applicant updated successfully.");
         }
@@ -243,14 +243,21 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant not found.");
             }
 
+            //Soft delete applicant
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            applicant.ModifiedBy = currentUserId;
+            applicant.ModifiedOn = date;
+            applicant.IsActive = false;
+            applicant.IsDeleted = true;
+
+            await _uow.Applicants.DeleteApplicantResumeMappingAsync(applicant.Id);
+            _uow.Applicants.Delete(applicant);
+            await _uow.SaveChangesAsync();
+
             //Get resume file path to delete
             var resume = await _uow.Applicants.GetResumeMappingAsync(applicant.Id);
             var filepath = resume.Resume.FilePath;
-
-            await _uow.Applicants.DeleteAsync(applicant);
-            await _uow.SaveChangesAsync();
-            
-            //Delete files after save changes
             _fileStorageService.DeleteFileAsync(filepath);
 
             return Result<int>.Success(applicant.Id, "Applicant deleted successfully.");

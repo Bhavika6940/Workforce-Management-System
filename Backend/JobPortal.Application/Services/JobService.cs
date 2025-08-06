@@ -102,7 +102,7 @@ namespace JobPortal.Application.Services
             job.ModifiedBy = currentUserId;
             job.ModifiedOn = date;
 
-            _uow.Jobs.UpdateAsync(job);
+            _uow.Jobs.Update(job);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(job.Id, "Job updated successfully");
         }
@@ -117,7 +117,15 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Job Not Found");
             }
 
-            _uow.Jobs.DeleteAsync(job);
+            //Soft delete job
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            job.ModifiedBy = currentUserId;
+            job.ModifiedOn = date;
+            job.IsActive = false;
+            job.IsDeleted = true;
+
+            _uow.Jobs.Delete(job);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(job.Id, "Job deleted successfully");
         }

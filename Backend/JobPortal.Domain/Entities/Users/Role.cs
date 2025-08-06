@@ -8,7 +8,8 @@
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; } = false;
         public ICollection<UserRoleMapping> UserRoleMapping { get; set; } = new List<UserRoleMapping>();
 
     }

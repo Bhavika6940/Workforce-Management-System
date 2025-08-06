@@ -16,7 +16,8 @@ namespace JobPortal.Domain.Entities.Jobs
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; } = false;
         public ICollection<JobStatusMapping> JobStatusMappings { get; set; }
         public ICollection<ApplicantJobMapping> ApplicantJobMappings { get; set; }
         public ICollection<InterviewSchedule> InterviewSchedules { get; set; }

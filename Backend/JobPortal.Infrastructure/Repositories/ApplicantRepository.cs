@@ -90,21 +90,40 @@ namespace JobPortal.Infrastructure.Repositories
             await _dbContext.Applicants.AddAsync(applicant);
         }
 
-        public void UpdateAsync(Applicant applicant)
+        public void Update(Applicant applicant)
         {
             _dbContext.Applicants.Update(applicant);
         }
 
-        public async Task DeleteAsync(Applicant applicant)
+        public void Delete(Applicant applicant)
         {
-            var appResumeMappings = await _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicant.Id).ToListAsync();
+            _dbContext.Applicants.Update(applicant);
+        }
+
+        public async Task DeleteApplicantResumeMappingAsync(int applicantId)
+        {
+            var appResumeMappings = await _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicantId).ToListAsync();
             _dbContext.ApplicantResumeMappings.RemoveRange(appResumeMappings);
 
             foreach (var mapping in appResumeMappings)
             {
-                _dbContext.Resumes.RemoveRange(mapping.Resume);
+                mapping.IsDeleted = true;
+                _dbContext.Resumes.Update(mapping.Resume);
             }
-            _dbContext.Applicants.Remove(applicant);
+        }
+
+        public async Task DeleteApplicantCoverLetterMappingAsync(int applicantId)
+        {
+            var appCoverLetterMappings = await _dbContext.ApplicantCoverLetterMappings.Where(arm => arm.ApplicantId == applicantId).ToListAsync();
+            if(appCoverLetterMappings != null && appCoverLetterMappings.Count > 0)
+            {
+                _dbContext.ApplicantCoverLetterMappings.RemoveRange(appCoverLetterMappings);
+                foreach (var mapping in appCoverLetterMappings)
+                {
+                    mapping.IsDeleted = true;
+                    _dbContext.CoverLetters.Update(mapping.CoverLetter);
+                }
+            }
         }
 
         #endregion
@@ -128,7 +147,9 @@ namespace JobPortal.Infrastructure.Repositories
 
         public void ResumeDeleteAsync(Resume resume)
         {
-            _dbContext.Resumes.RemoveRange(resume);
+            resume.IsActive = false;
+            resume.IsDeleted = true;
+            _dbContext.Resumes.Update(resume);
         }
 
         public async Task<ApplicantResumeMapping> GetResumeMappingAsync(int applicantId)
@@ -161,7 +182,9 @@ namespace JobPortal.Infrastructure.Repositories
 
         public void CoverLetterDeleteAsync(CoverLetter coverLetter)
         {
-            _dbContext.CoverLetters.RemoveRange(coverLetter);
+            coverLetter.IsActive = false;
+            coverLetter.IsDeleted = true;
+            _dbContext.CoverLetters.Update(coverLetter);
         }
 
         public async Task<ApplicantCoverLetterMapping> GetCoverLetterMappingAsync(int applicantId)

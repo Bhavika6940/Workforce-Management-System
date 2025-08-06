@@ -1,4 +1,5 @@
 ﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
@@ -24,6 +25,35 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        /// Get a paginated, sortable and searchable list of interview schedules. 
+        /// </summary>
+        /// <param name="interviewFilterDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of interview schedules with metadata.</returns>
+        [HttpGet("all/get")]
+        public async Task<IActionResult> GetAllInterviewSchedule([FromQuery] InterviewFilterDto interviewFilterDto)
+        {
+            try
+            {
+                _logger.LogInformation("Received request to get all interview schedule and rounds");
+
+                var result = await _interviewScheduleService.GetInterviewScheduleAndRoundAsync(interviewFilterDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<PaginatedResponse<InterviewListDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<InterviewListDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching all interview schedule and round : " + ex.Message);
+                return BadRequest(ApiResponse<PaginatedResponse<InterviewListDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all interview schedule and rounds request completed.");
+            }
+        }
+
+        /// <summary>
         /// Get interview schedule and rounds of applicant and job 
         /// </summary>
         /// <param name="requestInterviewScheduleDto">Applicant id, job id</param>
@@ -46,7 +76,7 @@ namespace JobPortal.API.Controllers
             }
             finally
             {
-                _logger.LogInformation("Create applicant profile request completed.");
+                _logger.LogInformation("Get interview schedules request completed.");
             }
         }
 
@@ -68,13 +98,90 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
+                _logger.LogError("Exception occured while creating interview schedule : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Schedule interview request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Add round feedback and rating 
+        /// </summary>
+        /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
+        /// <returns>Interview round id</returns>
+        [HttpPost("add/feeback")]
+        public async Task<IActionResult> AddRoundFeebackandRating(AddRoundFeedbackDto addRoundFeedbackDto)
+        {
+            try
+            {
+                var result = await _interviewScheduleService.AddRoundFeedbackAndRating(addRoundFeedbackDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
                 _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("Create applicant profile request completed.");
+                _logger.LogInformation("Add round feeback and rating");
             }
         }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateInterviewRound([FromBody] UpdateInterviewRoundDto updateInterviewRoundDto)
+        {
+            try
+            {
+                var result = await _interviewScheduleService.UpdateInterviewRoundAsync(updateInterviewRoundDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update interview schedule request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Delete interview round
+        /// </summary>
+        /// <param name="id">Interview round id.</param>
+        /// <returns>Deleted interview round id.</returns>
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> DeleteInterviewRound(int id)
+        {
+            try
+            {
+                var result = await _interviewScheduleService.DeleteRoundAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Update interview schedule request completed.");
+            }
+        }
+
     }
 }

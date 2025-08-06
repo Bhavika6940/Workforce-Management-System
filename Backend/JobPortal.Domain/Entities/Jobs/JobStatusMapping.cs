@@ -16,5 +16,6 @@ namespace JobPortal.Domain.Entities.Jobs
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
+        public bool IsDeleted { get; set; } = false;
     }
 }

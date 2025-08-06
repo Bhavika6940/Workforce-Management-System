@@ -4,6 +4,7 @@ using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
+using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Users;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
@@ -148,7 +149,7 @@ namespace JobPortal.Application.Services
                     ModifiedOn = date
                 }).ToList();
 
-            _uow.Users.UpdateAsync(user);
+            _uow.Users.Update(user);
             await _uow.SaveChangesAsync();
 
             return Result<int>.Success(user.Id,"User updated successfully.");
@@ -172,8 +173,18 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Cannot delete user: User has created jobs.");
             }
 
-            _uow.Users.DeleteAsync(user);
+            //Soft delete user
+            var currentUserId = _common.GetCurrentUserId();
+            var date = DateTime.Now;
+            user.ModifiedBy = currentUserId;
+            user.ModifiedOn = date;
+            user.IsActive = false;
+            user.IsDeleted = true;
+
+            _uow.Users.DeleteUserRoleMapping(user.Id);
+            _uow.Users.Delete(user);
             await _uow.SaveChangesAsync();
+
             return Result<int>.Success(user.Id, "User deleted successfully.");
         }
     }
