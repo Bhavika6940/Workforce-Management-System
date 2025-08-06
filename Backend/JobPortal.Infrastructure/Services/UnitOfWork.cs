@@ -6,6 +6,7 @@ using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Infrastructure.Data;
@@ -27,11 +28,12 @@ namespace JobPortal.Infrastructure.Services
         public IApplicantEvaluationRepository ApplicantEvaluations { get; private set; }
         public IInterviewScheduleRepository InterviewSchedules { get; private set; }
         public IInterviewRoundRepository InterviewRounds { get; private set; }
+        public IReportRepository Reports { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, IAuthRepository auths, 
             IUserRepository userRepository, IJobRepository jobRepository, IApplicantRepository applicantRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
-            IInterviewRoundRepository interviewRoundRepository) 
+            IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -42,6 +44,7 @@ namespace JobPortal.Infrastructure.Services
             ApplicantEvaluations = applicantEvaluationRepository;
             InterviewSchedules = interviewScheduleRepository;
             InterviewRounds = interviewRoundRepository;
+            Reports = reportRepository;
         }
 
         public async Task<int> SaveChangesAsync()

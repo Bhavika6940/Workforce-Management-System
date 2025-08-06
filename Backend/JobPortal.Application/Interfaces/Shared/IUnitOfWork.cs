@@ -5,6 +5,7 @@ using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Users;
 
 namespace JobPortal.Application.Interfaces.Shared
@@ -19,6 +20,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IApplicantEvaluationRepository ApplicantEvaluations { get;  }
         IInterviewScheduleRepository InterviewSchedules { get; }
         IInterviewRoundRepository InterviewRounds { get; }
+        IReportRepository Reports { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

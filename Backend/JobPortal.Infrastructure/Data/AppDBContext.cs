@@ -47,9 +47,9 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
 
-            //Delete
-            modelBuilder.Entity<Job>()
-                .HasQueryFilter(x => !x.IsDeleted);
+            ////Delete
+            //modelBuilder.Entity<Job>()
+            //    .HasQueryFilter(x => !x.IsDeleted);
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
