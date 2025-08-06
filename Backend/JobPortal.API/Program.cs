@@ -18,7 +18,6 @@ using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Services;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using JobPortal.API.Common;
-using JobPortal.Application.Common;
 using JobPortal.Infrastructure.Settings;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
@@ -46,7 +45,7 @@ builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidat
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddScoped<ICommon, Common>();
+builder.Services.AddScoped<IUserContextService, UserContextService>();
 builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<IExcelExporter, ExcelExporter>();
 

@@ -13,14 +13,14 @@ namespace JobPortal.Application.Services
     public class JobService : IJobService
     {
         private readonly ILogger<JobService> _logger;
-        private readonly ICommon _common;
+        private readonly IUserContextService _userContext;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _uow;
 
-        public JobService(ILogger<JobService> logger, ICommon common, IMapper mapper, IUnitOfWork uow) 
+        public JobService(ILogger<JobService> logger, IUserContextService userContext, IMapper mapper, IUnitOfWork uow) 
         { 
             _logger = logger;
-            _common = common;
+            _userContext = userContext;
             _mapper = mapper;
             _uow = uow;
         }
@@ -59,7 +59,7 @@ namespace JobPortal.Application.Services
         public async Task<Result<int>> AddJobAsync(CreateJobDto createJobDto)
         {
             //Get current user id and date for job creation
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
 
             //Add current job details and map to dto
             var job = _mapper.Map<Job>(createJobDto);
@@ -94,7 +94,7 @@ namespace JobPortal.Application.Services
             }
 
             //Get current user id and date for job update
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
 
             //Add current job details and map to dto
@@ -118,7 +118,7 @@ namespace JobPortal.Application.Services
             }
 
             //Soft delete job and job mappings
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             job.ModifiedBy = currentUserId;
             job.ModifiedOn = date;
@@ -161,7 +161,7 @@ namespace JobPortal.Application.Services
             if (lastJobStatus != setJobStatusDto.StatusId)
             {
                 //Get current user id and date for job status update
-                var currentUserId = _common.GetCurrentUserId();
+                var currentUserId = _userContext.GetCurrentUserId();
 
                 var newJobStatus = new JobStatusMapping
                 {

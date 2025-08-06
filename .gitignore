@@ -7,7 +7,8 @@ obj/
 
 # Ignore uploaded files
 wwwroot/uploads/
- 
+/Backend/JobPortal.API/wwwroot/uploads 
+
 # User-specific files
 *.user
 *.suo

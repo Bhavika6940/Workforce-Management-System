@@ -11,15 +11,15 @@ namespace JobPortal.Application.Services
     public class AuthService : IAuthService
     {
         private readonly ILogger<AuthService> _logger;
-        private readonly ICommon _common;
+        private readonly IUserContextService _userContext;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IUnitOfWork _uow;
 
-        public AuthService(ILogger<AuthService> logger, ICommon common ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
+        public AuthService(ILogger<AuthService> logger, IUserContextService userContext ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
         {
             _logger = logger;
-            _common = common;
+            _userContext = userContext;
             _passwordHasher = passwordHasher;
             _jwtTokenGenerator = jwtTokenGenerator;
             _uow = uow;
@@ -72,7 +72,7 @@ namespace JobPortal.Application.Services
             }
 
             //Encrypt user password before adding
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             user.Password = _passwordHasher.Hash(resetPasswordDto.NewPassword);
             user.ModifiedBy = currentUserId;

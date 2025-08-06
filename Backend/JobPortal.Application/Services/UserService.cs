@@ -16,16 +16,16 @@ namespace JobPortal.Application.Services
     {
         private readonly ILogger<UserService> _logger;
         private readonly IPasswordHasher _passwordHasher;
-        private readonly ICommon _common;
+        private readonly IUserContextService _userContext;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
 
         public UserService(ILogger<UserService> logger, IPasswordHasher passwordHasher, 
-            ICommon common, IUnitOfWork uow, IMapper mapper)
+            IUserContextService userContext, IUnitOfWork uow, IMapper mapper)
         {
             _logger = logger;
             _passwordHasher = passwordHasher;
-            _common = common;
+            _userContext = userContext;
             _mapper = mapper;
             _uow = uow;
         }
@@ -94,7 +94,7 @@ namespace JobPortal.Application.Services
             }
 
             //Add current user details and encrypt password  
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var user = _mapper.Map<User>(createUserDto);
             user.Password = _passwordHasher.Hash(createUserDto.Password);
             user.CreatedBy = currentUserId;
@@ -132,7 +132,7 @@ namespace JobPortal.Application.Services
             _mapper.Map(updateUserDto, user);
 
             //Add current user details and encrypt password
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
 
             user.Password = _passwordHasher.Hash(updateUserDto.Password);
@@ -174,7 +174,7 @@ namespace JobPortal.Application.Services
             }
 
             //Soft delete user
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             user.ModifiedBy = currentUserId;
             user.ModifiedOn = date;

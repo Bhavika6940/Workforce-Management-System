@@ -16,11 +16,11 @@ namespace JobPortal.Application.Services
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _uow;
         private readonly IFileStorageService _fileStorageService;
-        private readonly ICommon _common;
-        public ApplicantService(ICommon common, ILogger<ApplicantService> logger, IMapper mapper,
+        private readonly IUserContextService _userContext;
+        public ApplicantService(IUserContextService userContext, ILogger<ApplicantService> logger, IMapper mapper,
             IUnitOfWork uow, IFileStorageService fileStorageService)
         {
-            _common = common;
+            _userContext = userContext;
             _logger = logger;
             _mapper = mapper;
             _uow = uow;
@@ -85,7 +85,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant is already linked to the same job.");
             }
 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var jobApplicant = _mapper.Map<ApplicantJobMapping>(linkApplicantDto);
             jobApplicant.CreatedBy = currentUserId;
             jobApplicant.ModifiedBy = currentUserId;
@@ -137,7 +137,7 @@ namespace JobPortal.Application.Services
 
             try
             {
-                var currentUserId = _common.GetCurrentUserId();
+                var currentUserId = _userContext.GetCurrentUserId();
                 var applicant = _mapper.Map<Applicant>(createApplicantDto);
                 applicant.CreatedBy = currentUserId;
                 applicant.ModifiedBy = currentUserId;
@@ -221,7 +221,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant profile not found");
             }
 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
 
             //Update applicant details map with applicant fetched by id 
             _mapper.Map(updateApplicantDto, applicant);
@@ -255,7 +255,7 @@ namespace JobPortal.Application.Services
             var filepath = resume.Resume.FilePath;
 
             //Soft delete applicant
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             applicant.ModifiedBy = currentUserId;
             applicant.ModifiedOn = date;
@@ -302,7 +302,7 @@ namespace JobPortal.Application.Services
         #region Resume related operations
         public async Task<Result<Resume>> AddResumeAsync(FileUploadDto fileUploadDto)
         {
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
             
             var resume = new Resume
@@ -342,7 +342,7 @@ namespace JobPortal.Application.Services
             }
 
             //Map resume to FileResponseDto and apply modified date and current user id
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             _mapper.Map(fileResponseDto, resume);
             resume.Id = applicant.ResumeId;
@@ -381,7 +381,7 @@ namespace JobPortal.Application.Services
         #region CoverLetter related operations
         public async Task<Result<CoverLetter>> AddCoverLetterAsync(FileUploadDto fileUploadDto)
         {
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
 
             var coverLetter = new CoverLetter
@@ -421,7 +421,7 @@ namespace JobPortal.Application.Services
             }
 
             //Map cover letter to FileResponseDto and apply modified date and current user id
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             _mapper.Map(fileResponseDto, coverLetter);
             coverLetter.Id = applicant.CoverLetterId;

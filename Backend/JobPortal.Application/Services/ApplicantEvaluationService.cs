@@ -15,14 +15,14 @@ namespace JobPortal.Application.Services
         private readonly ILogger<ApplicantEvaluationService> _logger;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
-        private readonly ICommon _common;
+        private readonly IUserContextService _userContext;
         
-        public ApplicantEvaluationService(ILogger<ApplicantEvaluationService> logger, IUnitOfWork uow, IMapper mapper, ICommon common)
+        public ApplicantEvaluationService(ILogger<ApplicantEvaluationService> logger, IUnitOfWork uow, IMapper mapper, IUserContextService userContext)
         {
             _logger = logger;
             _uow = uow;
             _mapper = mapper;
-            _common = common;
+            _userContext = userContext;
         }
 
         public async Task<Result<PaginatedResponse<ApplicantEvaluationDto>>> GetAllApplicantEvaluationAsync(ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
@@ -65,7 +65,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant is not linked to the same job.");
             }
 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var applicantEvaluation = _mapper.Map<ApplicantEvaluation>(assignHiringManagerDto);
             applicantEvaluation.CreatedBy = currentUserId;
             applicantEvaluation.ModifiedBy = currentUserId;
@@ -95,7 +95,7 @@ namespace JobPortal.Application.Services
                 }
             }
 
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             
             _mapper.Map(updateApplicantEvaluationDto, applicantEvaluation);
@@ -118,7 +118,7 @@ namespace JobPortal.Application.Services
             }
 
             //Soft delete applicant evaluations
-            var currentUserId = _common.GetCurrentUserId();
+            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             applicantEvaluation.ModifiedBy = currentUserId;
             applicantEvaluation.ModifiedOn = date;

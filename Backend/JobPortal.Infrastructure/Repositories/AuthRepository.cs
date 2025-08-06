@@ -15,8 +15,9 @@ namespace JobPortal.Application.Services
 
         public async Task<User> GetByUsernameAsync(string username)
         {
-            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+            var query = await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
                 .FirstOrDefaultAsync(u => u.Username == username);
+            return query;
         }
 
         public async Task UpdateAsync(User user)
