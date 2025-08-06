@@ -178,10 +178,16 @@ namespace JobPortal.Application.Services
             var date = DateTime.Now;
             user.ModifiedBy = currentUserId;
             user.ModifiedOn = date;
-            user.IsActive = false;
             user.IsDeleted = true;
 
-            _uow.Users.DeleteUserRoleMapping(user.Id);
+            //Delete user rolemapping as well
+            foreach (var mapping in user.UserRoleMapping)
+            {
+                mapping.IsDeleted = true;
+                mapping.ModifiedBy = currentUserId;
+                mapping.ModifiedOn = date; 
+            }
+
             _uow.Users.Delete(user);
             await _uow.SaveChangesAsync();
 

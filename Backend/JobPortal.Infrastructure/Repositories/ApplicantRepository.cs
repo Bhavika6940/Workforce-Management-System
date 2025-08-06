@@ -55,10 +55,14 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<Applicant> GetByIdAsync(int id)
         {
-            return await _dbContext.Applicants
-                .Include(a => a.ApplicantResumeMappings)
-                .Include(a => a.ApplicantCoverLetterMappings)
-                .FirstOrDefaultAsync(a => a.Id == id);
+            var query = await _dbContext.Applicants
+                                .Include(arm => arm.ApplicantResumeMappings)
+                                    .ThenInclude(r => r.Resume)
+                                .Include(acm => acm.ApplicantCoverLetterMappings)
+                                    .ThenInclude(r => r.CoverLetter)
+                                .FirstOrDefaultAsync(a => a.Id == id);
+
+            return query;
         }
 
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
@@ -98,32 +102,6 @@ namespace JobPortal.Infrastructure.Repositories
         public void Delete(Applicant applicant)
         {
             _dbContext.Applicants.Update(applicant);
-        }
-
-        public async Task DeleteApplicantResumeMappingAsync(int applicantId)
-        {
-            var appResumeMappings = await _dbContext.ApplicantResumeMappings.Where(arm => arm.ApplicantId == applicantId).ToListAsync();
-            _dbContext.ApplicantResumeMappings.RemoveRange(appResumeMappings);
-
-            foreach (var mapping in appResumeMappings)
-            {
-                mapping.IsDeleted = true;
-                _dbContext.Resumes.Update(mapping.Resume);
-            }
-        }
-
-        public async Task DeleteApplicantCoverLetterMappingAsync(int applicantId)
-        {
-            var appCoverLetterMappings = await _dbContext.ApplicantCoverLetterMappings.Where(arm => arm.ApplicantId == applicantId).ToListAsync();
-            if(appCoverLetterMappings != null && appCoverLetterMappings.Count > 0)
-            {
-                _dbContext.ApplicantCoverLetterMappings.RemoveRange(appCoverLetterMappings);
-                foreach (var mapping in appCoverLetterMappings)
-                {
-                    mapping.IsDeleted = true;
-                    _dbContext.CoverLetters.Update(mapping.CoverLetter);
-                }
-            }
         }
 
         #endregion

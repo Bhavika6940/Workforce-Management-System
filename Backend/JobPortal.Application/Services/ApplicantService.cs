@@ -98,7 +98,7 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id)
         {
-            //Check if applicant details exist with applicants
+            //Check if applicant details exist with job mapping
             var appJobMapping = await _uow.Applicants.TrackApplicantStatusAsync(id);
 
             if (appJobMapping == null)
@@ -243,23 +243,57 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant not found.");
             }
 
+            //Check if applicant details exist with job mapping
+            var appJobMapping = await _uow.Applicants.TrackApplicantStatusAsync(applicantId);
+            if (appJobMapping != null)
+            {
+                _logger.LogWarning("Applicant is linked to the job cannot delete applicant.");
+                return Result<int>.Fail("Applicant is linked to the job cannot delete applicant.");
+            }
+
+            var resume = await _uow.Applicants.GetResumeMappingAsync(applicant.Id);
+            var filepath = resume.Resume.FilePath;
+
             //Soft delete applicant
             var currentUserId = _common.GetCurrentUserId();
             var date = DateTime.Now;
             applicant.ModifiedBy = currentUserId;
             applicant.ModifiedOn = date;
-            applicant.IsActive = false;
             applicant.IsDeleted = true;
 
-            await _uow.Applicants.DeleteApplicantResumeMappingAsync(applicant.Id);
+            //Soft delete resume and mappings
+            if (applicant.ApplicantResumeMappings != null)
+            {
+                foreach (var mapping in applicant.ApplicantResumeMappings)
+                {
+                    mapping.Resume.IsDeleted = true;
+                    mapping.Resume.ModifiedBy = currentUserId;
+                    mapping.Resume.ModifiedOn = date;
+                    mapping.IsDeleted = true;
+                    mapping.ModifiedBy = currentUserId;
+                    mapping.ModifiedOn = date;
+                }
+            }
+
+            //Soft delete cover letter and mappings
+            if (applicant.ApplicantCoverLetterMappings != null)
+            {
+                foreach (var mapping in applicant.ApplicantCoverLetterMappings)
+                {
+                    mapping.CoverLetter.IsDeleted = true;
+                    mapping.ModifiedBy = currentUserId;
+                    mapping.ModifiedOn = date;
+                    mapping.IsDeleted = true;
+                    mapping.ModifiedBy = currentUserId;
+                    mapping.ModifiedOn = date;
+                }
+            }
+
             _uow.Applicants.Delete(applicant);
             await _uow.SaveChangesAsync();
 
-            //Get resume file path to delete
-            var resume = await _uow.Applicants.GetResumeMappingAsync(applicant.Id);
-            var filepath = resume.Resume.FilePath;
+            //Delete file after record is delete
             _fileStorageService.DeleteFileAsync(filepath);
-
             return Result<int>.Success(applicant.Id, "Applicant deleted successfully.");
         }
 

@@ -79,18 +79,20 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateApplicantEvaluationAsync(UpdateApplicantEvaluationDto updateApplicantEvaluationDto)
         {
-            bool isApplicantLinkedToJob = await _uow.ApplicantEvaluations.IsApplicantLinkedToJobAsync(updateApplicantEvaluationDto.ApplicantId, updateApplicantEvaluationDto.JobId);
-            if (!isApplicantLinkedToJob)
-            {
-                _logger.LogWarning("Applicant is not linked to the same job id : {id} ", updateApplicantEvaluationDto.JobId);
-                return Result<int>.Fail("Applicant is not linked to the same job.");
-            }
-
-            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(updateApplicantEvaluationDto.ApplicantId);
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(updateApplicantEvaluationDto.Id);
             if (applicantEvaluation == null)
             {
-                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", updateApplicantEvaluationDto.ApplicantId);
+                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", updateApplicantEvaluationDto.Id);
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
+            }
+
+            if (updateApplicantEvaluationDto.StatusCodeId == InterviewDecisionCodes.Rejected)
+            {
+                if (updateApplicantEvaluationDto.RejectionReason != null)
+                {
+                    _logger.LogWarning("Applicant evaluation rejection reason not entered for id : {id}", updateApplicantEvaluationDto.Id);
+                    return Result<int>.Fail("Applicant evaluation rejection reason not entered.");
+                }
             }
 
             var currentUserId = _common.GetCurrentUserId();
@@ -120,7 +122,6 @@ namespace JobPortal.Application.Services
             var date = DateTime.Now;
             applicantEvaluation.ModifiedBy = currentUserId;
             applicantEvaluation.ModifiedOn = date;
-            applicantEvaluation.IsActive = false;
             applicantEvaluation.IsDeleted = true;
 
             _uow.ApplicantEvaluations.DeleteAsync(applicantEvaluation);

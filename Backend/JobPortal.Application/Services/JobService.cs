@@ -117,13 +117,19 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Job Not Found");
             }
 
-            //Soft delete job
+            //Soft delete job and job mappings
             var currentUserId = _common.GetCurrentUserId();
             var date = DateTime.Now;
             job.ModifiedBy = currentUserId;
             job.ModifiedOn = date;
-            job.IsActive = false;
             job.IsDeleted = true;
+
+            foreach(var mapping in job.JobStatusMappings)
+            {
+                mapping.IsDeleted = true;
+                mapping.ModifiedBy = currentUserId;
+                mapping.ModifiedOn = date;
+            }
 
             _uow.Jobs.Delete(job);
             await _uow.SaveChangesAsync();
