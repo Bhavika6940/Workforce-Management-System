@@ -46,6 +46,8 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewScheduleConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewRoundConfiguration());
 
             //Soft Delete
             modelBuilder.Entity<MasterCode>().HasQueryFilter(u => !u.IsDeleted);
