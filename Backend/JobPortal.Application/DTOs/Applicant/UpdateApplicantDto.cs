@@ -5,6 +5,7 @@ namespace JobPortal.Application.DTOs.Applicant
     public class UpdateApplicantDto
     {
         public int Id { get; set; }
+
         [Required(ErrorMessage = "AppFirstNameIsRequired")]
         [StringLength(200, ErrorMessage = "AppFirstNameLengthInvalid")]
         public string FirstName { get; set; } = string.Empty;
