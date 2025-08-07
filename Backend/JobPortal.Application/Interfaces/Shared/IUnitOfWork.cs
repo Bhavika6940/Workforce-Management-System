@@ -1,11 +1,13 @@
 ﻿using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Application.Interfaces.CoverLetters;
 using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Reports;
+using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Users;
 
 namespace JobPortal.Application.Interfaces.Shared
@@ -17,10 +19,12 @@ namespace JobPortal.Application.Interfaces.Shared
         IUserRepository Users { get; }
         IJobRepository Jobs { get; }
         IApplicantRepository Applicants { get; }
+        IResumeRepository Resumes { get; }
         IApplicantEvaluationRepository ApplicantEvaluations { get;  }
         IInterviewScheduleRepository InterviewSchedules { get; }
         IInterviewRoundRepository InterviewRounds { get; }
         IReportRepository Reports { get; }
+        ICoverLetterRepository CoverLetters { get;  }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

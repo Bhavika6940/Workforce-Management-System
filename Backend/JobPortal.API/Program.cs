@@ -24,6 +24,8 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.Reports;
+using JobPortal.Application.Interfaces.Resumes;
+using JobPortal.Application.Interfaces.CoverLetters;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -55,16 +57,20 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
 builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
+builder.Services.AddScoped<IResumeRepository, ResumeRepository>();
+builder.Services.AddScoped<ICoverLetterRepository, CoverLetterRepository>();
 builder.Services.AddScoped<IApplicantEvaluationRepository, ApplicantEvaluationRepository>();
 builder.Services.AddScoped<IInterviewScheduleRepository, InterviewScheduleRepository>();
 builder.Services.AddScoped<IInterviewRoundRepository, InterviewRoundRepository>();
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
-builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 
+builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<IApplicantService, ApplicantService>();
+builder.Services.AddScoped<IResumeService, ResumeService>();
+builder.Services.AddScoped<ICoverLetterService, CoverLetterService>();
 builder.Services.AddScoped<IApplicantEvaluationService, ApplicantEvaluationService>();
 builder.Services.AddScoped<IInterviewScheduleService, InterviewScheduleService>();
 builder.Services.AddScoped<IReportService, ReportService>();

@@ -5,6 +5,7 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Entities.MasterCodes;
 using Microsoft.Extensions.Logging;
+using System.Reflection.Emit;
 
 namespace JobPortal.Application.Services
 {
@@ -78,6 +79,8 @@ namespace JobPortal.Application.Services
 
             _uow.MasterCodes.Update(masterCode);
             await _uow.SaveChangesAsync();
+            _cache.Remove($"MasterCodes_{masterCode.CodeType}");
+
             return Result<int>.Success(updateMasterCodeDto.Id, "Master code updated successfully.");
         }
 
@@ -96,6 +99,8 @@ namespace JobPortal.Application.Services
 
             _uow.MasterCodes.Delete(masterCode);
             await _uow.SaveChangesAsync();
+            _cache.Remove($"MasterCodes_{masterCode.CodeType}");
+
             return Result<int>.Success(masterCode.Id, "Master code deleted successfully.");
         }
     }
