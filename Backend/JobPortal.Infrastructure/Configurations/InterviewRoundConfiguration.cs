@@ -18,9 +18,6 @@ namespace JobPortal.Infrastructure.Configurations
             builder.Property(ir => ir.InterviewRoundNumber)
                  .IsRequired();
 
-            builder.Property(ir => ir.InterviewDate)
-                .IsRequired();
-
             builder.Property(ir => ir.CreatedBy)
                 .IsRequired();
 

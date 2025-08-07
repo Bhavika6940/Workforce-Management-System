@@ -1,7 +1,6 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
