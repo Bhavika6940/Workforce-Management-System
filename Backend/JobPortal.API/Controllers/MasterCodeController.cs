@@ -4,6 +4,7 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace JobPortal.API.Controllers
 {
@@ -22,6 +23,11 @@ namespace JobPortal.API.Controllers
             _masterCodeService = masterCodeService;
         }
 
+        /// <summary>
+        /// Get master code from type
+        /// </summary>
+        /// <param name="codeType">CodeType of master code</param>
+        /// <returns>List of master codes with same code types</returns>
         [HttpGet("get")]
         public async Task<IActionResult> GetMasterCodes([FromQuery] string codeType)
         {
@@ -41,6 +47,90 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Master codes by type request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Add new master code
+        /// </summary>
+        /// <param name="createMasterCodeDto">Master code id, code type, code name and display name.</param>
+        /// <returns>Id of the newly added master code.</returns>
+        [HttpPost("add")]
+        public async Task<IActionResult> AddMasterCode([FromBody] CreateMasterCodeDto createMasterCodeDto)
+        {
+            try
+            {
+                var result = await _masterCodeService.AddMasterCodeAsync(createMasterCodeDto);
+
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching adding master code : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Master code add request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Update existing master code
+        /// </summary>
+        /// <param name="updateMasterCodeDto">Master code id, display name and sort order.</param>
+        /// <returns>Updated master code id.</returns>
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateMasterCode([FromBody] UpdateMasterCodeDto updateMasterCodeDto)
+        {
+            try
+            {
+                var result = await _masterCodeService.UpdateMasterCodeAsync(updateMasterCodeDto);
+
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching updating master code : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Master code update request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Delete master code by using id
+        /// </summary>
+        /// <param name="id">Mastercode id.</param>
+        /// <returns>Deleted master code id.</returns>
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> DeleteMasterCode(int id)
+        {
+            try
+            {
+                var result = await _masterCodeService.DeleteMasterCodeAsync(id);
+
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while fetching deleting master code : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Master code delete request completed.");
             }
         }
     }

@@ -14,10 +14,12 @@ namespace JobPortal.Infrastructure.Configurations
                 .HasMaxLength(200);
 
             builder.Property(m => m.CodeType)
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(200);
 
             builder.Property(m => m.DisplayName)
-                .IsRequired();
+                .IsRequired()
+                .HasMaxLength(200);
 
             builder.Property(m => m.CreatedBy)
                 .IsRequired();

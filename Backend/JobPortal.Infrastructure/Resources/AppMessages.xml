@@ -70,4 +70,18 @@
 	<IntRoundIsRequired>Interview round is required.</IntRoundIsRequired>
 	<FeedbackIsRequired>Feedback is required.</FeedbackIsRequired>
 	<RatingIsRequired>Rating is required.</RatingIsRequired>
+	
+	<!--Master Code-->
+	<CodetypeIsRequired>Code type is required.</CodetypeIsRequired>
+	<CodetypeLengthInvalid>Code type must not exceed 200 characters.</CodetypeLengthInvalid>
+
+	<CodeNameIsRequired>Code name is required.</CodeNameIsRequired>
+	<CodeNameLengthInvalid>Code name must not exceed 200 characters.</CodeNameLengthInvalid>
+	
+	<DisplayNameIsRequired>Display name is required.</DisplayNameIsRequired>
+	<DisplayNameLengthInvalid>Display Name must not exceed 200 characters.</DisplayNameLengthInvalid>
+
+	<SortOrderIsRequired>Sort order is required.</SortOrderIsRequired>
+
+	
 </messages>

@@ -31,6 +31,8 @@ namespace JobPortal.Application.Mappings
              opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.Name).ToList()));
 
             //Master Code Mappings
+            CreateMap<CreateMasterCodeDto, MasterCode>();
+            CreateMap<UpdateMasterCodeDto, MasterCode>();
             CreateMap<MasterCode, MasterCodeDto>();
 
             //Job Mappings

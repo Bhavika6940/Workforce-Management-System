@@ -7,5 +7,8 @@ namespace JobPortal.Application.Interfaces.MasterCodes
     {
         Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string CodeType);
         Task<Result<bool>> CheckValidMasterCodeAsync(int id, string codeType);
+        Task<Result<int>> AddMasterCodeAsync(CreateMasterCodeDto createMasterCodeDto);
+        Task<Result<int>> UpdateMasterCodeAsync(UpdateMasterCodeDto updateMasterCodeDto);
+        Task<Result<int>> DeleteMasterCodeAsync(int id);
     }
 }
