@@ -77,13 +77,6 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext.Users.Update(user);
         }
 
-        //public void DeleteUserRoleMapping(int id)
-        //{
-        //    var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == id).FirstOrDefault();
-        //    userRoles.IsDeleted = true;
-        //    _dbContext.UserRoleMappings.Update(userRoles);
-        //}
-
         public void RemoveUserRoleMappingsAsync (int userId)
         {
             var userRoles = _dbContext.UserRoleMappings.Where(urm => urm.UserId == userId);

@@ -12,23 +12,26 @@ namespace JobPortal.Application.Services
         private readonly ILogger<MasterCodeService> _logger;
         private readonly IUnitOfWork _uow;
         private readonly IMapper _mapper;
-        public MasterCodeService(ILogger<MasterCodeService> logger, IUnitOfWork uow, IMapper mapper) 
+        private readonly ICacheService _cache;
+        public MasterCodeService(ILogger<MasterCodeService> logger, IUnitOfWork uow, 
+            IMapper mapper, ICacheService cache) 
         {
             _logger = logger;
             _uow = uow;
             _mapper = mapper;
+            _cache = cache;
         }
 
         public async Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string codeType)
         {
-            var masterCodes = await _uow.MasterCodes.GetByCodeTypeAsync(codeType);
-            if (masterCodes == null)
+            string cacheKey = $"MasterCodes_{codeType}";
+            
+            var result  = await _cache.GetOrAddAsync(cacheKey, async() =>
             {
-                _logger.LogWarning("No master code found with this type : {codeType}", codeType);
-                return Result<List<MasterCodeDto>>.Fail($"No master code found with this type {codeType}"); 
-            }
-
-            var result = _mapper.Map<List<MasterCodeDto>>(masterCodes);
+                var masterCodes = await _uow.MasterCodes.GetByCodeTypeAsync(codeType);
+                return _mapper.Map<List<MasterCodeDto>>(masterCodes); ; 
+            });
+            
             return Result<List<MasterCodeDto>>.Success(result, "Master code with type fetched successfully."); 
         }
 
