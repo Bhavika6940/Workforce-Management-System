@@ -7,7 +7,8 @@ namespace JobPortal.Application.Interfaces.Auth
     public interface IAuthService
     {
         Task<Result<LoginResponseDto>> LoginAsync(LoginDto loginDto);
-        Task<Result<string>> LogoutAsync();
+        Task<Result<LoginResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto refreshTokenRequestDto);
+        Task<Result<bool>> LogoutAsync();
         Task<Result<int>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto);
     }
 }

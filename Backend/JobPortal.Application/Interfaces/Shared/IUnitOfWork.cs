@@ -25,6 +25,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IInterviewRoundRepository InterviewRounds { get; }
         IReportRepository Reports { get; }
         ICoverLetterRepository CoverLetters { get;  }
+        IRefreshTokenRepository RefreshTokens { get;}
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

@@ -33,12 +33,14 @@ namespace JobPortal.Infrastructure.Services
         public IInterviewRoundRepository InterviewRounds { get; private set; }
         public IReportRepository Reports { get; private set; }
         public ICoverLetterRepository CoverLetters { get; private set; }
+        public IRefreshTokenRepository RefreshTokens { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, 
             IAuthRepository auths, IUserRepository userRepository, IJobRepository jobRepository, 
             IApplicantRepository applicantRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
-            IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository) 
+            IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
+            IRefreshTokenRepository refreshTokenRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -52,6 +54,7 @@ namespace JobPortal.Infrastructure.Services
             InterviewSchedules = interviewScheduleRepository;
             InterviewRounds = interviewRoundRepository;
             Reports = reportRepository;
+            RefreshTokens = refreshTokenRepository;
         }
 
         public async Task<int> SaveChangesAsync()
