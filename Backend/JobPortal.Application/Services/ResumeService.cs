@@ -27,6 +27,14 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<Resume>> AddResumeAsync(FileUploadDto fileUploadDto)
         {
+            //Check valid file extension
+            bool allowedFileType = _fileStorageService.AllowedFileType(fileUploadDto.File);
+            if (!allowedFileType)
+            {
+                _logger.LogInformation("Invalid file type. Only PDF and Word documents are allowed.");
+                return Result<Resume>.Fail("Invalid file type. Only PDF and Word documents are allowed.");
+            }
+
             var currentUserId = _userContext.GetCurrentUserId();
             var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
 
@@ -48,6 +56,14 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateResumeAsync(FileUploadDto fileUploadDto)
         {
+            //Check valid file extension
+            bool allowedFileType = _fileStorageService.AllowedFileType(fileUploadDto.File);
+            if (!allowedFileType)
+            {
+                _logger.LogInformation("Invalid file type. Only PDF and Word documents are allowed.");
+                return Result<int>.Fail("Invalid file type. Only PDF and Word documents are allowed.");
+            }
+
             //Get applicant resume mapping using applicant id
             var applicant = await _uow.Resumes.GetResumeMappingAsync(fileUploadDto.ApplicantId);
             if (applicant == null)

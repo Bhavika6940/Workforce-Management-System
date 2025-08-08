@@ -29,6 +29,14 @@ namespace JobPortal.Application.Services
         #region CoverLetter related operations
         public async Task<Result<CoverLetter>> AddCoverLetterAsync(FileUploadDto fileUploadDto)
         {
+            //Check valid file extension
+            bool allowedFileType = _fileStorageService.AllowedFileType(fileUploadDto.File);
+            if (!allowedFileType)
+            {
+                _logger.LogInformation("Invalid file type. Only PDF and Word documents are allowed.");
+                return Result<CoverLetter>.Fail("Invalid file type. Only PDF and Word documents are allowed.");
+            }
+
             var currentUserId = _userContext.GetCurrentUserId();
             var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
 
@@ -50,6 +58,14 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateCoverLetterAsync(FileUploadDto fileUploadDto)
         {
+            //Check valid file extension
+            bool allowedFileType = _fileStorageService.AllowedFileType(fileUploadDto.File);
+            if (!allowedFileType)
+            {
+                _logger.LogInformation("Invalid file type. Only PDF and Word documents are allowed.");
+                return Result<int>.Fail("Invalid file type. Only PDF and Word documents are allowed.");
+            }
+
             //Get applicant cover letter mapping using applicant id
             var applicant = await _uow.CoverLetters.GetCoverLetterMappingAsync(fileUploadDto.ApplicantId);
             if (applicant == null)

@@ -8,5 +8,6 @@ namespace JobPortal.Application.Interfaces.Shared
         Task<FileResponseDto> SaveFileAsync(IFormFile file, string subFolder);
         Task<FileResponseDto> GetFileAsync(string fileName, string subFolder);
         void DeleteFileAsync(string filepath);
+        bool AllowedFileType(IFormFile file);
     }
 }

@@ -132,15 +132,14 @@ namespace JobPortal.Application.Services
 
             //STEP 1: Add Resume
             var resume = await _resumeService.AddResumeAsync(resumeFileUploadDto);
-            var resumefilePath = resume.Data.FilePath;
-            var coverLetterFilePath = string.Empty;
-
-            //Add applicant details map with resume
             if (!resume.IsSuccess)
             {
-                _logger.LogWarning("Resume file upload failed");
-                return Result<int>.Fail("Resume file upload failed.");
+                _logger.LogWarning(resume.Message);
+                return Result<int>.Fail(resume.Message);
             }
+
+            var resumefilePath = resume.Data.FilePath;
+            var coverLetterFilePath = string.Empty;
 
             try
             {
@@ -164,18 +163,17 @@ namespace JobPortal.Application.Services
                     var coverLetterFileUploadDto = new FileUploadDto
                     {
                         ApplicantId = 0,
-                        File = createApplicantDto.Resume
+                        File = createApplicantDto.CoverLetter
                     };
 
                     //STEP 2: Add Cover letter if exist
                     var coverLetter = await _coverLetterService.AddCoverLetterAsync(coverLetterFileUploadDto);
-                    coverLetterFilePath = coverLetter.Data.FilePath;
-
                     if (!coverLetter.IsSuccess)
                     {
-                        _logger.LogWarning("Resume file upload failed");
-                        return Result<int>.Fail("Resume file upload failed.");
+                        _logger.LogWarning(coverLetter.Message);
+                        return Result<int>.Fail(coverLetter.Message);
                     }
+                    coverLetterFilePath = coverLetter.Data.FilePath;
 
                     applicant.ApplicantCoverLetterMappings = new List<ApplicantCoverLetterMapping>
                     {
