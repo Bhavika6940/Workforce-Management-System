@@ -4,6 +4,7 @@ using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
+using JobPortal.Domain.Entities.RefreshToken;
 using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;
@@ -31,7 +32,8 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<ApplicantEvaluation> ApplicantEvaluations { get; set; }
         public DbSet<InterviewSchedule> InterviewSchedules { get; set; }
         public DbSet<InterviewRound> InterviewRounds { get; set; }
-
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
+ 
         #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -46,10 +48,13 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewScheduleConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewRoundConfiguration());
 
             //Soft Delete
             modelBuilder.Entity<MasterCode>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<RefreshToken>().HasQueryFilter(u => !u.User.IsDeleted);
             modelBuilder.Entity<UserRoleMapping>().HasQueryFilter(urm => !urm.IsDeleted);
             modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<JobStatusMapping>().HasQueryFilter(u => !u.IsDeleted);

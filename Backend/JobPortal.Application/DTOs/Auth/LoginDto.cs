@@ -9,6 +9,6 @@ namespace JobPortal.Application.DTOs.Auth
 
         [Required(ErrorMessage = "PasswordIsRequired")]
         public string Password { get; set; } = string.Empty;
+        public string deviceInfo { get; set; } = string.Empty;
     }
 }
-

@@ -1,8 +1,6 @@
 ﻿using JobPortal.Application.DTOs.Reports;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Domain.Constants;
-using JobPortal.Domain.Entities.Jobs;
-using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 

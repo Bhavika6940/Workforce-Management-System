@@ -7,15 +7,15 @@ namespace JobPortal.API.Common
 {
     public class CustomValidationAttributeAdapterProvider : IValidationAttributeAdapterProvider
     {
-        private readonly ValidationAttributeAdapterProvider _baseProvider = new ValidationAttributeAdapterProvider() ;
+        private readonly ValidationAttributeAdapterProvider _baseProvider = new ValidationAttributeAdapterProvider();
         private readonly IXmlLocalizationProvider _localizationProvider;
 
-        public CustomValidationAttributeAdapterProvider(IXmlLocalizationProvider localizationProvider) 
+        public CustomValidationAttributeAdapterProvider(IXmlLocalizationProvider localizationProvider)
         {
             _localizationProvider = localizationProvider;
         }
-        
-        public IAttributeAdapter GetAttributeAdapter(ValidationAttribute attribute, IStringLocalizer stringLocalizer)
+
+        public IAttributeAdapter? GetAttributeAdapter(ValidationAttribute attribute, IStringLocalizer? stringLocalizer)
         {
             if (!string.IsNullOrWhiteSpace(attribute.ErrorMessage))
             {

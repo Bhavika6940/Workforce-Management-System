@@ -3,6 +3,8 @@ using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
+using JobPortal.Application.Interfaces.CoverLetters;
+using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Applicants;
@@ -12,19 +14,24 @@ namespace JobPortal.Application.Services
 {
     public class ApplicantService : IApplicantService
     {
+        private readonly IUserContextService _userContext;
         private readonly ILogger<ApplicantService> _logger;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _uow;
         private readonly IFileStorageService _fileStorageService;
-        private readonly IUserContextService _userContext;
+        private readonly IResumeService _resumeService;
+        private readonly ICoverLetterService _coverLetterService;
+      
         public ApplicantService(IUserContextService userContext, ILogger<ApplicantService> logger, IMapper mapper,
-            IUnitOfWork uow, IFileStorageService fileStorageService)
+            IUnitOfWork uow, IFileStorageService fileStorageService, IResumeService resumeService, ICoverLetterService coverLetterService)
         {
             _userContext = userContext;
             _logger = logger;
             _mapper = mapper;
             _uow = uow;
             _fileStorageService = fileStorageService;
+            _resumeService = resumeService;
+            _coverLetterService = coverLetterService;
         }
 
         #region Applicant related operations 
@@ -124,16 +131,15 @@ namespace JobPortal.Application.Services
 
 
             //STEP 1: Add Resume
-            var resume = await AddResumeAsync(resumeFileUploadDto);
-            var resumefilePath = resume.Data.FilePath;
-            var coverLetterFilePath = string.Empty;
-
-            //Add applicant details map with resume
+            var resume = await _resumeService.AddResumeAsync(resumeFileUploadDto);
             if (!resume.IsSuccess)
             {
-                _logger.LogWarning("Resume file upload failed");
-                return Result<int>.Fail("Resume file upload failed.");
+                _logger.LogWarning(resume.Message);
+                return Result<int>.Fail(resume.Message);
             }
+
+            var resumefilePath = resume.Data.FilePath;
+            var coverLetterFilePath = string.Empty;
 
             try
             {
@@ -157,18 +163,17 @@ namespace JobPortal.Application.Services
                     var coverLetterFileUploadDto = new FileUploadDto
                     {
                         ApplicantId = 0,
-                        File = createApplicantDto.Resume
+                        File = createApplicantDto.CoverLetter
                     };
 
                     //STEP 2: Add Cover letter if exist
-                    var coverLetter = await AddCoverLetterAsync(coverLetterFileUploadDto);
-                    coverLetterFilePath = coverLetter.Data.FilePath;
-
+                    var coverLetter = await _coverLetterService.AddCoverLetterAsync(coverLetterFileUploadDto);
                     if (!coverLetter.IsSuccess)
                     {
-                        _logger.LogWarning("Resume file upload failed");
-                        return Result<int>.Fail("Resume file upload failed.");
+                        _logger.LogWarning(coverLetter.Message);
+                        return Result<int>.Fail(coverLetter.Message);
                     }
+                    coverLetterFilePath = coverLetter.Data.FilePath;
 
                     applicant.ApplicantCoverLetterMappings = new List<ApplicantCoverLetterMapping>
                     {
@@ -251,7 +256,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant is linked to the job cannot delete applicant.");
             }
 
-            var resume = await _uow.Applicants.GetResumeMappingAsync(applicant.Id);
+            var resume = await _uow.Resumes.GetResumeMappingAsync(applicant.Id);
             var filepath = resume.Resume.FilePath;
 
             //Soft delete applicant
@@ -299,162 +304,5 @@ namespace JobPortal.Application.Services
 
         #endregion
 
-        #region Resume related operations
-        public async Task<Result<Resume>> AddResumeAsync(FileUploadDto fileUploadDto)
-        {
-            var currentUserId = _userContext.GetCurrentUserId();
-            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
-            
-            var resume = new Resume
-            {
-                FilePath = file.FilePath,
-                FileName = file.FileName,
-                CreatedBy = currentUserId,
-                ModifiedBy = currentUserId,
-                ContentType = file.ContentType,
-            };
-
-            await _uow.Applicants.ResumeAddAsync(resume);
-            await _uow.SaveChangesAsync();
-
-            _logger.LogInformation("Resume file uploaded successfully.");
-            return Result<Resume>.Success(resume, "Resume file uploaded successfully.");
-        }
-
-        public async Task<Result<int>> UpdateResumeAsync(FileUploadDto fileUploadDto)
-        {
-            //Get applicant resume mapping using applicant id
-            var applicant = await _uow.Applicants.GetResumeMappingAsync(fileUploadDto.ApplicantId);
-            if (applicant == null)
-            {
-                _logger.LogWarning("Applicant not found for deleting applicant with Id : {Id}", fileUploadDto.ApplicantId);
-                return Result<int>.Fail("Applicant not found.");
-            }
-
-            //Save new file details with new GUID and get resume file by Id
-            var fileResponseDto = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "resumes");
-            var oldFilePath = applicant.Resume.FilePath;
-            var resume = await _uow.Applicants.ResumeGetByIdAsync(applicant.ResumeId);
-            if(resume == null)
-            {
-                _logger.LogWarning("Resume not found for ID : {resumeId}", applicant.ResumeId);
-                return Result<int>.Fail("Resume not found for the applicant");
-            }
-
-            //Map resume to FileResponseDto and apply modified date and current user id
-            var currentUserId = _userContext.GetCurrentUserId();
-            var date = DateTime.Now;
-            _mapper.Map(fileResponseDto, resume);
-            resume.Id = applicant.ResumeId;
-            resume.ModifiedBy = currentUserId;
-            resume.ModifiedOn = date;
-
-            _uow.Applicants.ResumeUpdateAsync(resume);
-            await _uow.SaveChangesAsync();
-
-            _fileStorageService.DeleteFileAsync(oldFilePath);
-            _logger.LogInformation("Resume file uploaded successfully.");
-
-            return Result<int>.Success(resume.Id, "Resume file uploaded successfully.");
-        }
-
-        public async Task<Result<FileResponseDto>> GetResumeFileAsync(int applicantId)
-        {
-            var appResumeMapping = await _uow.Applicants.GetResumeMappingAsync(applicantId);
-            var resume = appResumeMapping.Resume;
-            var applicant = appResumeMapping.Applicant;
-
-            if (appResumeMapping != null)
-            {
-                var result = await _fileStorageService.GetFileAsync(resume.FileName, resume.FilePath);
-                result.FileName = $"{applicant.FirstName}_{applicant.MiddleName}_{applicant.LastName}_resume";
-                _logger.LogInformation("File fetched successfully.");
-                return Result<FileResponseDto>.Success(result, "File fetched successfully.");
-            }
-
-            _logger.LogError("File fetched failed.");
-            return Result<FileResponseDto>.Fail("File fetch failed.");
-        }
-
-        #endregion
-
-        #region CoverLetter related operations
-        public async Task<Result<CoverLetter>> AddCoverLetterAsync(FileUploadDto fileUploadDto)
-        {
-            var currentUserId = _userContext.GetCurrentUserId();
-            var file = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
-
-            var coverLetter = new CoverLetter
-            {
-                FilePath = file.FilePath,
-                FileName = file.FileName,
-                CreatedBy = currentUserId,
-                ModifiedBy = currentUserId,
-                ContentType = file.ContentType,
-            };
-
-            await _uow.Applicants.CoverLetterAddAsync(coverLetter);
-            await _uow.SaveChangesAsync();
-
-            _logger.LogInformation("Cover letter file uploaded successfully.");
-            return Result<CoverLetter>.Success(coverLetter, "Cover letter file uploaded successfully.");
-        }
-
-        public async Task<Result<int>> UpdateCoverLetterAsync(FileUploadDto fileUploadDto)
-        {
-            //Get applicant cover letter mapping using applicant id
-            var applicant = await _uow.Applicants.GetCoverLetterMappingAsync(fileUploadDto.ApplicantId);
-            if (applicant == null)
-            {
-                _logger.LogWarning("Applicant not found for deleting applicant with Id : {Id}", fileUploadDto.ApplicantId);
-                return Result<int>.Fail("Applicant not found.");
-            }
-
-            //Save new file details with new GUID and get cover letter file by Id
-            var fileResponseDto = await _fileStorageService.SaveFileAsync(fileUploadDto.File, "coverletters");
-            var oldFilePath = applicant.CoverLetter.FilePath;
-            var coverLetter = await _uow.Applicants.CoverLetterGetByIdAsync(applicant.CoverLetterId);
-            if (coverLetter == null)
-            {
-                _logger.LogWarning("Cover letter not found for ID : {coverletterId}", applicant.CoverLetterId);
-                return Result<int>.Fail("Cover letter not found for the applicant");
-            }
-
-            //Map cover letter to FileResponseDto and apply modified date and current user id
-            var currentUserId = _userContext.GetCurrentUserId();
-            var date = DateTime.Now;
-            _mapper.Map(fileResponseDto, coverLetter);
-            coverLetter.Id = applicant.CoverLetterId;
-            coverLetter.ModifiedBy = currentUserId;
-            coverLetter.ModifiedOn = date;
-
-            _uow.Applicants.CoverLetterUpdateAsync(coverLetter);
-            await _uow.SaveChangesAsync();
-
-            _fileStorageService.DeleteFileAsync(oldFilePath);
-            _logger.LogInformation("Cover letter file uploaded successfully.");
-
-            return Result<int>.Success(coverLetter.Id, "Cover letter file uploaded successfully.");
-        }
-
-        public async Task<Result<FileResponseDto>> GetCoverLetterFileAsync(int applicantId)
-        {
-            var appCoverLetterMapping = await _uow.Applicants.GetCoverLetterMappingAsync(applicantId);
-            var coverLetter = appCoverLetterMapping.CoverLetter;
-            var applicant = appCoverLetterMapping.Applicant;
-
-            if (appCoverLetterMapping != null)
-            {
-                var result = await _fileStorageService.GetFileAsync(coverLetter.FileName, coverLetter.FilePath);
-                result.FileName = $"{applicant.FirstName}_{applicant.MiddleName}_{applicant.LastName}_coverletter";
-                _logger.LogInformation("File fetched successfully.");
-                return Result<FileResponseDto>.Success(result, "File fetched successfully.");
-            }
-
-            _logger.LogError("File fetched failed.");
-            return Result<FileResponseDto>.Fail("File fetch failed.");
-        }
-
-        #endregion
     }
 }

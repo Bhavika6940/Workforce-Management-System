@@ -45,7 +45,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while login attempt for user : " + loginDto.Username);
+                _logger.LogError("Exception occured while login attempt for user : " + ex.Message);
                 return BadRequest(ApiResponse<LoginResponseDto>.FailResponse(ex.Message));
             }
             finally
@@ -55,20 +55,55 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
-        /// Logs the user out and revokes the current referesh token.
+        /// Refresh jwt token of user
         /// </summary>
-        /// <returns>Status indicating successful logout.</returns>
-        [HttpPost("logout")]
-        public IActionResult Logout()
+        /// <param name="refreshTokenRequestDto">Refresh token</param>
+        /// <returns>Jwt refreshed token</returns>
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken(RefreshTokenRequestDto refreshTokenRequestDto)
         {
             try
             {
-                return Ok(ApiResponse<string>.SuccessResponse("User Logged Out Successfully..!!!"));
+                _logger.LogInformation("Received request token request.");
+
+                var result = await _authService.RefreshTokenAsync(refreshTokenRequestDto);
+                if (!result.IsSuccess)
+                    return Unauthorized(ApiResponse<LoginResponseDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<LoginResponseDto>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occured while refresh token attempt : " + ex.Message);
+                return BadRequest(ApiResponse<LoginResponseDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Referesh token attempt completed");
+            }
+        }
+
+
+        /// <summary>
+        /// Logs the user out and revokes the current referesh token
+        /// </summary>
+        /// <param name="refreshToken">RefreshToken to logout.</param>
+        /// <returns>Status indicating successful logout.</returns>
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            try
+            {
+                var result = await _authService.LogoutAsync();
+                if (!result.IsSuccess)
+                    return Unauthorized(ApiResponse<bool>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<bool>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex) 
             {
-                _logger.LogError("Exception occured while logout attempt");
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                _logger.LogError("Exception occured while logout attempt.");
+                return BadRequest(ApiResponse<bool>.FailResponse(ex.Message));
             }
             finally
             {
@@ -97,7 +132,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while resset passowrd attempt for user : " + resetPasswordDto.Username);
+                _logger.LogError("Exception occured while resset passowrd attempt : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

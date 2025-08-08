@@ -2,9 +2,10 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
-using Microsoft.AspNetCore.Http;
+using JobPortal.Domain.Entities;
+using JobPortal.Domain.Entities.RefreshToken;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
+using System.Security.Cryptography;
 
 namespace JobPortal.Application.Services
 {
@@ -52,16 +53,100 @@ namespace JobPortal.Application.Services
 
             //Generate token and add roles for authorization
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
-            var token = _jwtTokenGenerator.GenerateToken(user, roleNames);
-            return Result<LoginResponseDto>.Success(new LoginResponseDto { Token = token }, "Token generated succesfully.");
+            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+            var refreshToken = GenerateRefreshToken();
+            var date = DateTime.Now;
+
+            var refreshTokenEntity = new RefreshToken
+            {
+                Token = refreshToken,
+                UserId = user.Id,
+                CreatedAt = date,
+                ExpiresAt = date.AddDays(7),
+                DeviceInfo = loginDto.deviceInfo,
+            };
+
+            await _uow.RefreshTokens.AddAsync(refreshTokenEntity);
+            await _uow.SaveChangesAsync();
+            return Result<LoginResponseDto>.Success( new LoginResponseDto
+            {
+                AccessToken = acesstoken,
+                RefreshToken = refreshToken
+            }, "Token generated succesfully.");
         }
 
-        public Task<Result<string>> LogoutAsync()
+        public async Task<Result<LoginResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto refreshTokenRequestDto)
         {
-            //Unimplememted method
-            throw new NotImplementedException();
+            var existingToken = await _uow.RefreshTokens.GetByRefreshTokenAsync(refreshTokenRequestDto.RefreshToken);
+
+            if (existingToken == null || !existingToken.IsActive) 
+            {
+                _logger.LogWarning("Invalid or expired refresh token.");
+                return Result<LoginResponseDto>.Fail("Invalid or expired refresh token.");
+            }
+
+            var user = await _uow.Users.GetByIdAsync(existingToken.UserId);
+            if (user == null)
+            {
+                _logger.LogWarning("User not found.");
+                return Result<LoginResponseDto>.Fail("User not found.");
+            }
+
+            //Revoke the current refresh token
+            var date = DateTime.Now;
+            existingToken.RevokedAt = date;
+            _uow.RefreshTokens.Update(existingToken);
+            await _uow.SaveChangesAsync();
+
+            //Issue new tokens
+            var newRefreshToken = GenerateRefreshToken();
+            var newRefreshTokenEntity = new RefreshToken
+            {
+                Token = newRefreshToken,
+                UserId = user.Id,
+                CreatedAt = date,
+                ExpiresAt = date.AddDays(7),
+                DeviceInfo = existingToken.DeviceInfo,
+            };
+
+            await _uow.RefreshTokens.AddAsync(newRefreshTokenEntity);
+            await _uow.SaveChangesAsync();
+
+            var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
+            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+
+            return Result<LoginResponseDto>.Success(new LoginResponseDto
+            {
+                AccessToken = acesstoken,
+                RefreshToken = newRefreshToken,
+            }, "Token refreshed successfully.");
         }
 
+        public async Task<Result<bool>> LogoutAsync()
+        {
+            var currentUserId = _userContext.GetCurrentUserId();
+            var token = await _uow.RefreshTokens.GetByIdAsync(currentUserId);
+
+            if(token == null)
+            {
+                _logger.LogWarning("Token not found.");
+                return Result<bool>.Fail("Token not found.");
+            }
+            var date = DateTime.Now;
+            token.RevokedAt = date;
+            await _uow.SaveChangesAsync();
+
+            return Result<bool>.Success(true, "Logged out successfully");
+        }
+
+        private string GenerateRefreshToken()
+        {
+            var randomBytes = new byte[32];
+            using var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(randomBytes);
+            return Convert.ToBase64String(randomBytes);
+        } 
+   
         public async Task<Result<int>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto)
         {
             var user = await _uow.Auths.GetByUsernameAsync(resetPasswordDto.Username);

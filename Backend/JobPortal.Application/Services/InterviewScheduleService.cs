@@ -84,6 +84,11 @@ namespace JobPortal.Application.Services
                 {
                     var interviewSchedule = _mapper.Map<InterviewSchedule>(createInterviewScheduleDto);
 
+                    if (createInterviewScheduleDto.InterviewDate < DateTime.Now)
+                    {
+                        return Result<int>.Fail("Interview schedule date cannot be in the past.");
+                    }
+
                     interviewSchedule.CreatedBy = currentUserId;
                     interviewSchedule.ModifiedBy = currentUserId;
                     interviewSchedule.ApplicantEvaluationId = applicantEvaluation.Data.Id;

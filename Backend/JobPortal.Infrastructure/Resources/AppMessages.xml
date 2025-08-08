@@ -1,5 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <messages>
+	<!--shared-->
+	<IdIsRequired>Id field is required.</IdIsRequired>
+	<StatusCodeIdIsRequired>Status code id is required.</StatusCodeIdIsRequired>
+
+	<!--Auth-->
+	<RefTokenIsRequired>Status code id is required.</RefTokenIsRequired>
+
 	<!--User Field -->
 	<UsernameIsRequired>Username field is required.</UsernameIsRequired>
 	<UsernameLengthInvalid>Username must be between 3 and 30 characters.</UsernameLengthInvalid>
@@ -51,5 +58,33 @@
 	<AppTotalExpIsRequired>Applicant total experience field is required.</AppTotalExpIsRequired>
 	<AppIdIsRequired>Applicant id is required.</AppIdIsRequired>
 	<JobIdIsRequired>Job id is required.</JobIdIsRequired>
-	<StatusCodeIdIsRequired>Job status code id is required.</StatusCodeIdIsRequired>
+	
+	<!--Applicant Evaluation-->
+	<HiringMangerIdIsRequired>Hiring Manager code id is required.</HiringMangerIdIsRequired>
+	
+	<!--File-->
+	<FileIsRequired>File not uploaded, kindly upload the file.</FileIsRequired>
+
+	<!--Interview Schedule-->
+	<IntDateTimeRequired>Interview date and time must be not be empty.</IntDateTimeRequired>
+	<IntViewerIdIsRequired>Interviewer id must be emtpty or null.</IntViewerIdIsRequired>
+	
+	<!--Interview Round-->
+	<IntRoundIsRequired>Interview round is required.</IntRoundIsRequired>
+	<FeedbackIsRequired>Feedback is required.</FeedbackIsRequired>
+	<RatingIsRequired>Rating is required.</RatingIsRequired>
+	
+	<!--Master Code-->
+	<CodetypeIsRequired>Code type is required.</CodetypeIsRequired>
+	<CodetypeLengthInvalid>Code type must not exceed 200 characters.</CodetypeLengthInvalid>
+
+	<CodeNameIsRequired>Code name is required.</CodeNameIsRequired>
+	<CodeNameLengthInvalid>Code name must not exceed 200 characters.</CodeNameLengthInvalid>
+	
+	<DisplayNameIsRequired>Display name is required.</DisplayNameIsRequired>
+	<DisplayNameLengthInvalid>Display Name must not exceed 200 characters.</DisplayNameLengthInvalid>
+
+	<SortOrderIsRequired>Sort order is required.</SortOrderIsRequired>
+
+	
 </messages>

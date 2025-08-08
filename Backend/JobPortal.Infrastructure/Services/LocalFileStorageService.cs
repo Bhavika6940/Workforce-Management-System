@@ -1,8 +1,6 @@
 ﻿using HeyRed.Mime;
-using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Settings;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -53,7 +51,7 @@ namespace JobPortal.Infrastructure.Services
 
             var fileName = file.FileName;
             var extension = Path.GetExtension(fileName);
-            
+
             //Create a file name with new guid and get the file extension 
             var newFileName = Guid.NewGuid().ToString() + Path.GetExtension(fileName);
             var filePath = Path.Combine(uploadsRoot, newFileName);
@@ -81,5 +79,17 @@ namespace JobPortal.Infrastructure.Services
             return MimeTypesMap.GetMimeType(path);
         }
 
+        public bool AllowedFileType(IFormFile file)
+        {
+            var allowedExtensions = new[] { ".pdf", ".doc", ".docx" };
+            var extension = Path.GetExtension(file.FileName);
+
+            if (!allowedExtensions.Contains(extension))
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }
