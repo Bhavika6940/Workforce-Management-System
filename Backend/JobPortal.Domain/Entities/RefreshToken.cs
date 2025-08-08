@@ -10,7 +10,7 @@ namespace JobPortal.Domain.Entities
         public DateTime CreatedAt { get; set; }
         public DateTime? RevokedAt { get; set; }
         public bool IsRevoked => RevokedAt.HasValue;
-        public bool IsExpired => DateTime.UtcNow >= ExpiresAt;
+        public bool IsExpired => DateTime.Now >= ExpiresAt;
         public bool IsActive => !IsRevoked && !IsExpired;
         public int UserId { get; set; }
         public User User { get; set; } = default!;

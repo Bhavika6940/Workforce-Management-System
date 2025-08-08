@@ -54,7 +54,7 @@ namespace JobPortal.Application.Services
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
             var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
             var refreshToken = GenerateRefreshToken();
-            var date = DateTime.UtcNow;
+            var date = DateTime.Now;
 
             var refreshTokenEntity = new RefreshToken
             {
@@ -92,7 +92,7 @@ namespace JobPortal.Application.Services
             }
 
             //Revoke the current refresh token
-            var date = DateTime.UtcNow;
+            var date = DateTime.Now;
             existingToken.RevokedAt = date;
             _uow.RefreshTokens.Update(existingToken);
             await _uow.SaveChangesAsync();
@@ -131,7 +131,7 @@ namespace JobPortal.Application.Services
                 _logger.LogWarning("Token not found.");
                 return Result<bool>.Fail("Token not found.");
             }
-            var date = DateTime.UtcNow;
+            var date = DateTime.Now;
             token.RevokedAt = date;
             await _uow.SaveChangesAsync();
 

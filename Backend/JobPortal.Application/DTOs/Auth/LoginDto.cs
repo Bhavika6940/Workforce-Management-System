@@ -12,4 +12,3 @@ namespace JobPortal.Application.DTOs.Auth
         public string deviceInfo { get; set; } = string.Empty;
     }
 }
-

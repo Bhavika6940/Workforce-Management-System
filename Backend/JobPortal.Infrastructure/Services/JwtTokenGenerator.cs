@@ -39,7 +39,7 @@ namespace JobPortal.Infrastructure.Services
             //Get jwt settings to generate token from appsettings.json
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-            var expiry = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+            var expiry = DateTime.Now.AddMinutes(_jwtSettings.ExpiryMinutes);
 
             var token = new JwtSecurityToken(
                 issuer: _jwtSettings.Issuer,

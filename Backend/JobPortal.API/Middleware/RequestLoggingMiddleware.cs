@@ -29,11 +29,11 @@ namespace JobPortal.API.Middleware
                     var path = context.Request.Path;
 
                     _logger.LogInformation("{ipAddress}_UserId_{UserId}_Username_{Username}_{Path}_logged_at_{Time}:",
-                        ipAddress, userId, username, path, DateTime.UtcNow);
+                        ipAddress, userId, username, path, DateTime.Now);
                 }
                 else
                 {
-                    _logger.LogInformation("{ipAddress}_anonymous_request_to_{Path}_at_{Time}", ipAddress, context.Request.Path, DateTime.UtcNow);
+                    _logger.LogInformation("{ipAddress}_anonymous_request_to_{Path}_at_{Time}", ipAddress, context.Request.Path, DateTime.Now);
                 }
 
                 await _next(context);
