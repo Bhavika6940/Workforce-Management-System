@@ -4,6 +4,9 @@
 	<IdIsRequired>Id field is required.</IdIsRequired>
 	<StatusCodeIdIsRequired>Status code id is required.</StatusCodeIdIsRequired>
 
+	<!--Auth-->
+	<RefTokenIsRequired>Status code id is required.</RefTokenIsRequired>
+
 	<!--User Field -->
 	<UsernameIsRequired>Username field is required.</UsernameIsRequired>
 	<UsernameLengthInvalid>Username must be between 3 and 30 characters.</UsernameLengthInvalid>
