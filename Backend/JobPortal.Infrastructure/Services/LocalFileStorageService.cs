@@ -1,8 +1,6 @@
 ﻿using HeyRed.Mime;
-using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Settings;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;

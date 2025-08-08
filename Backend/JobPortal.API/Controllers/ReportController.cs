@@ -46,16 +46,5 @@ namespace JobPortal.API.Controllers
             }
         }
 
-        [HttpGet("hired-candidates")]
-        public async Task<IActionResult> GetHiredCandidatesReport()
-        {
-            throw new NotImplementedException();
-        }
-
-        [HttpGet("pending-interviews")]
-        public async Task<IActionResult> GetPendingInterviewsReport()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -20,7 +20,7 @@ namespace JobPortal.Infrastructure.Services
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDBContext _dbContext;
-        private IDbContextTransaction _transaction;
+        private IDbContextTransaction? _transaction;
 
         public IMasterCodeRepository MasterCodes { get; private set; }
         public IAuthRepository Auths { get; private set; }
@@ -69,18 +69,37 @@ namespace JobPortal.Infrastructure.Services
 
         public async Task CommitTransactionAsync()
         {
-            await _transaction.CommitAsync();
+            if(_transaction != null )
+            {
+                await _transaction.CommitAsync();
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
         }
 
         public async Task RollbackTransactionAsync()
         {
-            await _transaction.RollbackAsync();
+            if (_transaction != null)
+            {
+                await _transaction.RollbackAsync();
+                await _transaction.DisposeAsync();
+            }
         }
 
         public void Dispose()
         {
             _transaction?.Dispose();
             _dbContext.Dispose();
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            if(_transaction != null)
+            {
+                await _transaction.DisposeAsync();
+            }
+
+            await _dbContext.DisposeAsync();
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.File;
+﻿using JobPortal.Application.DTOs.File;
 using Microsoft.AspNetCore.Http;
 
 namespace JobPortal.Application.Interfaces.Shared

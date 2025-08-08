@@ -1,10 +1,10 @@
-﻿using JobPortal.Domain.Entities;
-using JobPortal.Domain.Entities.ApplicantEvaluations;
+﻿using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
+using JobPortal.Domain.Entities.RefreshToken;
 using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;

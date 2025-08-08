@@ -1,6 +1,6 @@
 ﻿using JobPortal.Domain.Entities.Users;
 
-namespace JobPortal.Domain.Entities
+namespace JobPortal.Domain.Entities.RefreshToken
 {
     public class RefreshToken
     {

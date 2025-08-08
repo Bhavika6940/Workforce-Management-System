@@ -3,6 +3,7 @@ using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Entities;
+using JobPortal.Domain.Entities.RefreshToken;
 using Microsoft.Extensions.Logging;
 using System.Security.Cryptography;
 

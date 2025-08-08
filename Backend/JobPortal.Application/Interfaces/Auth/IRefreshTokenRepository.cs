@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities;
+﻿using JobPortal.Domain.Entities.RefreshToken;
 
 namespace JobPortal.Application.Interfaces.Auth
 {

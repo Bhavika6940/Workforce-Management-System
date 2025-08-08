@@ -1,5 +1,5 @@
 ﻿using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Domain.Entities;
+using JobPortal.Domain.Entities.RefreshToken;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
