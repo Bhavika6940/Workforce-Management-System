@@ -182,7 +182,7 @@ namespace ProjectTests
         [Fact]
         public async Task UpdateApplicantEvaluation_ReturnsOk_WithSuccess()
         {
-            var dto = new UpdateApplicantEvaluationDto { Id = 1, HiringManagerId = 4, ApplicantId = 3 };
+            var dto = new UpdateApplicantEvaluationDto { Id = 1};
             var serviceResult = Result<int>.Success(dto.Id, "Updated Successfully");
             _applicantEvaluationService
                 .Setup(s => s.UpdateApplicantEvaluationAsync(dto))
@@ -200,7 +200,7 @@ namespace ProjectTests
         [Fact]
         public async Task UpdateApplicantEvaluation_ReturnsBadRequest_WithFail()
         {
-            var dto = new UpdateApplicantEvaluationDto { Id = 99, HiringManagerId = 4, ApplicantId = 3 };
+            var dto = new UpdateApplicantEvaluationDto { Id = 99 };
             var serviceResult = Result<int>.Fail("Record not found");
             _applicantEvaluationService
                 .Setup(s => s.UpdateApplicantEvaluationAsync(dto))
@@ -218,7 +218,7 @@ namespace ProjectTests
         [Fact]
         public async Task UpdateApplicantEvaluation_ReturnsBadRequest_WithException()
         {
-            var dto = new UpdateApplicantEvaluationDto { Id = 99, HiringManagerId = 4, ApplicantId = 3 };
+            var dto = new UpdateApplicantEvaluationDto { Id = 99 };
 
             _applicantEvaluationService
                 .Setup(s => s.UpdateApplicantEvaluationAsync(dto))

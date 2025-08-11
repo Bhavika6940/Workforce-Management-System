@@ -1,17 +1,18 @@
-﻿using System;
+﻿using Azure.Core;
+using Castle.Core.Logging;
+using JobPortal.API.Common;
+using JobPortal.API.Controllers;
+using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Auth;
+using JobPortal.Application.Interfaces.Auth;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Moq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Castle.Core.Logging;
-using Moq;
-using Microsoft.Extensions.Logging;
-using JobPortal.API.Controllers;
-using JobPortal.Application.Interfaces.Auth;
-using JobPortal.Application.DTOs.Auth;
-using JobPortal.Application.Common;
-using Microsoft.AspNetCore.Mvc;
-using JobPortal.API.Common;
 namespace ProjectTests
 {
     public class AuthControllerTests
@@ -31,10 +32,15 @@ namespace ProjectTests
         {
             string username = "test-user";
             string password = "password";
-            string token = "sample-token";
+            string accesstoken = "sample-access-token";
+            string refreshtoken = "sample-refresh-token";
             
             var dto= new LoginDto { Username = username, Password = password };
-            var responsedto=new LoginResponseDto { Token = token };
+            var responsedto=new LoginResponseDto 
+            {
+                AccessToken = accesstoken,
+                RefreshToken = refreshtoken
+            };
             var serviceResult = Result<LoginResponseDto>.Success(responsedto, "Logged in successfully");
             _authServiceMock
                 .Setup(s=>s.LoginAsync(dto))
@@ -44,7 +50,8 @@ namespace ProjectTests
             var Result=Assert.IsType<OkObjectResult>(response);
             var apiResponse=Assert.IsType<ApiResponse<LoginResponseDto>>(Result.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal(token, apiResponse.Data.Token);
+            Assert.Equal(accesstoken, apiResponse.Data.AccessToken);
+            Assert.Equal(refreshtoken, apiResponse.Data.RefreshToken);
             Assert.Equal("Logged in successfully", apiResponse.Message);
         }
         [Fact]

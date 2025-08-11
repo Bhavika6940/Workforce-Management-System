@@ -14,7 +14,7 @@ namespace JobPortal.Infrastructure.Services
 
         public async Task<T> GetOrAddAsync<T>(string key, Func<Task<T>> factory, TimeSpan? absoluteExpiration = null)
         {
-            if (_cache.TryGetValue(key, out T value))
+            if (_cache.TryGetValue(key, out T? value))
                 return value;
 
             value = await factory();
