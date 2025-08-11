@@ -23,6 +23,8 @@ namespace JobPortal.API.Controllers
             _masterCodeService = masterCodeService;
         }
 
+        #region MasterCode Endpoints
+
         /// <summary>
         /// Get master code from type
         /// </summary>
@@ -133,5 +135,7 @@ namespace JobPortal.API.Controllers
                 _logger.LogInformation("Master code delete request completed.");
             }
         }
+
+        #endregion
     }
 }

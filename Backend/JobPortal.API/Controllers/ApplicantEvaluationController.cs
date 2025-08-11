@@ -24,6 +24,8 @@ namespace JobPortal.API.Controllers
             _applicantEvaluationService = applicantEvaluationService;
         }
 
+        #region Applicant Evaluations Endpoints
+
         /// <summary>
         /// Get a paginated, sortable and searchable list of applicants. 
         /// </summary>
@@ -158,5 +160,8 @@ namespace JobPortal.API.Controllers
                 _logger.LogInformation("Delete applicant evaluation attempt completed for id: {id}", id);
             }
         }
+
+        #endregion
+
     }
 }

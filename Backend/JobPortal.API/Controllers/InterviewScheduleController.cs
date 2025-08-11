@@ -25,6 +25,8 @@ namespace JobPortal.API.Controllers
             _interviewScheduleService = interviewScheduleService;
         }
 
+        #region Interview Schedule Endpoints
+
         /// <summary>
         /// Get a paginated, sortable and searchable list of interview schedules. 
         /// </summary>
@@ -185,5 +187,6 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        #endregion
     }
 }
