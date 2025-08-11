@@ -5,6 +5,7 @@ using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.RefreshToken;
+using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
 using Microsoft.EntityFrameworkCore;
@@ -70,12 +71,12 @@ namespace JobPortal.Infrastructure.Data
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
-                new Role { Id = 1, Name = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 2, Name = "HRManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 3, Name = "HiringManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
+                new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
             );
-            
+
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(
                 new User {

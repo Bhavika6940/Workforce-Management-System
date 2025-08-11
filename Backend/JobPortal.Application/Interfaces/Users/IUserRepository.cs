@@ -8,6 +8,7 @@ namespace JobPortal.Application.Interfaces.Users
         Task<User> GetByUsernameAsync(string username);
         Task<User> GetByIdAsync(int id);
         Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
+        Task<bool> IsRoleExistInUser(int id);
         Task AddAsync(User user);
         void Update(User user);
         void Delete(User user);

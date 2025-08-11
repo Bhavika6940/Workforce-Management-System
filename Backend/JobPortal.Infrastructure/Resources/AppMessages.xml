@@ -1,11 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <messages>
-	<!--shared-->
+	<!--Shared-->
 	<IdIsRequired>Id field is required.</IdIsRequired>
 	<StatusCodeIdIsRequired>Status code id is required.</StatusCodeIdIsRequired>
 
 	<!--Auth-->
 	<RefTokenIsRequired>Status code id is required.</RefTokenIsRequired>
+	
+	<!--Role-->
+	<RoleNameIsRequired>Role name id is required.</RoleNameIsRequired>
+	<RoleNameLengthIsRequired>Role name must not exceed 200 characters.</RoleNameLengthIsRequired>
+	
+	<RoleDispNameIsRequired>Role dispaly name id is required.</RoleDispNameIsRequired>
+	<RoleDispNameLenIsRequired>Role dispaly name must not exceed 200 characters.</RoleDispNameLenIsRequired>
 
 	<!--User Field -->
 	<UsernameIsRequired>Username field is required.</UsernameIsRequired>
@@ -85,6 +92,4 @@
 	<DisplayNameLengthInvalid>Display Name must not exceed 200 characters.</DisplayNameLengthInvalid>
 
 	<SortOrderIsRequired>Sort order is required.</SortOrderIsRequired>
-
-	
 </messages>
