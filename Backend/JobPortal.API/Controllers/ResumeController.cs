@@ -1,6 +1,7 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Resumes;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +11,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin, HiringManager")]
+    [Authorize(Roles = RoleConstant.HiringManager)]
     public class ResumeController : ControllerBase
     {
 

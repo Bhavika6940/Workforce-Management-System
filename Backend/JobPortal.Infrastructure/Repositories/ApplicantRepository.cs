@@ -69,6 +69,12 @@ namespace JobPortal.Infrastructure.Repositories
                 .AnyAsync(ajm => ajm.ApplicantId == applicantId && ajm.JobId == jobId);
         }
 
+        public async Task<bool> IsJobLinkedToApplicant(int jobId)
+        {
+            return await _dbContext.ApplicantJobMappings
+                .AnyAsync(ajm => ajm.JobId == jobId);
+        }
+
         public async Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping)
         {
             await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);

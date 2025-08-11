@@ -2,6 +2,7 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Application.Interfaces.Users;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +12,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleConstant.Admin)]
     public class UserController : ControllerBase
     {
         private readonly ILogger<UserController> _logger;

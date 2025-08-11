@@ -1,6 +1,7 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.DTOs.MasterCodes;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +11,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleConstant.Admin)]
     public class MasterCodeController : ControllerBase
     {
         private readonly ILogger<MasterCodeController> _logger;
@@ -21,6 +22,8 @@ namespace JobPortal.API.Controllers
             _logger = logger;
             _masterCodeService = masterCodeService;
         }
+
+        #region MasterCode Endpoints
 
         /// <summary>
         /// Get master code from type
@@ -132,5 +135,7 @@ namespace JobPortal.API.Controllers
                 _logger.LogInformation("Master code delete request completed.");
             }
         }
+
+        #endregion
     }
 }

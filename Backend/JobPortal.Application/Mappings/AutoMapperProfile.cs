@@ -14,6 +14,7 @@ using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
+using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
 
 namespace JobPortal.Application.Mappings
@@ -26,9 +27,15 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
             CreateMap<User, UserDto>().ForMember(dest => dest.Roles,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, Name = urm.Role.Name}).ToList()));
+             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, Name = urm.Role.DisplayName}).ToList()));
             CreateMap<User, UserListDto>().ForMember(dest => dest.RoleNames,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.Name).ToList()));
+             opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
+
+            //Role Mappings
+            CreateMap<CreateRoleDto, Role>();
+            CreateMap<UpdateRoleDto, Role>();
+            CreateMap<Role, RoleDto>();
+            CreateMap<Role, RoleListDto>();
 
             //Master Code Mappings
             CreateMap<CreateMasterCodeDto, MasterCode>();

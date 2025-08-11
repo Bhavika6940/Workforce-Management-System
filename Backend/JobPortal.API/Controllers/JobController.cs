@@ -3,6 +3,7 @@ using JobPortal.Application.Common;
 using JobPortal.Application.DTOs;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +13,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = RoleConstant.HRManager)]
     public class JobController : ControllerBase
     {
         private readonly ILogger<JobController> _logger;
@@ -86,7 +88,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="createJobDto">The job data to create.</param>
         /// <returns>The created job with its assgined ID.</returns>
-        [Authorize(Roles = "Admin,HRManager")]
+        [Authorize(Roles = RoleConstant.AdminOrHRManager)]
         [HttpPost("add")]
         public async Task<IActionResult> AddJobs([FromBody] CreateJobDto createJobDto)
         {
@@ -114,7 +116,6 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="updateJobDto">The updated job data.</param>
         /// <returns>The updated job ID if exists; otherwise not found.</returns>
-        [Authorize(Roles = "Admin,HRManager")]
         [HttpPut("update")]
         public async Task<IActionResult> UpdateJobs([FromBody] UpdateJobDto updateJobDto)
         {
@@ -142,7 +143,6 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="id">The ID of the job to delete.</param>
         /// <returns>The deleted job ID if exists; otherwise not found.</returns>
-        [Authorize(Roles = "Admin,HRManager")]
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteJobs(int id)
         {
@@ -170,7 +170,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="setJobStatusDto">The status id and type data.</param>
         /// <returns>Updates job status if found; otherwise not found.</returns>
-        [Authorize(Roles = "Admin,HiringManager")]
+        [Authorize(Roles = RoleConstant.HiringManager)]
         [HttpPatch("set-status")]
         public async Task<IActionResult> SetJobStatus([FromBody] SetJobStatusDto setJobStatusDto)
         {

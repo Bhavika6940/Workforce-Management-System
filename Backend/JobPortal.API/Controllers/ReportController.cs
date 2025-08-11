@@ -2,6 +2,8 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Reports;
 using JobPortal.Application.Interfaces.Reports;
+using JobPortal.Domain.Constants;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,6 +12,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = RoleConstant.AdminOrHRManager)]
     public class ReportController : ControllerBase
     {
         private ILogger<ReportController> _logger;
@@ -20,6 +23,8 @@ namespace JobPortal.API.Controllers
             _logger = logger;
             _reportService = reportService;
         }
+
+        #region Report Endpoints
 
         [HttpGet("get/open-positions")]
         public async Task<IActionResult> GetOpenPositionsReport()
@@ -46,5 +51,6 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        #endregion
     }
 }

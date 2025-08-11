@@ -117,6 +117,14 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Job Not Found");
             }
 
+            //check if job is linked to any applicant
+            bool IsJobLinkedToApplicant = await _uow.Applicants.IsJobLinkedToApplicant(id);
+            if (IsJobLinkedToApplicant)
+            {
+                _logger.LogWarning("Cannot delete this job {id} as it is already linked to the applicant.", id);
+                return Result<int>.Fail("Cannot delete this job as it is already linked to the applicant.");
+            }
+
             //Soft delete job and job mappings
             var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;

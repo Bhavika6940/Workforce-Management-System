@@ -77,7 +77,6 @@ namespace JobPortal.Infrastructure.Repositories
             return query;
         }
 
-
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
         {
             return await _dbContext.ApplicantJobMappings

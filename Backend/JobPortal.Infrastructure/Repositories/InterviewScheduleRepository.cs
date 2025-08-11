@@ -60,7 +60,6 @@ namespace JobPortal.Infrastructure.Repositories
             return (interviews, totalCount);
         }
 
-
         public async Task<InterviewSchedule> GetScheduleWithRoundAsync(RequestInterviewScheduleDto requestInterviewScheduleDto)
         {
             var query = await _dbContext.InterviewSchedules
@@ -77,6 +76,12 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<InterviewSchedule> GetScheduleAsync(int applicantId, int JobId)
         {
             return await _dbContext.InterviewSchedules.Include(irs => irs.InterviewRounds).FirstOrDefaultAsync(a => a.ApplicantId == applicantId && a.JobId == JobId); 
+        }
+
+        public async Task<bool> IsAppEvalulationLinkedToIntSchedules(int applicantEvaluationId)
+        {
+            return await _dbContext.InterviewSchedules
+                .AnyAsync(ajm => ajm.ApplicantEvaluationId == applicantEvaluationId);
         }
 
         public async Task AddAsync(InterviewSchedule interviewSchedule)
