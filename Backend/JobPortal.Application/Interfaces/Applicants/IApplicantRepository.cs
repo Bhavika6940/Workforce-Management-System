@@ -10,7 +10,7 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
         Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
         Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int resumeId);
-
+        Task<bool> IsJobLinkedToApplicant(int jobId);
         Task AddAsync(Applicant applicant);
         void Update(Applicant applicant);
         void Delete(Applicant applicant);
