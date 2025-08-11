@@ -5,7 +5,6 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
-using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -43,12 +42,12 @@ namespace JobPortal.Application.Services
             return Result<PaginatedResponse<ApplicantEvaluationDto>>.Success(result, "Applicants retrieved successfully.");
         }
 
-        public async Task<Result<ApplicantEvaluationDto>> GetApplicantEvaluationAsync(int applicantId)
+        public async Task<Result<ApplicantEvaluationDto>> GetApplicantEvaluationAsync(int id)
         {
-            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(applicantId);
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(id);
             if (applicantEvaluation == null)
             {
-                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", applicantId);
+                _logger.LogWarning("Applicant evaluation not found for Id : {id} ", id);
                 return Result<ApplicantEvaluationDto>.Fail("Applicant evaluation not found for applicant.");
             }
 
@@ -108,13 +107,22 @@ namespace JobPortal.Application.Services
             return Result<int>.Success(updateApplicantEvaluationDto.Id, "Update applicant assigned evaluation.");
         }
 
-        public async Task<Result<int>> DeleteApplicantEvaluationAsync(int applicantId)
+        public async Task<Result<int>> DeleteApplicantEvaluationAsync(int id)
         {
-            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(applicantId);
+            //Check if applicant evalution exist
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(id);
             if (applicantEvaluation == null)
             {
-                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", applicantId);
+                _logger.LogWarning("Applicant evaluation not found for Id : {id} ", id);
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
+            }
+
+            //Check if applicant evalition is linked to interview schedule
+            bool IsAppEvalLinked = await _uow.InterviewSchedules.IsAppEvalulationLinkedToIntSchedules(applicantEvaluation.Id);
+            if (IsAppEvalLinked)
+            {
+                _logger.LogWarning("Cannot delete the applicant evalutaions as interview is schedule with applicant evaluation id : {id} ", id);
+                return Result<int>.Fail("Cannot delete the applicant evalutaions as interview is schedule with this id.");
             }
 
             //Soft delete applicant evaluations
@@ -126,7 +134,7 @@ namespace JobPortal.Application.Services
 
             _uow.ApplicantEvaluations.DeleteAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
-            return Result<int>.Success(applicantId, "Delete applicant assigned evaluation.");
+            return Result<int>.Success(id, "Delete applicant assigned evaluation.");
         }
     }
 }

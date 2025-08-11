@@ -55,12 +55,12 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Applicant evaluation status and details</returns>
-        [HttpGet("get/{applicantId}")]
-        public async Task<IActionResult> GetApplicantEvaluation(int applicantId)
+        [HttpGet("get/{id}")]
+        public async Task<IActionResult> GetApplicantEvaluation(int id)
         {
             try
             {
-                var result = await _applicantEvaluationService.GetApplicantEvaluationAsync(applicantId);
+                var result = await _applicantEvaluationService.GetApplicantEvaluationAsync(id);
                 if (!result.IsSuccess)
                     return BadRequest(ApiResponse<ApplicantEvaluationDto>.FailResponse(result.Message));
 
@@ -73,7 +73,7 @@ namespace JobPortal.API.Controllers
             }
             finally
             {
-                _logger.LogInformation("Get applicant evaluation attempt completed for applicant: {applicantId}", applicantId);
+                _logger.LogInformation("Get applicant evaluation attempt completed for id: {id}", id);
             }
         }
 
@@ -136,12 +136,12 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="applicantId">Applicant ID</param>
         /// <returns>Deleted applicant Id</returns>
-        [HttpDelete("delete/{applicantId}")]
-        public async Task<IActionResult> DeleteApplicantEvaluation(int applicantId)
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> DeleteApplicantEvaluation(int id)
         {
             try
             {
-                var result = await _applicantEvaluationService.DeleteApplicantEvaluationAsync(applicantId);
+                var result = await _applicantEvaluationService.DeleteApplicantEvaluationAsync(id);
                 if (!result.IsSuccess)
                     return BadRequest(ApiResponse<int>.FailResponse(result.Message));
 
@@ -154,7 +154,7 @@ namespace JobPortal.API.Controllers
             }
             finally
             {
-                _logger.LogInformation("Delete applicant evaluation attempt completed for applicant: {applicantId}", applicantId);
+                _logger.LogInformation("Delete applicant evaluation attempt completed for id: {id}", id);
             }
         }
     }
