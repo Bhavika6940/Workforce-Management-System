@@ -3,6 +3,7 @@ using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +13,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin, HRManager")]
+    [Authorize(Roles = RoleConstant.HiringManager)]
     public class InterviewScheduleController : ControllerBase
     {
         private readonly ILogger<InterviewScheduleController> _logger;
@@ -112,6 +113,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
         /// <returns>Interview round id</returns>
+        [Authorize(Roles = RoleConstant.Interviewer)]
         [HttpPost("add/feeback")]
         public async Task<IActionResult> AddRoundFeebackandRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {

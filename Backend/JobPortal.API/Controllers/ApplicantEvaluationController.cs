@@ -2,6 +2,7 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
+using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +12,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Admin, HRManager")]
+    [Authorize(Roles = RoleConstant.HiringManager)]
     public class ApplicantEvaluationController : ControllerBase
     {
         private readonly ILogger<ApplicantEvaluationController> _logger;

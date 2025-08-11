@@ -1,6 +1,8 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
+using JobPortal.Domain.Constants;
+using JobPortal.Domain.Entities.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
@@ -117,7 +119,7 @@ namespace JobPortal.API.Controllers
         /// <param name="resetPasswordDto">The username and new password data</param>
         /// <returns>Returns id the existing user if found; otherwise not found.</returns>
         [HttpPost("reset-password")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RoleConstant.Admin)]
         public async Task<IActionResult> ResetPassword(ResetPasswordDto resetPasswordDto)
         {
             try
