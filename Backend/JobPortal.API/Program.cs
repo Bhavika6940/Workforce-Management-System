@@ -101,12 +101,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseRouting();
 app.UseHttpsRedirection();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseMiddleware<RequestLoggingMiddleware>();
+
 app.UseAuthentication();
+app.UseMiddleware<PermissionMiddleware>();
 app.UseAuthorization();
 app.UseSerilogRequestLogging();
 app.UseCors("_allowSpecificOrigins");
-app.UseMiddleware<ExceptionHandlingMiddleware>();
-app.UseMiddleware<RequestLoggingMiddleware>();
+
 app.MapControllers();
 
 app.Run();
