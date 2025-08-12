@@ -9,5 +9,7 @@
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int ModifiedBy { get; set; }
         public DateTime ModifiedOn { get; set; } = DateTime.Now;
+        public List<PermissionWithStatusDto> Permissions { get; set; }
+
     }
 }

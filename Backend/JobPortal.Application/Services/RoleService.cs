@@ -88,6 +88,22 @@ namespace JobPortal.Application.Services
 
             role.ModifiedBy = currentUserId;
             role.ModifiedOn = date;
+            if (updateRoleDto.Permissions != null)
+            {
+                foreach (var permissionDto in updateRoleDto.Permissions)
+                {
+                    var mapping = role.RolePermissionMapping.
+                        FirstOrDefault(rpm => rpm.PermissionId == permissionDto.PermissionId);
+
+                    if(mapping != null)
+                    {
+                        mapping.IsActive = permissionDto.IsActive;
+                        mapping.ModifiedBy = currentUserId;
+                        mapping.ModifiedOn = date;
+                    }
+                }
+            }
+
             _uow.Roles.Update(role);
             await _uow.SaveChangesAsync();
 
@@ -116,6 +132,23 @@ namespace JobPortal.Application.Services
             role.ModifiedBy = currentUserId;
             role.ModifiedOn = date;
             role.IsDeleted = true;
+            var perimssionMappings = role.RolePermissionMapping;
+
+            if (perimssionMappings != null)
+            {
+                foreach (var permission in perimssionMappings)
+                {
+                    var mapping = role.RolePermissionMapping.
+                        FirstOrDefault(rpm => rpm.PermissionId == permission.PermissionId);
+
+                    if (mapping != null)
+                    {
+                        mapping.IsDeleted = true;
+                        mapping.ModifiedBy = currentUserId;
+                        mapping.ModifiedOn = date;
+                    }
+                }
+            }
 
             _uow.Roles.Delete(role);
             await _uow.SaveChangesAsync();

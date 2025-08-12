@@ -16,18 +16,24 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<List<Role>> GetAllAsync()
         {
-            return await _dbContext.Roles.Include(r => r.RolePermissionMapping).ToListAsync();
+            return await _dbContext.Roles
+                .Include(r => r.RolePermissionMapping)
+                .ThenInclude(r => r.Permission)
+                .ToListAsync();
         }
 
         public async Task<Role> GetByNameAsync(string name)
         {
             return await _dbContext.Roles.Include(r => r.RolePermissionMapping)
-                        .FirstOrDefaultAsync(r => r.Name == name);
+                .ThenInclude(r => r.Permission)
+                .FirstOrDefaultAsync(r => r.Name == name);
         }
 
         public async Task<Role> GetByIdAsync(int id)
         {
-            return await _dbContext.Roles.Include(r => r.RolePermissionMapping)
+            return await _dbContext.Roles
+                .Include(r => r.RolePermissionMapping)
+                .ThenInclude(r => r.Permission)
                 .FirstOrDefaultAsync(r => r.Id == id);
         }
 
