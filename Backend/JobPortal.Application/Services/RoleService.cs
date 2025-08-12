@@ -63,12 +63,27 @@ namespace JobPortal.Application.Services
 
             //Add current user details
             var currentUserId = _userContext.GetCurrentUserId();
+            var date = DateTime.Now;
             var role = _mapper.Map<Role>(createRoleDto);
             role.CreatedBy = currentUserId;
             role.ModifiedBy = currentUserId;
 
+            var rolePermissionMappings = createRoleDto.PermissionIds.Select(
+            pid => new RolePermissionMapping
+            {
+                RoleId = role.Id,
+                PermissionId = pid,
+                CreatedBy = currentUserId,
+                CreatedOn = date,
+                ModifiedBy = currentUserId,
+                ModifiedOn = date,
+                IsActive = true
+            }).ToList();
+
+            role.RolePermissionMapping = rolePermissionMappings;
             await _uow.Roles.AddAsync(role);
             await _uow.SaveChangesAsync();
+
             return Result<int>.Success(role.Id, "Role added successfully.");
         }
 

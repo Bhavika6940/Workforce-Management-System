@@ -86,7 +86,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createRoleDto">Role data to create.</param>
         /// <returns>Created role id.</returns>
         [HttpPost("add")]
-        public async Task<IActionResult> AddRole([FromBody] CreateRoleDto createRoleDto)
+        public async Task<IActionResult> AddRoleWithPermission([FromBody] CreateRoleDto createRoleDto)
         {
             try
             {

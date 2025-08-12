@@ -76,7 +76,7 @@ namespace JobPortal.Infrastructure.Configurations.Seeder
             modelBuilder.Entity<Permission>().HasData(
                  new Permission { Id = 36, Name = "Role.GetAllRolesWithPermissions", DisplayName = "ViewAll", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 37, Name = "Role.GetByRoleIdWithPermissions", DisplayName = "View", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                 new Permission { Id = 38, Name = "Role.AddRole", DisplayName = "Create", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                 new Permission { Id = 38, Name = "Role.AddRoleWithPermission", DisplayName = "Create", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 39, Name = "Role.UpdateRoleAndPermission", DisplayName = "Update", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 40, Name = "Role.DeleteRoleAndPermission", DisplayName = "Delete", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
             );
