@@ -26,15 +26,15 @@ namespace JobPortal.API.Controllers
         #region Roles Endpoints
 
         /// <summary>
-        /// Get a list of roles. 
+        /// Get a list of roles and permissions. 
         /// </summary>
-        /// <returns>A list of roles.</returns>
+        /// <returns>A list of roles and permissions.</returns>
         [HttpGet("get")]
-        public async Task<IActionResult> GetAllRoles()
+        public async Task<IActionResult> GetAllRolesWithPermissions()
         {
             try
             {
-                _logger.LogInformation("Received request to get all roles");
+                _logger.LogInformation("Received request to get all roles with permission");
 
                 var result = await _roleService.GetAllAsync();
                 if (!result.IsSuccess)
@@ -44,12 +44,12 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all roles : " + ex.Message);
+                _logger.LogError("Exception occured while fetching all roles with permission : " + ex.Message);
                 return BadRequest(ApiResponse<List<RoleListDto>>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("Get all roles request completed.");
+                _logger.LogInformation("Get all roles with permission request completed.");
             }
         }
 
@@ -59,7 +59,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Role ID.</param>
         /// <returns>Role details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
-        public async Task<IActionResult> GetByRoleId(int id)
+        public async Task<IActionResult> GetByRoleIdWithPermissions(int id)
         {
             try
             {
@@ -71,12 +71,12 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching role by id : " + ex.Message);
+                _logger.LogError("Exception occured while fetching role by id with permission : " + ex.Message);
                 return BadRequest(ApiResponse<RoleDto>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("Get role by id request completed for role {id}", id);
+                _logger.LogInformation("Get role by id request completed for role {id} with permission", id);
             }
         }
 
@@ -113,7 +113,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateRoleDto">Updated role data</param>
         /// <returns>Updated role id if user exits; otherwise not found result.</returns>
         [HttpPut("update")]
-        public async Task<IActionResult> UpdateRole([FromBody] UpdateRoleDto updateRoleDto)
+        public async Task<IActionResult> UpdateRoleAndPermission([FromBody] UpdateRoleDto updateRoleDto)
         {
             try
             {
@@ -140,7 +140,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">ID of the role to delete</param>
         /// <returns>Deleted role id if role exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
-        public async Task<IActionResult> DeleteRole(int id)
+        public async Task<IActionResult> DeleteRoleAndPermission(int id)
         {
             try
             {

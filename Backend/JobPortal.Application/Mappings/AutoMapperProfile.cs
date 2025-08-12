@@ -34,8 +34,18 @@ namespace JobPortal.Application.Mappings
             //Role Mappings
             CreateMap<CreateRoleDto, Role>();
             CreateMap<UpdateRoleDto, Role>();
-            CreateMap<Role, RoleDto>();
-            CreateMap<Role, RoleListDto>();
+            CreateMap<Role, RoleDto>().ForMember(dest => dest.Permissions,
+              opt => opt.MapFrom(src => src.RolePermissionMapping.Select(
+              urm => new PermissionWithStatusDto
+              {
+                  PermissionId = urm.PermissionId,
+                  DisplayName = urm.Permission.DisplayName,
+                  IsActive = urm.IsActive
+              }).ToList()));
+            CreateMap<Role, RoleListDto>().ForMember(dest => dest.Permissions,
+              opt => opt.MapFrom(src => src.RolePermissionMapping.Select(
+              urm => new PermissionWithStatusDto { PermissionId = urm.PermissionId, 
+              DisplayName = urm.Permission.DisplayName, IsActive = urm.IsActive }).ToList())); 
 
             //Master Code Mappings
             CreateMap<CreateMasterCodeDto, MasterCode>();
