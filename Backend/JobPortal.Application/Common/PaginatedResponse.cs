@@ -1,10 +1,7 @@
-﻿using JobPortal.Application.DTOs.InterviewSchedule;
-
-namespace JobPortal.Application.Common
+﻿namespace JobPortal.Application.Common
 {
     public class PaginatedResponse<T>
     {
-        private List<InterviewListDto> interviewListDtos;
 
         public List<T> Data { get; set; } = new();
         public int TotalCount { get; set; }
@@ -19,9 +16,5 @@ namespace JobPortal.Application.Common
             PageSize = pageSize;
         }
 
-        public PaginatedResponse(List<InterviewListDto> interviewListDtos)
-        {
-            this.interviewListDtos = interviewListDtos;
-        }
     }
 }
