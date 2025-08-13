@@ -1,14 +1,15 @@
-﻿using Moq;
-using JobPortal.Application.Interfaces.Jobs;
-using Castle.Core.Logging;
-using JobPortal.API.Controllers;
-using Microsoft.Extensions.Logging;
-using JobPortal.Application.DTOs.Job;
-using JobPortal.Application.Common;
-using Microsoft.AspNetCore.Mvc;
+﻿using Castle.Core.Logging;
 using JobPortal.API.Common;
-using System.Reflection;
+using JobPortal.API.Controllers;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs;
+using JobPortal.Application.DTOs.Job;
+using JobPortal.Application.Interfaces.Jobs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
+using Moq;
+using System.Reflection;
 
 namespace ProjectTests
 {
@@ -27,332 +28,411 @@ namespace ProjectTests
         [Fact]
         public async Task getAllFilterJobOpening_ReturnsOk_WhenServiceReturnSuccess()
         {
+            //Arrange
+            string title = "Developer";
             var filterDto = new JobFilterDto();
             var responseData = new PaginatedResponse<JobListDto>(
-                new List<JobListDto> { new JobListDto { Title = "Developer" } },
+                new List<JobListDto> { new JobListDto { Title = title } },
                 totalCount: 1,
                 pageNumber: 1,
                 pageSize: 10
                 );
 
             var serviceResult = Result<PaginatedResponse<JobListDto>>.Success(responseData);
+            
             _jobServiceMock
                 .Setup(s => s.GetAllFilterJobOpeningAsync(filterDto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response=await _controller.GetAllFilterJobOpening(filterDto);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiresponse = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(okResult.Value);
-            Assert.True(apiresponse.Success);
-            Assert.Single(apiresponse.Data.Data);
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(result.Value);
+            Assert.True(apiResponse.Success);
+            Assert.Single(apiResponse.Data.Data);
 
         }
         [Fact]
         public async Task GetAllFilterJobOpening_ReturnsNotFound_WhenServiceFails()
         {
-            
+            //Arrange
             var filterDto = new JobFilterDto();
-            var serviceResult = Result<PaginatedResponse<JobListDto>>.Fail("No jobs found");
+            string message = "No jobs found";
+
+            var serviceResult = Result<PaginatedResponse<JobListDto>>.Fail(message);
+
             _jobServiceMock
                 .Setup(s => s.GetAllFilterJobOpeningAsync(filterDto))
                 .ReturnsAsync(serviceResult);
 
-           
-            var result = await _controller.GetAllFilterJobOpening(filterDto);
-            
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(result);
-            var response = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(notFoundResult.Value);
-            Assert.False(response.Success);
-            Assert.Equal("No jobs found", response.Message);
+            //Act
+            var response = await _controller.GetAllFilterJobOpening(filterDto);
+
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task GetAllFilterJobOpening_ReturnsBadRquest_WhenExceptionThrown()
         {
-          
+            //Arrange
             var filterDto = new JobFilterDto();
+            string message = "Unexpected error";
+
             _jobServiceMock
                 .Setup(s => s.GetAllFilterJobOpeningAsync(filterDto))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            
-            var result = await _controller.GetAllFilterJobOpening(filterDto);
+                .ThrowsAsync(new Exception(message));
 
-            
-            var badRequestResult = Assert.IsType<BadRequestObjectResult>(result);
-            var response = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(badRequestResult.Value);
-            Assert.False(response.Success);
-            Assert.Equal("Unexpected error", response.Message);
+            //Act
+            var response = await _controller.GetAllFilterJobOpening(filterDto);
+
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<JobListDto>>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task GetJobById_ReturnsOk_WhenJobExists()
         {
-            
+            //Arrange
             int jobId = 2;
+            string message = "Job found";
             var jobDto = new JobDto { Id = jobId, Title = "Developer" };
-            var result = Result<JobDto>.Success(jobDto, "Job found");
+
+            var serviceResult = Result<JobDto>.Success(jobDto,message);
 
             _jobServiceMock
                 .Setup(s => s.GetJobByIdAsync(jobId))
-                .ReturnsAsync(result);
-            
-            var actionResult = await _controller.GetJobById(jobId);
+                .ReturnsAsync(serviceResult);
 
-            
-            var okResult = Assert.IsType<OkObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<JobDto>>(okResult.Value);
-            Assert.True(response.Success);
-            Assert.Equal("Developer", response.Data.Title);
+            //Act
+            var response = await _controller.GetJobById(jobId);
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<JobDto>>(result.Value);
+            Assert.True(apiResponse.Success);
+            Assert.Equal("Developer", apiResponse.Data.Title);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task GetJobById_ReturnsNotFound_WhenJobNotFound()
         {
-           
+            //Arrange
             int jobId = 99;
-            var result = Result<JobDto>.Fail("Job not found");
+            string message = "Job not found";
+
+            var serviceResult = Result<JobDto>.Fail(message);
 
             _jobServiceMock
                 .Setup(s => s.GetJobByIdAsync(jobId))
-                .ReturnsAsync(result);
+                .ReturnsAsync(serviceResult);
 
-          
-            var actionResult = await _controller.GetJobById(jobId);
+            //Act
+            var response = await _controller.GetJobById(jobId);
 
-            
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<JobDto>>(notFoundResult.Value);
-            Assert.False(response.Success);
-            Assert.Equal("Job not found", response.Message);
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<JobDto>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task GetJobById_ReturnsBadRequest_WhenExceptionThrown()
         {
-           
+            //Arrange
             int jobId = 5;
+            string message = "Unexpected error";
             _jobServiceMock
                 .Setup(s => s.GetJobByIdAsync(jobId))
-                .Throws(new Exception("Unexpected error"));
+                .Throws(new Exception(message));
 
-            
-            var actionResult = await _controller.GetJobById(jobId);
+            //Act
+            var response = await _controller.GetJobById(jobId);
 
-            
-            var badRequestResult = Assert.IsType<BadRequestObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<JobDto>>(badRequestResult.Value);
-            Assert.False(response.Success);
-            Assert.Equal("Unexpected error", response.Message);
+            //Assert
+            var badRequestResult = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<JobDto>>(badRequestResult.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task AddJobs_ReturnsOk_WhenJobIsAddedSuccessfully()
         {
-            
-            var createJobDto = new CreateJobDto { Title = "Developer" };
-            var result = Result<int>.Success(101, "Job added successfully");
+            //Arrange
+            string title = "Developer";
+            string message = "Job added successfully";
+            var createJobDto = new CreateJobDto { Title = title };
+   
+            var serviceResult = Result<int>.Success(101, message);
+
             _jobServiceMock
                 .Setup(s => s.AddJobAsync(createJobDto))
-                .ReturnsAsync(result);
-            
-            var actionResult = await _controller.AddJobs(createJobDto);
-           
-            var okResult = Assert.IsType<OkObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<int>>(okResult.Value);
-            Assert.True(response.Success);
-            Assert.Equal(101, response.Data);
-            Assert.Equal("Job added successfully", response.Message);
+                .ReturnsAsync(serviceResult);
+
+            //Act
+            var response = await _controller.AddJobs(createJobDto);
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
+            Assert.True(apiResponse.Success);
+            Assert.Equal(101, apiResponse.Data);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task AddJobs_ReturnsBadRequest_WhenServiceFails()
         {
-            
-            var createJobDto = new CreateJobDto { Title = "Tester" };
-            var result = Result<int>.Fail("Validation failed");
+            //Arrange
+            string title = "Tester";
+            string message = "Validation failed";
+            var createJobDto = new CreateJobDto { Title = title };
+            var serviceResult = Result<int>.Fail(message);
 
             _jobServiceMock
                 .Setup(s => s.AddJobAsync(createJobDto))
-                .ReturnsAsync(result);
+                .ReturnsAsync(serviceResult);
 
-            
-            var actionResult = await _controller.AddJobs(createJobDto);
-            
-            var badRequest = Assert.IsType<BadRequestObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<int>>(badRequest.Value);
-            Assert.False(response.Success);
-            Assert.Equal("Validation failed", response.Message);
+            //Act
+            var response = await _controller.AddJobs(createJobDto);
+
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task AddJobs_ReturnsBadRequest_WhenExceptionThrown()
         {
-            
+            //Arrange
             var createJobDto = new CreateJobDto { Title = "Support Engineer" };
+            string message = "Unexpected error";
+
             _jobServiceMock
                 .Setup(s => s.AddJobAsync(createJobDto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
 
-            
-            var actionResult = await _controller.AddJobs(createJobDto);
+            //Act
+            var response = await _controller.AddJobs(createJobDto);
 
-            
-            var badRequest = Assert.IsType<BadRequestObjectResult>(actionResult);
-            var response = Assert.IsType<ApiResponse<int>>(badRequest.Value);
-            Assert.False(response.Success);
-            Assert.Equal("Unexpected error", response.Message);
+            //Assert
+            var result=Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task UpdateJobs_ReturnsOk_WhenUpdateIsSuccessful()
         {
+            //Arrange
+            int id = 1;
+            string title = "Updated Title";
+            string message = "Update successful";
+            var updateJobDto = new UpdateJobDto { Id = id, Title = title };
             
-            var updateJobDto = new UpdateJobDto { Id = 1, Title = "Updated Title" };
-            var result = Result<int>.Success(1, "Update successful");
+            var serviceResult = Result<int>.Success(id, message);
+            
             _jobServiceMock
                 .Setup(s => s.UpdateJobAsync(updateJobDto))
-                .ReturnsAsync(result);
+                .ReturnsAsync(serviceResult);
 
-            
+            //Act
             var response = await _controller.UpdateJobs(updateJobDto);
-            
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(1, apiResponse.Data);
-            Assert.Equal("Update successful", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UpdateJobs_ReturnsNotFound_WhenUpdateFails()
         {
+            //Arrange
+            int id = 99;
+            string title = "Non-Existent Job";
+            string message = "Job not found";
+            var updateJobDto = new UpdateJobDto { Id = id, Title = title };
             
-            var updateJobDto = new UpdateJobDto { Id = 99, Title = "Non-Existent Job" };
-            var result = Result<int>.Fail("Job not found");
+            var serviceResult = Result<int>.Fail(message);
+            
             _jobServiceMock
                 .Setup(s => s.UpdateJobAsync(updateJobDto))
-                .ReturnsAsync(result);
-            
+                .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.UpdateJobs(updateJobDto);
-            
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(notFoundResult.Value);
-            Assert.Equal("Job not found", apiResponse.Message);
+
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task UpdateJobs_ReturnsBadRequest_WhenExceptionIsThrown()
         {
+            //Arrange
+            int id = 1;
+            string title = "Crash test";
+            string message = "Unexpected error";
+            var updateJobDto = new UpdateJobDto { Id = id, Title = title };
             
-            var updateJobDto = new UpdateJobDto { Id = 1, Title = "Crash test" };
             _jobServiceMock
                 .Setup(s => s.UpdateJobAsync(updateJobDto))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.UpdateJobs(updateJobDto);
 
-            
-            var badRequestResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badRequestResult.Value);
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task DeleteJobs_ReturnsOk_WhenDeletionSucceeds()
         {
-            
+            //Arrange
             int jobId = 1;
-            var result = Result<int>.Success(jobId, "Job deleted successfully");
+            string message = "Job deleted successfully";
+            
+            var serviceResult = Result<int>.Success(jobId, message);
+            
             _jobServiceMock
                 .Setup(s => s.DeleteJobAsync(jobId))
-                .ReturnsAsync(result);
-            
+                .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.DeleteJobs(jobId);
-            
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var resp = okResult.Value;
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal("Job deleted successfully", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
             Assert.Equal(jobId, apiResponse.Data);
 
         }
         [Fact]
         public async Task DeleteJobs_ReturnsNotFound_WhenJobDoesNotExist()
         {
-            
+            //Arrange
             int jobId = 99;
-            var serviceResult = Result<int>.Fail("No record found");
+            string message = "No record found";
+
+            var serviceResult = Result<int>.Fail(message);
+            
             _jobServiceMock
                 .Setup(s => s.DeleteJobAsync(jobId))
                 .ReturnsAsync(serviceResult);
 
-            
+            //Act
             var response = await _controller.DeleteJobs(jobId);
-            
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(notFoundResult.Value);
+
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("No record found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task DeleteJobs_ReturnsBadRequest_WhenExceptionIsThrown()
         {
-            
+            //Arrange
             int jobId = 6;
+            string message = "Unexpected error";
+            
             _jobServiceMock
                 .Setup(s => s.DeleteJobAsync(jobId))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.DeleteJobs(jobId);
 
-            
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiresponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
-            Assert.Equal("Unexpected error", apiresponse.Message);
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiresponse = Assert.IsType<ApiResponse<int>>(result.Value);
+            Assert.Equal(message, apiresponse.Message);
         }
         [Fact]
         public async Task SetJobStatusAsync_ReturnsOk_WhenSuccess()
         {
-            
-            var dto = new SetJobStatusDto { Id = 1 };
-            var serviceResult = Result<int>.Success(dto.Id, "Status Updated");
+            //Arrange
+            int id = 1;
+            string message = "Status Updated.";
+            var dto = new SetJobStatusDto { Id = id };
+            var serviceResult = Result<int>.Success(dto.Id, message);
             _jobServiceMock
                 .Setup(s => s.SetJobStatusAsync(dto))
                 .ReturnsAsync(serviceResult);
-            
+
+            //Act
             var response = await _controller.SetJobStatus(dto);
-            
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal("Status Updated", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task SetJobStatus_ReturnsNotFound_WhenFail()
         {
+            //Arrange
+            int id = 99;
+            string message = "Record not Found.";
+            var dto = new SetJobStatusDto{ Id = id};
             
-            var dto = new SetJobStatusDto{ Id = 99};
-            var serviceResult = Result<int>.Fail("Not Found");
+            var serviceResult = Result<int>.Fail(message);
+            
             _jobServiceMock
                 .Setup(s => s.SetJobStatusAsync(dto))
                 .ReturnsAsync(serviceResult);
 
-            
+            //Act
             var response = await _controller.SetJobStatus(dto);
-            
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(notFoundResult.Value);
+
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Not Found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task SetJobStatus_ReturnsBadRequest_OnException()
         {
+            //Arrange
+            int id = 5;
+            string message = "Unexpected error.";
+            var dto = new SetJobStatusDto { Id = id };
             
-            var dto = new SetJobStatusDto { Id = 5 };
             _jobServiceMock
                 .Setup(s => s.SetJobStatusAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            var response= await _controller.SetJobStatus(dto);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiresponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+                .ThrowsAsync(new Exception(message));
+
+            //Act
+            var response = await _controller.SetJobStatus(dto);
+            
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiresponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiresponse.Success);
-            Assert.Equal("Unexpected error", apiresponse.Message);
+            Assert.Equal(message, apiresponse.Message);
 
             
         }

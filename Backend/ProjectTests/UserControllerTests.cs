@@ -29,6 +29,7 @@ namespace ProjectTests
         [Fact]
         public async Task GetAllUsers_ReturnsOk_WhenSuccess()
         {
+            //Arrange
             int userId = 1;
             var filterDto = new UserFiltersDto();
             var responseData= new PaginatedResponse<UserListDto>(
@@ -36,13 +37,19 @@ namespace ProjectTests
                 totalCount:1,
                 pageNumber: 1,
                 pageSize: 10);
+            
             var serviceResult = Result<PaginatedResponse<UserListDto>>.Success(responseData);
+            
             _userServiceMock
                 .Setup(s=>s.GetAllAsync(filterDto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response= await _controller.GetAllUsers(filterDto);
-            var okResult=Assert.IsType<OkObjectResult>(response);
-            var apiResponse=Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(okResult.Value);
+            
+            //Assert
+            var result=Assert.IsType<OkObjectResult>(response);
+            var apiResponse=Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Single(apiResponse.Data.Data);
 
@@ -51,47 +58,71 @@ namespace ProjectTests
         [Fact]
         public async Task GetAllUsers_NotFound_WhenFails()
         { 
+            //Arrange
             var filterDto = new UserFiltersDto();
-            var serviceResult = Result<PaginatedResponse<UserListDto>>.Fail("No records are found");
+            string message = "No records are found.";
+            
+            var serviceResult = Result<PaginatedResponse<UserListDto>>.Fail(message);
+            
             _userServiceMock
                 .Setup(s => s.GetAllAsync(filterDto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response=await _controller.GetAllUsers(filterDto);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(badReqResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("No records are found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task GetAllUsers_ReturnsBadRequest_WhenException()
         {
+            //Arrange
             var filterDto = new UserFiltersDto();
+            string message = "Unexpected error.";
+            
             _userServiceMock
                 .Setup(s => s.GetAllAsync(filterDto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+            
+            //Act
             var response = await _controller.GetAllUsers(filterDto);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(badReqResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<UserListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
 
         [Fact]
         public async Task GetByUserId_ReturnsOk_WhenSuccess()
         {
+            //Arrange
             var userId = 1;
-            var dto = new UserDto { Id = userId, FirstName = "Alex" };
-            var serviceResult = Result<UserDto>.Success(dto, "User Found");
+            var firstname = "Alex";
+            var message = "User Found.";
+            var dto = new UserDto { Id = userId, FirstName = firstname };
+            
+            var serviceResult = Result<UserDto>.Success(dto, message);
+            
             _userServiceMock
                 .Setup(s => s.GetByUserIdAsync(userId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.GetByUserId(userId);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(okResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(result.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal("User Found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
             Assert.Equal(dto.FirstName, apiResponse.Data.FirstName);
 
 
@@ -99,178 +130,259 @@ namespace ProjectTests
         [Fact]
         public async Task GetByUserId_ReturnsNotFound_WhenFails()
         {
+            //Arrange
             var userId = 99;
-            var dto = new UserDto { Id = userId, FirstName = "Joey" };
-            var serviceResult = Result<UserDto>.Fail("Not Found");
+            var firstname = "Joey";
+            var dto = new UserDto { Id = userId, FirstName = firstname };
+            var message = "Record not Found.";
+
+            var serviceResult = Result<UserDto>.Fail(message);
+            
             _userServiceMock
                 .Setup(s => s.GetByUserIdAsync(userId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.GetByUserId(userId);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(notFoundResult.Value);
+            
+            
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Not Found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task GetByUserId_ReturnsBadRequest_WhenException()
         {
+            //Arrange
             var userId = 5;
+            string message = "Unexpected error.";
+            
             _userServiceMock
                 .Setup(s => s.GetByUserIdAsync(userId))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.GetByUserId(userId);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(badReqResult.Value);
+
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<UserDto>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task AddUser_ReturnsOk_WithSuccess()
         {
+            //Arrange
             string username = "testuser";
+            int id = 1;
+            string message = "User Created.";
             var dto = new CreateUserDto { Username = username };
-            var serviceResult = Result<int>.Success(1, "User Created");
+            
+            var serviceResult = Result<int>.Success(id, message);
+            
             _userServiceMock
                 .Setup(s => s.AddUserAsync(dto))
                 .ReturnsAsync(serviceResult);
 
+            //Act
             var response = await _controller.AddUser(dto);
+            
+            //Assert
             Assert.NotNull(response);
-
             var okResult = Assert.IsType<OkObjectResult>(response);
             var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal(1, apiResponse.Data);
-            Assert.Equal("User Created", apiResponse.Message);
+            Assert.Equal(id, apiResponse.Data);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task AddUser_ReturnsBadRequest_ServiceFails()
         {
+            //Arrange
             string username = "testuser";
+            string message = "Username already exists.";
             var dto = new CreateUserDto { Username = username };
-            var serviceResult = Result<int>.Fail("Username already exists");
+            
+            var serviceResult = Result<int>.Fail(message);
 
             _userServiceMock
                 .Setup(s => s.AddUserAsync(dto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.AddUser(dto);
+            
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Username already exists", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task AddUser_ReturnsBadRequest_WhenException()
         {
+            //Arrange
             var dto = new CreateUserDto { Username = "testuser" };
+            string message = "Unexpected error.";
             _userServiceMock
                 .Setup(s => s.AddUserAsync(dto))
-                .Throws(new Exception("Unexpected error"));
+                .Throws(new Exception(message));
 
+            //Act
             var response = await _controller.AddUser(dto) as BadRequestObjectResult;
 
+            //Assert
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task UpdateUser_ReturnsOk_WhenSuccess()
         {
+            //Arrange
             int userId = 1;
+            string message = "Updated Successfully.";
             var dto = new UpdateUserDto { Id = userId };
-            var serviceResult = Result<int>.Success(userId, "Updated Successfully");
+            
+            var serviceResult = Result<int>.Success(userId, message);
+            
             _userServiceMock
                 .Setup(s => s.UpdateUserAsync(dto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.UpdateUser(dto);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(dto.Id, apiResponse.Data);
-            Assert.Equal("Updated Successfully", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
 
         [Fact]
         public async Task UpdateUser_ReturnsNotFound_WhenFails()
         {
+            //Arrange
             int userId = 99;
+            string message = "User doesn't exist.";
             var dto = new UpdateUserDto { Id = userId };
-            var serviceResult = Result<int>.Fail("User doesn't exist");
+            
+            var serviceResult = Result<int>.Fail(message);
+            
             _userServiceMock
                 .Setup(s => s.UpdateUserAsync(dto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.UpdateUser(dto);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(notFoundResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("User doesn't exist", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
 
         [Fact]
         public async Task UpdateUser_ReturnsBadRequest_WhenException()
         {
+            //Arrange
             int userId = 5;
+            string message = "Unexpected error.";
             var dto = new UpdateUserDto { Id = userId };
+            
             _userServiceMock
                 .Setup(s => s.UpdateUserAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+            
+            //Act
             var response = await _controller.UpdateUser(dto);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            
+            //Assert
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task DeleteUser_ReturnsOk_WhenSuccess()
         {
+            //Arrange
             int userId = 1;
+            string message = "Deleted Successfully.";
             var dto = new UserDto { Id = userId };
-            var serviceResult = Result<int>.Success(userId, "Deleted Successfully");
+            
+            var serviceResult = Result<int>.Success(userId, message);
+            
             _userServiceMock
                 .Setup(s => s.DeleteUsersync(userId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.DeleteUser(userId) as OkObjectResult;
+            
+            //Assert
             Assert.NotNull(response);
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(userId, apiResponse.Data);
-            Assert.Equal("Deleted Successfully", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task DeleteUser_ReturnsNotFound_WhenFails()
         {
+            //Arrange
             int userId = 99;
+            string message = "User not found.";
             var dto = new UserDto { Id = userId };
-            var serviceResult = Result<int>.Fail("User not found");
+            
+            var serviceResult = Result<int>.Fail(message);
+            
             _userServiceMock
                 .Setup(s => s.DeleteUsersync(userId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.DeleteUser(userId) as NotFoundObjectResult;
+            
+            //Assert
             Assert.NotNull(response);
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("User not found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task DeleteUser_ReturnsBadRequest_WhenException()
         {
+            //Arrange
             int userId = 5;
             var dto = new UserDto { Id = userId };
+            string message = "Unexpected error";
+            
             _userServiceMock
                 .Setup(s => s.DeleteUsersync(userId))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+            
+            //Act
             var response = await _controller.DeleteUser(userId) as BadRequestObjectResult;
+            
+            //Assert
             Assert.NotNull(response);
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }

@@ -26,405 +26,549 @@ namespace ProjectTests
         public ApplicantControllerTests()
         {
             _iloggerMock = new Mock<ILogger<ApplicantController>>();
-            _applicantServiceMock= new Mock<IApplicantService>();   
-            _controller=new ApplicantController(_iloggerMock.Object, _applicantServiceMock.Object);  
+            _applicantServiceMock = new Mock<IApplicantService>();   
+            _controller = new ApplicantController(_iloggerMock.Object, _applicantServiceMock.Object);  
 
         }
         [Fact]
         public async Task GetAllApplicants_ReturnsOk_WithSuccess()
         {
+            //Arrange
+            int id = 1;
             var filterdto = new ApplicantFilterDto();
+            string message = "Retrieved the records successfully.";
             var data = new PaginatedResponse<ApplicantListDto>
             (
-                new List<ApplicantListDto> { new ApplicantListDto { Id = 1 } },
+                new List<ApplicantListDto> { new ApplicantListDto { Id = id } },
                 totalCount: 1,
                 pageNumber: 1,
                 pageSize: 10
             );
-            var serviceResult = Result<PaginatedResponse<ApplicantListDto>>.Success(data, "Retrieved the records successfully");
+
+            var serviceResult = Result<PaginatedResponse<ApplicantListDto>>.Success(data, message);
+
             _applicantServiceMock
                 .Setup(s => s.GetAllApplicantsAsync(filterdto))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.GetAllApplicants(filterdto);
+
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(data, apiResponse.Data);
             Assert.Single(apiResponse.Data.Data);
-            Assert.Equal("Retrieved the records successfully", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task GetAllApplicants_ReturnsBadRequest_WithFail()
         {
+            //Arrange
+
             var filterdto = new ApplicantFilterDto();
+            string message = "Records are not found.";
+
+
+            var serviceResult = Result<PaginatedResponse<ApplicantListDto>>.Fail(message);
            
-           
-            var serviceResult = Result<PaginatedResponse<ApplicantListDto>>.Fail( "Records not found");
             _applicantServiceMock
                 .Setup(s => s.GetAllApplicantsAsync(filterdto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.GetAllApplicants(filterdto);
+            
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Records not found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task GetAllApplicants_ReturnsBadRequest_WithException()
         {
+            //Arrange
             var filterdto = new ApplicantFilterDto();
+            string message = "Unexpected error.";
 
-
-            
             _applicantServiceMock
                 .Setup(s => s.GetAllApplicantsAsync(filterdto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.GetAllApplicants(filterdto);
+
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task GetApplicantById_ReturnsOk_WithSuccess()
         {
+            //Arrange
             var applicantId = 1;
-           var dto= new ApplicantDto { Id=applicantId};
-            var serviceResult = Result<ApplicantDto>.Success(dto, "Found the record successfully");
+            string message = "Found the record successfully.";
+            var dto= new ApplicantDto { Id = applicantId};
+
+            var serviceResult = Result<ApplicantDto>.Success(dto, message);
+
             _applicantServiceMock
                 .Setup(s => s.GetApplicantByIdAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.GetApplicantById(applicantId);
+
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<ApplicantDto>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<ApplicantDto>>(result.Value);
             Assert.True(apiResponse.Success);
-            Assert.Equal(dto, apiResponse.Data);
-            
-            Assert.Equal("Found the record successfully", apiResponse.Message);
+            Assert.Equal(dto, apiResponse.Data); 
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task GetApplicantById_ReturnsNotFound_WithFail()
         {
+            //Arrange
             var applicantId = 99;
-            var failureMessage = "Applicant profile not found";
+            var message = "Applicant profile not found.";
             var dto = new ApplicantDto { Id = applicantId };
-            var serviceResult = Result<ApplicantDto>.Fail("Applicant profile not found");
+            
+            var serviceResult = Result<ApplicantDto>.Fail(message);
+            
             _applicantServiceMock
                 .Setup(s => s.GetApplicantByIdAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.GetApplicantById(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<string>>(notFoundResult.Value);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<string>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal(failureMessage, apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task GetApplicantById_ReturnsBadRequest_WithException()
         {
+            //Arrange
             var applicantId = 5;
-           
-            
+            string message = "Unexpected error.";
+                       
             _applicantServiceMock
                 .Setup(s => s.GetApplicantByIdAsync(applicantId))
-                .ThrowsAsync(new Exception ("Unexpected error"));
+                .ThrowsAsync(new Exception (message));
+            
+            //Act
             var response = await _controller.GetApplicantById(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<string>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<string>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task TrackApplicantProgress_ReturnsOk_WithSuccess()
         {
+            //Arrange
             var applicantId = 1;
             var dto = new TrackApplicantDto {ApplicantId = applicantId };
-            var serviceResult = Result<TrackApplicantDto>.Success(dto, "Found the record successfully");
+            string message = "Found the record successfully.";
+
+            var serviceResult = Result<TrackApplicantDto>.Success(dto, message);
+
             _applicantServiceMock
                 .Setup(s => s.TrackApplicantProgressAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.TrackApplicantProgress(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(dto, apiResponse.Data);
-
-            Assert.Equal("Found the record successfully", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task TrackApplicantProgress_ReturnsNotFound_WithFail()
         {
+            //Arrange
             var applicantId = 1;
+            string message = "Record not found.";
+
+            var serviceResult = Result<TrackApplicantDto>.Fail(message);
             
-            var serviceResult = Result<TrackApplicantDto>.Fail("Record not found");
             _applicantServiceMock
                 .Setup(s => s.TrackApplicantProgressAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.TrackApplicantProgress(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(notFoundResult.Value);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(result.Value);
             Assert.False(apiResponse.Success);
-
-            Assert.Equal("Record not found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task TrackApplicantProgress_ReturnsBadRequest_WithException()
         {
+            //Arrange
             var applicantId = 1;
+            string message = "Unexpected error.";
+            
             _applicantServiceMock
                 .Setup(s => s.TrackApplicantProgressAsync(applicantId))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+            
+            //Act
             var response = await _controller.TrackApplicantProgress(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<TrackApplicantDto>>(result.Value);
             Assert.False(apiResponse.Success);
 
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task LinkApplicant_ReturnsOk_WithSuccess()
         {
+            //Arrange
             int applicantId = 1;
             int jobId = 2;
+            string message = "Uploaded the record successfully.";
             var dto = new LinkApplicantDto { ApplicantId = applicantId ,JobId=jobId};
-            var serviceResult = Result<int>.Success(dto.JobId, "Uploaded the record successfully");
+            
+            var serviceResult = Result<int>.Success(dto.JobId, message);
+            
             _applicantServiceMock
                 .Setup(s => s.LinkApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.LinkApplicant(dto);
+            
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(dto.JobId, apiResponse.Data);
-            Assert.Equal("Uploaded the record successfully", apiResponse.Message);
+            Assert.Equal( message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task LinkApplicant_ReturnsBadRequest_WithFail()
         {
+            //Arrange
             int applicantId = 99;
             int jobId = 2;
             var dto = new LinkApplicantDto { ApplicantId = applicantId, JobId = jobId };
-            var serviceResult = Result<int>.Fail("Validation Failed");
+            string message = "Validation failed.";
+
+            var serviceResult = Result<int>.Fail(message);
+
             _applicantServiceMock
                 .Setup(s => s.LinkApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.LinkApplicant(dto);
+            
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Validation Failed", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
         }
         [Fact]
         public async Task LinkApplicant_ReturnsBadRequest_WithException()
         {
+            //Arrange
             int applicantId = 99;
             int jobId = 2;
             var dto = new LinkApplicantDto { ApplicantId = applicantId, JobId = jobId };
+            string message = "Unexpected error.";
             _applicantServiceMock
                 .Setup(s => s.LinkApplicantAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected Error"));
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.LinkApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected Error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task AddApplicant_ReturnsOk_WithSuccess()
         {
+            //Arrange
             int applicantId = 1;
-            
-            var dto = new CreateApplicantDto { FirstName = "Alex" };
-            var serviceResult = Result<int>.Success(applicantId, "Uploaded the record successfully");
+            string firstName = "Alex";
+            string message = "Uploaded the record successfully.";
+            var dto = new CreateApplicantDto { FirstName = firstName };
+
+            var serviceResult = Result<int>.Success(applicantId, message);
             _applicantServiceMock
                 .Setup(s => s.AddApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.AddApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(applicantId, apiResponse.Data);
-            Assert.Equal("Uploaded the record successfully", apiResponse.Message);
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task AddApplicant_ReturnsBadRequest_WithFail()
         {
-            
+            //Arrange
+            string firstName = "Alex";
+            string message = "Unable to upload the record.";
+            var dto = new CreateApplicantDto { FirstName = firstName };
 
-            var dto = new CreateApplicantDto { FirstName = "Alex" };
-            var serviceResult = Result<int>.Fail("Unable to upload the record");
+            var serviceResult = Result<int>.Fail(message);
+
             _applicantServiceMock
                 .Setup(s => s.AddApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.AddApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unable to upload the record", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task AddApplicant_ReturnsBadRequest_WithException()
         {
+            //Arrange
+            string firstName = "Alex";
+            string message = "Unexpected error.";
+            var dto = new CreateApplicantDto { FirstName = firstName };
 
-            var dto = new CreateApplicantDto { FirstName = "Alex" };
-            var serviceResult = Result<int>.Fail("Unable to upload the record");
             _applicantServiceMock
                 .Setup(s => s.AddApplicantAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.AddApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UpdateApplicant_ReturnsOk_WithSuccess()
         {
+            //Arrange
             int applicantId = 1;
+            string firstName = "Alex";
+            string message = "Updated the record successfully.";
+            var dto = new UpdateApplicantDto { FirstName = firstName };
 
-            var dto = new UpdateApplicantDto { FirstName = "Alex" };
-            var serviceResult = Result<int>.Success(applicantId, "Updated the record successfully");
+            var serviceResult = Result<int>.Success(applicantId, message);
+
             _applicantServiceMock
                 .Setup(s => s.UpdateApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.UpdateApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(applicantId, apiResponse.Data);
-            Assert.Equal("Updated the record successfully", apiResponse.Message);
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UpdateApplicant_ReturnsNotFound_WithFail()
         {
-            
-            var dto = new UpdateApplicantDto { FirstName = "Alex" };
-            var serviceResult = Result<int>.Fail("Record cannot be found");
+            //Arrange
+            string firstName = "Alex";
+            string message = "Record cannot be found.";
+            var dto = new UpdateApplicantDto { FirstName = firstName };
+
+            var serviceResult = Result<int>.Fail(message);
+
             _applicantServiceMock
                 .Setup(s => s.UpdateApplicantAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.UpdateApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<string>>(notFoundResult.Value);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<string>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Record cannot be found", apiResponse.Message);
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UpdateApplicant_ReturnsBadRequest_WithException()
         {
+            //Arrange
+            string firstName = "Alex";
+            string message = "Unexpected error.";
+            var dto = new UpdateApplicantDto { FirstName = firstName };
 
-            var dto = new UpdateApplicantDto { FirstName = "Alex" };
-            
             _applicantServiceMock
                 .Setup(s => s.UpdateApplicantAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+
+            //Act
             var response = await _controller.UpdateApplicant(dto);
+
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
         public async Task DeleteApplicant_ReturnsOk_WithSuccess()
         {
+            //Arrange
             int applicantId = 1;
+            string firstName = "Alex";
+            string message = "Deleted the record successfully.";
+            var dto = new ApplicantDto { Id = applicantId, FirstName = firstName };
 
-            var dto = new ApplicantDto { Id=applicantId,FirstName = "Alex" };
-            var serviceResult = Result<int>.Success(applicantId, "Deleted the record successfully");
+            var serviceResult = Result<int>.Success(applicantId, message);
+
             _applicantServiceMock
                 .Setup(s => s.DeleteApplicantAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+
+            //Act
             var response = await _controller.DeleteApplicant(applicantId);
+
+            //Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(applicantId, apiResponse.Data);
-            Assert.Equal("Deleted the record successfully", apiResponse.Message);
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task DeleteApplicant_ReturnsNotFound_WithFail()
         {
+            //Arrange
             int applicantId = 99;
-
-            var dto = new ApplicantDto { Id = applicantId, FirstName = "Alex" };
-            var serviceResult = Result<int>.Fail( "No record found");
+            string firstName = "Alex";
+            var dto = new ApplicantDto { Id = applicantId, FirstName = firstName };
+            string message = "No record found.";
+            
+            var serviceResult = Result<int>.Fail(message);
+            
             _applicantServiceMock
                 .Setup(s => s.DeleteApplicantAsync(applicantId))
                 .ReturnsAsync(serviceResult);
+            
+            //Act
             var response = await _controller.DeleteApplicant(applicantId);
+            
+            //Assert
             Assert.NotNull(response);
-            var notFoundResult = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(notFoundResult.Value);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("No record found", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }
         [Fact]
         public async Task DeleteApplicant_ReturnsBadRequest_WithException()
         {
+            //Arrange
             int applicantId = 5;
-            var dto = new ApplicantDto { Id = applicantId, FirstName = "Alex" };
+            string firstName = "Alex";
+            var dto = new ApplicantDto { Id = applicantId, FirstName = firstName };
+            string message = "Unexpected error.";
+            
             _applicantServiceMock
                 .Setup(s => s.DeleteApplicantAsync(applicantId))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+            
+            //Act
             var response = await _controller.DeleteApplicant(applicantId);
+           
+            //Assert
             Assert.NotNull(response);
-            var badReqResult = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(badReqResult.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+            Assert.Equal(message, apiResponse.Message);
 
 
         }

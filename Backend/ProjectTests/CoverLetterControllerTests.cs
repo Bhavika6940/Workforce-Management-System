@@ -31,68 +31,84 @@ namespace ProjectTests
         [Fact]
         public async Task UploadCoverLetter_ReturnsOk_WhenSuccess()
         {
+            // Arrange
             int coverLetterId = 1;
             int applicantId = 2;
+            string message = "Uploaded the cover letter successfully.";
             var dto = new FileUploadDto { ApplicantId = applicantId };
-            var serviceResult = Result<int>.Success(coverLetterId, "Uploaded the cover letter successfully");
+
+            var serviceResult = Result<int>.Success(coverLetterId, message);
+
             _coverLetterServiceMock
                 .Setup(s => s.UpdateCoverLetterAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            // Act
             var response = await _controller.UploadCoverLetter(dto);
+
+            // Assert
             Assert.NotNull(response);
-            var okResult = Assert.IsType<OkObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(okResult.Value);
+            var result = Assert.IsType<OkObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(coverLetterId, apiResponse.Data);
-            Assert.Equal("Uploaded the cover letter successfully", apiResponse.Message);
-
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UploadCoverLetter_ReturnsBadRequest_WhenFails()
         {
-
+            // Arrange
             int applicantId = 2;
+            string message = "Validation error.";
             var dto = new FileUploadDto { ApplicantId = applicantId };
-            var serviceResult = Result<int>.Fail("Validation error");
+
+            var serviceResult = Result<int>.Fail(message);
+
             _coverLetterServiceMock
                 .Setup(s => s.UpdateCoverLetterAsync(dto))
                 .ReturnsAsync(serviceResult);
+
+            // Act
             var response = await _controller.UploadCoverLetter(dto);
+
+            // Assert
             Assert.NotNull(response);
-            var Result = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-
-            Assert.Equal("Validation error", apiResponse.Message);
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UploadCoverLetter_ReturnsBadRequest_WhenException()
         {
-
+            // Arrange
             int applicantId = 2;
+            string message = "Unexpected error.";
             var dto = new FileUploadDto { ApplicantId = applicantId };
 
             _coverLetterServiceMock
                 .Setup(s => s.UpdateCoverLetterAsync(dto))
-                .ThrowsAsync(new Exception("Unexpected error"));
+                .ThrowsAsync(new Exception(message));
+
+            // Act
             var response = await _controller.UploadCoverLetter(dto);
+
+            // Assert
             Assert.NotNull(response);
-            var Result = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
-
-            Assert.Equal("Unexpected error", apiResponse.Message);
-
-
-
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task ViewCoverLetter_ReturnsFile_WhenSuccess()
         {
+            // Arrange
             int applicantId = 2;
+            string message = "Success.";
             var fileBytes = new byte[] { 1, 2, 3 };
             var dto = new FileResponseDto
             {
@@ -102,68 +118,80 @@ namespace ProjectTests
                 ContentType = "application/pdf"
             };
 
-            var serviceResult = Result<FileResponseDto>.Success(dto, "Success");
+            var serviceResult = Result<FileResponseDto>.Success(dto, message);
+
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
                 .ReturnsAsync(serviceResult);
-            var callResult = await _coverLetterServiceMock.Object.GetCoverLetterFileAsync(applicantId);
-            Console.WriteLine($"Mock returned IsSuccess: {callResult.IsSuccess}, Content length: {callResult.Data?.Content?.Length}");
 
-            _controller.ControllerContext = new ControllerContext()
+            _controller.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext()
             };
 
+            // Act
             var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<FileContentResult>(response);
-            Assert.Equal(dto.Content.Length, Result.FileContents.Length);
-            Assert.Equal(dto.Content, Result.FileContents);
-            Assert.Equal(dto.ContentType, Result.ContentType);
 
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<FileContentResult>(response);
+            Assert.Equal(dto.Content.Length, result.FileContents.Length);
+            Assert.Equal(dto.Content, result.FileContents);
+            Assert.Equal(dto.ContentType, result.ContentType);
         }
+
         [Fact]
         public async Task ViewCoverLetter_ReturnsNotFound_WhenFail()
         {
+            // Arrange
             int applicantId = 99;
-            var dto = new FileResponseDto
-            {
-                Id = applicantId
+            string message = "Fail.";
 
-            };
+            var serviceResult = Result<FileResponseDto>.Fail(message);
 
-            var serviceResult = Result<FileResponseDto>.Fail("Fail");
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
                 .ReturnsAsync(serviceResult);
-            var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(Result.Value);
-            Assert.False(apiResponse.Success);
-            Assert.Equal("Fail", apiResponse.Message);
 
+            // Act
+            var response = await _controller.ViewCoverLetter(applicantId);
+
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task ViewCoverLetter_ReturnsBadRequest_WhenException()
         {
+            // Arrange
             int applicantId = 5;
+            string message = "Unexpected error.";
 
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(Result.Value);
-            Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+                .ThrowsAsync(new Exception(message));
 
+            // Act
+            var response = await _controller.ViewCoverLetter(applicantId);
+
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task DownloadCoverLetter_ReturnsOk_WhenSuccess()
         {
+            // Arrange
             int applicantId = 2;
+            string message = "Success.";
             var fileBytes = new byte[] { 1, 2, 3 };
             var dto = new FileResponseDto
             {
@@ -173,59 +201,73 @@ namespace ProjectTests
                 FileName = "coverletter.pdf"
             };
 
-            var serviceResult = Result<FileResponseDto>.Success(dto, "Success");
+            var serviceResult = Result<FileResponseDto>.Success(dto, message);
+
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
                 .ReturnsAsync(serviceResult);
-            _controller.ControllerContext = new ControllerContext()
+
+            _controller.ControllerContext = new ControllerContext
             {
                 HttpContext = new DefaultHttpContext()
             };
-            var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<FileContentResult>(response);
-            Assert.Equal(dto.Content, Result.FileContents);
-            Assert.Equal(dto.ContentType, Result.ContentType);
 
+            // Act
+            var response = await _controller.ViewCoverLetter(applicantId);
+
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<FileContentResult>(response);
+            Assert.Equal(dto.Content, result.FileContents);
+            Assert.Equal(dto.ContentType, result.ContentType);
         }
+
         [Fact]
         public async Task DownloadCoverLetter_ReturnsNotFound_WhenFail()
         {
+            // Arrange
             int applicantId = 99;
-            var dto = new FileResponseDto
-            {
-                Id = applicantId
+            string message = "Fail.";
 
-            };
+            var serviceResult = Result<FileResponseDto>.Fail(message);
 
-            var serviceResult = Result<FileResponseDto>.Fail("Fail");
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
                 .ReturnsAsync(serviceResult);
-            var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<NotFoundObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(Result.Value);
-            Assert.False(apiResponse.Success);
-            Assert.Equal("Fail", apiResponse.Message);
 
+            // Act
+            var response = await _controller.ViewCoverLetter(applicantId);
+
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<NotFoundObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task DownloadCoverLetter_ReturnsBadRequest_WhenException()
         {
+            // Arrange
             int applicantId = 5;
+            string message = "Unexpected error.";
 
             _coverLetterServiceMock
                 .Setup(s => s.GetCoverLetterFileAsync(applicantId))
-                .ThrowsAsync(new Exception("Unexpected error"));
-            var response = await _controller.ViewCoverLetter(applicantId);
-            Assert.NotNull(response);
-            var Result = Assert.IsType<BadRequestObjectResult>(response);
-            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(Result.Value);
-            Assert.False(apiResponse.Success);
-            Assert.Equal("Unexpected error", apiResponse.Message);
+                .ThrowsAsync(new Exception(message));
 
+            // Act
+            var response = await _controller.ViewCoverLetter(applicantId);
+
+            // Assert
+            Assert.NotNull(response);
+            var result = Assert.IsType<BadRequestObjectResult>(response);
+            var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
+            Assert.False(apiResponse.Success);
+            Assert.Equal(message, apiResponse.Message);
         }
+
 
 
     }
