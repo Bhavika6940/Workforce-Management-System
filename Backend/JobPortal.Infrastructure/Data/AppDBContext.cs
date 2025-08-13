@@ -52,8 +52,8 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
-            modelBuilder.ApplyConfiguration(new InterviewScheduleConfiguration());
-            modelBuilder.ApplyConfiguration(new InterviewRoundConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewScheduleEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewRoundEntityConfiguration());
 
             //Soft Delete
             modelBuilder.Entity<MasterCode>().HasQueryFilter(u => !u.IsDeleted);
@@ -133,16 +133,6 @@ namespace JobPortal.Infrastructure.Data
                     ModifiedOn = DateTime.Now
                 });
 
-            modelBuilder.Entity<Job>()
-                .HasOne<User>()
-                .WithMany()
-                .HasForeignKey(j => j.CreatedBy)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Job>(entity => {
-                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
-            });
-
             modelBuilder.Entity<UserRoleMapping>()
                  .HasKey(urm => new { urm.Id });
 
@@ -161,6 +151,17 @@ namespace JobPortal.Infrastructure.Data
                 .WithMany(r => r.UserRoleMapping)
                 .HasForeignKey(urm => urm.RoleId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            //Job
+            modelBuilder.Entity<Job>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(j => j.CreatedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Job>(entity => {
+                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
+            });
 
             modelBuilder.Entity<JobStatusMapping>()
                 .HasOne(jm => jm.Job)

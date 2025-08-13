@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace JobPortal.Infrastructure.Configurations
 {
-    public class InterviewScheduleConfiguration : IEntityTypeConfiguration<InterviewSchedule>
+    public class InterviewScheduleEntityConfiguration : IEntityTypeConfiguration<InterviewSchedule>
     {
         public void Configure(EntityTypeBuilder<InterviewSchedule> builder)
         {
