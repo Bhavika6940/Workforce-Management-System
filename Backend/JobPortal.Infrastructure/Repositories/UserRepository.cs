@@ -26,6 +26,12 @@ namespace JobPortal.Infrastructure.Repositories
                 .FirstOrDefaultAsync(u => u.Id == id);
         }
 
+        public async Task<bool> IsRoleExistInUser(int id)
+        {
+            return await _dbContext.UserRoleMappings
+            .AnyAsync(ajm => ajm.RoleId == id);
+        }
+
         public async Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto)
         {
             var query = _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)

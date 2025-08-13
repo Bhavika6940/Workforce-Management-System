@@ -24,6 +24,8 @@ namespace JobPortal.API.Controllers
             _reportService = reportService;
         }
 
+        #region Report Endpoints
+
         [HttpGet("get/open-positions")]
         public async Task<IActionResult> GetOpenPositionsReport()
         {
@@ -49,5 +51,6 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        #endregion
     }
 }

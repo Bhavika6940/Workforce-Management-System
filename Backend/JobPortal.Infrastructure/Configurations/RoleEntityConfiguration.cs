@@ -1,4 +1,4 @@
-﻿using JobPortal.Domain.Entities.Users;
+﻿using JobPortal.Domain.Entities.Roles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,6 +10,10 @@ namespace JobPortal.Infrastructure.Configurations
         {
             //Required and length validation
             builder.Property(r => r.Name)
+                .IsRequired()
+                .HasMaxLength(200);
+            
+            builder.Property(r => r.DisplayName)
                 .IsRequired()
                 .HasMaxLength(200);
 

@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using Azure;
+using System.Net;
 using System.Text.Json;
 
 namespace JobPortal.API.Middleware
@@ -20,7 +21,7 @@ namespace JobPortal.API.Middleware
             {
                 await _next(context);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 _logger.LogError(ex, "Unhandled Exception");
 
@@ -34,6 +35,17 @@ namespace JobPortal.API.Middleware
                 };
 
                 await context.Response.WriteAsync(JsonSerializer.Serialize(response));
+            }
+            finally
+            {
+                if (context.Response.StatusCode == (int)HttpStatusCode.Forbidden)
+                {
+                    await context.Response.WriteAsync("Permission denied.");
+                }
+                else if (context.Response.StatusCode == (int)HttpStatusCode.InternalServerError)
+                {
+                    await context.Response.WriteAsync("Internel server error occured. Please contact administrator.");
+                }
             }
         }
     }

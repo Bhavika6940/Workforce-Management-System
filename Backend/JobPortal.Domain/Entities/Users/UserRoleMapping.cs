@@ -1,4 +1,6 @@
-﻿namespace JobPortal.Domain.Entities.Users
+﻿using JobPortal.Domain.Entities.Roles;
+
+namespace JobPortal.Domain.Entities.Users
 {
     public class UserRoleMapping
     {

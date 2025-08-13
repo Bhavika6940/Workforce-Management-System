@@ -5,8 +5,10 @@ using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.RefreshToken;
+using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
 using JobPortal.Infrastructure.Configurations;
+using JobPortal.Infrastructure.Configurations.Seeder;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Data
@@ -20,6 +22,8 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<MasterCode> MasterCodes { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<RolePermissionMapping> RolePermissionMappings { get; set; }
         public DbSet<UserRoleMapping> UserRoleMappings { get; set; }
         public DbSet<Job> Jobs { get; set; }
         public DbSet<JobStatusMapping> JobStatusMapping { get; set; }
@@ -33,7 +37,7 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<InterviewSchedule> InterviewSchedules { get; set; }
         public DbSet<InterviewRound> InterviewRounds { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
- 
+
         #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -48,12 +52,15 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
-            modelBuilder.ApplyConfiguration(new InterviewScheduleConfiguration());
-            modelBuilder.ApplyConfiguration(new InterviewRoundConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewScheduleEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new InterviewRoundEntityConfiguration());
 
             //Soft Delete
             modelBuilder.Entity<MasterCode>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<User>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<Role>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<Permission>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<RolePermissionMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<RefreshToken>().HasQueryFilter(u => !u.User.IsDeleted);
             modelBuilder.Entity<UserRoleMapping>().HasQueryFilter(urm => !urm.IsDeleted);
             modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
@@ -70,12 +77,35 @@ namespace JobPortal.Infrastructure.Data
 
             //Seeding Roles
             modelBuilder.Entity<Role>().HasData(
-                new Role { Id = 1, Name = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 2, Name = "HRManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 3, Name = "HiringManager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 4, Name = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now , IsActive = true }
+                new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
             );
-            
+
+            PermissionSeeder.SeedPermissions(modelBuilder);
+            RolePermissionSeeder.SeedRolePermissionMappings(modelBuilder);
+
+            //Role Permission Mapping
+            modelBuilder.Entity<RolePermissionMapping>()
+                .HasKey(rpm => rpm.Id);
+
+            modelBuilder.Entity<RolePermissionMapping>()
+                .HasIndex(rpm => new { rpm.RoleId, rpm.PermissionId })
+                .IsUnique();
+
+            modelBuilder.Entity<RolePermissionMapping>()
+                .HasOne(rpm => rpm.Role)
+                .WithMany(r => r.RolePermissionMapping)
+                .HasForeignKey(rpm => rpm.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<RolePermissionMapping>()
+                .HasOne(rpm => rpm.Permission)
+                .WithMany(r => r.RolePermissionMapping)
+                .HasForeignKey(rpm => rpm.PermissionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(
                 new User {
@@ -90,28 +120,18 @@ namespace JobPortal.Infrastructure.Data
                     ModifiedBy = 1,
                     ModifiedOn = DateTime.Now,
                     IsActive = true
-            });
+                });
 
             modelBuilder.Entity<UserRoleMapping>().HasData(
-                new UserRoleMapping { 
-                    Id = 1, 
-                    RoleId = 1, 
-                    UserId = 1, 
-                    CreatedBy = 1, 
-                    CreatedOn = DateTime.Now, 
-                    ModifiedBy = 1, 
-                    ModifiedOn = DateTime.Now 
-            });
-
-            modelBuilder.Entity<Job>()
-                .HasOne<User>()
-                .WithMany()
-                .HasForeignKey(j => j.CreatedBy)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Job>(entity => {
-                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
-            });
+                new UserRoleMapping {
+                    Id = 1,
+                    RoleId = 1,
+                    UserId = 1,
+                    CreatedBy = 1,
+                    CreatedOn = DateTime.Now,
+                    ModifiedBy = 1,
+                    ModifiedOn = DateTime.Now
+                });
 
             modelBuilder.Entity<UserRoleMapping>()
                  .HasKey(urm => new { urm.Id });
@@ -131,6 +151,17 @@ namespace JobPortal.Infrastructure.Data
                 .WithMany(r => r.UserRoleMapping)
                 .HasForeignKey(urm => urm.RoleId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            //Job
+            modelBuilder.Entity<Job>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(j => j.CreatedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Job>(entity => {
+                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
+            });
 
             modelBuilder.Entity<JobStatusMapping>()
                 .HasOne(jm => jm.Job)
@@ -179,7 +210,7 @@ namespace JobPortal.Infrastructure.Data
                 .HasKey(ajm => ajm.Id);
 
             modelBuilder.Entity<ApplicantJobMapping>()
-                .HasIndex(jam => new { jam.ApplicantId, jam.JobId, jam.StatusCodeId})
+                .HasIndex(jam => new { jam.ApplicantId, jam.JobId, jam.StatusCodeId })
                 .IsUnique();
 
             modelBuilder.Entity<ApplicantJobMapping>()
@@ -249,7 +280,7 @@ namespace JobPortal.Infrastructure.Data
             //Seeding data for MasterCodes
             //For JobStatus
             modelBuilder.Entity<MasterCode>().HasData(
-                new MasterCode { Id = 101, CodeType = "JobStatus", CodeName = "Open", DisplayName= "Open", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
+                new MasterCode { Id = 101, CodeType = "JobStatus", CodeName = "Open", DisplayName = "Open", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
                 new MasterCode { Id = 102, CodeType = "JobStatus", CodeName = "Closed", DisplayName = "Closed", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
                 new MasterCode { Id = 103, CodeType = "JobStatus", CodeName = "OnHold", DisplayName = "OnHold", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
             );
@@ -279,6 +310,7 @@ namespace JobPortal.Infrastructure.Data
                 new MasterCode { Id = 116, CodeType = "InterviewRound", CodeName = "Rescheduled", DisplayName = "Rescheduled", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 },
                 new MasterCode { Id = 117, CodeType = "InterviewRound", CodeName = "NoShow", DisplayName = "No Show", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 60 }
             );
+    
         }
     }
 }

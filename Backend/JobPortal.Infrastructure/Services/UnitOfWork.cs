@@ -9,6 +9,7 @@ using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
+using JobPortal.Application.Interfaces.Roles;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
 using JobPortal.Infrastructure.Data;
@@ -25,6 +26,7 @@ namespace JobPortal.Infrastructure.Services
         public IMasterCodeRepository MasterCodes { get; private set; }
         public IAuthRepository Auths { get; private set; }
         public IUserRepository Users { get; private set; }
+        public IRoleRepository Roles { get; private set;  }
         public IJobRepository Jobs { get; private set; }
         public IApplicantRepository Applicants { get; private set; }
         public IResumeRepository Resumes { get; private set; }
@@ -36,7 +38,7 @@ namespace JobPortal.Infrastructure.Services
         public IRefreshTokenRepository RefreshTokens { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, 
-            IAuthRepository auths, IUserRepository userRepository, IJobRepository jobRepository, 
+            IAuthRepository auths, IUserRepository userRepository, IRoleRepository roleRepository, IJobRepository jobRepository, 
             IApplicantRepository applicantRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
             IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
@@ -46,6 +48,7 @@ namespace JobPortal.Infrastructure.Services
             MasterCodes = masterCodes;
             Auths = auths;
             Users = userRepository;
+            Roles = roleRepository;
             Jobs = jobRepository;
             Applicants = applicantRepository;
             Resumes = resumeRepository;
