@@ -13,6 +13,6 @@ namespace JobPortal.Application.Interfaces.Applicants
         Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto);
         Task<Result<int>> UpdateApplicantAsync(UpdateApplicantDto updateApplicantDto);
         Task<Result<int>> DeleteApplicantAsync(int id);
-        //void UpdateResumeAsync(FileUploadDto dto);
+        void UpdateResumeAsync(FileUploadDto dto);
     }
 }
