@@ -306,8 +306,8 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DeleteMasterCode_ReturnsNotFound_WithSuccess()
-        {
+        public async Task DeleteMasterCode_ReturnsNotFound_WithFail()
+        { 
             //Arrange
             int id = 99;
             string message = "Record not found.";
@@ -332,7 +332,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DeleteMasterCode_ReturnsBadRequest_WithSuccess()
+        public async Task DeleteMasterCode_ReturnsBadRequest_WithException()
         {
             int id = 9;
             string message = "Unexpected error.";

@@ -102,7 +102,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task ViewResume_ReturnFile_WhenSuccess()
+        public async Task ViewResume_ReturnFile_WithSuccess()
         {
             //Arrange
             int applicantId = 4;
@@ -139,7 +139,7 @@ namespace ProjectTests
             Assert.Equal(dto.ContentType, fileResult.ContentType);
         }
         [Fact]
-        public async Task ViewResume_ReturnNotFound_WhenFail()
+        public async Task ViewResume_ReturnNotFound_WithFail()
         {
             //Arrange
             int applicantId = 4;
@@ -170,7 +170,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task ViewResume_ReturnBadRequest_WhenException()
+        public async Task ViewResume_ReturnBadRequest_WithException()
         {
             //Arrange
             int applicantId = 4;
@@ -199,7 +199,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DownloadResume_ReturnsFile_WhenSuccess()
+        public async Task DownloadResume_ReturnsFile_WithSuccess()
         {
             //Arrange
             int applicantId = 4;
@@ -233,7 +233,7 @@ namespace ProjectTests
             Assert.Equal(dto.Content, fileResult.FileContents);
         }
         [Fact]
-        public async Task DownloadResume_ReturnsNotFound_WhenFails()
+        public async Task DownloadResume_ReturnsNotFound_WithFail()
         {
             //Arrange
             int applicantId = 99;
@@ -262,7 +262,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DownloadResume_ReturnsBadRequest_WhenException()
+        public async Task DownloadResume_ReturnsBadRequest_WithException()
         {
             //Arrange
             int applicantId = 99;

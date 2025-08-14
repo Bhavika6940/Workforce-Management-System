@@ -26,7 +26,7 @@ namespace ProjectTests
             _controller = new ApplicantEvaluationController(_iloggerMock.Object, _applicantEvaluationService.Object);
         }
         [Fact]
-        public async Task GetAllApplicantEvaluation_ReturnsOk_WhenSuccess()
+        public async Task GetAllApplicantEvaluation_ReturnsOk_WithSuccess()
         {
             //Arrange
             int id = 1;

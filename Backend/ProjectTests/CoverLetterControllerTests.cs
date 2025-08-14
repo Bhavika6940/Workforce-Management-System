@@ -29,7 +29,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task UploadCoverLetter_ReturnsOk_WhenSuccess()
+        public async Task UploadCoverLetter_ReturnsOk_WithSuccess()
         {
             // Arrange
             int coverLetterId = 1;
@@ -56,7 +56,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task UploadCoverLetter_ReturnsBadRequest_WhenFails()
+        public async Task UploadCoverLetter_ReturnsBadRequest_WithFail()
         {
             // Arrange
             int applicantId = 2;
@@ -81,7 +81,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task UploadCoverLetter_ReturnsBadRequest_WhenException()
+        public async Task UploadCoverLetter_ReturnsBadRequest_WithException()
         {
             // Arrange
             int applicantId = 2;
@@ -104,7 +104,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task ViewCoverLetter_ReturnsFile_WhenSuccess()
+        public async Task ViewCoverLetter_ReturnsFile_WithSuccess()
         {
             // Arrange
             int applicantId = 2;
@@ -141,7 +141,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task ViewCoverLetter_ReturnsNotFound_WhenFail()
+        public async Task ViewCoverLetter_ReturnsNotFound_WithFail()
         {
             // Arrange
             int applicantId = 99;
@@ -165,7 +165,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task ViewCoverLetter_ReturnsBadRequest_WhenException()
+        public async Task ViewCoverLetter_ReturnsBadRequest_WithException()
         {
             // Arrange
             int applicantId = 5;
@@ -187,7 +187,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task DownloadCoverLetter_ReturnsOk_WhenSuccess()
+        public async Task DownloadCoverLetter_ReturnsOk_WithSuccess()
         {
             // Arrange
             int applicantId = 2;
@@ -223,7 +223,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task DownloadCoverLetter_ReturnsNotFound_WhenFail()
+        public async Task DownloadCoverLetter_ReturnsNotFound_WithFail()
         {
             // Arrange
             int applicantId = 99;
@@ -247,7 +247,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task DownloadCoverLetter_ReturnsBadRequest_WhenException()
+        public async Task DownloadCoverLetter_ReturnsBadRequest_WithException()
         {
             // Arrange
             int applicantId = 5;

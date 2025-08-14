@@ -115,7 +115,7 @@ namespace ProjectTests
 
 
         [Fact]
-        public async Task GetInterviewSchedules_ReturnsOk_WhenSuccess()
+        public async Task GetInterviewSchedules_ReturnsOk_WithSuccess()
         {
             //Arrange
             int jobId = 3;
@@ -145,7 +145,7 @@ namespace ProjectTests
 
 
         [Fact]
-        public async Task GetInterviewSchedules_ReturnsNotFound_WhenFail()
+        public async Task GetInterviewSchedules_ReturnsNotFound_WithFail()
         {
             //Arrange
             int jobId = 99;
@@ -198,7 +198,7 @@ namespace ProjectTests
 
 
         [Fact]
-        public async Task ScheduleInterview_ReturnsOk_WhenSuccess()
+        public async Task ScheduleInterview_ReturnsOk_WithSuccess()
         {
             //Arrange
             int jobid = 3;
@@ -225,7 +225,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task ScheduleInterview_ReturnsBadRequest_WhenFail()
+        public async Task ScheduleInterview_ReturnsBadRequest_WithFail()
         {
             //Arrange
             int jobid = 99;
@@ -252,7 +252,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task ScheduleInterview_ReturnsBadRequest_WhenException()
+        public async Task ScheduleInterview_ReturnsBadRequest_WithException()
         {
             //Arrange
             int jobid = 99;

@@ -27,7 +27,7 @@ namespace ProjectTests
             _controller = new UserController(_iloggerMock.Object, _userServiceMock.Object);
         }
         [Fact]
-        public async Task GetAllUsers_ReturnsOk_WhenSuccess()
+        public async Task GetAllUsers_ReturnsOk_WithSuccess()
         {
             //Arrange
             int userId = 1;
@@ -56,7 +56,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task GetAllUsers_NotFound_WhenFails()
+        public async Task GetAllUsers_NotFound_WithFails()
         { 
             //Arrange
             var filterDto = new UserFiltersDto();
@@ -79,7 +79,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetAllUsers_ReturnsBadRequest_WhenException()
+        public async Task GetAllUsers_ReturnsBadRequest_WithException()
         {
             //Arrange
             var filterDto = new UserFiltersDto();
@@ -101,7 +101,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task GetByUserId_ReturnsOk_WhenSuccess()
+        public async Task GetByUserId_ReturnsOk_WithSuccess()
         {
             //Arrange
             var userId = 1;
@@ -128,7 +128,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetByUserId_ReturnsNotFound_WhenFails()
+        public async Task GetByUserId_ReturnsNotFound_WithFail()
         {
             //Arrange
             var userId = 99;
@@ -154,7 +154,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetByUserId_ReturnsBadRequest_WhenException()
+        public async Task GetByUserId_ReturnsBadRequest_WithException()
         {
             //Arrange
             var userId = 5;
@@ -202,7 +202,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task AddUser_ReturnsBadRequest_ServiceFails()
+        public async Task AddUser_ReturnsBadRequest_WithFail()
         {
             //Arrange
             string username = "testuser";
@@ -227,7 +227,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task AddUser_ReturnsBadRequest_WhenException()
+        public async Task AddUser_ReturnsBadRequest_WithException()
         {
             //Arrange
             var dto = new CreateUserDto { Username = "testuser" };
@@ -245,7 +245,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task UpdateUser_ReturnsOk_WhenSuccess()
+        public async Task UpdateUser_ReturnsOk_WithSuccess()
         {
             //Arrange
             int userId = 1;
@@ -270,7 +270,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task UpdateUser_ReturnsNotFound_WhenFails()
+        public async Task UpdateUser_ReturnsNotFound_WithFail()
         {
             //Arrange
             int userId = 99;
@@ -294,7 +294,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task UpdateUser_ReturnsBadRequest_WhenException()
+        public async Task UpdateUser_ReturnsBadRequest_WithException()
         {
             //Arrange
             int userId = 5;
@@ -315,7 +315,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task DeleteUser_ReturnsOk_WhenSuccess()
+        public async Task DeleteUser_ReturnsOk_WithSuccess()
         {
             //Arrange
             int userId = 1;
@@ -340,7 +340,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DeleteUser_ReturnsNotFound_WhenFails()
+        public async Task DeleteUser_ReturnsNotFound_WithFail()
         {
             //Arrange
             int userId = 99;
@@ -364,7 +364,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DeleteUser_ReturnsBadRequest_WhenException()
+        public async Task DeleteUser_ReturnsBadRequest_WithException()
         {
             //Arrange
             int userId = 5;

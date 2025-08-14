@@ -26,7 +26,7 @@ namespace ProjectTests
             _controller = new JobController(_loggerMock.Object, _jobServiceMock.Object);
         }
         [Fact]
-        public async Task getAllFilterJobOpening_ReturnsOk_WhenServiceReturnSuccess()
+        public async Task getAllFilterJobOpening_ReturnsOk_WithSuccess()
         {
             //Arrange
             string title = "Developer";
@@ -55,7 +55,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetAllFilterJobOpening_ReturnsNotFound_WhenServiceFails()
+        public async Task GetAllFilterJobOpening_ReturnsNotFound_WithFail()
         {
             //Arrange
             var filterDto = new JobFilterDto();
@@ -78,7 +78,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetAllFilterJobOpening_ReturnsBadRquest_WhenExceptionThrown()
+        public async Task GetAllFilterJobOpening_ReturnsBadRquest_WithException()
         {
             //Arrange
             var filterDto = new JobFilterDto();
@@ -99,7 +99,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task GetJobById_ReturnsOk_WhenJobExists()
+        public async Task GetJobById_ReturnsOk_WithSuccess()
         {
             //Arrange
             int jobId = 2;
@@ -123,7 +123,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task GetJobById_ReturnsNotFound_WhenJobNotFound()
+        public async Task GetJobById_ReturnsNotFound_WithFail()
         {
             //Arrange
             int jobId = 99;
@@ -145,7 +145,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task GetJobById_ReturnsBadRequest_WhenExceptionThrown()
+        public async Task GetJobById_ReturnsBadRequest_WithException()
         {
             //Arrange
             int jobId = 5;
@@ -164,7 +164,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task AddJobs_ReturnsOk_WhenJobIsAddedSuccessfully()
+        public async Task AddJobs_ReturnsOk_WithSuccess()
         {
             //Arrange
             string title = "Developer";
@@ -188,7 +188,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task AddJobs_ReturnsBadRequest_WhenServiceFails()
+        public async Task AddJobs_ReturnsBadRequest_WithFail()
         {
             //Arrange
             string title = "Tester";
@@ -212,7 +212,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task AddJobs_ReturnsBadRequest_WhenExceptionThrown()
+        public async Task AddJobs_ReturnsBadRequest_WithException()
         {
             //Arrange
             var createJobDto = new CreateJobDto { Title = "Support Engineer" };
@@ -232,7 +232,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task UpdateJobs_ReturnsOk_WhenUpdateIsSuccessful()
+        public async Task UpdateJobs_ReturnsOk_WithSuccess()
         {
             //Arrange
             int id = 1;
@@ -258,7 +258,7 @@ namespace ProjectTests
         }
 
         [Fact]
-        public async Task UpdateJobs_ReturnsNotFound_WhenUpdateFails()
+        public async Task UpdateJobs_ReturnsNotFound_WithFail()
         {
             //Arrange
             int id = 99;
@@ -281,7 +281,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task UpdateJobs_ReturnsBadRequest_WhenExceptionIsThrown()
+        public async Task UpdateJobs_ReturnsBadRequest_WithException()
         {
             //Arrange
             int id = 1;
@@ -303,7 +303,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task DeleteJobs_ReturnsOk_WhenDeletionSucceeds()
+        public async Task DeleteJobs_ReturnsOk_WithSuccess()
         {
             //Arrange
             int jobId = 1;
@@ -328,7 +328,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task DeleteJobs_ReturnsNotFound_WhenJobDoesNotExist()
+        public async Task DeleteJobs_ReturnsNotFound_WhithFail()
         {
             //Arrange
             int jobId = 99;
@@ -350,7 +350,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task DeleteJobs_ReturnsBadRequest_WhenExceptionIsThrown()
+        public async Task DeleteJobs_ReturnsBadRequest_WithException()
         {
             //Arrange
             int jobId = 6;
@@ -369,7 +369,7 @@ namespace ProjectTests
             Assert.Equal(message, apiresponse.Message);
         }
         [Fact]
-        public async Task SetJobStatusAsync_ReturnsOk_WhenSuccess()
+        public async Task SetJobStatusAsync_ReturnsOk_WhithSuccess()
         {
             //Arrange
             int id = 1;
@@ -391,7 +391,7 @@ namespace ProjectTests
 
         }
         [Fact]
-        public async Task SetJobStatus_ReturnsNotFound_WhenFail()
+        public async Task SetJobStatus_ReturnsNotFound_WithFail()
         {
             //Arrange
             int id = 99;
@@ -414,7 +414,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
         [Fact]
-        public async Task SetJobStatus_ReturnsBadRequest_OnException()
+        public async Task SetJobStatus_ReturnsBadRequest_WithException()
         {
             //Arrange
             int id = 5;
