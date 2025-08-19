@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles role-related operations such as creating, updating, deleting and retrieving roles.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]

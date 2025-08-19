@@ -2,12 +2,18 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using System.Text;
+using System.Security.Claims;
+using System.Reflection;
 using Serilog;
 using JobPortal.API.Middleware;
+using JobPortal.API.Common;
 using JobPortal.Infrastructure.Data;
 using JobPortal.Infrastructure.Repositories;
 using JobPortal.Infrastructure.Services;
+using JobPortal.Infrastructure.Settings;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Application.Interfaces.Users;
@@ -16,9 +22,6 @@ using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Mappings;
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Services;
-using Microsoft.AspNetCore.Mvc.DataAnnotations;
-using JobPortal.API.Common;
-using JobPortal.Infrastructure.Settings;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.InterviewSchedules;
@@ -27,6 +30,7 @@ using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.CoverLetters;
 using JobPortal.Application.Interfaces.Roles;
+using JobPortal.Domain.Constants;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -83,7 +87,20 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
 builder.Services.AddControllers().AddDataAnnotationsLocalization();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen( c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Job Portal API",
+        Version = "v1",
+        Description = "API documentation for Job Portal Application."
+    });
+
+    //Add XML comments
+    var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+    c.IncludeXmlComments(xmlPath);
+});
 builder.Services.AddMemoryCache();
 
 var app = builder.Build();
@@ -103,7 +120,7 @@ app.UseRouting();
 app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
-
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseMiddleware<PermissionMiddleware>();
 app.UseAuthorization();
@@ -116,8 +133,8 @@ app.Run();
 
 #endregion
 
-/// Created a separate method to Configure the JWT token 
-/// Pass the builder object from the main part.
+// Created a separate method to Configure the JWT token 
+// Pass the builder object from the main part.
 void ConfigureJwt(WebApplicationBuilder builder)
 {
     var jwt = builder.Configuration.GetSection("Jwt");
@@ -142,7 +159,9 @@ void ConfigureJwt(WebApplicationBuilder builder)
                 ValidIssuer = jwtSettings.Issuer,
                 ValidAudience = jwtSettings.Audience,
                 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key)),
-                ClockSkew = TimeSpan.Zero
+                ClockSkew = TimeSpan.Zero,
+                RoleClaimType = ClaimTypes.Role,
+                NameClaimType = ClaimTypes.Name
             };
         }
         else
@@ -151,11 +170,16 @@ void ConfigureJwt(WebApplicationBuilder builder)
         }
     });
 
-    builder.Services.AddAuthorization();
+    builder.Services.AddAuthorization(options =>
+    {
+        options.AddPolicy(Policies.HRPolicy, policy => policy.RequireRole(RoleConstant.HRManager));
+        options.AddPolicy(Policies.HiringPolicy, policy => policy.RequireRole(RoleConstant.HiringManager));
+        options.AddPolicy(Policies.AdminOrHRPolicy, policy => policy.RequireRole(RoleConstant.Admin, RoleConstant.HRManager));
+    });
 }
 
-/// Created a separate method to Configure Logging
-/// Pass the builder object from the main part.
+// Created a separate method to Configure Logging
+// Pass the builder object from the main part.
 void ConfigureLogging(WebApplicationBuilder builder)
 {
     Log.Logger = new LoggerConfiguration()
@@ -165,8 +189,8 @@ void ConfigureLogging(WebApplicationBuilder builder)
     builder.Host.UseSerilog();
 }
 
-/// Created a separate method to Configure Cors
-/// Pass the builder object from the main part.
+// Created a separate method to Configure Cors
+// Pass the builder object from the main part.
 void ConfigureCors(WebApplicationBuilder builder)
 {
     builder.Services.AddCors(options =>
@@ -180,16 +204,16 @@ void ConfigureCors(WebApplicationBuilder builder)
     });
 }
 
-/// Created a separate method to Configure file settings
-/// Pass the builder object from the main part.
+// Created a separate method to Configure file settings
+// Pass the builder object from the main part.
 void ConfigureFileSettings(WebApplicationBuilder builder)
 {
     builder.Services.Configure<FileStorageSettings>(
         builder.Configuration.GetSection("FileStorageSettings"));
 }
 
-/// Created a separate method to migrate or create database
-/// Pass the Application object from the main part.
+// Created a separate method to migrate or create database
+// Pass the Application object from the main part.
 void ApplyMigrationOnStartup(WebApplication app)
 {
     using (var scope = app.Services.CreateScope())

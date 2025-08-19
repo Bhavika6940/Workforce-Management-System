@@ -6,6 +6,12 @@
         public const string HRManager = "HRManager";
         public const string HiringManager = "HiringManager";
         public const string Interviewer = "Interviewer";
-        public const string AdminOrHRManager = Admin + "," + HRManager;
+    }
+
+    public class Policies
+    {
+        public const string HRPolicy = "HRPolicy";
+        public const string HiringPolicy = "HiringPolicy";
+        public const string AdminOrHRPolicy = "AdminOrHRPolicy";
     }
 }

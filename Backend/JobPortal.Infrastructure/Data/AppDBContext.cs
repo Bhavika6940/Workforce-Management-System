@@ -7,8 +7,14 @@ using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.RefreshToken;
 using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
-using JobPortal.Infrastructure.Configurations;
-using JobPortal.Infrastructure.Configurations.Seeder;
+using JobPortal.Infrastructure.Configurations.Applicants;
+using JobPortal.Infrastructure.Configurations.ApplicantEvaluations;
+using JobPortal.Infrastructure.Configurations.Interviews;
+using JobPortal.Infrastructure.Configurations.Jobs;
+using JobPortal.Infrastructure.Configurations.MasterCodes;
+using JobPortal.Infrastructure.Configurations.Roles;
+using JobPortal.Infrastructure.Configurations.Users;
+using JobPortal.Infrastructure.Seeder;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Data
@@ -44,13 +50,40 @@ namespace JobPortal.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
+        
+            ConfigureSeqeunce<User>(modelBuilder, "UserSeq", 2);                                        //Starting the sequence 2 number form seeded data
+            ConfigureSeqeunce<MasterCode>(modelBuilder, "MasterCodeSeq", 118);                          //Starting the sequence 118 number form seeded data
+            ConfigureSeqeunce<Role>(modelBuilder, "RoleSeq", 5);                                        //Starting the sequence 5 number form seeded data
+            ConfigureSeqeunce<Permission>(modelBuilder, "PermissionSeq", 46);                           //Starting the sequence 46 number form seeded data
+            ConfigureSeqeunce<RolePermissionMapping>(modelBuilder, "RolePermissionMappingSeq", 49);     //Starting the sequence 49 number form seeded data
+            ConfigureSeqeunce<UserRoleMapping>(modelBuilder, "UserRoleMappingSeq", 2);                  //Starting the sequence 2 number form seeded data
+            ConfigureSeqeunce<RefreshToken>(modelBuilder, "RefreshTokenSeq", 1);
+            ConfigureSeqeunce<Job>(modelBuilder, "JobSeq", 1);
+            ConfigureSeqeunce<JobStatusMapping>(modelBuilder, "JobStatusMappingSeq", 1);
+            ConfigureSeqeunce<Applicant>(modelBuilder, "ApplicantSeq", 1);
+            ConfigureSeqeunce<Resume>(modelBuilder, "ResumeSeq", 1);
+            ConfigureSeqeunce<CoverLetter>(modelBuilder, "CoverLetterSeq", 1);
+            ConfigureSeqeunce<ApplicantResumeMapping>(modelBuilder, "ApplicantResumeMappingSeq", 1);
+            ConfigureSeqeunce<ApplicantCoverLetterMapping>(modelBuilder, "ApplicantCoverLetterMappingSeq", 1);
+            ConfigureSeqeunce<ApplicantJobMapping>(modelBuilder, "ApplicantJobMappingSeq", 1);
+            ConfigureSeqeunce<ApplicantEvaluation>(modelBuilder, "ApplicantEvaluationSeq", 1);
+            ConfigureSeqeunce<InterviewSchedule>(modelBuilder, "InterviewScheduleSeq", 1);
+            ConfigureSeqeunce<InterviewRound>(modelBuilder, "InterviewRoundSeq", 1);
+
             modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
-            modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
             modelBuilder.ApplyConfiguration(new RoleEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new UserRoleMappingEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new PermissionEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new RolePermissionMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new MasterCodeEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new JobStatusMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantJobMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantResumeMappingEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantCoverLetterMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
             modelBuilder.ApplyConfiguration(new InterviewScheduleEntityConfiguration());
             modelBuilder.ApplyConfiguration(new InterviewRoundEntityConfiguration());
@@ -61,8 +94,8 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.Entity<Role>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<Permission>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<RolePermissionMapping>().HasQueryFilter(u => !u.IsDeleted);
-            modelBuilder.Entity<RefreshToken>().HasQueryFilter(u => !u.User.IsDeleted);
             modelBuilder.Entity<UserRoleMapping>().HasQueryFilter(urm => !urm.IsDeleted);
+            modelBuilder.Entity<RefreshToken>().HasQueryFilter(u => !u.User.IsDeleted);
             modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<JobStatusMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<Applicant>().HasQueryFilter(u => !u.IsDeleted);
@@ -75,242 +108,27 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.Entity<InterviewSchedule>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<InterviewRound>().HasQueryFilter(u => !u.IsDeleted);
 
-            //Seeding Roles
-            modelBuilder.Entity<Role>().HasData(
-                new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
-            );
-
-            PermissionSeeder.SeedPermissions(modelBuilder);
+            //All Seeders
+            UserSeeder.SeedUsers(modelBuilder);
             RolePermissionSeeder.SeedRolePermissionMappings(modelBuilder);
-
-            //Role Permission Mapping
-            modelBuilder.Entity<RolePermissionMapping>()
-                .HasKey(rpm => rpm.Id);
-
-            modelBuilder.Entity<RolePermissionMapping>()
-                .HasIndex(rpm => new { rpm.RoleId, rpm.PermissionId })
-                .IsUnique();
-
-            modelBuilder.Entity<RolePermissionMapping>()
-                .HasOne(rpm => rpm.Role)
-                .WithMany(r => r.RolePermissionMapping)
-                .HasForeignKey(rpm => rpm.RoleId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<RolePermissionMapping>()
-                .HasOne(rpm => rpm.Permission)
-                .WithMany(r => r.RolePermissionMapping)
-                .HasForeignKey(rpm => rpm.PermissionId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Seeding Admin User & UserRoleMapping 
-            modelBuilder.Entity<User>().HasData(
-                new User {
-                    Id = 1,
-                    Username = "admin",
-                    FirstName = "FNadmin",
-                    LastName = "LNadmin",
-                    Password = BCrypt.Net.BCrypt.HashPassword("admin123"),
-                    Email = "admin@jobportal.com",
-                    CreatedBy = 1,
-                    CreatedOn = DateTime.Now,
-                    ModifiedBy = 1,
-                    ModifiedOn = DateTime.Now,
-                    IsActive = true
-                });
-
-            modelBuilder.Entity<UserRoleMapping>().HasData(
-                new UserRoleMapping {
-                    Id = 1,
-                    RoleId = 1,
-                    UserId = 1,
-                    CreatedBy = 1,
-                    CreatedOn = DateTime.Now,
-                    ModifiedBy = 1,
-                    ModifiedOn = DateTime.Now
-                });
-
-            modelBuilder.Entity<UserRoleMapping>()
-                 .HasKey(urm => new { urm.Id });
-
-            modelBuilder.Entity<UserRoleMapping>()
-                .HasIndex(urm => new { urm.UserId, urm.RoleId })
-                .IsUnique();
-
-            modelBuilder.Entity<UserRoleMapping>()
-                .HasOne(urm => urm.User)
-                .WithMany(u => u.UserRoleMapping)
-                .HasForeignKey(urm => urm.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<UserRoleMapping>()
-                .HasOne(urm => urm.Role)
-                .WithMany(r => r.UserRoleMapping)
-                .HasForeignKey(urm => urm.RoleId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Job
-            modelBuilder.Entity<Job>()
-                .HasOne<User>()
-                .WithMany()
-                .HasForeignKey(j => j.CreatedBy)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Job>(entity => {
-                entity.Property(e => e.Salary).HasColumnType("decimal(18,2)");
-            });
-
-            modelBuilder.Entity<JobStatusMapping>()
-                .HasOne(jm => jm.Job)
-                .WithMany(j => j.JobStatusMappings)
-                .HasForeignKey(jm => jm.JobId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<JobStatusMapping>()
-                .HasOne(jm => jm.MasterCode)
-                .WithMany()
-                .HasForeignKey(jm => jm.MasterCodeId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Applicant Resume
-            modelBuilder.Entity<ApplicantResumeMapping>()
-                .HasOne(arm => arm.Applicant)
-                .WithMany(a => a.ApplicantResumeMappings)
-                .HasForeignKey(arm => arm.ApplicantId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<ApplicantResumeMapping>()
-                .HasOne(arm => arm.Resume)
-                .WithMany(r => r.ApplicantResumeMappings)
-                .HasForeignKey(arm => arm.ResumeId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Applicant CoverLetter
-            modelBuilder.Entity<ApplicantCoverLetterMapping>()
-                .HasOne(arm => arm.Applicant)
-                .WithMany(a => a.ApplicantCoverLetterMappings)
-                .HasForeignKey(arm => arm.ApplicantId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<ApplicantCoverLetterMapping>()
-                .HasOne(arm => arm.CoverLetter)
-                .WithMany(r => r.ApplicantCoverLetterMappings)
-                .HasForeignKey(arm => arm.CoverLetterId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Applicant>(entity => {
-                entity.Property(a => a.TotalExperience).HasColumnType("decimal(18,2)");
-            });
-
-            //Applicant Job
-            modelBuilder.Entity<ApplicantJobMapping>()
-                .HasKey(ajm => ajm.Id);
-
-            modelBuilder.Entity<ApplicantJobMapping>()
-                .HasIndex(jam => new { jam.ApplicantId, jam.JobId, jam.StatusCodeId })
-                .IsUnique();
-
-            modelBuilder.Entity<ApplicantJobMapping>()
-                .HasOne(ajm => ajm.Applicant)
-                .WithMany(a => a.ApplicantJobMappings)
-                .HasForeignKey(ajm => ajm.ApplicantId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<ApplicantJobMapping>()
-                .HasOne(ajm => ajm.Job)
-                .WithMany(a => a.ApplicantJobMappings)
-                .HasForeignKey(ajm => ajm.JobId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            modelBuilder.Entity<ApplicantJobMapping>()
-                .HasOne(ajm => ajm.MasterCode)
-                .WithMany()
-                .HasForeignKey(ajm => ajm.StatusCodeId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Applicant Evaluation
-            modelBuilder.Entity<ApplicantEvaluation>()
-                .HasKey(ape => ape.Id);
-
-            modelBuilder.Entity<ApplicantEvaluation>()
-                .HasIndex(ape => new { ape.ApplicantId, ape.JobId })
-                .IsUnique();
-
-            modelBuilder.Entity<ApplicantEvaluation>()
-                .HasOne(ape => ape.Applicant)
-                .WithMany(a => a.ApplicantEvaluations)
-                .HasForeignKey(ape => ape.ApplicantId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Interview Schedule
-            modelBuilder.Entity<InterviewSchedule>()
-                .HasKey(isc => isc.Id);
-
-            modelBuilder.Entity<InterviewSchedule>()
-                .HasOne(isc => isc.Job)
-                .WithMany(j => j.InterviewSchedules)
-                .HasForeignKey(isc => isc.JobId)
-                .OnDelete(DeleteBehavior.NoAction);
-
-            modelBuilder.Entity<InterviewSchedule>()
-                .HasOne(isc => isc.Job)
-                .WithMany(j => j.InterviewSchedules)
-                .HasForeignKey(isc => isc.JobId)
-                .OnDelete(DeleteBehavior.NoAction);
-
-            modelBuilder.Entity<InterviewSchedule>()
-               .HasOne(isc => isc.Applicant)
-               .WithMany(a => a.InterviewSchedules)
-               .HasForeignKey(isc => isc.ApplicantId)
-               .OnDelete(DeleteBehavior.Restrict);
-
-            //Interview Round
-            modelBuilder.Entity<InterviewRound>()
-                .HasKey(ird => ird.Id);
-
-            modelBuilder.Entity<InterviewRound>()
-                .HasOne(ird => ird.InterviewSchedule)
-                .WithMany(sch => sch.InterviewRounds)
-                .HasForeignKey(ird => ird.InterviewScheduleId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Seeding data for MasterCodes
-            //For JobStatus
-            modelBuilder.Entity<MasterCode>().HasData(
-                new MasterCode { Id = 101, CodeType = "JobStatus", CodeName = "Open", DisplayName = "Open", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
-                new MasterCode { Id = 102, CodeType = "JobStatus", CodeName = "Closed", DisplayName = "Closed", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
-                new MasterCode { Id = 103, CodeType = "JobStatus", CodeName = "OnHold", DisplayName = "OnHold", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
-            );
-
-            //For ApplicationStatus
-            modelBuilder.Entity<MasterCode>().HasData(
-                new MasterCode { Id = 104, CodeType = "ApplicationStatus", CodeName = "Applied", DisplayName = "Applied", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
-                new MasterCode { Id = 105, CodeType = "ApplicationStatus", CodeName = "Interviewing", DisplayName = "Interviewing", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
-                new MasterCode { Id = 106, CodeType = "ApplicationStatus", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
-                new MasterCode { Id = 107, CodeType = "ApplicationStatus", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
-                new MasterCode { Id = 108, CodeType = "ApplicationStatus", CodeName = "OfferSent", DisplayName = "Offer Sent", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 }
-            );
-
-            //For InterviewDecision
-            modelBuilder.Entity<MasterCode>().HasData(
-                new MasterCode { Id = 109, CodeType = "ApplicantEvaluation", CodeName = "Pending", DisplayName = "Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
-                new MasterCode { Id = 110, CodeType = "ApplicantEvaluation", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
-                new MasterCode { Id = 111, CodeType = "ApplicantEvaluation", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 }
-            );
-
-            //For InterviewRound
-            modelBuilder.Entity<MasterCode>().HasData(
-                new MasterCode { Id = 112, CodeType = "InterviewRound", CodeName = "Pending", DisplayName = "Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
-                new MasterCode { Id = 113, CodeType = "InterviewRound", CodeName = "Completed", DisplayName = "Completed", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
-                new MasterCode { Id = 114, CodeType = "InterviewRound", CodeName = "FeedbackSumbitted", DisplayName = "Feedback Submitted", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
-                new MasterCode { Id = 115, CodeType = "InterviewRound", CodeName = "Cancelled", DisplayName = "Cancelled", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
-                new MasterCode { Id = 116, CodeType = "InterviewRound", CodeName = "Rescheduled", DisplayName = "Rescheduled", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 },
-                new MasterCode { Id = 117, CodeType = "InterviewRound", CodeName = "NoShow", DisplayName = "No Show", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 60 }
-            );
-    
+            PermissionSeeder.SeedPermissions(modelBuilder);
+            MasterCodeSeeder.SeedMasterCodes(modelBuilder);
         }
+
+        private void ConfigureSeqeunce<TEntity>(ModelBuilder modelBuilder, string sequenceName, int startNumber)
+            where TEntity : class
+        {
+            //Create a dummy sequence so EF tracks it
+            modelBuilder.HasSequence<int>(sequenceName, schema: "dbo")
+                .StartsAt(startNumber)
+                .IncrementsBy(1);
+
+            //Default value for ID column
+            modelBuilder.Entity<TEntity>()
+                .Property<int>("Id")
+                .HasDefaultValueSql($"NEXT VALUE FOR dbo.{sequenceName}");
+
+        }
+
     }
 }
