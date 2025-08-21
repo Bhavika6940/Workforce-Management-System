@@ -1,6 +1,4 @@
-﻿using Azure.Core;
-using Castle.Core.Logging;
-using JobPortal.API.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Auth;
@@ -8,12 +6,10 @@ using JobPortal.Application.Interfaces.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class AuthControllerTests
     {
@@ -27,6 +23,7 @@ namespace ProjectTests
             _authServiceMock = new Mock<IAuthService>();
             _controller=new AuthController(_iloggerMock.Object, _authServiceMock.Object);
         }
+
         [Fact]
         public async Task Login_ReturnsOk_WhenSuccess()
         {
@@ -332,8 +329,6 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
-
-
 
     }
 }

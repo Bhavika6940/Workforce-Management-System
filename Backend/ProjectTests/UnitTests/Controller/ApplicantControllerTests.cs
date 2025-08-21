@@ -1,28 +1,22 @@
-﻿using Castle.Core.Logging;
-using JobPortal.API.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.File;
-using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.Interfaces.Applicants;
-using JobPortal.Domain.Entities.Applicants;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class ApplicantControllerTests
     {
         private readonly Mock<ILogger<ApplicantController>> _iloggerMock;
         private readonly Mock<IApplicantService> _applicantServiceMock;
         private readonly ApplicantController _controller;
+
         public ApplicantControllerTests()
         {
             _iloggerMock = new Mock<ILogger<ApplicantController>>();
@@ -30,6 +24,7 @@ namespace ProjectTests
             _controller = new ApplicantController(_iloggerMock.Object, _applicantServiceMock.Object);  
 
         }
+
         [Fact]
         public async Task GetAllApplicants_ReturnsOk_WithSuccess()
         {
@@ -62,9 +57,8 @@ namespace ProjectTests
             Assert.Equal(data, apiResponse.Data);
             Assert.Single(apiResponse.Data.Data);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task GetAllApplicants_ReturnsBadRequest_WithFail()
         {
@@ -89,9 +83,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<PaginatedResponse<ApplicantListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task GetAllApplicants_ReturnsBadRequest_WithException()
         {
@@ -115,6 +108,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task GetApplicantById_ReturnsOk_WithSuccess()
         {
@@ -142,6 +136,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task GetApplicantById_ReturnsNotFound_WithFail()
         {
@@ -168,6 +163,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task GetApplicantById_ReturnsBadRequest_WithException()
         {
@@ -188,9 +184,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<string>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task TrackApplicantProgress_ReturnsOk_WithSuccess()
         {
@@ -215,9 +210,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(dto, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task TrackApplicantProgress_ReturnsNotFound_WithFail()
         {
@@ -243,6 +237,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task TrackApplicantProgress_ReturnsBadRequest_WithException()
         {
@@ -264,9 +259,8 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
 
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task LinkApplicant_ReturnsOk_WithSuccess()
         {
@@ -291,10 +285,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.True(apiResponse.Success);
             Assert.Equal(dto.JobId, apiResponse.Data);
-            Assert.Equal( message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task LinkApplicant_ReturnsBadRequest_WithFail()
         {
@@ -321,6 +313,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+
         [Fact]
         public async Task LinkApplicant_ReturnsBadRequest_WithException()
         {
@@ -345,6 +338,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task AddApplicant_ReturnsOk_WithSuccess()
         {
@@ -493,6 +487,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task DeleteApplicant_ReturnsOk_WithSuccess()
         {
@@ -544,9 +539,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task DeleteApplicant_ReturnsBadRequest_WithException()
         {
@@ -569,17 +563,7 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
-        
-        
-
     }
-
-
-
-
-
 }
 

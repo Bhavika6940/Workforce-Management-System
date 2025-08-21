@@ -1,6 +1,4 @@
-﻿using Castle.Core.Logging;
-using DocumentFormat.OpenXml.Office2010.Excel;
-using JobPortal.API.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.MasterCodes;
@@ -8,24 +6,24 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class MasterCodeControllerTests
     {
+
         private readonly Mock<ILogger<MasterCodeController>> _iloggerMock;
         private readonly Mock<IMasterCodeService> _masterCodeServiceMock;
         private readonly MasterCodeController _controller;
+        
         public MasterCodeControllerTests()
         {
             _iloggerMock= new Mock<ILogger<MasterCodeController>>();
             _masterCodeServiceMock= new Mock<IMasterCodeService>();
             _controller = new MasterCodeController(_iloggerMock.Object,_masterCodeServiceMock.Object);   
         }
+        
         [Fact]
         public async Task GetMasterCodes_ReturnsOk_WithSuccess()
         {
@@ -56,9 +54,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
             Assert.Equal(listdto, apiResponse.Data);
-
-
         }
+
         [Fact]
         public async Task GetMasterCodes_ReturnsBadRequest_WithFail()
         {
@@ -81,10 +78,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<List<MasterCodeDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-            
-
-
         }
+
         [Fact]
         public async Task GetMasterCodes_ReturnsBadRequest_WithException()
         {
@@ -107,10 +102,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<List<MasterCodeDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
-
         }
+
         [Fact]
         public async Task AddMasterCode_ReturnsOk_WithSuccess()
         {
@@ -137,9 +130,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
             Assert.Equal(mastercodeId, apiResponse.Data);
-
-
         }
+
         [Fact]
         public async Task AddMasterCode_ReturnsBadRequest_WithFail()
         {
@@ -164,10 +156,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-            
-
-
         }
+
         [Fact]
         public async Task AddMasterCode_ReturnsBadRequest_WithException()
         {
@@ -191,10 +181,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
-
         }
+
         [Fact]
         public async Task UpdateMasterCode_ReturnsOk_WithSuccess()
         {
@@ -220,9 +208,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
             Assert.Equal(dto.Id, apiResponse.Data);
-
-
         }
+        
         [Fact]
         public async Task UpdateMasterCode_ReturnsNotFound_WithFail()
         {
@@ -247,10 +234,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-            
-
-
         }
+
         [Fact]
         public async Task UpdateMasterCode_ReturnsBadRequest_WithException()
         {
@@ -274,10 +259,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
-
         }
+
         [Fact]
         public async Task DeleteMasterCode_ReturnsOk_WithSuccess()
         {
@@ -305,6 +288,7 @@ namespace ProjectTests
 
 
         }
+       
         [Fact]
         public async Task DeleteMasterCode_ReturnsNotFound_WithFail()
         { 
@@ -327,10 +311,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-            
-
-
         }
+
         [Fact]
         public async Task DeleteMasterCode_ReturnsBadRequest_WithException()
         {
@@ -352,9 +334,6 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(Result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
-
         }
 
     }

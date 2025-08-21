@@ -2,25 +2,21 @@
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.File;
-using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Resumes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectTests
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class ResumeControllerTests
     {
         private readonly Mock<ILogger<ResumeController>> _iloggerMock;
         private readonly Mock<IResumeService> _resumeServiceMock;
         private readonly ResumeController _controller;
+        
         public ResumeControllerTests()
         {
             _iloggerMock = new Mock<ILogger<ResumeController>>();
@@ -28,6 +24,7 @@ namespace ProjectTests
             _controller = new ResumeController(_iloggerMock.Object, _resumeServiceMock.Object);
 
         }
+        
         [Fact]
         public async Task UploadResume_ReturnsOk_WithSuccess()
         {
@@ -54,6 +51,7 @@ namespace ProjectTests
             Assert.Equal(resumeId, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
         }
+        
         [Fact]
         public async Task UploadResume_ReturnsBadRequest_WithFail()
         {
@@ -79,6 +77,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+        
         [Fact]
         public async Task UploadResume_ReturnsBadRequest_WithException()
         {
@@ -101,6 +100,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+        
         [Fact]
         public async Task ViewResume_ReturnFile_WithSuccess()
         {
@@ -138,6 +138,7 @@ namespace ProjectTests
             Assert.Equal(fileBytes, fileResult.FileContents);
             Assert.Equal(dto.ContentType, fileResult.ContentType);
         }
+        
         [Fact]
         public async Task ViewResume_ReturnNotFound_WithFail()
         {
@@ -169,6 +170,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task ViewResume_ReturnBadRequest_WithException()
         {
@@ -196,8 +198,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task DownloadResume_ReturnsFile_WithSuccess()
         {
@@ -232,6 +234,7 @@ namespace ProjectTests
             Assert.Equal(dto.ContentType, fileResult.ContentType);
             Assert.Equal(dto.Content, fileResult.FileContents);
         }
+        
         [Fact]
         public async Task DownloadResume_ReturnsNotFound_WithFail()
         {
@@ -261,6 +264,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task DownloadResume_ReturnsBadRequest_WithException()
         {
@@ -287,7 +291,6 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<FileResponseDto>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
     }
 }

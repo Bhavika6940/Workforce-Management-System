@@ -1,18 +1,14 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.Interfaces.Roles;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class RoleControllerTests
     {
@@ -26,6 +22,7 @@ namespace ProjectTests
             _roleServiceMock = new Mock<IRoleService>();
             _controller=new RoleController(_iloggerMock.Object, _roleServiceMock.Object);   
         }
+
         [Fact]
         public async Task GetAllRolesWithPermissions_ReturnsOk_WithSuccess()
         {
@@ -53,6 +50,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+
         [Fact]
         public async Task GetAllRolesWithPermissions_ReturnsBadRequest_WithFail()
         {
@@ -74,8 +72,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<List<RoleListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task GetAllRolesWithPermissions_ReturnsBadRequest_WithException()
         {
@@ -97,8 +95,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<List<RoleListDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task GetByRoleIdWithPermissions_ReturnsOk_WithSuccess()
         {
@@ -124,8 +122,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(dto, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task GetByRoleIdWithPermissions_ReturnsNotFound_WithFail()
         {
@@ -148,8 +146,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<RoleDto>>(result.Value);
             Assert.False(apiResponse.Success);        
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task GetByRoleIdWithPermissions_ReturnsBadRequest_WithException()
         {
@@ -172,6 +170,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task AddRoleWithPermission_ReturnsOk_WithSuccess()
         {
@@ -197,8 +196,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(roleId, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
-
         }
+        
         [Fact]
         public async Task AddRoleWithPermission_ReturnsBadRequest_WithFail()
         {
@@ -224,6 +223,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task AddRoleWithPermission_ReturnsBadRequest_WithException()
         {
@@ -247,6 +247,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task UpdateRoleAndPermission_ReturnsOk_WithSuccess()
         {
@@ -274,6 +275,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task UpdateRoleAndPermission_ReturnsNotFound_WithFail()
         {
@@ -300,6 +302,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task UpdateRoleAndPermission_ReturnsBadRequest_WithException()
         {
@@ -322,8 +325,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+        
         [Fact]
         public async Task DeleteRoleAndPermission_ReturnsOk_WithSuccess()
         {
@@ -349,6 +352,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task DeleteRoleAndPermission_ReturnsNotFound_WithFail()
         {
@@ -373,6 +377,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+        
         [Fact]
         public async Task DeleteRoleAndPermission_ReturnsBadRequest_WithException()
         {

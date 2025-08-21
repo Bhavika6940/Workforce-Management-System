@@ -2,29 +2,28 @@
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
-using JobPortal.Application.Interfaces;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class ApplicantEvaluationControllerTests
     {
         private readonly Mock<ILogger<ApplicantEvaluationController>> _iloggerMock;
         private readonly Mock<IApplicantEvaluationService> _applicantEvaluationService;
         private readonly ApplicantEvaluationController _controller;
+
         public ApplicantEvaluationControllerTests()
         {
             _iloggerMock = new Mock<ILogger<ApplicantEvaluationController>>();
             _applicantEvaluationService = new Mock<IApplicantEvaluationService>();
             _controller = new ApplicantEvaluationController(_iloggerMock.Object, _applicantEvaluationService.Object);
         }
+
         [Fact]
         public async Task GetAllApplicantEvaluation_ReturnsOk_WithSuccess()
         {

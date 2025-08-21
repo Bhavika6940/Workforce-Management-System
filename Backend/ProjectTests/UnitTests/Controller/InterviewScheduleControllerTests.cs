@@ -1,6 +1,4 @@
-﻿using Castle.Core.Logging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using JobPortal.API.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Interview;
@@ -8,27 +6,25 @@ using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using Microsoft.VisualStudio.TestPlatform.Common;
 using Moq;
-using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class InterviewScheduleControllerTests
     {
         private readonly Mock<ILogger<InterviewScheduleController>> _iloggerMock;
         private readonly Mock<IInterviewScheduleService> _interviewServiceMock;
         private readonly InterviewScheduleController _controller;
+
         public InterviewScheduleControllerTests()
         {
             _iloggerMock= new Mock<ILogger<InterviewScheduleController>>();
             _interviewServiceMock= new Mock<IInterviewScheduleService>();
             _controller = new InterviewScheduleController(_iloggerMock.Object, _interviewServiceMock.Object);
         }
+
         [Fact]
         public async Task GetAllInterviewSchedule_ReturnsOk_WithSuccess()
         {
@@ -65,7 +61,6 @@ namespace ProjectTests
             Assert.Single(apiResponse.Data.Data);
         }
 
-
         [Fact]
         public async Task GetAllInterviewSchedule_ReturnsBadRequest_WithFail()
         {
@@ -90,7 +85,6 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
 
-
         [Fact]
         public async Task GetAllInterviewSchedule_ReturnsBadRequest_WithException()
         {
@@ -112,7 +106,6 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
-
 
         [Fact]
         public async Task GetInterviewSchedules_ReturnsOk_WithSuccess()
@@ -143,7 +136,6 @@ namespace ProjectTests
             Assert.Equal(interviewId, apiResponse.Data.Id);
         }
 
-
         [Fact]
         public async Task GetInterviewSchedules_ReturnsNotFound_WithFail()
         {
@@ -170,7 +162,6 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
         }
 
-
         [Fact]
         public async Task GetInterviewSchedules_ReturnsBadRequest_WithException()
         {
@@ -195,7 +186,6 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
-
 
         [Fact]
         public async Task ScheduleInterview_ReturnsOk_WithSuccess()
@@ -224,6 +214,7 @@ namespace ProjectTests
             Assert.Equal(101, apiResponse.Data);
 
         }
+
         [Fact]
         public async Task ScheduleInterview_ReturnsBadRequest_WithFail()
         {
@@ -251,6 +242,7 @@ namespace ProjectTests
             
 
         }
+
         [Fact]
         public async Task ScheduleInterview_ReturnsBadRequest_WithException()
         {
@@ -276,6 +268,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task AddRoundFeebackandRating_ReturnsOk_WithSuccess()
         {
@@ -304,6 +297,7 @@ namespace ProjectTests
             Assert.Equal(interviewId, apiResponse.Data);
 
         }
+
         [Fact]
         public async Task AddRoundFeebackandRating_ReturnsBadRequest_WithFail()
         {
@@ -331,6 +325,7 @@ namespace ProjectTests
            
 
         }
+
         [Fact]
         public async Task AddRoundFeebackandRating_ReturnsBadRequest_WithException()
         {
@@ -356,6 +351,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task UpdateInterviewRound_ReturnsOk_WithSuccess()
         {
@@ -384,6 +380,7 @@ namespace ProjectTests
             Assert.Equal(interviewRndId, apiResponse.Data);
 
         }
+
         [Fact]
         public async Task UpdateInterviewRound_ReturnsNotFound_WithFail()
         {
@@ -411,6 +408,7 @@ namespace ProjectTests
             
 
         }
+
         [Fact]
         public async Task UpdateInterviewRound_ReturnsBadRequest_WithException()
         {
@@ -438,6 +436,7 @@ namespace ProjectTests
 
 
         }
+
         [Fact]
         public async Task DeleteInterviewRound_ReturnsOk_WithSuccess()
         {
@@ -464,6 +463,7 @@ namespace ProjectTests
             Assert.Equal(interviewRndId, apiResponse.Data);
 
         }
+
         [Fact]
         public async Task DeleteInterviewRound_ReturnsNotFound_WithFail()
         {
@@ -489,6 +489,7 @@ namespace ProjectTests
            
 
         }
+
         [Fact]
         public async Task DeleteInterviewRound_ReturnsBadRequest_WithFail()
         {
@@ -512,10 +513,6 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
 
-
         }
-
     }
-
-
 }

@@ -1,5 +1,4 @@
-﻿using Castle.Core.Logging;
-using JobPortal.API.Controllers;
+﻿using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.DTOs.Reports;
@@ -8,19 +7,17 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using JobPortal.API.Common;
-namespace ProjectTests
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class ReportControllerTests
     {
         private readonly Mock<ILogger<ReportController>> _iloggerMock;
         private readonly Mock<IReportService> _reportServiceMock;
         private readonly ReportController _controller;
+       
         public ReportControllerTests()
         {
             _iloggerMock = new Mock<ILogger<ReportController>>();
@@ -31,7 +28,7 @@ namespace ProjectTests
                 HttpContext = new DefaultHttpContext()
             };
         
-            }
+         }
 
         [Fact]
         public async Task GetOpenPositionsReport_ReturnsFile_WithSuccess()
@@ -64,9 +61,9 @@ namespace ProjectTests
             Assert.Equal(responseFile.FileName, fileResult.FileDownloadName);
             Assert.Equal(responseFile.Content, fileResult.FileContents);
             Assert.True(_controller.Response.Headers.ContainsKey("Content-Disposition"));
-            Assert.Contains(responseFile.FileName, _controller.Response.Headers["Content-Disposition"].ToString());
-           
+            Assert.Contains(responseFile.FileName, _controller.Response.Headers["Content-Disposition"].ToString());   
         }
+
         [Fact]
         public async Task GetOpenPositionsReport_ReturnsBadRequest_WithFail()
         {
@@ -88,8 +85,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<List<OpenJobPositionReportDto>>>(result.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task GetOpenPositionsReport_ReturnsBadRequest_WithException()
         {
@@ -113,7 +110,5 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
-
-
     }
 }

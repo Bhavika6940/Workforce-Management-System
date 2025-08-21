@@ -2,25 +2,21 @@
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.File;
-using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.CoverLetters;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ProjectTests
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class CoverLetterControllerTests
     {
         private readonly Mock<ILogger<CoverLetterController>> _iloggerMock;
         private readonly Mock<ICoverLetterService> _coverLetterServiceMock;
         private readonly CoverLetterController _controller;
+
         public CoverLetterControllerTests()
         {
             _iloggerMock= new Mock<ILogger<CoverLetterController>>();
@@ -28,6 +24,7 @@ namespace ProjectTests
             _controller=new CoverLetterController(_iloggerMock.Object, _coverLetterServiceMock.Object);
 
         }
+
         [Fact]
         public async Task UploadCoverLetter_ReturnsOk_WithSuccess()
         {
@@ -267,8 +264,6 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
-
-
 
     }
 }

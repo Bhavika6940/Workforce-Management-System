@@ -1,5 +1,4 @@
-﻿using Castle.Core.Logging;
-using JobPortal.API.Common;
+﻿using JobPortal.API.Common;
 using JobPortal.API.Controllers;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.User;
@@ -7,12 +6,9 @@ using JobPortal.Application.Interfaces.Users;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-namespace ProjectTests
+
+
+namespace JobPortal.Tests.UnitTests.Controller
 {
     public class UserControllerTests
     {
@@ -26,6 +22,7 @@ namespace ProjectTests
             _userServiceMock = new Mock<IUserService>();
             _controller = new UserController(_iloggerMock.Object, _userServiceMock.Object);
         }
+
         [Fact]
         public async Task GetAllUsers_ReturnsOk_WithSuccess()
         {
@@ -78,6 +75,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+
         [Fact]
         public async Task GetAllUsers_ReturnsBadRequest_WithException()
         {
@@ -124,9 +122,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
             Assert.Equal(dto.FirstName, apiResponse.Data.FirstName);
-
-
         }
+
         [Fact]
         public async Task GetByUserId_ReturnsNotFound_WithFail()
         {
@@ -153,6 +150,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+
         [Fact]
         public async Task GetByUserId_ReturnsBadRequest_WithException()
         {
@@ -173,6 +171,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task AddUser_ReturnsOk_WithSuccess()
         {
@@ -198,9 +197,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(id, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
+
         [Fact]
         public async Task AddUser_ReturnsBadRequest_WithFail()
         {
@@ -226,6 +224,7 @@ namespace ProjectTests
             Assert.Equal(message, apiResponse.Message);
 
         }
+
         [Fact]
         public async Task AddUser_ReturnsBadRequest_WithException()
         {
@@ -244,6 +243,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task UpdateUser_ReturnsOk_WithSuccess()
         {
@@ -314,6 +314,7 @@ namespace ProjectTests
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
         }
+
         [Fact]
         public async Task DeleteUser_ReturnsOk_WithSuccess()
         {
@@ -337,8 +338,8 @@ namespace ProjectTests
             Assert.True(apiResponse.Success);
             Assert.Equal(userId, apiResponse.Data);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task DeleteUser_ReturnsNotFound_WithFail()
         {
@@ -361,8 +362,8 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
         }
+
         [Fact]
         public async Task DeleteUser_ReturnsBadRequest_WithException()
         {
@@ -383,10 +384,6 @@ namespace ProjectTests
             var apiResponse = Assert.IsType<ApiResponse<int>>(response.Value);
             Assert.False(apiResponse.Success);
             Assert.Equal(message, apiResponse.Message);
-
-
         }
-
-
     }
 }
