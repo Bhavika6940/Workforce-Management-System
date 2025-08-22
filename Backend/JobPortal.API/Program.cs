@@ -30,6 +30,7 @@ using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.CoverLetters;
 using JobPortal.Application.Interfaces.Roles;
+using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Domain.Constants;
 #endregion
 
@@ -70,6 +71,7 @@ builder.Services.AddScoped<IApplicantEvaluationRepository, ApplicantEvaluationRe
 builder.Services.AddScoped<IInterviewScheduleRepository, InterviewScheduleRepository>();
 builder.Services.AddScoped<IInterviewRoundRepository, InterviewRoundRepository>();
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
+builder.Services.AddScoped<IMenuRepository, MenuRepository>();
 
 builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -82,6 +84,7 @@ builder.Services.AddScoped<ICoverLetterService, CoverLetterService>();
 builder.Services.AddScoped<IApplicantEvaluationService, ApplicantEvaluationService>();
 builder.Services.AddScoped<IInterviewScheduleService, InterviewScheduleService>();
 builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<IMenuService, MenuService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
