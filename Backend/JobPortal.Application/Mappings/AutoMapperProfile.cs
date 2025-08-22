@@ -6,6 +6,7 @@ using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.DTOs.MasterCodes;
+using JobPortal.Application.DTOs.Menus;
 using JobPortal.Application.DTOs.Role;
 using JobPortal.Application.DTOs.User;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
@@ -14,6 +15,7 @@ using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
+using JobPortal.Domain.Entities.Menus;
 using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
 
@@ -51,6 +53,10 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateMasterCodeDto, MasterCode>();
             CreateMap<UpdateMasterCodeDto, MasterCode>();
             CreateMap<MasterCode, MasterCodeDto>();
+
+            //Menu Mappings
+            CreateMap<Menu, MenuDto>().ForMember(dest => dest.ChildMenus,
+                opt => opt.MapFrom(src => src.ChildMenus.Any() ? src.ChildMenus.OrderBy(c => c.SortOrder) : null));
 
             //Job Mappings
             CreateMap<CreateJobDto, Job>();

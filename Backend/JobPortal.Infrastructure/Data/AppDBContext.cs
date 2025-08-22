@@ -7,6 +7,7 @@ using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Domain.Entities.RefreshToken;
 using JobPortal.Domain.Entities.Roles;
 using JobPortal.Domain.Entities.Users;
+using JobPortal.Domain.Entities.Menus;
 using JobPortal.Infrastructure.Configurations.Applicants;
 using JobPortal.Infrastructure.Configurations.ApplicantEvaluations;
 using JobPortal.Infrastructure.Configurations.Interviews;
@@ -14,6 +15,7 @@ using JobPortal.Infrastructure.Configurations.Jobs;
 using JobPortal.Infrastructure.Configurations.MasterCodes;
 using JobPortal.Infrastructure.Configurations.Roles;
 using JobPortal.Infrastructure.Configurations.Users;
+using JobPortal.Infrastructure.Configurations.Menus;
 using JobPortal.Infrastructure.Seeder;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +45,8 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<InterviewSchedule> InterviewSchedules { get; set; }
         public DbSet<InterviewRound> InterviewRounds { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+        public DbSet<Menu> Menus { get; set; }
+        public DbSet<RoleMenuMapping> RoleMenuMappings { get; set; }
 
         #endregion
 
@@ -50,13 +54,15 @@ namespace JobPortal.Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
-        
+            //Configure sequence for tables
             ConfigureSeqeunce<User>(modelBuilder, "UserSeq", 2);                                        //Starting the sequence 2 number form seeded data
             ConfigureSeqeunce<MasterCode>(modelBuilder, "MasterCodeSeq", 118);                          //Starting the sequence 118 number form seeded data
             ConfigureSeqeunce<Role>(modelBuilder, "RoleSeq", 5);                                        //Starting the sequence 5 number form seeded data
             ConfigureSeqeunce<Permission>(modelBuilder, "PermissionSeq", 46);                           //Starting the sequence 46 number form seeded data
             ConfigureSeqeunce<RolePermissionMapping>(modelBuilder, "RolePermissionMappingSeq", 49);     //Starting the sequence 49 number form seeded data
             ConfigureSeqeunce<UserRoleMapping>(modelBuilder, "UserRoleMappingSeq", 2);                  //Starting the sequence 2 number form seeded data
+            ConfigureSeqeunce<Menu>(modelBuilder, "MenuSeq", 9);                                        //Starting the sequence 9 number form seeded data
+            ConfigureSeqeunce<RoleMenuMapping>(modelBuilder, "RoleMenuMappingSeq", 16);                 //Starting the sequence 16 number form seeded data
             ConfigureSeqeunce<RefreshToken>(modelBuilder, "RefreshTokenSeq", 1);
             ConfigureSeqeunce<Job>(modelBuilder, "JobSeq", 1);
             ConfigureSeqeunce<JobStatusMapping>(modelBuilder, "JobStatusMappingSeq", 1);
@@ -70,11 +76,14 @@ namespace JobPortal.Infrastructure.Data
             ConfigureSeqeunce<InterviewSchedule>(modelBuilder, "InterviewScheduleSeq", 1);
             ConfigureSeqeunce<InterviewRound>(modelBuilder, "InterviewRoundSeq", 1);
 
+            //Entity Configuration
             modelBuilder.ApplyConfiguration(new UserEntityConfiguration());
             modelBuilder.ApplyConfiguration(new RoleEntityConfiguration());
             modelBuilder.ApplyConfiguration(new UserRoleMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new PermissionEntityConfiguration());
             modelBuilder.ApplyConfiguration(new RolePermissionMappingEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new MenuEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new RoleMenuEntityConfiguration());
             modelBuilder.ApplyConfiguration(new MasterCodeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
             modelBuilder.ApplyConfiguration(new JobStatusMappingEntityConfiguration());
@@ -95,6 +104,8 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.Entity<Permission>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<RolePermissionMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<UserRoleMapping>().HasQueryFilter(urm => !urm.IsDeleted);
+            modelBuilder.Entity<Menu>().HasQueryFilter(urm => !urm.IsDeleted);
+            modelBuilder.Entity<RoleMenuMapping>().HasQueryFilter(urm => !urm.IsDeleted);
             modelBuilder.Entity<RefreshToken>().HasQueryFilter(u => !u.User.IsDeleted);
             modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<JobStatusMapping>().HasQueryFilter(u => !u.IsDeleted);
@@ -113,6 +124,7 @@ namespace JobPortal.Infrastructure.Data
             RolePermissionSeeder.SeedRolePermissionMappings(modelBuilder);
             PermissionSeeder.SeedPermissions(modelBuilder);
             MasterCodeSeeder.SeedMasterCodes(modelBuilder);
+            MenuSeeder.SeedMenus(modelBuilder);
         }
 
         private void ConfigureSeqeunce<TEntity>(ModelBuilder modelBuilder, string sequenceName, int startNumber)
