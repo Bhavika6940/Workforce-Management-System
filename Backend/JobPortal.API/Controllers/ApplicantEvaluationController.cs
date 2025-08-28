@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles applicantevaluations-related operations such as assigning, updating, deleting and retrieving applicant evaluations.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]

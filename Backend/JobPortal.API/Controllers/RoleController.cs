@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles role-related operations such as creating, updating, deleting and retrieving roles.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
@@ -86,7 +89,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createRoleDto">Role data to create.</param>
         /// <returns>Created role id.</returns>
         [HttpPost("add")]
-        public async Task<IActionResult> AddRole([FromBody] CreateRoleDto createRoleDto)
+        public async Task<IActionResult> AddRoleWithPermission([FromBody] CreateRoleDto createRoleDto)
         {
             try
             {

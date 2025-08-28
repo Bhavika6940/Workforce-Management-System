@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles applicant-related operations such as creating, updating, deleting, linking, tracking and retrieving applicants.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]

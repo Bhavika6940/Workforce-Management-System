@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles resume-related operations such as download, upload and view resumes.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
@@ -29,7 +32,7 @@ namespace JobPortal.API.Controllers
         /// <summary>
         /// Upload resume file
         /// </summary>
-        /// <param name="resumeUploadDto">Upload resume</param>
+        /// <param name="fileUploadDto">Upload resume</param>
         /// <returns>Upload resume file id</returns>
         [HttpPost("upload")]
         public async Task<IActionResult> UploadResume([FromForm] FileUploadDto fileUploadDto)

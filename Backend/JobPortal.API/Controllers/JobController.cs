@@ -10,10 +10,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles job-related operations such as creating, updating, deleting and retrieving jobs.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.HRManager)]
     public class JobController : ControllerBase
     {
         private readonly ILogger<JobController> _logger;
@@ -32,6 +34,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="jobFilterDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of jobs with metadata.</returns>
+        [Authorize(Policy = Policies.HRPolicy)]
         [HttpGet("get")]
         public async Task<IActionResult> GetAllFilterJobOpening([FromQuery] JobFilterDto jobFilterDto)
         {
@@ -61,6 +64,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="id">The unique ID of the job.</param>
         /// <returns>Job details if found; otherwise not found result.</returns>
+        [Authorize(Policy = Policies.HRPolicy)]
         [HttpGet("get/{id}")]
         public async Task<IActionResult> GetJobById(int id)
         {
@@ -88,7 +92,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="createJobDto">The job data to create.</param>
         /// <returns>The created job with its assgined ID.</returns>
-        [Authorize(Roles = RoleConstant.AdminOrHRManager)]
+        [Authorize(Policy = Policies.AdminOrHRPolicy)]
         [HttpPost("add")]
         public async Task<IActionResult> AddJobs([FromBody] CreateJobDto createJobDto)
         {
@@ -116,6 +120,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="updateJobDto">The updated job data.</param>
         /// <returns>The updated job ID if exists; otherwise not found.</returns>
+        [Authorize(Policy = Policies.HRPolicy)]
         [HttpPut("update")]
         public async Task<IActionResult> UpdateJobs([FromBody] UpdateJobDto updateJobDto)
         {
@@ -143,6 +148,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="id">The ID of the job to delete.</param>
         /// <returns>The deleted job ID if exists; otherwise not found.</returns>
+        [Authorize(Policy = Policies.HRPolicy)]
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeleteJobs(int id)
         {
@@ -170,7 +176,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="setJobStatusDto">The status id and type data.</param>
         /// <returns>Updates job status if found; otherwise not found.</returns>
-        [Authorize(Roles = RoleConstant.HiringManager)]
+        [Authorize(Policy = Policies.HiringPolicy)]
         [HttpPatch("set-status")]
         public async Task<IActionResult> SetJobStatus([FromBody] SetJobStatusDto setJobStatusDto)
         {

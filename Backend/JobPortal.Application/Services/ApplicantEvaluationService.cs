@@ -87,7 +87,7 @@ namespace JobPortal.Application.Services
 
             if (updateApplicantEvaluationDto.StatusCodeId == InterviewDecisionCodes.Rejected)
             {
-                if (updateApplicantEvaluationDto.RejectionReason != null)
+                if (updateApplicantEvaluationDto.RejectionReason == null)
                 {
                     _logger.LogWarning("Applicant evaluation rejection reason not entered for id : {id}", updateApplicantEvaluationDto.Id);
                     return Result<int>.Fail("Applicant evaluation rejection reason not entered.");

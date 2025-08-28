@@ -1,5 +1,4 @@
 ﻿using JobPortal.API.Common;
-using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Reports;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Domain.Constants;
@@ -9,10 +8,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles report-related operations to generate reports in excel.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.AdminOrHRManager)]
+    [Authorize(Policy = Policies.AdminOrHRPolicy)]
     public class ReportController : ControllerBase
     {
         private ILogger<ReportController> _logger;
@@ -26,6 +28,10 @@ namespace JobPortal.API.Controllers
 
         #region Report Endpoints
 
+        /// <summary>
+        /// Get all job open position report in excel
+        /// </summary>
+        /// <returns>Excel file of all job open positions</returns>
         [HttpGet("get/open-positions")]
         public async Task<IActionResult> GetOpenPositionsReport()
         {

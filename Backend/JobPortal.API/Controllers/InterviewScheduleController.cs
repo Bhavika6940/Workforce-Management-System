@@ -10,6 +10,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles interviewschedule-related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
@@ -115,7 +118,6 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
         /// <returns>Interview round id</returns>
-        [Authorize(Roles = RoleConstant.Interviewer)]
         [HttpPost("add/feeback")]
         public async Task<IActionResult> AddRoundFeebackandRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
@@ -138,6 +140,11 @@ namespace JobPortal.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Update interview round date, details, status code id 
+        /// </summary>
+        /// <param name="updateInterviewRoundDto">Interview round id, Interviewer id and interview date, details and status code id </param>
+        /// <returns>Updated interview round id</returns>
         [HttpPut("update")]
         public async Task<IActionResult> UpdateInterviewRound([FromBody] UpdateInterviewRoundDto updateInterviewRoundDto)
         {

@@ -11,5 +11,6 @@ namespace JobPortal.Application.DTOs.Role
         [Required(ErrorMessage = "RoleDisplayNameIsRequired")]
         [StringLength(200, ErrorMessage = "RoleDispNameLenIsRequired")]
         public string DisplayName { get; set; } = string.Empty;
+        public List<int> PermissionIds { get; set; } = new List<int>();
     }
 }

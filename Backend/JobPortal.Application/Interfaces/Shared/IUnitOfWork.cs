@@ -6,6 +6,7 @@ using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Roles;
@@ -28,6 +29,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IReportRepository Reports { get; }
         ICoverLetterRepository CoverLetters { get;  }
         IRefreshTokenRepository RefreshTokens { get;}
+        IMenuRepository Menus { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

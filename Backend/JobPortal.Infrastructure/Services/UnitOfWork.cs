@@ -7,6 +7,7 @@ using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
+using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Roles;
@@ -36,13 +37,14 @@ namespace JobPortal.Infrastructure.Services
         public IReportRepository Reports { get; private set; }
         public ICoverLetterRepository CoverLetters { get; private set; }
         public IRefreshTokenRepository RefreshTokens { get; private set; }
+        public IMenuRepository Menus { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, 
             IAuthRepository auths, IUserRepository userRepository, IRoleRepository roleRepository, IJobRepository jobRepository, 
             IApplicantRepository applicantRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
             IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
-            IRefreshTokenRepository refreshTokenRepository) 
+            IRefreshTokenRepository refreshTokenRepository, IMenuRepository menuRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -58,6 +60,7 @@ namespace JobPortal.Infrastructure.Services
             InterviewRounds = interviewRoundRepository;
             Reports = reportRepository;
             RefreshTokens = refreshTokenRepository;
+            Menus = menuRepository;
         }
 
         public async Task<int> SaveChangesAsync()

@@ -2,13 +2,15 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Domain.Constants;
-using JobPortal.Domain.Entities.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobPortal.API.Controllers
 {
+    /// <summary>
+    /// Handles authentication-related operations such as login, logout, refresh token and reset-password.
+    /// </summary>
     [EnableCors("_allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
@@ -89,7 +91,6 @@ namespace JobPortal.API.Controllers
         /// <summary>
         /// Logs the user out and revokes the current referesh token
         /// </summary>
-        /// <param name="refreshToken">RefreshToken to logout.</param>
         /// <returns>Status indicating successful logout.</returns>
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
