@@ -157,7 +157,7 @@ namespace JobPortal.Application.Services
             }
 
             //Encrypt user password before adding
-            var currentUserId = _userContext.GetCurrentUserId();
+            var currentUserId = 1; //_userContext.GetCurrentUserId();
             var date = DateTime.Now;
             user.Password = _passwordHasher.Hash(resetPasswordDto.NewPassword);
             user.ModifiedBy = currentUserId;

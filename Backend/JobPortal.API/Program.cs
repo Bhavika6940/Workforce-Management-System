@@ -196,11 +196,13 @@ void ConfigureLogging(WebApplicationBuilder builder)
 // Pass the builder object from the main part.
 void ConfigureCors(WebApplicationBuilder builder)
 {
+    var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("_allowSpecificOrigins", policy =>
         {
-            policy.WithOrigins("https://localhost:4200") //for frontend
+            policy.WithOrigins(allowedOrigins!) //for frontend
                    .AllowAnyHeader()
                    .AllowAnyMethod();
         });
