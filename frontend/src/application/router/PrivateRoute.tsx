@@ -1,7 +1,7 @@
 import React, { JSX } from "react";
 import { Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { ROUTES } from "./routes.ts";
+import { ROUTES } from "./routes";
 
 
 const PrivateRoute = ({ children } : { children: JSX.Element}) => {

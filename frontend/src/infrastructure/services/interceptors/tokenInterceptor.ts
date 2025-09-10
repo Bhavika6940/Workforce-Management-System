@@ -1,8 +1,8 @@
-import store from "../../../application/store/store";
+import { store }from "../../../application/store/store";
 import { refreshToken } from "../auth/authService";
 import { clearAuth } from "../../../application/features/auth/authSlice";
-import { AuthStorage } from "../auth/authStorage.ts";
-import { AxiosInstance } from "axios";
+import { AuthStorage } from "../auth/authStorage";
+import type { AxiosInstance } from "axios";
 
 
 export function setupTokenInterCeptor (api: AxiosInstance)
@@ -17,6 +17,7 @@ export function setupTokenInterCeptor (api: AxiosInstance)
         return config;
     });
 
+    //Response interceptor - handle 401 and refresh
     api.interceptors.response.use(
     (response) => response, 
     async(error) => {
@@ -29,9 +30,9 @@ export function setupTokenInterCeptor (api: AxiosInstance)
             try 
             {
                 const result  = await store.dispatch(refreshToken);
-                if(result.meta.requestStatus === "fulfilled") 
+                if(result.refreshToken.meta.requestStatus === "fulfilled") 
                 {
-                    const newToken = result.payload.accessToken;
+                    const newToken = result.refreshToken.payload.accessToken;
                     originalRequest.headers.Authorization = `Bearer ${newToken}`;
                     return api(originalRequest); //retry request with new token
                 }

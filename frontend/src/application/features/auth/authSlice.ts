@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { loginUser, resetPasswordUser, refreshTokenUser } from "./authThunk";
-import { AuthStorage } from "../../../infrastructure/services/auth/authStorage.ts";
+import { AuthStorage } from "../../../infrastructure/services/auth/authStorage";
 
 const initialState = {
     accessToken: null,
@@ -44,8 +44,7 @@ const authSlice = createSlice({
         })
         .addCase(loginUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = action.payload.success;
-            state.error = action.payload || action.error.message || "Login Failed";        
+            state.success = false;
         })
         //Reset Password User
         .addCase(resetPasswordUser.pending, (state) => {
@@ -58,8 +57,7 @@ const authSlice = createSlice({
         })
         .addCase(resetPasswordUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = action.payload.success;
-            state.error = action.payload || action.error.message || "Reset Password Failed";
+            state.success = false;
         })
         // Refresh Token User
         .addCase(refreshTokenUser.pending, (state) => {
@@ -78,8 +76,7 @@ const authSlice = createSlice({
         })
         .addCase(refreshTokenUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = action.payload.success;
-            state.error = action.payload || action.error.message || "Token Refresh Failed";
+            state.success = false;
         });
     }
 });

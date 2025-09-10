@@ -4,7 +4,6 @@ import Navbar from "../components/Navbar/Navbar";
 import Sidebar from "../components/Sidebar/Sidebar";
 import { Box } from "@mui/material";
 
-
 const MainLayout =  () => {
     return (
         <Box sx={{display: "flex", height: "100vh" }}>

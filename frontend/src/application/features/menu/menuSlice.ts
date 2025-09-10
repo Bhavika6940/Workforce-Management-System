@@ -1,23 +1,31 @@
 import { createSlice } from "@reduxjs/toolkit";
-import {loadMenu } from "./menuThunk"
+import { loadMenu } from "./menuThunk"
+import type { Menu } from "../../../domain/models/Menu/Menu";
+
+export interface MenuState {
+  menus: Menu[];
+  loading: boolean;
+  error: string | null;
+}
+
+const initialState: MenuState = {
+  menus: [],
+  loading: false,
+  error: null,
+};
 
 const menuSlice = createSlice({
     name: "menu",
-    initialState: {
-        items: [],
-        loading: false,
-        error: null,
-    },
+    initialState,
     reducers: {},
     extraReducers: (builder) => {
         builder.addCase(loadMenu.pending, (state) => {
             state.loading = true;
         }).addCase(loadMenu.fulfilled, (state, action) =>{
             state.loading = false;
-            state.items = action.payload;
+            state.menus = action.payload;
         }).addCase(loadMenu.rejected, (state, action) => {
             state.loading = false;
-            state.error = action.error.message;
         })
     }
 })

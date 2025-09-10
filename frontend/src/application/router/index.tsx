@@ -3,9 +3,9 @@ import LoginPage from '../../ui/pages/auth/LoginPage';
 import ResetPasswordPage from '../../ui/pages/auth/ResetPasswordPage';
 import LogoutPage from '../../ui/pages/auth/LogoutPage';
 import Dashboard from '../../ui/components/Dashboard/dashboard';
-import { ROUTES } from './routes.ts';
-import PrivateRoute from './PrivateRoute.tsx';
-import MainLayout from '../../ui/layouts/MainLayout.jsx';
+import { ROUTES } from './routes';
+import PrivateRoute from './PrivateRoute';
+import MainLayout from '../../ui/layouts/MainLayout';
 
 const AppRouter = () => {
   return (

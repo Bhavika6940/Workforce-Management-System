@@ -1,7 +1,9 @@
 import api from "../../api/apiClient";
-import { AuthStorage } from "../auth/authStorage.ts";
+import { AuthStorage } from "./authStorage";
+import LoginDto from "../../../domain/models/Auth/LoginDto";
+import ResetPasswordDto from "../../../domain/models/Auth/ResetPasswordDto";
 
-export const login = async(loginDto) => {
+export const login = async(loginDto : LoginDto) => {
     const response = await api.post("/api/auth/login", loginDto);
     const { data, success, message } = response.data;
     
@@ -13,7 +15,7 @@ export const login = async(loginDto) => {
     };
 }
 
-export const resetPassword = async (resetPasswordDto) => {
+export const resetPassword = async (resetPasswordDto : ResetPasswordDto) => {
     const response = await api.post("/api/auth/reset-password", resetPasswordDto);
     const { data, success, message } = response.data;
     return {
@@ -34,8 +36,10 @@ export const refreshToken = async () => {
 
     const response = await api.post("/api/auth/refresh-token", {refreshToken: stored.refreshToken});
     const { data, success, message } = response.data;
+    
     return {
-        data,
+        accessToken: data?.accessToken,
+        refreshToken: data?.refreshToken,
         success,
         message
     };
