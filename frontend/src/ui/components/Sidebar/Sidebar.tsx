@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import {  Drawer, CircularProgress, Typography } from "@mui/material";
+import { Drawer, CircularProgress, Typography } from "@mui/material";
 import MenuItem from "./MenuItem";
 import { loadMenu } from "../../../application/features/menu/menuThunk";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";

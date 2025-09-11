@@ -1,22 +1,22 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { resetPasswordUser } from "../../../../application/features/auth/authThunk";
 import { Box, Typography, Paper, Alert } from "@mui/material";
 import Button from "../../Button/Button";
 import Input from "../../Input/Input";
 import ResetPasswordDto from "../../../../domain/models/Auth/ResetPasswordDto";
+import { useAppDispatch, useAppSelector } from "../../../../application/store/hook";
 
 const ResetPassword = () => {
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState(new ResetPasswordDto());
-    const { loading, success, error, message } = useSelector((state) => state.auth);
+    const { loading, success, error, message } = useAppSelector((state) => state.auth);
 
-    const handleChange = (e) => setFormData({ ...formData, [e.target.name] : e.target.value });
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, [e.target.name] : e.target.value });
 
-    const handleLogin = (e) => {
+    const handleLogin = (e :React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if(!formData.username || !formData.newPassword) return;
         dispatch(resetPasswordUser(formData)).then((res) => {
@@ -66,7 +66,7 @@ const ResetPassword = () => {
                     />
                 </form>
                 <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
-                    <Button label="Reset Password" variant="primary" styleType="contained" disabled={loading} onClick={handleLogin} type="submit"/>
+                    <Button label="Reset Password" variant="primary" styleType="contained" disabled={loading} type="submit"/>
                 </Box>
                        
             </Paper>

@@ -48,9 +48,11 @@ const theme = createTheme({
         },
         MuiModal: {
             styleOverrides: {
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center"
+                root: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                }
             }
         },
         MuiPaper: {

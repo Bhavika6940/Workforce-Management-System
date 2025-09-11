@@ -2,27 +2,49 @@ import { createSlice } from "@reduxjs/toolkit";
 import { loginUser, resetPasswordUser, refreshTokenUser } from "./authThunk";
 import { AuthStorage } from "../../../infrastructure/services/auth/authStorage";
 
-const initialState = {
-    accessToken: null,
-    refreshToken: null,
-    success: false,
-    message: null,
-    loading: false,
-    error: null
+export interface User {
+  username: string | null;
+  role: string | null;
+  profilePictureUrl?: string;
 }
+
+export interface AuthState {
+  user: User;
+  accessToken: string | null;
+  refreshToken: string | null;
+  success: boolean;
+  message: string | null;
+  loading: boolean;
+  error: string | null;
+}
+
+const initialState: AuthState = {
+  user: {
+    username: null,
+    role: null,
+    profilePictureUrl: '',
+  },
+  accessToken: null,
+  refreshToken: null,
+  success: false,
+  message: null,
+  loading: false,
+  error: null,
+};
 
 const authSlice = createSlice({
     name: "auth",
     initialState,
     reducers: {
-        clearAuth: (state) => {
-            state.accessToken = null;
-            state.refreshToken = null;
-            state.success = false;
-            state.message = null;
-            state.error = null;
-            AuthStorage.clear(); //remove from storage
-        }
+    clearAuth: (state) => {
+        state.user = initialState.user;
+        state.accessToken = null;
+        state.refreshToken = null;
+        state.success = false;
+        state.message = null;
+        state.error = null;
+        AuthStorage.clear(); //remove from storage
+    }
     },
     extraReducers: (builder) => {
         //login User

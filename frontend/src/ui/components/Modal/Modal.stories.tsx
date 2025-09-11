@@ -1,59 +1,72 @@
-import React, { useState } from "react";
-import Modal from "./Modal";
-import { Button, Box } from "@mui/material";
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import Modal, {type ModalProps } from './Modal';
+import { Button, Box } from '@mui/material';
 
-export default {
-    title: "Components/Modal",
-    component: Modal
+const meta: Meta<typeof Modal> = {
+  title: 'Components/Modal',
+  component: Modal,
 };
 
-const Template = (args) => {
-    const [open, setOpen] = useState(args.isOpen);
+export default meta;
 
-    return (
-        <Box>
-            <Button onClick={ () => setOpen(true)}>Open Modal</Button>
-            <Modal {...args} isOpen={open} onClose={() => setOpen(false)}/>
-        </Box>
-    );
-}
+type Story = StoryObj<typeof Modal>;
 
-export const DefaultModal = Template.bind({});
-DefaultModal.args = {
+const Template = (args: ModalProps) => {
+  const [open, setOpen] = useState(args.isOpen);
+
+  return (
+    <Box>
+      <Button onClick={() => setOpen(true)}>Open Modal</Button>
+      <Modal {...args} isOpen={open} onClose={() => setOpen(false)} />
+    </Box>
+  );
+};
+
+export const DefaultModal: Story = {
+  render: () => Template({
     isOpen: true,
-    title: "Default Modal",
-    children: "This is a simple modal body text."
-}
+    title: 'Default Modal',
+    children: 'This is a simple modal body text.',
+    onClose: () => {},
+  }),
+};
 
-export const ModalWithFooter = Template.bind({});
-ModalWithFooter.args = {
+export const ModalWithFooter: Story = {
+  render: () => Template({
     isOpen: true,
-    title: "Modal with Footer",
-    children: "This modal has a footer with Save/Cancel buttons.",
+    title: 'Modal with Footer',
+    children: 'This modal has a footer with Save/Cancel buttons.',
     footer: (
-        <Box display="flex" justifyContent="flex-end" gap={1}>
-            <Button variant="outlined">Cancel</Button>
-            <Button variant="contained">Save</Button> 
-        </Box>
-    )
+      <Box display="flex" justifyContent="flex-end" gap={1}>
+        <Button variant="outlined">Cancel</Button>
+        <Button variant="contained">Save</Button>
+      </Box>
+    ),
+    onClose: () => {},
+  }),
 };
 
-export const ModalWithLongContent = Template.bind({});
-ModalWithLongContent.args = {
+export const ModalWithLongContent: Story = {
+  render: () => Template({
     isOpen: true,
-    title: "long Content Modal",
+    title: 'Long Content Modal',
     children: (
-        <div>
-            {[...Array(30)].map((_, i) => (
-                <p key={i}>This is line {i+1}</p>
-            ))}
-        </div>
-    )
+      <div>
+        {[...Array(30)].map((_, i) => (
+          <p key={i}>This is line {i + 1}</p>
+        ))}
+      </div>
+    ),
+    onClose: () => {},
+  }),
 };
 
-export const ClosedModal = Template.bind({});
-ClosedModal.args = {
+export const ClosedModal: Story = {
+  render: () => Template({
     isOpen: false,
-    title: "Closed Modal",
-    children: "You shouldn't see this because modal is closed."
+    title: 'Closed Modal',
+    children: "You shouldn't see this because modal is closed.",
+    onClose: () => {},
+  }),
 };

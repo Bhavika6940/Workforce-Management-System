@@ -1,24 +1,24 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../../../../application/features/auth/authThunk";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Paper, Alert } from "@mui/material";
 import Button from "../../Button/Button";
 import Input from "../../Input/Input";
 import LoginDto from "../../../../domain/models/Auth/LoginDto";
+import { useAppDispatch, useAppSelector } from "../../../../application/store/hook";
 
 const Login = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const { loading, error, success, message } = useSelector((state) => state.auth);
+  const { loading, error, success, message } = useAppSelector((state) => state.auth);
   const [formData, setFormData] = useState(new LoginDto());
 
-  const handleChange = (e) => {
+  const handleChange = (e : React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = (e : React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if(!formData.username || !formData.password) return;
@@ -69,7 +69,7 @@ const Login = () => {
                     />
 
                 <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
-                    <Button label="login" variant="primary" styleType="contained" disabled={loading} onClick={handleLogin} type="submit" fullWidth/>
+                    <Button label="login" variant="primary" styleType="contained" disabled={loading}  type="submit" fullWidth/>
                 </Box>
             </form>
 

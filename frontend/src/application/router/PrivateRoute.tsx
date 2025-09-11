@@ -1,11 +1,11 @@
-import React, { JSX } from "react";
+import React, { type JSX } from "react";
 import { Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { ROUTES } from "./routes";
+import { useAppSelector } from "../store/hook";
 
 
 const PrivateRoute = ({ children } : { children: JSX.Element}) => {
-    const { accessToken } = useSelector((state: any) => state.auth);
+    const { accessToken } = useAppSelector((state: any) => state.auth);
 
     //If not logged in redirect to login
     if(!accessToken) {

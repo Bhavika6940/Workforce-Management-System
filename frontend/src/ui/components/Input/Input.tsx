@@ -1,8 +1,32 @@
 import React from "react";
-import PropTypes from "prop-types";
 import { TextField, Typography } from "@mui/material";
 
-const Input = ({ label, variant, type, name, value, onChange, placeholder, error, required, disabled}) => {
+
+interface InputProps {
+  label: string;
+  variant?: "outlined" | "filled" | "standard";
+  type?: string;
+  name: string;
+  value: string | number | boolean;
+  onChange: (e: React.ChangeEvent<any>) => void;
+  placeholder?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+}
+
+const Input : React.FC<InputProps> = ({ 
+    label, 
+    variant = "outlined", 
+    type = "text", 
+    name, 
+    value, 
+    onChange, 
+    placeholder = " ", 
+    error = "", 
+    required, 
+    disabled = false
+}) => {
   return (
     <div>
       {label && (
@@ -26,27 +50,6 @@ const Input = ({ label, variant, type, name, value, onChange, placeholder, error
       { error && (<Typography variant="caption" color="error">{error}</Typography>)}
     </div>
   )
-}
-
-Input.propTypes = {
-  label: PropTypes.string.isRequired,
-  type: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-  variant: PropTypes.oneOf(["outlined", "filled", "standard"]),
-  onChange: PropTypes.func.isRequired,
-  placeholder: PropTypes.string,
-  error: PropTypes.string,
-  required: PropTypes.bool,
-  disabled: PropTypes.bool,
-}
-
-Input.defaultProps = {
-  type: "text",
-  variant: "",
-  placeholder: "",
-  error: "",
-  required: false,
-  disabled: false
 }
 
 export default Input;

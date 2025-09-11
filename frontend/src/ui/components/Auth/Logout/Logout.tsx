@@ -1,11 +1,11 @@
 import React from "react";
-import { useDispatch } from "react-redux";
 import { clearAuth } from "../../../../application/features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import Button from "../../Button/Button";
+import { useAppDispatch } from "../../../../application/store/hook";
 
 const Logout = () => {
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
     
     const handleLogout = () => {
