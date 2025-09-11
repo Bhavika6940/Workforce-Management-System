@@ -28,10 +28,10 @@ const MenuItem: React.FC<MenuProps> = ({ item }) => {
             component={item.route && !hasChildren ? Link : "button"}
             {...(item.route && !hasChildren ? {to : item.route} : {})}
             onClick={handleClick}
-            sx={{ p: !hasChildren ? 1 : 0 }}
+            sx={{ py: 0.5, px: 2 }}
         >
-            <ListItemIcon>{renderIcon(item.icon)}</ListItemIcon>
-            <ListItemText primary={item.title} />
+            <ListItemIcon sx={{ minWidth: 36 }}>{renderIcon(item.icon)}</ListItemIcon>
+            <ListItemText primary={item.title} sx={{ minWidth: 36 }} />
             {hasChildren ? (open ? <ExpandLess /> : <ExpandMore />) : null}
         </ListItemButton>    
 

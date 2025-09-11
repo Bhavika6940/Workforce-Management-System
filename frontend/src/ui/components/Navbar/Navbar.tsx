@@ -13,8 +13,13 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { clearAuth } from "../../../application/features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import AccountCircleRoundedIcon from '@mui/icons-material/AccountCircleRounded';
+import MenuIcon from '@mui/icons-material/Menu';
 
-const Navbar = () => {
+interface NavbarProps {
+  onToggleDrawer: () => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ onToggleDrawer }) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector((state) => state.auth.user);
@@ -38,6 +43,16 @@ const Navbar = () => {
   return (
     <AppBar position="static" color="primary">
       <Toolbar>
+       <IconButton
+          color="inherit"
+          aria-label="open drawer"
+          edge="start"
+          onClick={onToggleDrawer}
+          sx={{ mr: 2 }}
+        >
+          <MenuIcon />
+        </IconButton>
+
         <Typography variant="h6" sx={{ flexGrow: 1 }}>
           Job Portal
         </Typography>

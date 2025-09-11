@@ -16,7 +16,12 @@ const AppRouter = () => {
       <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
       <Route path={ROUTES.LOGOUT} element={ <LogoutPage /> } />
       
-      <Route element={ <MainLayout /> }>
+      <Route element={ 
+        <MainLayout>
+          <Dashboard />
+        </MainLayout>
+        
+        }>
         {/* Add more pages here */}
         <Route path={ROUTES.DASHBAORD} element={  <PrivateRoute><Dashboard /></PrivateRoute> } />
       </Route>

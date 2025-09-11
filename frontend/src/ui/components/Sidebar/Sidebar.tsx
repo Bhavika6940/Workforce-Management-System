@@ -1,27 +1,54 @@
-import React, { useEffect } from "react";
-import { Drawer, CircularProgress, Typography } from "@mui/material";
-import MenuItem from "./MenuItem";
-import { loadMenu } from "../../../application/features/menu/menuThunk";
-import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
+import React, { useEffect } from 'react';
+import { Drawer,  IconButton, CircularProgress, Typography, Box, List } from '@mui/material';
+import MenuItem from './MenuItem';
+import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import { loadMenu } from '../../../application/features/menu/menuThunk';
 
-const Sidebar = () => {
-    const dispatch = useAppDispatch();
+const drawerWidth = 240;
 
-    const { menus, loading, error } = useAppSelector((state) => state.menu);
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
 
-    useEffect(() => {
-        dispatch(loadMenu());
-    }, [dispatch]);
+const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
+  const dispatch = useAppDispatch();
+  const { menus, loading, error } = useAppSelector((state) => state.menu);
 
-    return (
-       <Drawer variant="permanent">
-        {loading && <CircularProgress />}
-        {error && <Typography color="error">{error}</Typography>}
-        {menus.map((menu) => (
-            <MenuItem key={menu.id} item={menu}/>
-        ))}
-       </Drawer>
-    )
+  useEffect(() => {
+    dispatch(loadMenu());
+  }, [dispatch]);
+
+  return (
+    <Drawer
+      variant="persistent"
+      anchor="left"
+      open={open}
+      sx={{
+        width: drawerWidth,
+        flexShrink: 0,
+        '& .MuiDrawer-paper': {
+          width: drawerWidth,
+          boxSizing: 'border-box',
+        },
+      }}
+    >
+      <Box sx={{ overflow: 'auto', textAlign: "right" }}>
+        <IconButton onClick={onClose}>
+            <ChevronLeftIcon />
+        </IconButton>
+        <List>
+         {loading && <CircularProgress />}
+         {error && <Typography color="error">{error}</Typography>}
+         {menus.map((menu) => (
+             <MenuItem key={menu.id} item={menu}/>
+         ))}
+        </List>
+      </Box>
+     
+    </Drawer>
+  );
 };
 
 export default Sidebar;

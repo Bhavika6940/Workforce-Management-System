@@ -59,7 +59,7 @@ const theme = createTheme({
             styleOverrides: {
                 root: {
                     borderRadius: "8px",
-                    padding: "16px"
+                    padding: "2px"
                 }
             }
         }
