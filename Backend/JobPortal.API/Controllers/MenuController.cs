@@ -1,6 +1,4 @@
 ﻿using JobPortal.API.Common;
-using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Menus;
 using JobPortal.Application.Interfaces.Menus;
 using Microsoft.AspNetCore.Authorization;

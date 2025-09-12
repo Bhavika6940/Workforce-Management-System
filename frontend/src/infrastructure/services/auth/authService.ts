@@ -1,12 +1,11 @@
 import api from "../../api/apiClient";
 import { AuthStorage } from "./authStorage";
-import LoginDto from "../../../domain/models/Auth/LoginDto";
+import type { LoginFormData } from "../../../domain/validations/loginSchems";
 import ResetPasswordDto from "../../../domain/models/Auth/ResetPasswordDto";
 
-export const login = async(loginDto : LoginDto) => {
-    const response = await api.post("/api/auth/login", loginDto);
+export const login = async(loginFormData : LoginFormData) => {
+    const response = await api.post("/api/auth/login", loginFormData);
     const { data, success, message } = response.data;
-    
     return {
         accessToken: data?.accessToken,
         refreshToken: data?.refreshToken,

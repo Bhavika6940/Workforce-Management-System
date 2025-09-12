@@ -15,8 +15,10 @@ export interface AuthState {
   success: boolean;
   message: string | null;
   loading: boolean;
-  error: string | null;
+  error: boolean;
 }
+
+const tokens = AuthStorage.load();
 
 const initialState: AuthState = {
   user: {
@@ -24,12 +26,12 @@ const initialState: AuthState = {
     role: null,
     profilePictureUrl: '',
   },
-  accessToken: null,
-  refreshToken: null,
+  accessToken: tokens?.accessToken || null,
+  refreshToken: tokens?.refreshToken || null,
   success: false,
   message: null,
   loading: false,
-  error: null,
+  error: false,
 };
 
 const authSlice = createSlice({
@@ -42,7 +44,7 @@ const authSlice = createSlice({
         state.refreshToken = null;
         state.success = false;
         state.message = null;
-        state.error = null;
+        state.error = false;
         AuthStorage.clear(); //remove from storage
     }
     },
@@ -53,9 +55,9 @@ const authSlice = createSlice({
         })  
         .addCase(loginUser.fulfilled, (state, action) => {
             state.loading = false;
+            state.success = true;
             state.accessToken = action.payload.accessToken;
             state.refreshToken = action.payload.refreshToken;
-            state.success = action.payload.success;
             state.message = action.payload.message;
 
             //add token to local storage
@@ -66,7 +68,8 @@ const authSlice = createSlice({
         })
         .addCase(loginUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = false;
+            state.error = true;
+            state.message = action.payload as string;
         })
         //Reset Password User
         .addCase(resetPasswordUser.pending, (state) => {
@@ -74,31 +77,34 @@ const authSlice = createSlice({
         })
         .addCase(resetPasswordUser.fulfilled, (state, action) => {
             state.loading = false;
-            state.success = action.payload.success;
+            state.success = true;
             state.message = action.payload.message;
         })
         .addCase(resetPasswordUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = false;
+            state.error = true;
+            state.message = action.payload as string;
         })
         // Refresh Token User
         .addCase(refreshTokenUser.pending, (state) => {
             state.loading = true;
         })
         .addCase(refreshTokenUser.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
             state.accessToken = action.payload.accessToken;
             state.refreshToken = action.payload.refreshToken;
-            state.success = action.payload.success;
             state.message = action.payload.message;
 
             AuthStorage.save({
                 accessToken: state.accessToken,
-                refreshTokenUser: state.refreshToken,
+                refreshToken: state.refreshToken,
             });
         })
         .addCase(refreshTokenUser.rejected, (state, action) => {
             state.loading = false;
-            state.success = false;
+            state.error = true;
+            state.message = action.payload as string;
         });
     }
 });

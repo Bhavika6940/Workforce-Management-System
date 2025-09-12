@@ -10,6 +10,7 @@
         public Menu ParentMenu { get; set; }
         public ICollection<Menu> ChildMenus { get; set; }
         public int SortOrder { get; set; }
+        public bool IsUniversal { get; set; } = false;
         public ICollection<RoleMenuMapping> RoleMenuMappings { get; set; }
         public int CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;

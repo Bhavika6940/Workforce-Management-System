@@ -30,7 +30,7 @@ namespace JobPortal.API.Middleware
 
                 var response = new
                 {
-                    message = "An unexpected error occuured.",
+                    message = "An unexpected error occurred.",
                     detail = ex.Message
                 };
 
@@ -44,7 +44,7 @@ namespace JobPortal.API.Middleware
                 }
                 else if (context.Response.StatusCode == (int)HttpStatusCode.InternalServerError)
                 {
-                    await context.Response.WriteAsync("Internel server error occured. Please contact administrator.");
+                    await context.Response.WriteAsync("Internal server error occurred. Please contact administrator.");
                 }
             }
         }

@@ -1,15 +1,15 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { login, resetPassword, refreshToken } from "../../../infrastructure/services/auth/authService";
-import LoginDto from "../../../domain/models/Auth/LoginDto";
 import ResetPasswordDto from "../../../domain/models/Auth/ResetPasswordDto";
+import type { LoginFormData } from "../../../domain/validations/loginSchems";
 
 export const loginUser = createAsyncThunk("auth/loginUser", 
-    async(loginDto : LoginDto, {rejectWithValue}) => {
+    async(loginFormData : LoginFormData, {rejectWithValue}) => {
         try {
-            return await login(loginDto);
+            return await login(loginFormData);
         } 
         catch (error : any) {
-            return rejectWithValue(error.response?.data?.message || error.message);    
+            return rejectWithValue(error.message);    
         }
     }
 );

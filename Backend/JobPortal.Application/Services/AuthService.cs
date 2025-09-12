@@ -72,7 +72,7 @@ namespace JobPortal.Application.Services
             {
                 AccessToken = acesstoken,
                 RefreshToken = refreshToken
-            }, "Token generated succesfully.");
+            }, "User logged in successfully.");
         }
 
         public async Task<Result<LoginResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto refreshTokenRequestDto)

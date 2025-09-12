@@ -40,7 +40,7 @@ const ResetPassword = () => {
                     Reset Password
                 </Typography>
 
-                {error && <Alert severity="error">{error}</Alert>}
+                {error && <Alert severity="error">{message}</Alert>}
                 {success && <Alert severity="success">{message}</Alert>}
 
                 <form onSubmit={handleLogin}>

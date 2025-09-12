@@ -14,7 +14,7 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
   const dispatch = useAppDispatch();
-  const { menus, loading, error } = useAppSelector((state) => state.menu);
+  const { menus, loading, error, message } = useAppSelector((state) => state.menu);
 
   useEffect(() => {
     dispatch(loadMenu());
@@ -40,7 +40,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
         </IconButton>
         <List>
          {loading && <CircularProgress />}
-         {error && <Typography color="error">{error}</Typography>}
+         {error && <Typography color="error">{message}</Typography>}
          {menus.map((menu) => (
              <MenuItem key={menu.id} item={menu}/>
          ))}

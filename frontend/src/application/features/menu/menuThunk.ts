@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { fetchMenu } from "../../../domain/usecases/fetchMenu";
+import { fetchMenuUseCase } from "../../../domain/usecases/menu/fetchMenuUseCase";
 
 export const loadMenu = createAsyncThunk("menu/load", async () => {
-    return await fetchMenu();
+    return await fetchMenuUseCase();
 });

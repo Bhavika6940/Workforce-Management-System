@@ -28,7 +28,8 @@ const createMockStore = () =>
         ],
         isCollapsed: false,
         loading: false,
-        error: null,
+        error: false,
+        message: null
       },
     },
   });
@@ -36,7 +37,9 @@ const createMockStore = () =>
 const Template = () => (
   <Provider store={createMockStore()}>
     <MemoryRouter>
-      <Sidebar />
+      <Sidebar open={false} onClose={function (): void {
+        throw new Error('Function not implemented.');
+      } } />
     </MemoryRouter>
   </Provider>
 );
@@ -49,7 +52,9 @@ export const Collapsed: Story = {
   render: () => (
     <Provider store={createMockStore()}>
       <MemoryRouter>
-        <Sidebar />
+        <Sidebar open={false} onClose={function (): void {
+          throw new Error('Function not implemented.');
+        } } />
       </MemoryRouter>
     </Provider>
   ),
