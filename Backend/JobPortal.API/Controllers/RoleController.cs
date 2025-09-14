@@ -11,7 +11,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles role-related operations such as creating, updating, deleting and retrieving roles.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.Admin)]
@@ -47,7 +47,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all roles with permission : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all roles with permission : " + ex.Message);
                 return BadRequest(ApiResponse<List<RoleListDto>>.FailResponse(ex.Message));
             }
             finally
@@ -74,7 +74,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching role by id with permission : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching role by id with permission : " + ex.Message);
                 return BadRequest(ApiResponse<RoleDto>.FailResponse(ex.Message));
             }
             finally
@@ -101,7 +101,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new role : " + ex.Message);
+                _logger.LogError("Exception occurred while creating new role : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -128,7 +128,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating role : " + ex.Message);
+                _logger.LogError("Exception occurred while updating role : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -155,7 +155,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while deleting role  : " + ex.Message);
+                _logger.LogError("Exception occurred while deleting role  : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

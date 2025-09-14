@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { login, resetPassword, refreshToken } from "../../../infrastructure/services/auth/authService";
-import ResetPasswordDto from "../../../domain/models/Auth/ResetPasswordDto";
-import type { LoginFormData } from "../../../domain/validations/loginSchems";
+import { login, resetPassword, refreshToken } from "../../../infrastructure/services/authService";
+import ResetPasswordDto from "../../../domain/dto/auth/ResetPasswordDto";
+import type { LoginFormData } from "../../../domain/validations/loginSchema";
 
 export const loginUser = createAsyncThunk("auth/loginUser", 
     async(loginFormData : LoginFormData, {rejectWithValue}) => {
@@ -20,7 +20,7 @@ export const refreshTokenUser = createAsyncThunk("auth/refreshTokenUser",
             return await refreshToken();
         } 
         catch (error: any) {
-            return rejectWithValue(error.response?.data?.message || error.message);    
+            return rejectWithValue(error.message);    
         }
     }
 );
@@ -30,6 +30,6 @@ export const resetPasswordUser = createAsyncThunk("auth/resetPasswordUser", asyn
         const response = await resetPassword(resetPasswordDto);
         return response;
     } catch (error: any) {
-        return rejectWithValue(error.response?.data?.message || error.message);
+        return rejectWithValue(error.message);
     }
 });

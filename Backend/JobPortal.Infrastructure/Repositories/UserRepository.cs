@@ -52,7 +52,7 @@ namespace JobPortal.Infrastructure.Repositories
             bool isDesc = userFiltersDto.SortDirection?.ToLower() == "desc";
             query = userFiltersDto.SortBy?.ToLower() switch
             {
-                "email" => isDesc ? query.OrderByDescending(u => u.Email) : query.OrderBy(u => u.Email),
+                "id" => isDesc ? query.OrderByDescending(u => u.Id) : query.OrderBy(u => u.Id),
                 _ => isDesc ? query.OrderByDescending(u => u.FirstName) : query.OrderBy(u => u.FirstName),
             };
 

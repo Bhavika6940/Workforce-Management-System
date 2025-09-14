@@ -4,4 +4,5 @@ export const ROUTES = {
     RESET_PASSWORD : "/reset-password",
     LOGOUT : "/logout",
     DASHBAORD: "/dashboard",
+    USERS: "/users"
 }

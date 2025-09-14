@@ -1,5 +1,5 @@
 import React from "react";
-import ResetPassword from "../../components/Auth/ResetPassword/ResetPassword";
+import ResetPassword from "../components/auth/resetPassword/ResetPassword";
 
 
 const ResetPasswordPage = () => {

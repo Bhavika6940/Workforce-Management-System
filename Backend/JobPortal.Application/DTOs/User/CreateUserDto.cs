@@ -26,6 +26,5 @@ namespace JobPortal.Application.DTOs.User
 
         public List<int> RoleIds { get; set; }
 
-        public bool IsActive { get; set; } = true;
     }
 }

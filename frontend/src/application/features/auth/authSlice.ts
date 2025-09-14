@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { loginUser, resetPasswordUser, refreshTokenUser } from "./authThunk";
-import { AuthStorage } from "../../../infrastructure/services/auth/authStorage";
+import { AuthStorage } from "../../../infrastructure/storage/authStorage";
 
 export interface User {
   username: string | null;
@@ -46,7 +46,7 @@ const authSlice = createSlice({
         state.message = null;
         state.error = false;
         AuthStorage.clear(); //remove from storage
-    }
+    },
     },
     extraReducers: (builder) => {
         //login User

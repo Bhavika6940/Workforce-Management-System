@@ -10,7 +10,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles menu-related operations such as retrieving menu lists.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [AllowAnonymous]

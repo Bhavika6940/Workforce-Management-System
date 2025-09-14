@@ -11,7 +11,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles mastercode-related operations such as creating, updating, deleting and retrieving master codes.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.Admin)]
@@ -46,7 +46,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching master codes by type : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching master codes by type : " + ex.Message);
                 return BadRequest(ApiResponse<List<MasterCodeDto>>.FailResponse(ex.Message));
             }
             finally
@@ -74,7 +74,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching adding master code : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching adding master code : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -102,7 +102,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching updating master code : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching updating master code : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -130,7 +130,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching deleting master code : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching deleting master code : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

@@ -1,6 +1,6 @@
-import { loginSchema, type LoginFormData } from "../../validations/loginSchems";
-import { loginUser } from "../../../application/features/auth/authThunk";
-import { store } from "../../../application/store/store";
+import { loginSchema, type LoginFormData } from "../validations/loginSchema";
+import { loginUser } from "../../application/features/auth/authThunk";
+import { store } from "../../application/store/store";
 
 export const loginUserUseCase =  async (formData: LoginFormData) => {
 

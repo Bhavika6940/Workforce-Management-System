@@ -44,8 +44,8 @@ namespace JobPortal.Application.Services
 
             if (result.Content == null)
             {
-                _logger.LogWarning("Error occured while generating open job position report file.");
-                return Result<FileResponseDto>.Fail("Error occured while generating open job position report file");
+                _logger.LogWarning("Error occurred while generating open job position report file.");
+                return Result<FileResponseDto>.Fail("Error occurred while generating open job position report file");
             }
 
             return Result<FileResponseDto>.Success(result, "File fetched successfully.");

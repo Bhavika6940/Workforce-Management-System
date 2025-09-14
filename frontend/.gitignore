@@ -5,6 +5,9 @@
 /.pnp
 .pnp.js
 
+#packages
+package-lock.json
+
 # testing
 /coverage
 
@@ -38,4 +41,3 @@ storybook-static
 .idea/
 *.sublime-workspace
 *.sublime-project
-

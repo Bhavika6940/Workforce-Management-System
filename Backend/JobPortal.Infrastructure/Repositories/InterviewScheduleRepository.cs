@@ -44,8 +44,8 @@ namespace JobPortal.Infrastructure.Repositories
             bool isDesc = interviewFilterDto.SortDirection?.ToLower() == "desc";
             query = interviewFilterDto.SortBy?.ToLower() switch
             {
-                "firstname" => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
-                _ => isDesc ? query.OrderByDescending(a => a.Applicant.LastName) : query.OrderBy(a => a.Applicant.LastName),
+                "id" => isDesc ? query.OrderByDescending(a => a.Applicant.Id) : query.OrderBy(a => a.Applicant.Id),
+                _ => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
             };
 
             //Total count before pagination

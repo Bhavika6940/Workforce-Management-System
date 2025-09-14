@@ -120,6 +120,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
+app.UseCors("allowSpecificOrigins");
 app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
@@ -128,7 +129,6 @@ app.UseAuthentication();
 app.UseMiddleware<PermissionMiddleware>();
 app.UseAuthorization();
 app.UseSerilogRequestLogging();
-app.UseCors("_allowSpecificOrigins");
 
 app.MapControllers();
 
@@ -200,9 +200,9 @@ void ConfigureCors(WebApplicationBuilder builder)
 
     builder.Services.AddCors(options =>
     {
-        options.AddPolicy("_allowSpecificOrigins", policy =>
+        options.AddPolicy("allowSpecificOrigins", policy =>
         {
-            policy.WithOrigins(allowedOrigins!) //for frontend
+            policy.WithOrigins(allowedOrigins) //for frontend
                    .AllowAnyHeader()
                    .AllowAnyMethod();
         });

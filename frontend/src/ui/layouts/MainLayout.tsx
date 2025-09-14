@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
-import Navbar from "../components/Navbar/Navbar";
-import Sidebar from "../components/Sidebar/Sidebar";
+import Navbar from "../components/common/navbar/Navbar";
+import Sidebar from "../components/common/sidebar/Sidebar";
 import { Box } from "@mui/material";
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {

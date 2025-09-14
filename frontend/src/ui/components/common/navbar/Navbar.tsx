@@ -9,8 +9,8 @@ import {
   MenuItem,
   Box,
 } from '@mui/material';
-import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { clearAuth } from "../../../application/features/auth/authSlice";
+import { useAppDispatch, useAppSelector } from '../../../../application/store/hook';
+import { clearAuth } from "../../../../application/features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import AccountCircleRoundedIcon from '@mui/icons-material/AccountCircleRounded';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -36,8 +36,8 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleDrawer }) => {
   };
 
   const handleLogout = () => {
-        dispatch(clearAuth());
-        navigate("/login");
+    dispatch(clearAuth());
+    navigate("/login");
   };
 
   return (

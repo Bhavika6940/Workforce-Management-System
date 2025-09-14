@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { DataGrid, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid';
-import Pagination from "../Pagination/Pagination";
+import Pagination from "../pagination/Pagination";
 import { Box } from "@mui/material";
+import Input from "../input/Input";
 
 interface DataTableGridProps<T>
 {

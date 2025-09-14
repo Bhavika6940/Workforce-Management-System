@@ -9,7 +9,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles authentication-related operations such as login, logout, refresh token and reset-password.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     public class AuthController : ControllerBase

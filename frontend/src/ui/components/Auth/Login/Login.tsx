@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Paper, Alert } from "@mui/material";
-import Button from "../../Button/Button";
-import Input from "../../Input/Input";
+import Button from "../../common/button/Button";
+import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
-import { type LoginFormData } from "../../../../domain/validations/loginSchems";
-import { loginUserUseCase } from "../../../../domain/usecases/auth/loginUserUserCase";
+import { type LoginFormData } from "../../../../domain/validations/loginSchema";
+import { loginUserUseCase } from "../../../../domain/usecases/loginUserUserCase";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -76,7 +76,7 @@ const Login = () => {
                     />
 
                 <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
-                    <Button label="login" variant="primary" styleType="contained" disabled={loading}  type="submit" fullWidth/>
+                    <Button label="Login" variant="primary" styleType="contained" disabled={loading}  type="submit" fullWidth/>
                 </Box>
             </form>
 

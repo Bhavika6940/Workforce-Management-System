@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { Drawer,  IconButton, CircularProgress, Typography, Box, List } from '@mui/material';
 import MenuItem from './MenuItem';
-import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
+import { useAppDispatch, useAppSelector } from '../../../../application/store/hook';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import { loadMenu } from '../../../application/features/menu/menuThunk';
+import { fetchMenus } from '../../../../application/features/menu/menuThunk';
 
 const drawerWidth = 240;
 
@@ -17,7 +17,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
   const { menus, loading, error, message } = useAppSelector((state) => state.menu);
 
   useEffect(() => {
-    dispatch(loadMenu());
+    dispatch(fetchMenus());
   }, [dispatch]);
 
   return (

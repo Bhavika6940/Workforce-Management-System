@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { resetPasswordUser } from "../../../../application/features/auth/authThunk";
 import { Box, Typography, Paper, Alert } from "@mui/material";
-import Button from "../../Button/Button";
-import Input from "../../Input/Input";
-import ResetPasswordDto from "../../../../domain/models/Auth/ResetPasswordDto";
+import Button from "../../common/button/Button";
+import Input from "../../common/input/Input";
+import ResetPasswordDto from "../../../../domain/dto/auth/ResetPasswordDto";
 import { useAppDispatch, useAppSelector } from "../../../../application/store/hook";
 
 const ResetPassword = () => {
@@ -68,7 +68,6 @@ const ResetPassword = () => {
                 <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
                     <Button label="Reset Password" variant="primary" styleType="contained" disabled={loading} type="submit"/>
                 </Box>
-                       
             </Paper>
         </Box>
     );

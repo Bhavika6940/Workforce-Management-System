@@ -2,7 +2,6 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities;
 using JobPortal.Domain.Entities.RefreshToken;
 using Microsoft.Extensions.Logging;
 using System.Security.Cryptography;
@@ -53,7 +52,7 @@ namespace JobPortal.Application.Services
 
             //Generate token and add roles for authorization
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
-            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+            var accessToken = _jwtTokenGenerator.GenerateToken(user, roleNames);
             var refreshToken = GenerateRefreshToken();
             var date = DateTime.Now;
 
@@ -70,7 +69,7 @@ namespace JobPortal.Application.Services
             await _uow.SaveChangesAsync();
             return Result<LoginResponseDto>.Success( new LoginResponseDto
             {
-                AccessToken = acesstoken,
+                AccessToken = accessToken,
                 RefreshToken = refreshToken
             }, "User logged in successfully.");
         }
@@ -113,11 +112,11 @@ namespace JobPortal.Application.Services
             await _uow.SaveChangesAsync();
 
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
-            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+            var accessToken = _jwtTokenGenerator.GenerateToken(user, roleNames);
 
             return Result<LoginResponseDto>.Success(new LoginResponseDto
             {
-                AccessToken = acesstoken,
+                AccessToken = accessToken,
                 RefreshToken = newRefreshToken,
             }, "Token refreshed successfully.");
         }

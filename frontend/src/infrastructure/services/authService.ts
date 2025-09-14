@@ -1,7 +1,7 @@
-import api from "../../api/apiClient";
-import { AuthStorage } from "./authStorage";
-import type { LoginFormData } from "../../../domain/validations/loginSchems";
-import ResetPasswordDto from "../../../domain/models/Auth/ResetPasswordDto";
+import api from "../../infrastructure/api/apiClient";
+import { AuthStorage } from "../../infrastructure/storage/authStorage";
+import type { LoginFormData } from "../../domain/validations/loginSchema";
+import ResetPasswordDto from "../../domain/dto/auth/ResetPasswordDto";
 
 export const login = async(loginFormData : LoginFormData) => {
     const response = await api.post("/api/auth/login", loginFormData);

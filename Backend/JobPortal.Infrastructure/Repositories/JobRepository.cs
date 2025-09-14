@@ -36,8 +36,8 @@ namespace JobPortal.Infrastructure.Repositories
             bool isDesc = jobFilterDto.SortDirection?.ToLower() == "desc";
             query = jobFilterDto.SortBy?.ToLower() switch
             {
-                "email" => isDesc ? query.OrderByDescending(j => j.Title) : query.OrderBy(j => j.Title),
-                _ => isDesc ? query.OrderByDescending(j => j.Department) : query.OrderBy(j => j.Department),
+                "id" => isDesc ? query.OrderByDescending(j => j.Id) : query.OrderBy(j => j.Id),
+                _ => isDesc ? query.OrderByDescending(j => j.Title) : query.OrderBy(j => j.Title),
             };
 
             //Total count before pagination

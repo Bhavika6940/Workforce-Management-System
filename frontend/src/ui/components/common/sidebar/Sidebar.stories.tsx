@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import Sidebar from './Sidebar';
 import { MemoryRouter } from 'react-router-dom';
-import menuReducer from '../../../application/features/menu/menuSlice'; 
+import menuReducer from '../../../../application/features/menu/menuSlice'; 
 
 const meta: Meta<typeof Sidebar> = {
   title: 'Layout/Sidebar',

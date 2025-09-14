@@ -1,11 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
-import LoginPage from '../../ui/pages/auth/LoginPage';
-import ResetPasswordPage from '../../ui/pages/auth/ResetPasswordPage';
-import LogoutPage from '../../ui/pages/auth/LogoutPage';
-import Dashboard from '../../ui/components/Dashboard/dashboard';
+import LoginPage from '../../ui/pages/LoginPage';
+import ResetPasswordPage from '../../ui/pages/ResetPasswordPage';
+import LogoutPage from '../../ui/pages//LogoutPage';
+import Dashboard from '../../ui/components/dashboard/Dashboard';
 import { ROUTES } from './routes';
 import PrivateRoute from './PrivateRoute';
 import MainLayout from '../../ui/layouts/MainLayout';
+import UsersListPage from '../../ui/pages/UserListPage';
 
 const AppRouter = () => {
   return (
@@ -24,6 +25,7 @@ const AppRouter = () => {
         }>
         {/* Add more pages here */}
         <Route path={ROUTES.DASHBAORD} element={  <PrivateRoute><Dashboard /></PrivateRoute> } />
+        <Route path={ROUTES.USERS} element={  <PrivateRoute><UsersListPage /></PrivateRoute> } />
       </Route>
 
       {/* Fallback */}

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { List, ListItemIcon, ListItemText, Collapse, ListItemButton } from "@mui/material";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import { Link } from "@mui/material";
-import type { Menu } from "../../../domain/models/Menu/Menu";
+import type { Menu } from "../../../../domain/models/menu/Menu";
 import * as MuiIcons from "@mui/icons-material";
 
 interface MenuProps {

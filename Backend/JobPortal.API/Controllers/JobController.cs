@@ -13,7 +13,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles job-related operations such as creating, updating, deleting and retrieving jobs.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     public class JobController : ControllerBase
@@ -50,7 +50,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all jobs with filter : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all jobs with filter : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<JobListDto>>.FailResponse(ex.Message));
             }
             finally
@@ -78,7 +78,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while get job by id : " + ex.Message);
+                _logger.LogError("Exception occurred while get job by id : " + ex.Message);
                 return BadRequest(ApiResponse<JobDto>.FailResponse(ex.Message));
             }
             finally
@@ -106,7 +106,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while adding new job : " + ex.Message);
+                _logger.LogError("Exception occurred while adding new job : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -134,7 +134,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating job : " + ex.Message);
+                _logger.LogError("Exception occurred while updating job : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -162,7 +162,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while deleting job : " + ex.Message);
+                _logger.LogError("Exception occurred while deleting job : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -190,7 +190,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while set job status : " + ex.Message);
+                _logger.LogError("Exception occurred while set job status : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

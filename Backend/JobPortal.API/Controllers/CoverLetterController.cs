@@ -11,7 +11,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles coverletter-related operations such as download, upload and view cover letters.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.HiringManager)]
@@ -46,7 +46,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while uploading CoverLetter file : " + ex.Message);
+                _logger.LogError("Exception occurred while uploading CoverLetter file : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -74,7 +74,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching CoverLetter file : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching CoverLetter file : " + ex.Message);
                 return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
             }
             finally
@@ -102,7 +102,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching CoverLetter file : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching CoverLetter file : " + ex.Message);
                 return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
             }
             finally
