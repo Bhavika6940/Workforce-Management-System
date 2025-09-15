@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { fetchUsers, deleteUser } from "../../../application/features/user/userThunk";
+import { fetchAllUsers, deleteUser } from "../../../application/features/user/userThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
 import type { GridColDef } from "@mui/x-data-grid";
 import type { User } from "../../../domain/models/users/User";
 import { setSearchTerm } from "../../../application/features/user/userSlice";
+import { useNavigate } from "react-router-dom";
 
 const UsersList = () =>  {
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
     const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading, success, error, message} = useAppSelector((state) =>state.user);
     const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
-        dispatch(fetchUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
     }, [dispatch, searchTerm, pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
@@ -36,6 +38,7 @@ const UsersList = () =>  {
                 placeholder="Enter first name, last name or email"
                 value={searchTerm}
                 onChange={(e) => dispatch(setSearchTerm(e.target.value))}
+                fullWidth
         />
 
         {loading && <p>Loading...</p>}
@@ -48,7 +51,9 @@ const UsersList = () =>  {
             onPageChange={setCurrentPage}
             actions={(row) => (
             <>
-                <Button label="View" variant="primary" styleType="text" type="button"/>
+                <Button label="View" variant="primary" styleType="text" type="button" 
+                    onClick={() => navigate(`/users/view/${row.id}`)}
+                />
                 <Button label="Edit" variant="primary" styleType="text" type="button"/>
                 <Button label="Delete" variant="primary" styleType="text" type="button"/>
             </>

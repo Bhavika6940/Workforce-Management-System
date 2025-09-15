@@ -1,10 +1,13 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { User } from "../../../domain/models/users/User";
-import { fetchUsers, createUser, updateUser, deleteUser } from "./userThunk";
+import { fetchAllUsers, createUser, updateUser, deleteUser, fetchUser } from "./userThunk";
 import { string } from "zod";
+import type { GetUserDto } from "../../../domain/dto/users/UserDto";
 
 export interface UserState {
     users: User[];
+    selectedUser: GetUserDto | null;
+    selectedId: number;
     totalCount: number;
     pageNumber: number;
     pageSize: number;
@@ -19,6 +22,8 @@ export interface UserState {
 
 export const initialState: UserState = {
     users: [],
+    selectedUser: null,
+    selectedId: 0,
     totalCount: 0,
     pageNumber: 1,
     pageSize: 10,
@@ -43,15 +48,18 @@ const userSlice = createSlice({
         },
         setSearchTerm(state, action : PayloadAction<string>) {
             state.searchTerm = action.payload;
-        }
+        },
+        clearSelectedUser(state) {
+            state.selectedUser = null;
+        } 
     },
     extraReducers: (builder) => {
         builder
-        //Fetch
-        .addCase(fetchUsers.pending, (state) => {
+        //Fetch All
+        .addCase(fetchAllUsers.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchUsers.fulfilled, (state, action) => {
+        .addCase(fetchAllUsers.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -61,7 +69,21 @@ const userSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchUsers.rejected, (state, action) => {
+        .addCase(fetchAllUsers.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch Single
+        .addCase(fetchUser.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchUser.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedUser = action.payload.data;
+        })
+        .addCase(fetchUser.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;
@@ -73,7 +95,7 @@ const userSlice = createSlice({
         .addCase(createUser.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.users.push(action.payload);
+            state.selectedId = action.payload.data;
         })
         .addCase(createUser.rejected, (state, action) => {
             state.loading = false;
@@ -87,8 +109,9 @@ const userSlice = createSlice({
         .addCase(updateUser.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            const id = state.users.findIndex((u) => u.id === action.payload.id);
-            if(id !== -1) state.users[id] = action.payload
+            state.selectedId = action.payload.data;
+            // const id = state.users.findIndex((u) => u.id === action.payload.data);
+            // if(id !== -1) state.users[id] = action.payload
         })
         .addCase(updateUser.rejected, (state, action) => {
             state.loading = false;
@@ -102,7 +125,8 @@ const userSlice = createSlice({
         .addCase(deleteUser.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.users = state.users.filter((u) => u.id !== action.payload);
+            state.selectedId = action.payload.data;
+            //state.users = state.users.filter((u) => u.id !== action.payload);
         })
         .addCase(deleteUser.rejected, (state, action) => {
             state.loading = false;
@@ -112,5 +136,5 @@ const userSlice = createSlice({
     }
 });
 
-export const { setPage, setPageSize, setSearchTerm } = userSlice.actions;
+export const { setPage, setPageSize, setSearchTerm, clearSelectedUser } = userSlice.actions;
 export default userSlice.reducer;

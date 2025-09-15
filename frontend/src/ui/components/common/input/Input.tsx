@@ -8,11 +8,13 @@ interface InputProps {
   type?: string;
   name: string;
   value: string | number | boolean;
-  onChange: (e: React.ChangeEvent<any>) => void;
+  onChange?: (e: React.ChangeEvent<any>) => void;
   placeholder?: string;
   error?: string;
   required?: boolean;
   disabled?: boolean;
+  readonly?: boolean;
+  fullWidth?: boolean;
 }
 
 const Input : React.FC<InputProps> = ({ 
@@ -25,7 +27,9 @@ const Input : React.FC<InputProps> = ({
     placeholder = " ", 
     error = "", 
     required, 
-    disabled = false
+    disabled = false,
+    readonly = false,
+    fullWidth = false
 }) => {
   return (
     <div>
@@ -44,7 +48,12 @@ const Input : React.FC<InputProps> = ({
         placeholder={placeholder}
         disabled={disabled}
         error={!!error}
-        fullWidth 
+        slotProps={{
+          input: {
+            readOnly: readonly,
+          },
+        }}
+        fullWidth={fullWidth} 
       />
 
       { error && (<Typography variant="caption" color="error">{error}</Typography>)}

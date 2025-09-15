@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { CreateUserDto, UpdateuserDto } from "../../domain/dto/users/UserDto";
+import type { CreateUserDto, GetUserDto, UpdateUserDto } from "../../domain/dto/users/UserDto";
 import type { User } from "../../domain/models/users/User";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
@@ -9,17 +9,23 @@ export const userService = {
         return res.data;
     },
 
-    async createUser(dto: CreateUserDto) : Promise<User> {
-        const res = await api.post<User>("/user/add", dto);
+      async getUser(id: string) : Promise<ApiResponse<GetUserDto>> {
+        const res = await api.get<ApiResponse<GetUserDto>>(`/api/user/get/${id}`);
         return res.data;
     },
 
-    async updateUser(dto: UpdateuserDto) : Promise<User> {
-        const res = await api.put<User>("/user/update", dto);
+    async createUser(dto: CreateUserDto) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/user/add", dto);
         return res.data;
     },
 
-    async deleteUser(id: number) : Promise<void> {
-        await api.delete(`/user/${id}`);
+    async updateUser(dto: UpdateUserDto) : Promise<ApiResponse<number>> {
+        const res = await api.put<ApiResponse<number>>("/user/update", dto);
+        return res.data;
+    },
+
+    async deleteUser(id: number) : Promise<ApiResponse<number>> {
+        const res = await api.delete<ApiResponse<number>>(`/user/delete/${id}`);
+        return res.data;
     }
 };

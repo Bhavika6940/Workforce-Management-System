@@ -19,7 +19,7 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 <Sidebar open={open} onClose={handleToggleDrawer} />
                 
                 {/* Main content renders here */}
-                <Box component="main" sx={{ p:3, flex: 1, overflow: "auto" }}>
+                <Box component="main" sx={{ p:1, flex: 1, overflow: "auto" }}>
                     <Outlet />
                 </Box>
             </Box>

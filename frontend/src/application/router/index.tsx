@@ -7,6 +7,7 @@ import { ROUTES } from './routes';
 import PrivateRoute from './PrivateRoute';
 import MainLayout from '../../ui/layouts/MainLayout';
 import UsersListPage from '../../ui/pages/UserListPage';
+import UserViewPage from '../../ui/pages/UserViewPage';
 
 const AppRouter = () => {
   return (
@@ -24,8 +25,9 @@ const AppRouter = () => {
         
         }>
         {/* Add more pages here */}
-        <Route path={ROUTES.DASHBAORD} element={  <PrivateRoute><Dashboard /></PrivateRoute> } />
-        <Route path={ROUTES.USERS} element={  <PrivateRoute><UsersListPage /></PrivateRoute> } />
+        <Route path={ROUTES.DASHBAORD} element={ <PrivateRoute><Dashboard /></PrivateRoute> } />
+        <Route path={ROUTES.USERS} element={ <PrivateRoute><UsersListPage /></PrivateRoute> } />
+        <Route path={ROUTES.USERVIEW} element={ <PrivateRoute><UserViewPage /></PrivateRoute> } />
       </Route>
 
       {/* Fallback */}

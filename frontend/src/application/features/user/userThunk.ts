@@ -1,10 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { userService } from "../../../infrastructure/services/userService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateUserDto, UpdateuserDto } from "../../../domain/dto/users/UserDto";
-import type { User } from "../../../domain/models/users/User";
+import type { CreateUserDto, GetAllUsersDto, GetUserDto, UpdateUserDto } from "../../../domain/dto/users/UserDto";
 
-export const fetchUsers = createAsyncThunk<ApiResponse<PaginatedResponse<User>>, PaginatedApiParams>(
+export const fetchAllUsers = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllUsersDto>>, PaginatedApiParams>(
     "users/fetchAll",
     async (params, {rejectWithValue}) => {
         try {
@@ -16,9 +15,21 @@ export const fetchUsers = createAsyncThunk<ApiResponse<PaginatedResponse<User>>,
     }
 );
 
-export const createUser = createAsyncThunk<User, CreateUserDto>(
+export const fetchUser = createAsyncThunk<ApiResponse<GetUserDto>, string>(
+    "users/fetchSingle",
+    async (id, {rejectWithValue}) => {
+        try {
+           return await userService.getUser(id);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const createUser = createAsyncThunk<ApiResponse<number>, CreateUserDto>(
     "users/create",
-    async (dto, {rejectWithValue}) => {
+    async (dto: CreateUserDto, {rejectWithValue}) => {
         try {
             return await userService.createUser(dto);
         } 
@@ -28,9 +39,9 @@ export const createUser = createAsyncThunk<User, CreateUserDto>(
     }
 );
 
-export const updateUser = createAsyncThunk<User, UpdateuserDto>(
+export const updateUser = createAsyncThunk<ApiResponse<number>, UpdateUserDto>(
     "users/update",
-    async (dto, {rejectWithValue}) => {
+    async (dto: UpdateUserDto, {rejectWithValue}) => {
         try {
             return await userService.updateUser(dto);
         } 
@@ -40,12 +51,11 @@ export const updateUser = createAsyncThunk<User, UpdateuserDto>(
     }
 );
 
-export const deleteUser = createAsyncThunk<number, number>(
+export const deleteUser = createAsyncThunk<ApiResponse<number>, number>(
     "users/delete",
-    async (id, {rejectWithValue}) => {
+    async (id: number, {rejectWithValue}) => {
         try {
-            await userService.deleteUser(id);
-            return id;
+            return  await userService.deleteUser(id);
         } 
         catch (error: any) {
             return rejectWithValue(error.message);    

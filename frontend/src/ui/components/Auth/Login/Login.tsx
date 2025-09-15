@@ -45,7 +45,7 @@ const Login = () => {
         justifyContent: "center",
         alignItems: "center",
     }}>
-        <Paper elevation={3} sx={{ p:4, width: 350, borderRadius: 2, textAlign: "left" }}>
+        <Paper elevation={3} sx={{ p: 4, width: 350, borderRadius: 2, textAlign: "left" }}>
             <Typography variant="h5" gutterBottom sx={{  textAlign: "center" }}>
                 Login
             </Typography>
@@ -63,6 +63,7 @@ const Login = () => {
                       value={formData.username}
                       onChange={handleChange}
                       required
+                      fullWidth
                     />
                     <Input
                       label="Password"
@@ -73,6 +74,7 @@ const Login = () => {
                       value={formData.password}
                       onChange={handleChange}
                       required
+                      fullWidth
                     />
 
                 <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
