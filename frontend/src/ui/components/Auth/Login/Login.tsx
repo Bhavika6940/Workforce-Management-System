@@ -45,51 +45,51 @@ const Login = () => {
         justifyContent: "center",
         alignItems: "center",
     }}>
-        <Paper elevation={3} sx={{ p: 4, width: 350, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{  textAlign: "center" }}>
-                Login
-            </Typography>
+      <Paper elevation={3} sx={{ p: 4, width: 350, borderRadius: 2, textAlign: "left" }}>
+        <Typography variant="h5" gutterBottom sx={{  textAlign: "center" }}>
+            Login
+        </Typography>
 
-            {validationError && <Alert severity="error">{validationError}</Alert>}
-            {!validationError && error && <Alert severity="error">{message}</Alert>}
-            {success && <Alert severity="success">{message}</Alert>}
-            <form onSubmit={handleLogin}>
-                  <Input
-                      label="Username"
-                      type="text"
-                      name="username"
-                      variant="outlined"
-                      placeholder="Enter your username"
-                      value={formData.username}
-                      onChange={handleChange}
-                      required
-                      fullWidth
-                    />
-                    <Input
-                      label="Password"
-                      type="password"
-                      name="password"
-                      variant="outlined"
-                      placeholder="Enter your password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      required
-                      fullWidth
-                    />
+        {validationError && <Alert severity="error">{validationError}</Alert>}
+        {!validationError && error && <Alert severity="error">{message}</Alert>}
+        {success && <Alert severity="success">{message}</Alert>}
+        <form onSubmit={handleLogin}>
+          <Input
+              label="Username"
+              type="text"
+              name="username"
+              variant="outlined"
+              placeholder="Enter your username"
+              value={formData.username}
+              onChange={handleChange}
+              required
+              fullWidth
+            />
+            <Input
+              label="Password"
+              type="password"
+              name="password"
+              variant="outlined"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              fullWidth
+            />
 
-                <Box sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
-                    <Button label="Login" variant="primary" styleType="contained" disabled={loading}  type="submit" fullWidth/>
-                </Box>
-            </form>
+          <Box gap={1} sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
+              <Button label="Login" variant="primary" styleType="contained" disabled={loading}  type="submit" fullWidth/>
+          </Box>
+        </form>
 
-            <Typography 
-                variant="body2" 
-                sx={{ mt:2, cursor: "pointer", color:"primary.main" }}
-                onClick={() => navigate("/reset-password")} 
-            >
-                Forgot Password?
-            </Typography>
-        </Paper>
+        <Typography 
+          variant="body2" 
+          sx={{ mt:2, cursor: "pointer", color:"primary.main" }}
+          onClick={() => navigate("/reset-password")} 
+        >
+          Forgot Password?
+        </Typography>
+      </Paper>
     </Box>
   );
 };

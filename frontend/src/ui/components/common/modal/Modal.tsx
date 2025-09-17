@@ -5,6 +5,7 @@ import CloseIcon from "@mui/icons-material/Close"
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onConfirm: () => void;
   title: string;
   footer?: React.ReactNode;
   children?: React.ReactNode;

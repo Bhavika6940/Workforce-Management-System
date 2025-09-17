@@ -25,6 +25,8 @@ namespace JobPortal.Infrastructure.Services
             {
                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                new Claim(ClaimTypes.Name, user.Username),
+               new Claim("id", user.Id.ToString()),
+               new Claim("username", user.Username)
             };
 
             //Add roles in claims 

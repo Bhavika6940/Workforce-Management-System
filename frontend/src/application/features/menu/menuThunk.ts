@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Menu } from "../../../domain/models/menu/Menu";
 import type { ApiResponse } from "../../../domain/shared/apiResponse";
 import { menuService } from "../../../infrastructure/services/menuService";
+import type { GetMenuDto } from "../../../domain/dto/menu.dto";
 
-export const fetchMenus = createAsyncThunk<ApiResponse<Menu[]>>(
+export const fetchMenus = createAsyncThunk<ApiResponse<GetMenuDto[]>>(
     "menus/fetchAll",
     async (_, {rejectWithValue}) => {
         try {

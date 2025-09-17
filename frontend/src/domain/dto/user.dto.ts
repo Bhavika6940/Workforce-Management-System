@@ -14,6 +14,7 @@ export interface GetUserDto {
     lastName: string;
     password: string
     email: string;
+    isActive: boolean;
     roles: Role[];
 }
 
@@ -23,16 +24,16 @@ export interface CreateUserDto {
     lastName: string;
     password: string
     email: string;
-    roles: string[];
+    roleIds: number[];
 }
 
-export interface UpdateUserDto {
+export interface EditUserDto {
     username: string;
     firstName: string;
     lastName: string;
-    password: string
     email: string;
-    roles: string[];
+    isActive: boolean;
+    roleIds: number[];
 }
 
 export interface Permission

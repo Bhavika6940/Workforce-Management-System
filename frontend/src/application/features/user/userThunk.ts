@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { userService } from "../../../infrastructure/services/userService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateUserDto, GetAllUsersDto, GetUserDto, UpdateUserDto } from "../../../domain/dto/users/UserDto";
+import type { CreateUserDto, GetAllUsersDto, GetUserDto, EditUserDto } from "../../../domain/dto/user.dto";
 
 export const fetchAllUsers = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllUsersDto>>, PaginatedApiParams>(
     "users/fetchAll",
@@ -39,9 +39,9 @@ export const createUser = createAsyncThunk<ApiResponse<number>, CreateUserDto>(
     }
 );
 
-export const updateUser = createAsyncThunk<ApiResponse<number>, UpdateUserDto>(
-    "users/update",
-    async (dto: UpdateUserDto, {rejectWithValue}) => {
+export const updateUser = createAsyncThunk<ApiResponse<number>, EditUserDto>(
+    "users/edit",
+    async (dto: EditUserDto, {rejectWithValue}) => {
         try {
             return await userService.updateUser(dto);
         } 

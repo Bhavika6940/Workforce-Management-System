@@ -4,15 +4,15 @@ import { useNavigate } from "react-router-dom";
 import { useAppDispatch } from "../../../../application/store/hook";
 
 const Logout = () => {
-    const dispatch = useAppDispatch();
-    const navigate = useNavigate();
-    
-    useEffect(() => {
-        dispatch(clearAuth());
-        navigate("/login");
-    }, [dispatch, navigate]);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
-    return null;
+  useEffect(() => {
+    dispatch(clearAuth());
+    navigate("/login");
+  }, [dispatch, navigate]);
+
+  return null;
 }
 
 export default Logout;

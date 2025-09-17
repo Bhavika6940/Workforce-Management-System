@@ -56,14 +56,16 @@ const authSlice = createSlice({
         .addCase(loginUser.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.accessToken = action.payload.accessToken;
-            state.refreshToken = action.payload.refreshToken;
+            
+            const apiData = action.payload.data;
+            state.accessToken = apiData.accessToken;
+            state.refreshToken = apiData.refreshToken;
             state.message = action.payload.message;
 
             //add token to local storage
             AuthStorage.save({
-                accessToken: action.payload.accessToken,
-                refreshToken: action.payload.refreshToken
+                accessToken: apiData.accessToken,
+                refreshToken: apiData.refreshToken
            });
         })
         .addCase(loginUser.rejected, (state, action) => {
@@ -92,8 +94,10 @@ const authSlice = createSlice({
         .addCase(refreshTokenUser.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.accessToken = action.payload.accessToken;
-            state.refreshToken = action.payload.refreshToken;
+
+            const apiData = action.payload.data;
+            state.accessToken = apiData.accessToken;
+            state.refreshToken = apiData.refreshToken;
             state.message = action.payload.message;
 
             AuthStorage.save({

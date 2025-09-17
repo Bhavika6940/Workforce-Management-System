@@ -1,12 +1,11 @@
 import React, { useState } from "react";
-import { List, ListItemIcon, ListItemText, Collapse, ListItemButton } from "@mui/material";
+import { List, ListItemIcon, ListItemText, Collapse, ListItemButton, Link } from "@mui/material";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import { Link } from "@mui/material";
-import type { Menu } from "../../../../domain/models/menu/Menu";
+import type { GetMenuDto } from "../../../../domain/dto/menu.dto";
 import * as MuiIcons from "@mui/icons-material";
 
 interface MenuProps {
-    item : Menu;
+    item : GetMenuDto;
 }
 
 const MenuItem: React.FC<MenuProps> = ({ item }) => {
@@ -18,6 +17,7 @@ const MenuItem: React.FC<MenuProps> = ({ item }) => {
     };
 
     const renderIcon = (iconName? : string) => {
+        if(!iconName) return null;
         const Icon = MuiIcons[iconName as keyof typeof MuiIcons];
         return Icon ? <Icon/> : null;
     };
@@ -26,7 +26,7 @@ const MenuItem: React.FC<MenuProps> = ({ item }) => {
     <>
         <ListItemButton 
             component={item.route && !hasChildren ? Link : "button"}
-            {...(item.route && !hasChildren ? {to : item.route} : {})}
+            {...(item.route && !hasChildren ? { href : item.route} : {})}
             onClick={handleClick}
             sx={{ py: 0.5, px: 2 }}
         >

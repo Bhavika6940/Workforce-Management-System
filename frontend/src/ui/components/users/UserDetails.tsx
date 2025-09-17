@@ -1,8 +1,8 @@
-import react, { useEffect } from "react";
+import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchUser } from "../../../application/features/user/userThunk";
 import { clearSelectedUser } from "../../../application/features/user/userSlice";
-import { Box, Typography, Paper, CircularProgress, Alert } from "@mui/material";
+import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 
@@ -10,7 +10,7 @@ const UserDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-    const { selectedUser, loading, success, error, message } = useAppSelector((state) => state.user);
+    const { selectedUser, loading, error, message } = useAppSelector((state) => state.user);
 
     useEffect(() => {
         if(id) {
@@ -45,26 +45,40 @@ const UserDetails = () => {
         )
     }
 
+    const userDetails = [
+        {label: "ID", value: selectedUser.id},
+        {label: "Username", value: selectedUser.username},
+        {label: "First Name", value: selectedUser.firstName},
+        {label: "Last Name" , value: selectedUser.lastName},
+        {label: "Email", value: selectedUser.email},
+        {label: "Roles", value: selectedUser.roles.map(r => r.displayName).join(",") }
+    ];
+
     return (
     <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Paper elevation={3} sx={{ p: 4, width: 550, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ textAlign: "center"}}>
+            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
                 User Details
             </Typography>
-            <Typography>ID: <strong>{selectedUser.id}</strong></Typography>
-            <Typography>Username: <strong>{selectedUser.username}</strong></Typography>
-            <Typography>First name: <strong>{selectedUser.firstName}</strong></Typography>
-            <Typography>Middle name: <strong>{selectedUser.lastName}</strong></Typography>
-            <Typography>Email: <strong>{selectedUser.email}</strong></Typography>
-            <Typography>Roles: <strong>{selectedUser.roles.map(r => r.displayName).join(",")}</strong></Typography>
+            
+            {userDetails.map((item) => (
+                <Grid container spacing={2} columns={12}>
+                    <Grid size={4}>
+                        <Typography>{item.label}:</Typography>
+                    </Grid>
+                    <Grid size={8}>
+                        <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
+                    </Grid>
+                </Grid>
+            ))}
 
-            <Box gap={1} sx={{ display: "flex", justifyContent: "center", alignItems:"center"}}>
+            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                 <Button 
                     label="Edit" 
                     styleType="contained" 
                     variant="primary" 
                     type="button" 
-                    onClick={() => navigate(`/user/update/${selectedUser.id}`)}
+                    onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
                 />
                 <Button 
                     label="Back to List" 
@@ -75,7 +89,7 @@ const UserDetails = () => {
                 />
             </Box>
         </Paper>
-        </Box>
+    </Box>
     );
 };
 

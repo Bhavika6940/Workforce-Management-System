@@ -16,7 +16,18 @@ const theme = createTheme({
                 root: {
                     marginBottom: "1rem",
                     "& .MuiOutlinedInput-root": {
-                        borderRadius: "8px"
+                        borderRadius: "8px",
+                        height: 40
+                    },
+                    "& .MuiOutlinedInput-input": {
+                        padding: "8px 12px"
+                    },
+                     "& .MuiInputBase-root.Mui-disabled": {
+                        backgroundColor: '#f5f5f5', 
+                        color: 'rgba(0, 0, 0, 0.6)', 
+                    },
+                    "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: '#ccc', 
                     }
                 }
             }
@@ -62,6 +73,14 @@ const theme = createTheme({
                     padding: "2px"
                 }
             }
+        },
+        MuiSelect: {
+            styleOverrides: {
+                select: {
+                    borderRadius: "8px",
+                    padding: '9px 16px',
+                }
+            },
         }
     },
     palette: {

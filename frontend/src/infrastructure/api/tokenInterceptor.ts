@@ -18,13 +18,16 @@ export function setupTokenInterCeptor (api: AxiosInstance)
     api.interceptors.response.use(
     (response) => response, 
     async(error) => {
-        // const status = error.response?.status;
-        // const message = error.response.data || 'Something went wrong';
-        // if (status === 401) {
-        //     console.log("session loggout out...");
-        //     store.dispatch(clearAuth());
-        // }
-        //return Promise.reject({ status, message });
-        return Promise.reject(error.response.data);
+        const status = error.response?.status;
+        const message = error.response.data || 'Something went wrong';
+                
+        if (status === 401 || status === 403) {
+            store.dispatch(clearAuth());
+            AuthStorage.clear();
+            // Redirect to login
+            window.location.href = '/login';
+        }
+
+        return Promise.reject({ status, message });
     });
 }

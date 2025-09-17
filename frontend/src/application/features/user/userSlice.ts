@@ -1,11 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { User } from "../../../domain/models/users/User";
 import { fetchAllUsers, createUser, updateUser, deleteUser, fetchUser } from "./userThunk";
-import { string } from "zod";
-import type { GetUserDto } from "../../../domain/dto/users/UserDto";
+import type { GetAllUsersDto, GetUserDto } from "../../../domain/dto/user.dto";
 
 export interface UserState {
-    users: User[];
+    users: GetAllUsersDto[];
     selectedUser: GetUserDto | null;
     selectedId: number;
     totalCount: number;

@@ -35,7 +35,7 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto)
         {
             var query = _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
-                .Where(u => u.IsActive == true).AsQueryable();
+                .AsQueryable();
 
             //Filtering users
             if (!string.IsNullOrWhiteSpace(userFiltersDto.SearchTerm))

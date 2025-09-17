@@ -1,8 +1,8 @@
 import React from "react";
-import { TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 
 
-interface InputProps {
+export interface InputProps {
   label: string;
   variant?: "outlined" | "filled" | "standard";
   type?: string;
@@ -10,7 +10,8 @@ interface InputProps {
   value: string | number | boolean;
   onChange?: (e: React.ChangeEvent<any>) => void;
   placeholder?: string;
-  error?: string;
+  error?: boolean;
+  helperText?: string | undefined;
   required?: boolean;
   disabled?: boolean;
   readonly?: boolean;
@@ -25,20 +26,20 @@ const Input : React.FC<InputProps> = ({
     value, 
     onChange, 
     placeholder = " ", 
-    error = "", 
+    error = false,
+    helperText = "", 
     required, 
     disabled = false,
     readonly = false,
     fullWidth = false
 }) => {
   return (
-    <div>
+    <Box>
       {label && (
           <Typography variant="body1" gutterBottom>
             {label} {required && <span style={{ color: "red" }}>*</span>}
           </Typography>
       )}
-
       <TextField 
         variant={variant} 
         type={type}
@@ -47,7 +48,8 @@ const Input : React.FC<InputProps> = ({
         onChange={onChange}
         placeholder={placeholder}
         disabled={disabled}
-        error={!!error}
+        error={error}
+        helperText={helperText}
         slotProps={{
           input: {
             readOnly: readonly,
@@ -55,9 +57,8 @@ const Input : React.FC<InputProps> = ({
         }}
         fullWidth={fullWidth} 
       />
-
-      { error && (<Typography variant="caption" color="error">{error}</Typography>)}
-    </div>
+      { error && (<Typography variant="caption" color="error">{helperText}</Typography>)}
+    </Box>
   )
 }
 

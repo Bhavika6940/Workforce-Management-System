@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchMenus } from "./menuThunk"
-import type { Menu } from "../../../domain/models/menu/Menu";
+import type { GetMenuDto } from "../../../domain/dto/menu.dto";
 
 export interface MenuState {
-  menus: Menu[];
+  menus: GetMenuDto[];
   loading: boolean;
   error: boolean;
   message: string | null;
@@ -29,7 +29,6 @@ const menuSlice = createSlice({
         }).addCase(fetchMenus.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
-            state.message = action.payload as string;
         })
     }
 })

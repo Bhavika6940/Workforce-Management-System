@@ -64,7 +64,7 @@ namespace JobPortal.API.Middleware
             if (string.IsNullOrEmpty(roleName))
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                await context.Response.WriteAsync("Role not found in token");
+                await context.Response.WriteAsync("Your session has expired. Please log in again.");
                 return;
             }
 

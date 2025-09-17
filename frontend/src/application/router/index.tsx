@@ -8,6 +8,8 @@ import PrivateRoute from './PrivateRoute';
 import MainLayout from '../../ui/layouts/MainLayout';
 import UsersListPage from '../../ui/pages/UserListPage';
 import UserViewPage from '../../ui/pages/UserViewPage';
+import UserEditPage from '../../ui/pages/UserEditPage';
+import UserAddPage from '../../ui/pages/UserAddPage';
 
 const AppRouter = () => {
   return (
@@ -28,6 +30,9 @@ const AppRouter = () => {
         <Route path={ROUTES.DASHBAORD} element={ <PrivateRoute><Dashboard /></PrivateRoute> } />
         <Route path={ROUTES.USERS} element={ <PrivateRoute><UsersListPage /></PrivateRoute> } />
         <Route path={ROUTES.USERVIEW} element={ <PrivateRoute><UserViewPage /></PrivateRoute> } />
+        <Route path={ROUTES.USERADD} element={ <PrivateRoute><UserAddPage /></PrivateRoute> } />
+        <Route path={ROUTES.USEREDIT} element={ <PrivateRoute><UserEditPage /></PrivateRoute> } />
+        {/* <Route path={ROUTES.USERDELETE} element={ <PrivateRoute><UserViewPage /></PrivateRoute> } /> */}
       </Route>
 
       {/* Fallback */}

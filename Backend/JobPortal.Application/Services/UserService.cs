@@ -132,7 +132,6 @@ namespace JobPortal.Application.Services
             var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
 
-            user.Password = _passwordHasher.Hash(updateUserDto.Password);
             user.ModifiedBy = currentUserId;
             user.ModifiedOn = date;
 
@@ -142,6 +141,7 @@ namespace JobPortal.Application.Services
                 new UserRoleMapping
                 {
                     RoleId = roleId,
+                    CreatedBy = currentUserId,
                     ModifiedBy = currentUserId,
                     ModifiedOn = date
                 }).ToList();

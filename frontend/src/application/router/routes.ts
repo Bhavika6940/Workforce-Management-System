@@ -5,5 +5,8 @@ export const ROUTES = {
     LOGOUT : "/logout",
     DASHBAORD: "/dashboard",
     USERS: "/users",
-    USERVIEW:"/users/view/:id"
+    USERVIEW:"/users/view/:id",
+    USERADD:"/users/add",
+    USEREDIT:"/users/edit/:id",
+    USERDELETE:"/users/delete/:id"
 }

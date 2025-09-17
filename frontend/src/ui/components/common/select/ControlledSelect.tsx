@@ -1,0 +1,46 @@
+import React from 'react';
+import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
+import Select, { type Option } from '../select/Select';
+import type { SelectChangeEvent } from '@mui/material';
+
+interface ControlledSelectProps<T extends FieldValues> {
+  name: Path<T>;
+  control: Control<T>;
+  label: string;
+  options: Option[];
+  multiple?: boolean;
+  disabled?: boolean;
+  id: string;
+}
+
+function ControlledSelect<T extends FieldValues>({
+  name,
+  control,
+  label,
+  options,
+  multiple = false,
+  disabled = false,
+  id,
+}: ControlledSelectProps<T>) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field }) => (
+        <Select
+          id={id}
+          label={label}
+          options={options}
+          value={field.value ?? (multiple ? [] : '')}
+          onChange={(event: SelectChangeEvent<string | string[]>) => {
+            field.onChange(event.target.value);
+          }}
+          multiple={multiple}
+          disabled={disabled}
+        />
+      )}
+    />
+  );
+}
+
+export default ControlledSelect;

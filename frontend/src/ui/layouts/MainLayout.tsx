@@ -3,12 +3,18 @@ import { Outlet } from "react-router-dom";
 import Navbar from "../components/common/navbar/Navbar";
 import Sidebar from "../components/common/sidebar/Sidebar";
 import { Box } from "@mui/material";
+import Snackbar from "../components/common/snackbar/Snackbar";
+import { useAppDispatch, useAppSelector } from "../../application/store/hook";
+import { hideSnackbar } from "../../application/features/snackbar/snackbarSlice";
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    
+    const { open, message, severity } = useAppSelector((state) => state.snackbar);
+    const dispatch = useAppDispatch();
 
-    const [open, setOpen] = useState(true);
+    const [openDrawer, setOpenDrawer] = useState(false);
     const handleToggleDrawer = () => {
-        setOpen((prev) => !prev);
+        setOpenDrawer((prev) => !prev);
     };
 
     return (
@@ -16,12 +22,40 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
                 {/* Navbar & Sidebar*/}
                 <Navbar onToggleDrawer={handleToggleDrawer} />
-                <Sidebar open={open} onClose={handleToggleDrawer} />
+                <Sidebar open={openDrawer} onClose={handleToggleDrawer} />
                 
                 {/* Main content renders here */}
-                <Box component="main" sx={{ p:1, flex: 1, overflow: "auto" }}>
+                <Box component="main" sx={{ 
+                    p:1, 
+                    flex: 1, 
+                    overflow: "auto",
+                    position: "relative",
+                    zIndex: 1,
+                }}>
                     <Outlet />
                 </Box>
+                
+                {/* Overlay when drawer is open */}
+                {openDrawer && (
+                <Box
+                    sx={{
+                        position: "absolute",
+                        top: 64, 
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        backgroundColor: "rgba(0, 0, 0, 0.6)",
+                        zIndex: 2,
+                        pointerEvents: "none"
+                    }}
+                />)}
+
+                <Snackbar
+                    open={open}
+                    message={message}
+                    severity={severity}
+                    onClose={() => dispatch(hideSnackbar())}
+                />
             </Box>
         </Box>
     );
