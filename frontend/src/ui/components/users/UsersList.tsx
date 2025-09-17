@@ -17,7 +17,6 @@ const UsersList = () =>  {
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.user);
-    const [currentPage, setCurrentPage] = useState(1);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
@@ -72,17 +71,17 @@ const UsersList = () =>  {
                 styleType="contained" 
                 variant="primary" 
                 type="button" 
-                 onClick={() => navigate("/users/add")}
+                onClick={() => navigate("/users/add")}
             />
         </Box>
 
         <Input  
-                label="Search"
-                name="search"
-                placeholder="Enter first name, last name or email"
-                value={searchTerm}
-                onChange={(e) => dispatch(setSearchTerm(e.target.value))}
-                fullWidth
+            label="Search"
+            name="search"
+            placeholder="Enter first name, last name or email"
+            value={searchTerm}
+            onChange={(e) => dispatch(setSearchTerm(e.target.value))}
+            fullWidth
         />
 
         {loading && <p>Loading...</p>}
@@ -90,7 +89,7 @@ const UsersList = () =>  {
             rows={users}
             columns={columns}
             totalRows={totalCount}
-            currentPage={currentPage}
+            currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
             actions={(row) => (
