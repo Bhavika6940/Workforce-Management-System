@@ -23,8 +23,10 @@ export interface SelectProps {
   multiple?: boolean;
   disabled?: boolean;
   id?: string;
+  error?: boolean;
+  helperText?: string | undefined;
   fullWidth?: boolean;
-  required: boolean;
+  required?: boolean;
 }
 
 const Select: React.FC<SelectProps> = ({
@@ -35,6 +37,8 @@ const Select: React.FC<SelectProps> = ({
   multiple = false,
   disabled = false,
   id,
+  error = false,
+  helperText = "", 
   fullWidth = true,
   required = false
 }) => {
@@ -59,6 +63,7 @@ const Select: React.FC<SelectProps> = ({
         }
         disabled={disabled}
         fullWidth={fullWidth}
+        error={error}
       >
         {options.map((option) => (
           <MenuItem key={option.value} value={option.value}>
@@ -71,6 +76,12 @@ const Select: React.FC<SelectProps> = ({
           </MenuItem>
         ))}
       </MuiSelect>
+      {helperText && (
+        <Typography variant="caption" color="error" sx={{ mt: 0.5 }}>
+          {helperText}
+        </Typography>
+      )}
+
     </Box>
   );
 };

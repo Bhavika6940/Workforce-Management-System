@@ -26,7 +26,7 @@ function ControlledSelect<T extends FieldValues>({
     <Controller
       name={name}
       control={control}
-      render={({ field }) => (
+      render={({ field, fieldState }) => (
         <Select
           id={id}
           label={label}
@@ -37,6 +37,8 @@ function ControlledSelect<T extends FieldValues>({
           }}
           multiple={multiple}
           disabled={disabled}
+          error={!!fieldState.error}
+          helperText={fieldState.error?.message}
         />
       )}
     />

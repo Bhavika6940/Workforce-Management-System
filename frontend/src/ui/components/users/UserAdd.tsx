@@ -10,11 +10,14 @@ import Button from '../common/button/Button';
 import { useEffect } from 'react';
 import { fetchRoles } from '../../../application/features/role/roleThunk';
 import ControlledSelect from '../common/select/ControlledSelect';
+import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 
 const UserAdd = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  
+  const { showMessage } = useAppSnackbar();
   const { roles } = useAppSelector((state) => state.role);
   const { control, handleSubmit } = useForm<UserAddFormData>({ resolver: zodResolver(userAddSchema),
     defaultValues: {
@@ -29,7 +32,11 @@ const UserAdd = () => {
   const onSubmit = async (data: UserAddFormData) => {
     const result = await dispatch(createUser(data)).unwrap();
     if (result.success) {
-      navigate('/users', {state: {message: result.message }});
+      showMessage(result.message, "success");
+      navigate('/users');
+    }
+    else {
+      showMessage(result.message, "error");
     }
   };
 
@@ -67,10 +74,10 @@ const UserAdd = () => {
                     </Grid>
                 </Grid>   
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
                     <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
                         onClick={() => navigate(`/users`)}    
                     />
+                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
                 </Box>  
             </form>
         </Paper>

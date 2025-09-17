@@ -57,7 +57,6 @@ const Input : React.FC<InputProps> = ({
         }}
         fullWidth={fullWidth} 
       />
-      { error && (<Typography variant="caption" color="error">{helperText}</Typography>)}
     </Box>
   )
 }

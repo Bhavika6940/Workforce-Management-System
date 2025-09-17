@@ -38,7 +38,7 @@ const userSlice = createSlice({
     name:"users",
     initialState,
     reducers: {
-        setPage(state, action) {
+        setPageNumber(state, action: PayloadAction<number>) {
             state.pageNumber = action.payload
         },
         setPageSize(state, action) {
@@ -134,5 +134,5 @@ const userSlice = createSlice({
     }
 });
 
-export const { setPage, setPageSize, setSearchTerm, clearSelectedUser } = userSlice.actions;
+export const { setPageNumber, setPageSize, setSearchTerm, clearSelectedUser } = userSlice.actions;
 export default userSlice.reducer;

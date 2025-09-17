@@ -81,7 +81,14 @@ const theme = createTheme({
                     padding: '9px 16px',
                 }
             },
-        }
+        },
+        MuiFormHelperText: {
+            styleOverrides: {
+                root: {
+                    marginLeft: 0, 
+                },
+            },
+        },
     },
     palette: {
         primary: {

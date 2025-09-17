@@ -12,10 +12,13 @@ import { useEffect } from 'react';
 import { clearSelectedUser } from '../../../application/features/user/userSlice';
 import { fetchRoles } from '../../../application/features/role/roleThunk';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
+import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 
 const UserEdit = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+
+  const { showMessage } = useAppSnackbar();
   const { roles } = useAppSelector((state) => state.role);
   const { id } = useParams<{ id: string}>();
   const { selectedUser } = useAppSelector((state) => state.user);
@@ -32,7 +35,11 @@ const UserEdit = () => {
   const onSubmit = async (data: UserEditFormData) => {
   const result = await dispatch(updateUser(data)).unwrap();
     if (result.success) {
+      showMessage(result.message, "success");
       navigate('/users', {state: {message: result.message }});
+    }
+    else {
+      showMessage(result.message, "error");
     }
   };
 
@@ -91,10 +98,10 @@ const UserEdit = () => {
                 </Grid>   
                 <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
                     <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
                         onClick={() => navigate(`/users`)}    
                     />
+                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
                 </Box>  
             </form>
         </Paper>

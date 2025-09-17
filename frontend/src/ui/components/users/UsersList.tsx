@@ -5,7 +5,7 @@ import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
 import type { GridColDef } from "@mui/x-data-grid";
-import { setSearchTerm } from "../../../application/features/user/userSlice";
+import { setSearchTerm, setPageNumber } from "../../../application/features/user/userSlice";
 import { useNavigate } from "react-router-dom";
 import type { GetAllUsersDto } from "../../../domain/dto/user.dto";
 import { Box, Typography } from "@mui/material";
@@ -35,6 +35,10 @@ const UsersList = () =>  {
         { field: 'roleNames', headerName: 'Roles', width: 200 },
     ];
 
+    const handlePageChange = (newPage: number) => {
+        dispatch(setPageNumber(newPage));
+    }
+
     const handleOpenDelete = async(id: number) => {
         setSelectedUserId(id);
         setOpenDelete(true);
@@ -50,13 +54,13 @@ const UsersList = () =>  {
         const result = await dispatch(deleteUser(selectedUserId)).unwrap();
 
         if(result.success) {
-            setOpenDelete(false);
             showMessage(result.message, "success");
             dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         } 
         else {
             showMessage(result.message, "error");
         }
+        setOpenDelete(false);
     }
 
     return (
@@ -88,7 +92,7 @@ const UsersList = () =>  {
             totalRows={totalCount}
             currentPage={currentPage}
             pageSize={pageSize}
-            onPageChange={setCurrentPage}
+            onPageChange={handlePageChange}
             actions={(row) => (
             <>
                 <Button label="View" variant="primary" styleType="text" type="button" 
