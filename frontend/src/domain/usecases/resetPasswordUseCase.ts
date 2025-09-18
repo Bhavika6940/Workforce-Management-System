@@ -7,7 +7,7 @@ export const resetPasswordUserUseCase =  async (formData: ResetPasswordFormData)
     //Validation using zod
     const result = resetPasswordSchema.safeParse(formData);
     if (!result.success) {
-      return { success: false, error: result.error?.issues[0]?.message || "Invalid Input" };
+      return { success: false, error: true, message: result.error?.issues[0]?.message || "Invalid Input" };
     }
 
     //Dispatch resetPassword thunk
@@ -17,6 +17,6 @@ export const resetPasswordUserUseCase =  async (formData: ResetPasswordFormData)
       return {success: true }
     } 
     else {
-      return { success: false, error: res.payload as string}
+      return { success: false, error: true, message: (res.payload as any).message || "Invalid Input"}
     }
 }

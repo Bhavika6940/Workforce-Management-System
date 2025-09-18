@@ -22,13 +22,13 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<PasswordResetToken> GetValidTokenAsync(string token)
         {
-             return await _dbContext.PasswordResetToken
-                .FirstOrDefaultAsync(t => t.Token == token && !t.IsUsed && t.Expiry > DateTime.Now);
+            return await _dbContext.PasswordResetToken
+               .FirstOrDefaultAsync(t => t.Token == token && !t.IsUsed && t.Expiry > DateTime.Now);
         }
 
-        public async Task MarkAsUsedAsync(int id)
+        public void MarkAsUsedAsync(PasswordResetToken token)
         {
-            await _dbContext.PasswordResetToken.FindAsync(id);
+            _dbContext.PasswordResetToken.Update(token);
         }
     }
 }

@@ -7,7 +7,7 @@ export const loginUserUseCase =  async (formData: LoginFormData) => {
     //Validation using zod
     const result = loginSchema.safeParse(formData);
     if (!result.success) {
-      return { success: false, error: result.error?.issues[0]?.message || "Invalid Input" };
+      return { success: false, error: true, message: result.error?.issues[0]?.message || "Invalid Input" };
     }
 
     //Dispatch login thunk
@@ -17,6 +17,6 @@ export const loginUserUseCase =  async (formData: LoginFormData) => {
       return {success: true }
     } 
     else {
-      return { success: false, error: res.payload as string}
+      return { success: false, error: true, message: (res.payload as any).message || "Invalid Input"}
     }
 }

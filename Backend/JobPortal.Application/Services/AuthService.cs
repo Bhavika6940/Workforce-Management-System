@@ -169,14 +169,14 @@ namespace JobPortal.Application.Services
                 {
                     UserId = user.Id,
                     Token = Guid.NewGuid().ToString(),
-                    Expiry = DateTime.Now,
+                    Expiry = DateTime.Now.AddMinutes(15),
                     IsUsed = false
                 };
 
                 await _uow.PasswordResetTokens.CreateAsync(token);
                 await _uow.SaveChangesAsync();
 
-                var resetLink = $"https://localhost:44321/reset-password?token={token.Token}";
+                var resetLink = $"http://localhost:3000/reset-password?token={token.Token}";
                 await _emailService.SendResetPasswordEmailAsync(user.Email, resetLink);
             }
             else
@@ -198,17 +198,16 @@ namespace JobPortal.Application.Services
             var token = await _uow.PasswordResetTokens.GetValidTokenAsync(resetPasswordDto.Token); 
             if (token == null)
             {
-                _logger.LogWarning($"Token not found : {resetPasswordDto.Token}");
-                return Result<string>.Fail($"Token not found.");
+                _logger.LogWarning($"Invalid link with token: {resetPasswordDto.Token}");
+                return Result<string>.Fail($"Invalid link please check again.");
             }
 
-            var user = await _uow.Users.GetByIdAsync(token.Id);
+            var user = await _uow.Users.GetByIdAsync(token.UserId);
             if (user == null)
             {
-                _logger.LogWarning($"User not found for password reset token: {resetPasswordDto.Token} ");
+                _logger.LogWarning($"User not found for password reset token: {resetPasswordDto.Token}");
                 return Result<string>.Fail($"User not found for password reset token.");
             }
-
 
             //Encrypt user password before adding
             var date = DateTime.Now;
@@ -217,9 +216,13 @@ namespace JobPortal.Application.Services
 
             await _uow.Auths.UpdateAsync(user);
             await _uow.SaveChangesAsync();
-            await _uow.PasswordResetTokens.MarkAsUsedAsync(token.Id);
 
-            return Result<string>.Success($"Password reset successfully.");
+            token.IsUsed = true;
+            _uow.PasswordResetTokens.MarkAsUsedAsync(token);
+            await _uow.SaveChangesAsync();
+
+            return Result<string>.Success(resetPasswordDto.Token, $"Password reset successfully.");
+
         }
     }
 }

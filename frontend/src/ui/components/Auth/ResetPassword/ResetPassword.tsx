@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Box, Typography, Paper, Alert } from "@mui/material";
 import Button from "../../common/button/Button";
 import Input from "../../common/input/Input";
@@ -8,7 +8,9 @@ import { type ResetPasswordFormData } from "../../../../domain/validations/reset
 import { resetPasswordUserUseCase } from "../../../../domain/usecases/resetPasswordUseCase";
 
 const ResetPassword = () => {
+  const [searchParam] = useSearchParams();
   const navigate = useNavigate();
+  const tokenFromParam = searchParam.get("token");
 
   const {loading, success, error, message} = useAppSelector((state) => state.auth);
   const [formData, setFormData] = useState<ResetPasswordFormData>({
@@ -25,10 +27,22 @@ const ResetPassword = () => {
   const handleResetPassword = async (e : React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const result = await resetPasswordUserUseCase(formData);
+    if(!tokenFromParam) {
+      setValidationError("Invalid reset password link");
+      navigate("/login");
+    }
+
+    const resetPasswordFormData : ResetPasswordFormData = {
+      token: tokenFromParam ?? undefined,
+      ...formData
+    };
+    
+    const result = await resetPasswordUserUseCase(resetPasswordFormData);
+    console.log(result);
+
     if(!result.success) 
     {
-      setValidationError(result.error!);
+      setValidationError(result.message!);
     }
     else 
     {
@@ -50,13 +64,13 @@ const ResetPassword = () => {
             ResetPassword
         </Typography>
 
-        {validationError && <Alert severity="error">{validationError}</Alert>}
-        {!validationError && error && <Alert severity="error">{message}</Alert>}
+        {validationError && !success  && <Alert severity="error">{validationError}</Alert>}
+        {!validationError && !success && error && <Alert severity="error">{message}</Alert>}
         {success && <Alert severity="success">{message}</Alert>}
         <form onSubmit={handleResetPassword}>
-              <Input
+            <Input
               label="New Password"
-              type="text"
+              type="password"
               name="newPassword"
               variant="outlined"
               placeholder="Enter your username"
@@ -68,7 +82,7 @@ const ResetPassword = () => {
 
             <Input
               label="Confirm Password"
-              type="text"
+              type="password"             
               name="confirmPassword"
               variant="outlined"
               placeholder="Enter your account email address"

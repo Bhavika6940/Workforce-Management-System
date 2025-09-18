@@ -6,6 +6,6 @@ namespace JobPortal.Application.Interfaces.Auth
     {
         Task CreateAsync(PasswordResetToken token);
         Task<PasswordResetToken?> GetValidTokenAsync(string token);
-        Task MarkAsUsedAsync(int id);
+        void MarkAsUsedAsync(PasswordResetToken token);
     }
 }
