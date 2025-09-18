@@ -37,6 +37,7 @@ namespace JobPortal.Infrastructure.Services
         public IReportRepository Reports { get; private set; }
         public ICoverLetterRepository CoverLetters { get; private set; }
         public IRefreshTokenRepository RefreshTokens { get; private set; }
+        public IPasswordResetTokenRepository PasswordResetTokens { get; private set; }
         public IMenuRepository Menus { get; private set; }
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, 
@@ -44,7 +45,8 @@ namespace JobPortal.Infrastructure.Services
             IApplicantRepository applicantRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
             IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
-            IRefreshTokenRepository refreshTokenRepository, IMenuRepository menuRepository) 
+            IRefreshTokenRepository refreshTokenRepository,IPasswordResetTokenRepository passwordResetTokenRepository, 
+            IMenuRepository menuRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
@@ -60,6 +62,7 @@ namespace JobPortal.Infrastructure.Services
             InterviewRounds = interviewRoundRepository;
             Reports = reportRepository;
             RefreshTokens = refreshTokenRepository;
+            PasswordResetTokens = passwordResetTokenRepository;
             Menus = menuRepository;
         }
 

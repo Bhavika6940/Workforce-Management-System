@@ -46,7 +46,7 @@ namespace JobPortal.Application.Services
         {
             //Find job using id
             var job = await _uow.Jobs.GetByIdAsync(id);
-            if (job == null || !job.IsActive) 
+            if (job == null) 
             {
                 _logger.LogWarning("Job not found in GetByUsername with id : {id}", id);
                 return Result<JobDto>.Fail("Job not found.");      

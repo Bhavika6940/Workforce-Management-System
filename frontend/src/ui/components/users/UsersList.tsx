@@ -1,0 +1,120 @@
+import { useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
+import { deleteUser, fetchAllUsers } from "../../../application/features/user/userThunk";
+import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
+import Button from "../common/button/Button";
+import Input from "../common/input/Input";
+import type { GridColDef } from "@mui/x-data-grid";
+import { setSearchTerm, setPageNumber } from "../../../application/features/user/userSlice";
+import { useNavigate } from "react-router-dom";
+import type { GetAllUsersDto } from "../../../domain/dto/user.dto";
+import { Box, Typography } from "@mui/material";
+import Dialog from "../common/dialog/Dialog";
+import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+
+const UsersList = () =>  {
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const { showMessage } = useAppSnackbar();
+    const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.user);
+    const [openDelete, setOpenDelete] = useState(false);
+    const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
+
+    useEffect(() => {
+        dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    const columns: GridColDef[] = [
+        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'username', headerName: 'Username', width: 200 },
+        { field: 'firstName', headerName: 'First Name', width: 200 },
+        { field: 'lastName', headerName: 'Last Name', width: 200 },
+        { field: 'password', headerName: 'Password', width: 200 },
+        { field: 'email', headerName: 'Email', width: 200 },
+        { field: 'roleNames', headerName: 'Roles', width: 200 },
+    ];
+
+    const handlePageChange = (newPage: number) => {
+        dispatch(setPageNumber(newPage));
+    }
+
+    const handleOpenDelete = async(id: number) => {
+        setSelectedUserId(id);
+        setOpenDelete(true);
+    }
+
+    const handleCloseDelete = () => {
+        setSelectedUserId(null);
+        setOpenDelete(false);
+    }
+
+    const handleConfirmDelete = async () => {
+        if(!selectedUserId) return;
+        const result = await dispatch(deleteUser(selectedUserId)).unwrap();
+
+        if(result.success) {
+            showMessage(result.message, "success");
+            dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        } 
+        else {
+            showMessage(result.message, "error");
+        }
+        setOpenDelete(false);
+    }
+
+    return (
+    <Box sx={{ p: 1 }}>
+        <Typography variant="h6" >Users</Typography>
+        <Box sx={{ pt: 2, pb: 2 }}>
+            <Button 
+                label="Add New User" 
+                styleType="contained" 
+                variant="primary" 
+                type="button" 
+                onClick={() => navigate("/users/add")}
+            />
+        </Box>
+
+        <Input  
+            label="Search"
+            name="search"
+            placeholder="Enter first name, last name or email"
+            value={searchTerm}
+            onChange={(e) => dispatch(setSearchTerm(e.target.value))}
+            fullWidth
+        />
+
+        {loading && <p>Loading...</p>}
+        <DataTableGrid<GetAllUsersDto>
+            rows={users}
+            columns={columns}
+            totalRows={totalCount}
+            currentPage={pageNumber}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            actions={(row) => (
+            <>
+                <Button label="View" variant="primary" styleType="text" type="button" 
+                    onClick={() => navigate(`/users/view/${row.id}`)}
+                />
+                <Button label="Edit" variant="primary" styleType="text" type="button" 
+                    onClick={() => navigate(`/users/edit/${row.id}`)}
+                />
+                <Button label="Delete" variant="primary" styleType="text" type="button"
+                    onClick={() => handleOpenDelete(row.id)}
+                />
+            </>
+        )} />
+
+        <Dialog 
+            open={openDelete} 
+            title="Delete User"
+            description={"Are you sure you want to delete this user? This action cannot be undone."}
+            onClose={handleCloseDelete}
+            onConfirm={handleConfirmDelete}
+        />
+    </Box>)
+
+};
+
+export default UsersList;

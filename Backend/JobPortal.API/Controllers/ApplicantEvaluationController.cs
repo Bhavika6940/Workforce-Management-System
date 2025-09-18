@@ -12,7 +12,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles applicantevaluations-related operations such as assigning, updating, deleting and retrieving applicant evaluations.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.HiringManager)]
@@ -47,7 +47,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all applicant evaluation : " + ex);
+                _logger.LogError("Exception occurred while fetching all applicant evaluation : " + ex);
                 return BadRequest(ApiResponse<PaginatedResponse<ApplicantEvaluationDto>>.FailResponse(ex.Message));
             }
             finally
@@ -74,7 +74,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching applicant evaluation : " + ex);
+                _logger.LogError("Exception occurred while fetching applicant evaluation : " + ex);
                 return BadRequest(ApiResponse<ApplicantEvaluationDto>.FailResponse(ex.Message));
             }
             finally
@@ -101,7 +101,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while assign hiring manager fro applicant evaluation: " + ex);
+                _logger.LogError("Exception occurred while assign hiring manager fro applicant evaluation: " + ex);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -128,7 +128,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating applicant evaluation : " + ex);
+                _logger.LogError("Exception occurred while updating applicant evaluation : " + ex);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -155,7 +155,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while deleting applicant evaluation : " + ex);
+                _logger.LogError("Exception occurred while deleting applicant evaluation : " + ex);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

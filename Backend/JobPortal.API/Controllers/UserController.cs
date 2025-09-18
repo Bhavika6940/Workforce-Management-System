@@ -12,7 +12,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles user-related operations such as creating, updating, deleting and retrieving users.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.Admin)]
@@ -49,7 +49,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all users : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all users : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(ex.Message));
             }
             finally
@@ -76,7 +76,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching user by id : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching user by id : " + ex.Message);
                 return BadRequest(ApiResponse<UserDto>.FailResponse(ex.Message));
             }
             finally
@@ -103,7 +103,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new user : " + ex.Message);
+                _logger.LogError("Exception occurred while creating new user : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -130,7 +130,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating user : " + ex.Message);
+                _logger.LogError("Exception occurred while updating user : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -157,7 +157,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while deleting user : " + ex.Message);
+                _logger.LogError("Exception occurred while deleting user : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

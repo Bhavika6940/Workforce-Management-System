@@ -29,6 +29,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IReportRepository Reports { get; }
         ICoverLetterRepository CoverLetters { get;  }
         IRefreshTokenRepository RefreshTokens { get;}
+        IPasswordResetTokenRepository PasswordResetTokens { get; }
         IMenuRepository Menus { get; }
 
         Task<int> SaveChangesAsync();

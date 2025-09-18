@@ -11,7 +11,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles report-related operations to generate reports in excel.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Policy = Policies.AdminOrHRPolicy)]
@@ -48,7 +48,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all open jobs : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all open jobs : " + ex.Message);
                 return BadRequest(ApiResponse<List<OpenJobPositionReportDto>>.FailResponse(ex.Message));
             }
             finally

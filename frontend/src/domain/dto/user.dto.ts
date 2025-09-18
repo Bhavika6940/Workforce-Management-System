@@ -1,0 +1,51 @@
+export interface GetAllUsersDto {
+    id: number;
+    username: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    roles: string[];
+}
+
+export interface GetUserDto {
+    id: number;
+    username: string;
+    firstName: string;
+    lastName: string;
+    password: string
+    email: string;
+    isActive: boolean;
+    roles: Role[];
+}
+
+export interface CreateUserDto {
+    username: string;
+    firstName: string;
+    lastName: string;
+    password: string
+    email: string;
+    roleIds: number[];
+}
+
+export interface EditUserDto {
+    username: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    isActive: boolean;
+    roleIds: number[];
+}
+
+export interface Permission
+{
+    permissionId: string;
+    displayName: string;
+    isActive: string;
+}
+
+export interface Role {
+    id: number;
+    name: string;
+    displayName: string;
+    permission: Permission[];
+}

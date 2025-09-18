@@ -1,0 +1,64 @@
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { jobService } from "../../../infrastructure/services/jobService";
+import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
+import type { CreateJobDto, GetAllJobsDto, GetJobDto, EditJobDto } from "../../../domain/dto/job.dto";
+
+export const fetchAllJobs = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllJobsDto>>, PaginatedApiParams>(
+    "jobs/fetchAll",
+    async (params, {rejectWithValue}) => {
+        try {
+            return await jobService.getJobs(params);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const fetchJob = createAsyncThunk<ApiResponse<GetJobDto>, string>(
+    "jobs/fetchSingle",
+    async (id, {rejectWithValue}) => {
+        try {
+           return await jobService.getJob(id);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const createJob = createAsyncThunk<ApiResponse<number>, CreateJobDto>(
+    "jobs/create",
+    async (dto: CreateJobDto, {rejectWithValue}) => {
+        try {
+            return await jobService.createJob(dto);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const updateJob = createAsyncThunk<ApiResponse<number>, EditJobDto>(
+    "jobs/edit",
+    async (dto: EditJobDto, {rejectWithValue}) => {
+        try {
+            return await jobService.updateJob(dto);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const deleteJob = createAsyncThunk<ApiResponse<number>, number>(
+    "jobs/delete",
+    async (id: number, {rejectWithValue}) => {
+        try {
+            return  await jobService.deleteJob(id);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);

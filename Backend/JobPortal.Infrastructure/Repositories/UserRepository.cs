@@ -35,7 +35,7 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto)
         {
             var query = _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
-                .Where(u => u.IsActive == true).AsQueryable();
+                .AsQueryable();
 
             //Filtering users
             if (!string.IsNullOrWhiteSpace(userFiltersDto.SearchTerm))
@@ -52,7 +52,7 @@ namespace JobPortal.Infrastructure.Repositories
             bool isDesc = userFiltersDto.SortDirection?.ToLower() == "desc";
             query = userFiltersDto.SortBy?.ToLower() switch
             {
-                "email" => isDesc ? query.OrderByDescending(u => u.Email) : query.OrderBy(u => u.Email),
+                "id" => isDesc ? query.OrderByDescending(u => u.Id) : query.OrderBy(u => u.Id),
                 _ => isDesc ? query.OrderByDescending(u => u.FirstName) : query.OrderBy(u => u.FirstName),
             };
 

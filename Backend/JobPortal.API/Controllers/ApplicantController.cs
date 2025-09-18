@@ -12,7 +12,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles applicant-related operations such as creating, updating, deleting, linking, tracking and retrieving applicants.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.HiringManager)]
@@ -49,7 +49,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all applicants : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all applicants : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<ApplicantListDto>>.FailResponse(ex.Message));
             }
             finally
@@ -76,7 +76,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while get applicant by id : " + ex.Message);
+                _logger.LogError("Exception occurred while get applicant by id : " + ex.Message);
                 return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
             }
             finally
@@ -103,7 +103,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while track applicant by id : " + ex.Message);
+                _logger.LogError("Exception occurred while track applicant by id : " + ex.Message);
                 return BadRequest(ApiResponse<TrackApplicantDto>.FailResponse(ex.Message));
             }
             finally
@@ -130,7 +130,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while link applicant to id : " + ex.Message);
+                _logger.LogError("Exception occurred while link applicant to id : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -157,7 +157,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
+                _logger.LogError("Exception occurred while creating new applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -184,7 +184,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating existing applicant : " + ex.Message);
+                _logger.LogError("Exception occurred while updating existing applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -211,7 +211,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while deleting existing applicant : " + ex.Message);
+                _logger.LogError("Exception occurred while deleting existing applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

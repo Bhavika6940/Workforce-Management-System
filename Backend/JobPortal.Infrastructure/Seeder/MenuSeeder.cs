@@ -8,14 +8,15 @@ namespace JobPortal.Infrastructure.Seeder
         public static void SeedMenus(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Menu>().HasData(
-              new Menu { Id = 1, Title = "Dashboard", Route = "/dashboard", Icon = "Home", SortOrder = 10, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 2, Title = "MasterCodes", Route = "/MasterCodes", Icon = "Groups", SortOrder = 20, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 3, Title = "Roles", Route = "/Roles", Icon = "ManageAccounts", SortOrder = 30, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 4, Title = "Users", Route = "/Users", Icon = "Groups", SortOrder = 40, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 5, Title = "Jobs", Route = "/Jobs", Icon = "Work", CreatedBy = 1, SortOrder = 50, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 6, Title = "Applicants", Route = "/applicants", Icon = "Person", SortOrder = 60, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 7, Title = "Applicants Evaluations", Route = "/applicantevaluations", Icon = "PersonAddDisabled", SortOrder = 70, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 8, Title = "Interviews", Route = "/interviews", Icon = "ScheduleSend", SortOrder = 80, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
+              new Menu { Id = 1, Title = "Dashboard", Route = "/dashboard", Icon = "Home", SortOrder = 10, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 2, Title = "MasterCodes", Route = "/mastercodes", Icon = "Groups", SortOrder = 20, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 3, Title = "Roles", Route = "/roles", Icon = "ManageAccounts", SortOrder = 30, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 4, Title = "Users", Route = "/users", Icon = "Groups", SortOrder = 40, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 5, Title = "Jobs", Route = "/jobs", Icon = "Work", CreatedBy = 1, SortOrder = 50, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 6, Title = "Applicants", Route = "/applicants", Icon = "Person", SortOrder = 60, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 7, Title = "Applicants Evaluations", Route = "/applicantevaluations", Icon = "TransferWithinAStation", SortOrder = 70, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 8, Title = "Interviews", Route = "/interviews", Icon = "ScheduleSend", SortOrder = 80, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 9, Title = "Logout", Route = "/logout", Icon = "Logout", SortOrder = 9999, IsUniversal = true, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
             );
 
             modelBuilder.Entity<RoleMenuMapping>().HasData(

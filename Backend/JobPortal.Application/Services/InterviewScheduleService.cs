@@ -115,8 +115,8 @@ namespace JobPortal.Application.Services
                 {
                     //ROLL BACK TRANSACTION
                     await _uow.RollbackTransactionAsync();
-                    _logger.LogWarning("Error occured for scheduling interview." + ex);
-                    return Result<int>.Fail("Error occured for scheduling interview.");
+                    _logger.LogWarning("Error occurred for scheduling interview." + ex);
+                    return Result<int>.Fail("Error occurred for scheduling interview.");
                 }
             }
             else
@@ -172,8 +172,8 @@ namespace JobPortal.Application.Services
             
             if(interviewRound == null)
             {
-                _logger.LogWarning("Error occured for updating feedback for interview round.");
-                return Result<int>.Fail("Error occured for updating feedback for interview round.");
+                _logger.LogWarning("Error occurred for updating feedback for interview round.");
+                return Result<int>.Fail("Error occurred for updating feedback for interview round.");
             }
 
             if(interviewRound.Feedback != null || interviewRound.Rating != null)

@@ -2,8 +2,8 @@
 using JobPortal.Application.DTOs.Auth;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.Shared;
-using JobPortal.Domain.Entities;
 using JobPortal.Domain.Entities.RefreshToken;
+using JobPortal.Domain.Entities.Tokens;
 using Microsoft.Extensions.Logging;
 using System.Security.Cryptography;
 
@@ -16,13 +16,17 @@ namespace JobPortal.Application.Services
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IUnitOfWork _uow;
+        private readonly IEmailService _emailService;
 
-        public AuthService(ILogger<AuthService> logger, IUserContextService userContext ,IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork uow)
+        public AuthService(ILogger<AuthService> logger, IUserContextService userContext, 
+            IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, 
+            IEmailService emailService, IUnitOfWork uow)
         {
             _logger = logger;
             _userContext = userContext;
             _passwordHasher = passwordHasher;
             _jwtTokenGenerator = jwtTokenGenerator;
+            _emailService = emailService;
             _uow = uow;
         }
 
@@ -53,7 +57,7 @@ namespace JobPortal.Application.Services
 
             //Generate token and add roles for authorization
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
-            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+            var accessToken = _jwtTokenGenerator.GenerateToken(user, roleNames);
             var refreshToken = GenerateRefreshToken();
             var date = DateTime.Now;
 
@@ -70,9 +74,9 @@ namespace JobPortal.Application.Services
             await _uow.SaveChangesAsync();
             return Result<LoginResponseDto>.Success( new LoginResponseDto
             {
-                AccessToken = acesstoken,
+                AccessToken = accessToken,
                 RefreshToken = refreshToken
-            }, "Token generated succesfully.");
+            }, "User logged in successfully.");
         }
 
         public async Task<Result<LoginResponseDto>> RefreshTokenAsync(RefreshTokenRequestDto refreshTokenRequestDto)
@@ -113,11 +117,11 @@ namespace JobPortal.Application.Services
             await _uow.SaveChangesAsync();
 
             var roleNames = user.UserRoleMapping.Select(urm => urm.Role.Name).ToList();
-            var acesstoken = _jwtTokenGenerator.GenerateToken(user, roleNames);
+            var accessToken = _jwtTokenGenerator.GenerateToken(user, roleNames);
 
             return Result<LoginResponseDto>.Success(new LoginResponseDto
             {
-                AccessToken = acesstoken,
+                AccessToken = accessToken,
                 RefreshToken = newRefreshToken,
             }, "Token refreshed successfully.");
         }
@@ -145,28 +149,80 @@ namespace JobPortal.Application.Services
             using var rng = RandomNumberGenerator.Create();
             rng.GetBytes(randomBytes);
             return Convert.ToBase64String(randomBytes);
-        } 
-   
-        public async Task<Result<int>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto)
+        }
+
+
+        public async Task<Result<string>> ForgotPasswordAsync(ForgotPasswordDto forgotPasswordDto)
         {
-            var user = await _uow.Auths.GetByUsernameAsync(resetPasswordDto.Username);
+            var user = await _uow.Auths.GetByUsernameAsync(forgotPasswordDto.Username);
             if (user == null)
             {
-                _logger.LogWarning($"User with username {resetPasswordDto.Username} not found");
-                return Result<int>.Fail($"User with username {resetPasswordDto.Username} not found");
+                _logger.LogWarning($"User with username {forgotPasswordDto.Username} not found");
+                return Result<string>.Fail($"User with username {forgotPasswordDto.Username} not found");
+            }
+
+            bool isValidEmail = string.Equals(user.Email, forgotPasswordDto.Email, StringComparison.OrdinalIgnoreCase);
+            if (isValidEmail) 
+            {
+                _logger.LogInformation("Valid email address entered.");
+                var token = new PasswordResetToken
+                {
+                    UserId = user.Id,
+                    Token = Guid.NewGuid().ToString(),
+                    Expiry = DateTime.Now.AddMinutes(15),
+                    IsUsed = false
+                };
+
+                await _uow.PasswordResetTokens.CreateAsync(token);
+                await _uow.SaveChangesAsync();
+
+                var resetLink = $"http://localhost:3000/reset-password?token={token.Token}";
+                await _emailService.SendResetPasswordEmailAsync(user.Email, resetLink);
+            }
+            else
+            {
+                _logger.LogError($"Invalid email id {forgotPasswordDto.Email} of username {forgotPasswordDto.Username}");
+                return Result<string>.Fail($"Invalid email id {forgotPasswordDto.Email}");
+            }
+            return Result<string>.Success(user.Email, $"A reset password link has been sent to you email address.");
+        }
+
+        public async Task<Result<string>> ResetPasswordAsync(ResetPasswordDto resetPasswordDto)
+        {
+            if (resetPasswordDto.NewPassword != resetPasswordDto.ConfirmPassword)
+            {
+                _logger.LogWarning($"New password and confirm password does not match.");
+                return Result<string>.Fail($"New password and confirm password does not match.");
+            }
+
+            var token = await _uow.PasswordResetTokens.GetValidTokenAsync(resetPasswordDto.Token); 
+            if (token == null)
+            {
+                _logger.LogWarning($"Invalid link with token: {resetPasswordDto.Token}");
+                return Result<string>.Fail($"Invalid link please check again.");
+            }
+
+            var user = await _uow.Users.GetByIdAsync(token.UserId);
+            if (user == null)
+            {
+                _logger.LogWarning($"User not found for password reset token: {resetPasswordDto.Token}");
+                return Result<string>.Fail($"User not found for password reset token.");
             }
 
             //Encrypt user password before adding
-            var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             user.Password = _passwordHasher.Hash(resetPasswordDto.NewPassword);
-            user.ModifiedBy = currentUserId;
             user.ModifiedOn = date;
 
             await _uow.Auths.UpdateAsync(user);
             await _uow.SaveChangesAsync();
 
-            return Result<int>.Success(currentUserId, $"Password reset successfully for username {resetPasswordDto.Username}");
+            token.IsUsed = true;
+            _uow.PasswordResetTokens.MarkAsUsedAsync(token);
+            await _uow.SaveChangesAsync();
+
+            return Result<string>.Success(resetPasswordDto.Token, $"Password reset successfully.");
+
         }
     }
 }

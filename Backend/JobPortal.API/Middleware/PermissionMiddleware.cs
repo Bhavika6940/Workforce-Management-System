@@ -19,6 +19,7 @@ namespace JobPortal.API.Middleware
             "/api/auth/refresh-token",
             "/api/auth/logout",
             "/api/auth/reset-password",
+            "/api/auth/forgot-password",
             "/api/menu/get",
             "/swagger"
         };
@@ -64,7 +65,7 @@ namespace JobPortal.API.Middleware
             if (string.IsNullOrEmpty(roleName))
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                await context.Response.WriteAsync("Role not found in token");
+                await context.Response.WriteAsync("Your session has expired. Please log in again.");
                 return;
             }
 

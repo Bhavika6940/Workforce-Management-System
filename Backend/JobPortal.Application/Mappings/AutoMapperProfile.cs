@@ -29,7 +29,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
             CreateMap<User, UserDto>().ForMember(dest => dest.Roles,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, Name = urm.Role.DisplayName}).ToList()));
+             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName}).ToList()));
             CreateMap<User, UserListDto>().ForMember(dest => dest.RoleNames,
              opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
 
@@ -61,9 +61,11 @@ namespace JobPortal.Application.Mappings
             //Job Mappings
             CreateMap<CreateJobDto, Job>();
             CreateMap<UpdateJobDto, Job>();
-            CreateMap<Job, JobDto>();
+            CreateMap<Job, JobDto>()
+                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.Id))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.DisplayName));
             CreateMap<Job, JobListDto>().ForMember(dest => dest.Status,
-             opt => opt.MapFrom(src => src.JobStatusMappings.OrderByDescending(sm => sm.ModifiedOn).FirstOrDefault().MasterCode.DisplayName));
+             opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.DisplayName));
             CreateMap<JobFilterDto, Job>();
 
             //Applicant Mapping

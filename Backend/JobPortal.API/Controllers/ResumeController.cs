@@ -11,7 +11,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles resume-related operations such as download, upload and view resumes.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.HiringManager)]
@@ -47,7 +47,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while uploading resume file : " + ex.Message);
+                _logger.LogError("Exception occurred while uploading resume file : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -75,7 +75,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching resume file : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching resume file : " + ex.Message);
                 return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
             }
             finally
@@ -103,7 +103,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while resume fetching file : " + ex.Message);
+                _logger.LogError("Exception occurred while resume fetching file : " + ex.Message);
                 return BadRequest(ApiResponse<FileResponseDto>.FailResponse(ex.Message));
             }
             finally

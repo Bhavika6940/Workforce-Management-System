@@ -14,8 +14,6 @@ namespace JobPortal.Application.DTOs.User
         [StringLength(200, ErrorMessage = "LastNameLengthInvalid")]
         public string LastName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "PasswordIsRequired")]
-        public string Password { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "EmailIsRequired")]
         [StringLength(200, ErrorMessage = "EmailLengthInvalid")]

@@ -57,10 +57,12 @@ builder.Services.AddScoped<IExcelExporter, ExcelExporter>();
 builder.Services.AddScoped<IUserContextService, UserContextService>();
 builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<ICacheService, CacheService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
@@ -120,6 +122,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
+app.UseCors("allowSpecificOrigins");
 app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
@@ -128,7 +131,6 @@ app.UseAuthentication();
 app.UseMiddleware<PermissionMiddleware>();
 app.UseAuthorization();
 app.UseSerilogRequestLogging();
-app.UseCors("_allowSpecificOrigins");
 
 app.MapControllers();
 
@@ -196,11 +198,13 @@ void ConfigureLogging(WebApplicationBuilder builder)
 // Pass the builder object from the main part.
 void ConfigureCors(WebApplicationBuilder builder)
 {
+    var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+
     builder.Services.AddCors(options =>
     {
-        options.AddPolicy("_allowSpecificOrigins", policy =>
+        options.AddPolicy("allowSpecificOrigins", policy =>
         {
-            policy.WithOrigins("https://localhost:4200") //for frontend
+            policy.WithOrigins(allowedOrigins) //for frontend
                    .AllowAnyHeader()
                    .AllowAnyMethod();
         });

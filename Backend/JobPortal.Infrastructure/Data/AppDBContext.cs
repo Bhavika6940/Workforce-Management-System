@@ -18,6 +18,7 @@ using JobPortal.Infrastructure.Configurations.Users;
 using JobPortal.Infrastructure.Configurations.Menus;
 using JobPortal.Infrastructure.Seeder;
 using Microsoft.EntityFrameworkCore;
+using JobPortal.Domain.Entities.Tokens;
 
 namespace JobPortal.Infrastructure.Data
 {
@@ -45,6 +46,7 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<InterviewSchedule> InterviewSchedules { get; set; }
         public DbSet<InterviewRound> InterviewRounds { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+        public DbSet<PasswordResetToken> PasswordResetToken {  get; set; }
         public DbSet<Menu> Menus { get; set; }
         public DbSet<RoleMenuMapping> RoleMenuMappings { get; set; }
 
@@ -64,6 +66,7 @@ namespace JobPortal.Infrastructure.Data
             ConfigureSeqeunce<Menu>(modelBuilder, "MenuSeq", 9);                                        //Starting the sequence 9 number form seeded data
             ConfigureSeqeunce<RoleMenuMapping>(modelBuilder, "RoleMenuMappingSeq", 16);                 //Starting the sequence 16 number form seeded data
             ConfigureSeqeunce<RefreshToken>(modelBuilder, "RefreshTokenSeq", 1);
+            ConfigureSeqeunce<PasswordResetToken>(modelBuilder, "PasswordResetTokenSeq", 1);
             ConfigureSeqeunce<Job>(modelBuilder, "JobSeq", 1);
             ConfigureSeqeunce<JobStatusMapping>(modelBuilder, "JobStatusMappingSeq", 1);
             ConfigureSeqeunce<Applicant>(modelBuilder, "ApplicantSeq", 1);

@@ -1,6 +1,4 @@
 ﻿using JobPortal.API.Common;
-using JobPortal.Application.Common;
-using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.Menus;
 using JobPortal.Application.Interfaces.Menus;
 using Microsoft.AspNetCore.Authorization;
@@ -12,7 +10,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles menu-related operations such as retrieving menu lists.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [AllowAnonymous]

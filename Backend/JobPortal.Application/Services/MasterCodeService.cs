@@ -5,7 +5,6 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Entities.MasterCodes;
 using Microsoft.Extensions.Logging;
-using System.Reflection.Emit;
 
 namespace JobPortal.Application.Services
 {

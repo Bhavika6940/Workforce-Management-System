@@ -13,7 +13,7 @@ namespace JobPortal.API.Controllers
     /// <summary>
     /// Handles interviewschedule-related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
     /// </summary>
-    [EnableCors("_allowSpecificOrigins")]
+    [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
     [Authorize(Roles = RoleConstant.HiringManager)]
@@ -50,7 +50,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while fetching all interview schedule and round : " + ex.Message);
+                _logger.LogError("Exception occurred while fetching all interview schedule and round : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<InterviewListDto>>.FailResponse(ex.Message));
             }
             finally
@@ -77,7 +77,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
+                _logger.LogError("Exception occurred while creating new applicant : " + ex.Message);
                 return BadRequest(ApiResponse<InterviewScheduleDto>.FailResponse(ex.Message));
             }
             finally
@@ -104,7 +104,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating interview schedule : " + ex.Message);
+                _logger.LogError("Exception occurred while creating interview schedule : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -131,7 +131,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while creating new applicant : " + ex.Message);
+                _logger.LogError("Exception occurred while creating new applicant : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -158,7 +158,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                _logger.LogError("Exception occurred while updating interview schedule : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally
@@ -185,7 +185,7 @@ namespace JobPortal.API.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError("Exception occured while updating interview schedule : " + ex.Message);
+                _logger.LogError("Exception occurred while updating interview schedule : " + ex.Message);
                 return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
             }
             finally

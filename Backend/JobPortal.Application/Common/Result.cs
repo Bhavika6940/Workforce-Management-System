@@ -1,4 +1,5 @@
-﻿namespace JobPortal.Application.Common
+﻿
+namespace JobPortal.Application.Common
 {
     public class Result<T>
     {
@@ -14,6 +15,11 @@
         public static Result<T> Fail(string message = "")
         {
             return new Result<T> { IsSuccess = false, Message = message };
+        }
+
+        internal static Result<string> Success(object currentUserId, string v)
+        {
+            throw new NotImplementedException();
         }
     }
 }
