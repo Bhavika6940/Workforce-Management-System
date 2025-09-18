@@ -7,7 +7,7 @@ import Snackbar from "../components/common/snackbar/Snackbar";
 import { useAppDispatch, useAppSelector } from "../../application/store/hook";
 import { hideSnackbar } from "../../application/features/snackbar/snackbarSlice";
 
-const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const MainLayout: React.FC = () => {
     
     const { open, message, severity } = useAppSelector((state) => state.snackbar);
     const dispatch = useAppDispatch();

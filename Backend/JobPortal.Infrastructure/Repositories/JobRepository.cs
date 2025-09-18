@@ -17,8 +17,8 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<(List<Job>, int count)> GetAllWithFilterAsync(JobFilterDto jobFilterDto)
         {
-            var query = _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(urm => urm.MasterCode)
-            .Where(j => j.IsActive == true).AsQueryable();
+            var query = _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(jsm => jsm.MasterCode)
+            .AsQueryable();
 
             //Filtering jobs
             if (!string.IsNullOrWhiteSpace(jobFilterDto.SearchTerm))
@@ -27,7 +27,7 @@ namespace JobPortal.Infrastructure.Repositories
                 query = query.Where(j =>
                  j.Title.ToLower().Contains(search) ||
                  j.Department.ToLower().Contains(search) ||
-                 j.JobDescription.ToLower().Contains(search) ||
+                 j.JobCode.ToLower().Contains(search) ||
                  j.Location.ToLower().Contains(search)
                 );
             }
@@ -54,7 +54,7 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<Job> GetByIdAsync(int id)
         {
-            return await _dbContext.Jobs.Include(j => j.JobStatusMappings).FirstOrDefaultAsync(j => j.Id == id);
+            return await _dbContext.Jobs.Include(j => j.JobStatusMappings).ThenInclude(jsm => jsm.MasterCode).FirstOrDefaultAsync(j => j.Id == id);
         }
 
         public async Task AddAsync(Job job)

@@ -51,7 +51,7 @@ const UserAdd = () => {
                 User Details
             </Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
-                    <Grid container spacing={2}>
+                <Grid container spacing={2}>
                     <Grid size={6}>
                         <ControlledInput name="username" control={control} label="Username" required fullWidth/>
                     </Grid>

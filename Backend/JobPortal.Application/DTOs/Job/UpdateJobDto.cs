@@ -6,10 +6,6 @@ namespace JobPortal.Application.DTOs.Job
     {
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "JobCodeIsRequired")]
-        [StringLength(50, ErrorMessage = "JobCodeLengthInvalid")]
-        public string JobCode { get; set; } = string.Empty;
-
         [Required(ErrorMessage = "JobTitleIsRequired")]
         [StringLength(200, ErrorMessage = "JobTitleLengthInvalid")]
         public string Title { get; set; } = string.Empty;

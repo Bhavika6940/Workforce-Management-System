@@ -1,15 +1,19 @@
 import { Routes, Route } from 'react-router-dom';
-import LoginPage from '../../ui/pages/LoginPage';
-import ResetPasswordPage from '../../ui/pages/ResetPasswordPage';
-import LogoutPage from '../../ui/pages//LogoutPage';
+import LoginPage from '../../ui/pages/auth/LoginPage';
+import ResetPasswordPage from '../../ui/pages/auth/ResetPasswordPage';
+import LogoutPage from '../../ui/pages/auth/LogoutPage';
 import Dashboard from '../../ui/components/dashboard/Dashboard';
 import { ROUTES } from './routes';
 import PrivateRoute from './PrivateRoute';
 import MainLayout from '../../ui/layouts/MainLayout';
-import UsersListPage from '../../ui/pages/UserListPage';
-import UserViewPage from '../../ui/pages/UserViewPage';
-import UserEditPage from '../../ui/pages/UserEditPage';
-import UserAddPage from '../../ui/pages/UserAddPage';
+import UsersListPage from '../../ui/pages/users/UserListPage';
+import UserViewPage from '../../ui/pages/users/UserViewPage';
+import UserEditPage from '../../ui/pages/users/UserEditPage';
+import UserAddPage from '../../ui/pages/users/UserAddPage';
+import JobsListPage from '../../ui/pages/jobs/JobListPage';
+import JobViewPage from '../../ui/pages/jobs/JobViewPage';
+import JobEditPage from '../../ui/pages/jobs/JobEditPage';
+import JobAddPage from '../../ui/pages/jobs/JobAddPage';
 
 const AppRouter = () => {
   return (
@@ -20,19 +24,21 @@ const AppRouter = () => {
       <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
       <Route path={ROUTES.LOGOUT} element={ <LogoutPage /> } />
       
-      <Route element={ 
-        <MainLayout>
-          <Dashboard />
-        </MainLayout>
-        
-        }>
-        {/* Add more pages here */}
-        <Route path={ROUTES.DASHBAORD} element={ <PrivateRoute><Dashboard /></PrivateRoute> } />
-        <Route path={ROUTES.USERS} element={ <PrivateRoute><UsersListPage /></PrivateRoute> } />
-        <Route path={ROUTES.USERVIEW} element={ <PrivateRoute><UserViewPage /></PrivateRoute> } />
-        <Route path={ROUTES.USERADD} element={ <PrivateRoute><UserAddPage /></PrivateRoute> } />
-        <Route path={ROUTES.USEREDIT} element={ <PrivateRoute><UserEditPage /></PrivateRoute> } />
-        {/* <Route path={ROUTES.USERDELETE} element={ <PrivateRoute><UserViewPage /></PrivateRoute> } /> */}
+      {/* Private Routes */}
+      <Route element={ <MainLayout />}>
+        <Route element={<PrivateRoute />}>
+            <Route path={ROUTES.DASHBAORD} element={ <Dashboard /> } />
+            {/* Users Route */}
+            <Route path={ROUTES.USERS} element={ <UsersListPage /> } />
+            <Route path={ROUTES.USERVIEW} element={ <UserViewPage /> } />
+            <Route path={ROUTES.USERADD} element={ <UserAddPage /> } />
+            <Route path={ROUTES.USEREDIT} element={ <UserEditPage /> } />
+            {/* Jobs Route */}
+            <Route path={ROUTES.JOBS} element={ <JobsListPage /> } />
+            <Route path={ROUTES.JOBVIEW} element={ <JobViewPage /> } />
+            <Route path={ROUTES.JOBADD} element={ <JobAddPage /> } />
+            <Route path={ROUTES.JOBEDIT} element={ <JobEditPage /> } />
+        </Route>
       </Route>
 
       {/* Fallback */}

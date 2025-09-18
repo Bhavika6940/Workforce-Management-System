@@ -108,8 +108,6 @@ const userSlice = createSlice({
             state.loading = false;
             state.success = true;
             state.selectedId = action.payload.data;
-            // const id = state.users.findIndex((u) => u.id === action.payload.data);
-            // if(id !== -1) state.users[id] = action.payload
         })
         .addCase(updateUser.rejected, (state, action) => {
             state.loading = false;
@@ -124,7 +122,6 @@ const userSlice = createSlice({
             state.loading = false;
             state.success = true;
             state.selectedId = action.payload.data;
-            //state.users = state.users.filter((u) => u.id !== action.payload);
         })
         .addCase(deleteUser.rejected, (state, action) => {
             state.loading = false;

@@ -74,7 +74,7 @@ const UserEdit = () => {
                 User Details
             </Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
-                    <Grid container spacing={2}>
+                <Grid container spacing={2}>
                     <Grid size={6}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>

@@ -17,7 +17,7 @@ const theme = createTheme({
                     marginBottom: "1rem",
                     "& .MuiOutlinedInput-root": {
                         borderRadius: "8px",
-                        height: 40
+                        minheight: 40
                     },
                     "& .MuiOutlinedInput-input": {
                         padding: "8px 12px"
@@ -28,7 +28,7 @@ const theme = createTheme({
                     },
                     "& .MuiOutlinedInput-notchedOutline": {
                         borderColor: '#ccc', 
-                    }
+                    } 
                 }
             }
         },

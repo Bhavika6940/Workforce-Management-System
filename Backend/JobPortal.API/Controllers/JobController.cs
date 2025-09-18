@@ -91,7 +91,7 @@ namespace JobPortal.API.Controllers
         /// Create a new job opening.
         /// </summary>
         /// <param name="createJobDto">The job data to create.</param>
-        /// <returns>The created job with its assgined ID.</returns>
+        /// <returns>The created job with its assigned id</returns>
         [Authorize(Policy = Policies.AdminOrHRPolicy)]
         [HttpPost("add")]
         public async Task<IActionResult> AddJobs([FromBody] CreateJobDto createJobDto)

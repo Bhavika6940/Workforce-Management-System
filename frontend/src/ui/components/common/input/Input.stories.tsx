@@ -68,7 +68,8 @@ export const InputWithErrorMessage: Story = {
         name="username"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        error="Username is required"
+        error={true}
+        helperText="Username is required"
       />
     );
   },
@@ -98,6 +99,22 @@ export const RequiredField: Story = {
         name="required"
         onChange={(e) => setValue(e.target.value)}
         required
+      />
+    );
+  },
+};
+
+export const MulilineTextInput: Story = {
+  render: () => {
+    const [value, setValue] = useState('');
+    return (
+      <Input
+        label="Name"
+        name="name"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        multiline
+        rows={4}
       />
     );
   },

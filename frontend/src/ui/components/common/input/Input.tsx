@@ -16,6 +16,8 @@ export interface InputProps {
   disabled?: boolean;
   readonly?: boolean;
   fullWidth?: boolean;
+  multiline?: boolean;
+  rows?: number
 }
 
 const Input : React.FC<InputProps> = ({ 
@@ -31,7 +33,9 @@ const Input : React.FC<InputProps> = ({
     required, 
     disabled = false,
     readonly = false,
-    fullWidth = false
+    fullWidth = false,
+    multiline = false,
+    rows = 4,
 }) => {
   return (
     <Box>
@@ -56,6 +60,8 @@ const Input : React.FC<InputProps> = ({
           },
         }}
         fullWidth={fullWidth} 
+        multiline={multiline}
+        rows={rows}
       />
     </Box>
   )

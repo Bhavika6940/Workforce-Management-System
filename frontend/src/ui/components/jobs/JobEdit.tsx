@@ -1,0 +1,111 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
+import { fetchJob, updateJob } from '../../../application/features/job/jobThunk';
+import { useNavigate, useParams } from 'react-router-dom';
+import  { jobEditSchema, type JobEditFormData } from '../../../domain/validations/jobSchema';
+import { Box, Grid, Paper, Typography } from '@mui/material';
+import ControlledInput from '../common/input/ControlledInput';
+import Button from '../common/button/Button';
+import { useEffect } from 'react';
+import { clearSelectedJob } from '../../../application/features/job/jobSlice';
+import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
+import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+
+const JobEdit = () => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const { showMessage } = useAppSnackbar();
+  const { id } = useParams<{ id: string}>();
+  const { selectedJob } = useAppSelector((state) => state.job);
+  const { control, handleSubmit, reset } = useForm<JobEditFormData>({ resolver: zodResolver(jobEditSchema),
+    defaultValues: {
+        id: 0,
+        jobCode: '',
+        title: '',
+        department: '',
+        location: '',
+        jobDescription: '',
+        salary: 0
+  }});
+
+  const onSubmit = async (data: JobEditFormData) => {
+  const result = await dispatch(updateJob(data)).unwrap();
+    if (result.success) {
+      showMessage(result.message, "success");
+      navigate('/jobs', {state: {message: result.message }});
+    }
+    else {
+      showMessage(result.message, "error");
+    }
+  };
+
+    useEffect(() => {
+        if(id) {
+            dispatch(fetchJob(id));
+        }
+        return () => {
+            dispatch(clearSelectedJob());
+        };
+    }, [id, dispatch]);
+
+    useEffect(() => {
+        if(selectedJob) {
+            reset({
+                id: selectedJob.id,
+                jobCode: selectedJob.jobCode,
+                title: selectedJob.title,
+                department: selectedJob.department,
+                location: selectedJob.location,
+                jobDescription: selectedJob.jobDescription,
+                salary: selectedJob.salary,
+                isActive: selectedJob.isActive,
+            })
+        }
+    }, [selectedJob, reset]);
+
+  return (
+    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <Paper elevation={3} sx={{ p: 4, width: 800, borderRadius: 2, textAlign: "left" }}>
+            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
+                Job Details
+            </Typography>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <Grid container spacing={2}>
+                    <Grid size={6}>
+                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                    </Grid>
+                   <Grid size={6}>
+                        <ControlledInput name="jobCode" control={control} label="Job Code" disabled required fullWidth/>
+                    </Grid>
+                    <Grid size={6}>
+                        <ControlledInput name="title" control={control} label="Title" required fullWidth />
+                    </Grid>
+                    <Grid size={6}>
+                        <ControlledInput name="department" control={control} label="Department" required fullWidth/>
+                    </Grid>
+                    <Grid size={6}>
+                        <ControlledInput name="location" control={control} label="Location" required fullWidth/>
+                    </Grid>
+                    <Grid size={6}>
+                        <ControlledInput name="salary" control={control} type="number" label="Salary"  required fullWidth/>
+                    </Grid>
+                    <Grid size={12}>
+                        <ControlledInput name="jobDescription" control={control} label="Job Description" multiline={true} rows={4} required fullWidth/>
+                    </Grid>
+                </Grid>   
+                <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                        onClick={() => navigate(`/jobs`)}    
+                    />
+                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
+                </Box>  
+            </form>
+        </Paper>
+    </Box>
+  );
+};
+
+export default JobEdit;
