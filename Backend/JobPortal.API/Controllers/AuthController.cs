@@ -17,7 +17,7 @@ namespace JobPortal.API.Controllers
         private readonly ILogger<AuthController> _logger;
         private readonly IAuthService _authService;
 
-        public AuthController(ILogger<AuthController> logger,IAuthService authService) 
+        public AuthController(ILogger<AuthController> logger, IAuthService authService)
         {
             _logger = logger;
             _authService = authService;
@@ -38,9 +38,9 @@ namespace JobPortal.API.Controllers
             try
             {
                 _logger.LogInformation("Received login user request from username : {Username}", loginDto.Username);
- 
+
                 var result = await _authService.LoginAsync(loginDto);
-                if(!result.IsSuccess)
+                if (!result.IsSuccess)
                     return Unauthorized(ApiResponse<LoginResponseDto>.FailResponse(result.Message));
 
                 return Ok(ApiResponse<LoginResponseDto>.SuccessResponse(result.Data, result.Message));
@@ -101,7 +101,7 @@ namespace JobPortal.API.Controllers
 
                 return Ok(ApiResponse<bool>.SuccessResponse(result.Data, result.Message));
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 _logger.LogError("Exception occurred while logout attempt.");
                 return BadRequest(ApiResponse<bool>.FailResponse(ex.Message));
@@ -109,6 +109,35 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("logout method called..");
+            }
+        }
+
+        /// <summary>
+        /// Sends a email to add new password 
+        /// </summary>
+        /// <param name="forgotPasswordDto">Username and Email</param>
+        /// <returns>Status and email of success or failure</returns>
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordDto forgotPasswordDto)
+        {
+            try
+            {
+                _logger.LogInformation("Received forgot password request from username : {Username}", forgotPasswordDto.Username);
+
+                var result = await _authService.ForgotPasswordAsync(forgotPasswordDto);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<string>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while forgot password attempt : " + ex.Message);
+                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("forgot password attempt completed for user: {Username}", forgotPasswordDto.Username);
             }
         }
 
@@ -122,22 +151,22 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                _logger.LogInformation("Received reset password request from username : {Username}", resetPasswordDto.Username);
+                _logger.LogInformation("Received reset password request from token : {Token}", resetPasswordDto.Token);
 
                 var result = await _authService.ResetPasswordAsync(resetPasswordDto);
                 if (!result.IsSuccess)
-                    return NotFound(ApiResponse<int>.FailResponse(result.Message));
+                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<string>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occurred while reset password attempt : " + ex.Message);
-                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
             }
             finally
             {
-                _logger.LogInformation("reset password attempt completed for user: {Username}", resetPasswordDto.Username);
+                _logger.LogInformation("reset password attempt completed for token: {Token}", resetPasswordDto.Token);
             }
         }
 

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loginUser, resetPasswordUser, refreshTokenUser } from "./authThunk";
+import { loginUser, resetPasswordUser, refreshTokenUser, forgotPasswordUser } from "./authThunk";
 import { AuthStorage } from "../../../infrastructure/storage/authStorage";
 
 export interface User {
@@ -72,6 +72,20 @@ const authSlice = createSlice({
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;
+        })
+        //Forgot Password User
+        .addCase(forgotPasswordUser.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(forgotPasswordUser.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.message = action.payload.message;
+        })
+        .addCase(forgotPasswordUser.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = (action.payload as any).message ?? "Invalid Input";
         })
         //Reset Password User
         .addCase(resetPasswordUser.pending, (state) => {

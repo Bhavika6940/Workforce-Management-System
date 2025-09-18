@@ -1,8 +1,9 @@
 import z from "zod";
 
 export const resetPasswordSchema = z.object({
-    username: z.string().min(1, "Username is required"),
-    newPassword: z.string().min(1, "Newpassword is required")
+    token: z.string().optional(),
+    newPassword: z.string().min(1, "New password is required"),
+    confirmPassword: z.string().min(1, "Confirm password is required")
 });
 
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;

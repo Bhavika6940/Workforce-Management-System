@@ -3,8 +3,8 @@ export interface LoginResponseDto {
     refreshToken: string;
 }
 
-
 export interface ResetPasswordDto {
-    username: string;
+    token?: string | undefined;
     newPassword: string;
+    confirmPassword: string;
 }

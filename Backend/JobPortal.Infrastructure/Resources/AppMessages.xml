@@ -5,8 +5,9 @@
 	<StatusCodeIdIsRequired>Status code id is required.</StatusCodeIdIsRequired>
 
 	<!--Auth-->
-	<RefTokenIsRequired>Status code id is required.</RefTokenIsRequired>
-	
+	<RefTokenIsRequired>Refresh token is required.</RefTokenIsRequired>
+	<TokenIsRequired>Token is required.</TokenIsRequired>
+
 	<!--Role-->
 	<RoleNameIsRequired>Role name id is required.</RoleNameIsRequired>
 	<RoleNameLengthIsRequired>Role name must not exceed 200 characters.</RoleNameLengthIsRequired>
@@ -30,6 +31,7 @@
 
 	<PasswordIsRequired>Password field is required.</PasswordIsRequired>
 	<NewPasswordIsRequired>New password field is required.</NewPasswordIsRequired>
+	<ConfirmPasswordIsRequired>New password field is required.</ConfirmPasswordIsRequired>
 	<RoleIdIsRequired>Atleast one role must be assigned.</RoleIdIsRequired>
 
 	<!--Job Field -->
@@ -92,4 +94,5 @@
 	<DisplayNameLengthInvalid>Display Name must not exceed 200 characters.</DisplayNameLengthInvalid>
 
 	<SortOrderIsRequired>Sort order is required.</SortOrderIsRequired>
+
 </messages>

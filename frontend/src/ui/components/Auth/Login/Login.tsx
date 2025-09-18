@@ -5,7 +5,7 @@ import Button from "../../common/button/Button";
 import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
 import { type LoginFormData } from "../../../../domain/validations/loginSchema";
-import { loginUserUseCase } from "../../../../domain/usecases/loginUserUserCase";
+import { loginUserUseCase } from "../../../../domain/usecases/loginUserUseCase";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -85,7 +85,7 @@ const Login = () => {
         <Typography 
           variant="body2" 
           sx={{ mt:2, cursor: "pointer", color:"primary.main" }}
-          onClick={() => navigate("/reset-password")} 
+          onClick={() => navigate("/forgot-password")} 
         >
           Forgot Password?
         </Typography>

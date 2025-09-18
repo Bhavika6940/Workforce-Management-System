@@ -3,6 +3,7 @@ import { AuthStorage } from "../../infrastructure/storage/authStorage";
 import type { LoginFormData } from "../../domain/validations/loginSchema";
 import type { ApiResponse } from "../../domain/shared/apiResponse";
 import type { LoginResponseDto, ResetPasswordDto } from "../../domain/dto/auth.dto";
+import type { ForgotPasswordFormData } from "../../domain/validations/forgotPasswordSchema";
 
 export const loginService = {
     async login(loginFormData : LoginFormData) : Promise<ApiResponse<LoginResponseDto>> {
@@ -10,8 +11,13 @@ export const loginService = {
         return res.data;
     },
 
-    async resetPassword (resetPasswordDto : ResetPasswordDto)  : Promise<ApiResponse<number>> {
-        const res = await api.post<ApiResponse<number>>("/api/auth/reset-password", resetPasswordDto);
+    async forgotPassword(forgotPasswordFormData : ForgotPasswordFormData) : Promise<ApiResponse<string>> {
+        const res = await api.post<ApiResponse<string>>("/api/auth/forgot-password", forgotPasswordFormData);
+        return res.data;
+    },
+
+    async resetPassword (resetPasswordDto : ResetPasswordDto)  : Promise<ApiResponse<string>> {
+        const res = await api.post<ApiResponse<string>>("/api/auth/reset-password", resetPasswordDto);
         return res.data;
     },
 

@@ -1,11 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
-import LoginPage from '../../ui/pages/auth/LoginPage';
-import ResetPasswordPage from '../../ui/pages/auth/ResetPasswordPage';
-import LogoutPage from '../../ui/pages/auth/LogoutPage';
-import Dashboard from '../../ui/components/dashboard/Dashboard';
 import { ROUTES } from './routes';
 import PrivateRoute from './PrivateRoute';
+import LoginPage from '../../ui/pages/auth/LoginPage';
+import ResetPasswordPage from '../../ui/pages/auth/ResetPasswordPage';
+import ForgotPasswordPage from '../../ui/pages/auth/ForgotPasswordPage';
+import LogoutPage from '../../ui/pages/auth/LogoutPage';
 import MainLayout from '../../ui/layouts/MainLayout';
+import Dashboard from '../../ui/components/dashboard/Dashboard';
 import UsersListPage from '../../ui/pages/users/UserListPage';
 import UserViewPage from '../../ui/pages/users/UserViewPage';
 import UserEditPage from '../../ui/pages/users/UserEditPage';
@@ -22,6 +23,7 @@ const AppRouter = () => {
       <Route path={ROUTES.ROOT} element={<LoginPage />}/>
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
       <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+      <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
       <Route path={ROUTES.LOGOUT} element={ <LogoutPage /> } />
       
       {/* Private Routes */}

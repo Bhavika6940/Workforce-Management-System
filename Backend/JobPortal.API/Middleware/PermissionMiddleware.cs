@@ -19,6 +19,7 @@ namespace JobPortal.API.Middleware
             "/api/auth/refresh-token",
             "/api/auth/logout",
             "/api/auth/reset-password",
+            "/api/auth/forgot-password",
             "/api/menu/get",
             "/swagger"
         };
