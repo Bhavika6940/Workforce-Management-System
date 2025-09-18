@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Paper, Alert } from "@mui/material";
 import Button from "../../common/button/Button";
@@ -6,10 +6,12 @@ import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
 import { type ForgotPasswordFormData } from "../../../../domain/validations/forgotPasswordSchema";
 import { forgotPasswordUserUseCase } from "../../../../domain/usecases/forgotPasswordUseCase";
-import { useAppSnackbar } from "../../../../application/hooks/useAppSnackbar";
+import { useDispatch } from "react-redux";
+import { clearAuth } from "../../../../application/features/auth/authSlice";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const {loading, success, error, message} = useAppSelector((state) => state.auth);
   const [formData, setFormData] = useState<ForgotPasswordFormData>({
@@ -27,18 +29,19 @@ const ForgotPassword = () => {
     e.preventDefault();
 
     const result = await forgotPasswordUserUseCase(formData);
-    if(!result.success) 
-    {
+    if(!result.success) {
       setValidationError(result.message!);
     }
-    else 
-    {
+    else {
       setValidationError(null);
       navigate("/login");
     }
-    
   }
 
+  useEffect(() => {
+    dispatch(clearAuth());
+  }, [dispatch]);
+    
   return (
     <Box sx={{
         minHeight: "100vh",

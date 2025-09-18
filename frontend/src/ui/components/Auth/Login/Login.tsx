@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Paper, Alert } from "@mui/material";
 import Button from "../../common/button/Button";
@@ -35,7 +35,6 @@ const Login = () => {
       setValidationError(null);
       navigate("/dashboard");
     }
-    
   }
 
   return (
@@ -50,7 +49,7 @@ const Login = () => {
             Login
         </Typography>
 
-        {validationError && <Alert severity="error">{validationError}</Alert>}
+        {validationError && !success && <Alert severity="error">{validationError}</Alert>}
         {!validationError && error && <Alert severity="error">{message}</Alert>}
         {success && <Alert severity="success">{message}</Alert>}
         <form onSubmit={handleLogin}>
