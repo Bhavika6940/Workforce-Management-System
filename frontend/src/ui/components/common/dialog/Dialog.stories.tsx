@@ -17,7 +17,6 @@ export const Default: Story = {
 
     const handleClose = () => setOpen(false);
     const handleConfirm = () => {
-      console.log('Confirmed delete action');
       setOpen(false);
     };
 

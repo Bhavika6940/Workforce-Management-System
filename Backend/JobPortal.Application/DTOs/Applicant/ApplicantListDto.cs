@@ -9,5 +9,7 @@
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string TechnologyStack { get; set; } = string.Empty;
+        public decimal TotalExperience{ get; set; } = 0.0m;
+        public bool IsActive { get; set; } = false;
     }
 }

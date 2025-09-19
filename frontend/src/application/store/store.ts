@@ -5,7 +5,7 @@ import roleReducer from "../features/role/roleSlice";
 import snackbarReducer from "../features/snackbar/snackbarSlice";
 import userReducer  from "../features/user/userSlice";
 import jobReducer  from "../features/job/jobSlice";
-
+import applicantReducer  from "../features/applicant/applicantSlice";
 
 export const store = configureStore({
     reducer: {
@@ -14,7 +14,8 @@ export const store = configureStore({
         role: roleReducer,
         menu: menuReducer,
         user: userReducer,
-        job: jobReducer
+        job: jobReducer,
+        applicant: applicantReducer
     }
 });
 

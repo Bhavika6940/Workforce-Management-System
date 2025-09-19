@@ -17,7 +17,7 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
         {
-            var query = _dbContext.Applicants.Where(a => a.IsActive == true).AsQueryable();
+            var query = _dbContext.Applicants.AsQueryable();
 
             //Filtering applicants
             if (!string.IsNullOrWhiteSpace(applicantFilterDto.SearchTerm))
@@ -27,7 +27,8 @@ namespace JobPortal.Infrastructure.Repositories
                  a.FirstName.ToLower().Contains(search) ||
                  a.MiddleName.ToLower().Contains(search) ||
                  a.LastName.ToLower().Contains(search) ||
-                 a.Email.ToLower().Contains(search)
+                 a.Email.ToLower().Contains(search) ||
+                 a.TechnologyStack.ToLower().Contains(search)
                 );
             }
 

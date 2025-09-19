@@ -1,0 +1,135 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant } from "./applicantThunk";
+import type { GetAllApplicantsDto, GetApplicantDto } from "../../../domain/dto/applicant.dto";
+
+export interface ApplicantState {
+    applicants: GetAllApplicantsDto[];
+    selectedApplicant: GetApplicantDto | null;
+    selectedId: number;
+    totalCount: number;
+    pageNumber: number;
+    pageSize: number;
+    searchTerm: string;
+    sortBy: string;
+    sortDirection: string;
+    success: boolean;
+    message: string | null;
+    loading: boolean;
+    error: boolean;
+}
+
+export const initialState: ApplicantState = {
+    applicants: [],
+    selectedApplicant: null,
+    selectedId: 0,
+    totalCount: 0,
+    pageNumber: 1,
+    pageSize: 10,
+    searchTerm: '',
+    sortBy: 'id',
+    sortDirection: 'asc',
+    success: false,
+    message: null,
+    loading: false,
+    error: false,
+}
+
+const applicantSlice = createSlice({
+    name:"applicants",
+    initialState,
+    reducers: {
+        setPageNumber(state, action: PayloadAction<number>) {
+            state.pageNumber = action.payload
+        },
+        setPageSize(state, action) {
+            state.pageSize = action.payload
+        },
+        setSearchTerm(state, action : PayloadAction<string>) {
+            state.searchTerm = action.payload;
+        },
+        clearSelectedApplicant(state) {
+            state.selectedApplicant = null;
+        } 
+    },
+    extraReducers: (builder) => {
+        builder
+        //Fetch All
+        .addCase(fetchAllApplicants.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllApplicants.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+
+            const apiData = action.payload.data; 
+            state.applicants = apiData.data;
+            state.totalCount = apiData.totalCount;
+            state.pageNumber =apiData.pageNumber;
+            state.pageSize = apiData.pageSize;
+        })
+        .addCase(fetchAllApplicants.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch Single
+        .addCase(fetchApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedApplicant = action.payload.data;
+        })
+        .addCase(fetchApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Create
+        .addCase(createApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(createApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedId = action.payload.data;
+        })
+        .addCase(createApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+         //Update
+        .addCase(updateApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(updateApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedId = action.payload.data;
+        })
+        .addCase(updateApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Delete
+        .addCase(deleteApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(deleteApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedId = action.payload.data;
+        })
+        .addCase(deleteApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+    }
+});
+
+export const { setPageNumber, setPageSize, setSearchTerm, clearSelectedApplicant } = applicantSlice.actions;
+export default applicantSlice.reducer;

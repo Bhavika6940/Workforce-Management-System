@@ -32,7 +32,7 @@ const JobsList = () =>  {
         { field: 'location', headerName: 'Location', width: 200 },
         { field: 'jobDescription', headerName: 'Job Description', width: 200 },
         { field: 'salary', headerName: 'Salary', width: 200 },
-        { field: 'status', headerName: 'Status', width: 200 }
+        { field: 'status', headerName: 'Status', width: 100 }
     ];
 
     const handlePageChange = (newPage: number) => {

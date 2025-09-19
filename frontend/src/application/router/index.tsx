@@ -15,6 +15,10 @@ import JobsListPage from '../../ui/pages/jobs/JobListPage';
 import JobViewPage from '../../ui/pages/jobs/JobViewPage';
 import JobEditPage from '../../ui/pages/jobs/JobEditPage';
 import JobAddPage from '../../ui/pages/jobs/JobAddPage';
+import ApplicantsListPage from '../../ui/pages/applicants/ApplicantListPage';
+import ApplicantAddPage from '../../ui/pages/applicants/ApplicantAddPage';
+import ApplicantEditPage from '../../ui/pages/applicants/ApplicantEditPage';
+import ApplicantViewPage from '../../ui/pages/applicants/ApplicantViewPage';
 
 const AppRouter = () => {
   return (
@@ -40,6 +44,11 @@ const AppRouter = () => {
             <Route path={ROUTES.JOBVIEW} element={ <JobViewPage /> } />
             <Route path={ROUTES.JOBADD} element={ <JobAddPage /> } />
             <Route path={ROUTES.JOBEDIT} element={ <JobEditPage /> } />
+            {/* Applicants Route */}
+            <Route path={ROUTES.APPLICANTS} element={ <ApplicantsListPage /> } />
+            <Route path={ROUTES.APPLICANTVIEW} element={ <ApplicantViewPage /> } />
+            <Route path={ROUTES.APPLICANTADD} element={ <ApplicantAddPage /> } />
+            <Route path={ROUTES.APPLICANTEDIT} element={ <ApplicantEditPage /> } />
         </Route>
       </Route>
 

@@ -15,4 +15,9 @@ export const ROUTES = {
     JOBVIEW:"/jobs/view/:id",
     JOBADD:"/jobs/add",
     JOBEDIT:"/jobs/edit/:id",
+    //Applicants
+    APPLICANTS: "/applicants",
+    APPLICANTVIEW:"/applicants/view/:id",
+    APPLICANTADD:"/applicants/add",
+    APPLICANTEDIT:"/applicants/edit/:id",
 }

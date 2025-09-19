@@ -1,0 +1,43 @@
+export interface GetAllApplicantsDto {
+    id: number;
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    technologyStack: string;
+    totalExperience: number;
+}
+
+export interface GetApplicantDto {
+    id: number;
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    technologyStack: string;
+    totalExperience: number;
+    isActive: boolean;
+}
+
+export interface CreateApplicantDto {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    technologyStack: string;
+    totalExperience: number;
+}
+
+export interface EditApplicantDto {
+    id: number;
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    technologyStack: string;
+    totalExperience: number;
+}

@@ -38,7 +38,6 @@ const ResetPassword = () => {
     };
     
     const result = await resetPasswordUserUseCase(resetPasswordFormData);
-    console.log(result);
 
     if(!result.success) 
     {
