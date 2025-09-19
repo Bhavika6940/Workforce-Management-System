@@ -67,28 +67,28 @@ const JobEdit = () => {
 
   return (
     <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, width: 800, borderRadius: 2, textAlign: "left" }}>
+        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
             <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
                 Job Details
             </Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={2}>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>
-                   <Grid size={6}>
+                   <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="jobCode" control={control} label="Job Code" disabled required fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="title" control={control} label="Title" required fullWidth />
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="department" control={control} label="Department" required fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="location" control={control} label="Location" required fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="salary" control={control} type="number" label="Salary"  required fullWidth/>
                     </Grid>
                     <Grid size={12}>
