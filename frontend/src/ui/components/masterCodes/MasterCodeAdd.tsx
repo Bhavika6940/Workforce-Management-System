@@ -1,19 +1,22 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppDispatch } from '../../../application/store/hook';
-import { createMasterCode } from '../../../application/features/masterCode/masterCodeThunk';
+import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
+import { createMasterCode, fetchAllCodeTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate } from 'react-router-dom';
 import { masterCodeAddSchema, type MasterCodeAddFormData } from '../../../domain/validations/masterCodeSchema';
 import { Box, Grid, Paper, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useEffect } from 'react';
+import ControlledSelect from '../common/select/ControlledSelect';
 
 const MasterCodeAdd = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { showMessage } = useAppSnackbar();
+  const { masterCodeAllTypes } = useAppSelector((state) => state.masterCode);
   const { control, handleSubmit } = useForm<MasterCodeAddFormData>({ resolver: zodResolver(masterCodeAddSchema),
     defaultValues: {
         codeType: '',
@@ -33,6 +36,12 @@ const MasterCodeAdd = () => {
     }
   };
 
+  useEffect(() => {
+    dispatch(fetchAllCodeTypesMasterCodes());
+  }, [dispatch]);
+
+  console.log("masterCodeAllTypes", masterCodeAllTypes);
+
   return (
        <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
@@ -42,7 +51,9 @@ const MasterCodeAdd = () => {
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={2}>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="codeType" control={control} label="Code Type" required fullWidth />
+                        <ControlledSelect name="codeType" control={control} label="CodeType" id="codeType" 
+                          options={masterCodeAllTypes.map((masterCode) => ({ label: masterCode, value: masterCode }))} 
+                        />
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="codeName" control={control} label="Code name" required fullWidth/>

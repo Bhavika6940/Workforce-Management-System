@@ -66,7 +66,7 @@ namespace JobPortal.Infrastructure.Seeder
 
             //MasterCode Permission
             modelBuilder.Entity<Permission>().HasData(
-                  new Permission { Id = 32, Name = "MasterCode.GetMasterCodes", DisplayName = "View", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                  new Permission { Id = 32, Name = "MasterCode.GetAllMasterCodes", DisplayName = "ViewAll", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 33, Name = "MasterCode.AddMasterCode", DisplayName = "Create", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 34, Name = "MasterCode.UpdateMasterCode", DisplayName = "Update", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 35, Name = "MasterCode.DeleteMasterCode", DisplayName = "Delete", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }

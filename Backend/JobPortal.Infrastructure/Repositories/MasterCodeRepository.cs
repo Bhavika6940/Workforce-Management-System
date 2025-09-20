@@ -24,6 +24,15 @@ namespace JobPortal.Infrastructure.Repositories
             return await _dbContext.MasterCodes.Where(mc => mc.CodeType == codeType && mc.IsActive == true).ToListAsync();
         }
 
+        public async Task<List<string>> GetAllCodeTypesAsync()
+        {
+            return await _dbContext.MasterCodes
+                            .Where(mc => mc.IsActive)
+                            .Select(mc => mc.CodeType)
+                            .Distinct()
+                            .ToListAsync();
+        }
+
         public async Task<bool> IsValidCodeIdAsync(int id, string codeType)
         {
             return await _dbContext.MasterCodes.AnyAsync(mc => mc.Id == id && mc.CodeType == codeType);

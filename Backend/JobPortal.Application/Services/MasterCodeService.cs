@@ -61,16 +61,28 @@ namespace JobPortal.Application.Services
         public async Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string codeType)
         {
             string cacheKey = $"MasterCodes_{codeType}";
-            
-            var result  = await _cache.GetOrAddAsync(cacheKey, async() =>
+
+            var result = await _cache.GetOrAddAsync(cacheKey, async() =>
             {
                 var masterCodes = await _uow.MasterCodes.GetByCodeTypeAsync(codeType);
-                return _mapper.Map<List<MasterCodeDto>>(masterCodes); ; 
+                return _mapper.Map<List<MasterCodeDto>>(masterCodes);
             });
-            
-            return Result<List<MasterCodeDto>>.Success(result, "Master code with type fetched successfully."); 
+
+            return Result<List<MasterCodeDto>>.Success(result, "Master code with type fetched successfully.");
         }
 
+        public async Task<Result<List<string>>> GetAllMasterCodeTypes()
+        {
+            string cacheKey = $"MasterCodes_allCodeTypes";
+
+            var result = await _cache.GetOrAddAsync(cacheKey, async () =>
+            {
+                return await _uow.MasterCodes.GetAllCodeTypesAsync();
+            });
+
+            return Result<List<string>>.Success(result, "All master code types fetched successfully.");
+        }
+   
         public async Task<Result<bool>> CheckValidMasterCodeAsync(int id, string codeType)
         {
             bool result = await _uow.MasterCodes.IsValidCodeIdAsync(id, codeType);

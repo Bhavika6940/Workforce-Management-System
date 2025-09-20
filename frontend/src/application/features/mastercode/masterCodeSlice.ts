@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllMasterCodes, createMasterCode, updateMasterCode, deleteMasterCode, fetchMasterCode, fetchTypesMasterCodes } from "../masterCode/masterCodeThunk";
+import { fetchAllMasterCodes, createMasterCode, updateMasterCode, deleteMasterCode, fetchMasterCode, fetchTypesMasterCodes, fetchAllCodeTypesMasterCodes } from "../masterCode/masterCodeThunk";
 import type { GetAllMasterCodesDto, GetMasterCodeDto, GetMasterCodeTypesDto } from "../../../domain/dto/masterCode.dto";
 
 export interface MasterCodeState {
     masterCodes: GetAllMasterCodesDto[];
     masterCodeTypes: GetMasterCodeTypesDto[];
+    masterCodeAllTypes : string[];
     selectedMasterCode: GetMasterCodeDto | null;
     selectedId: number;
     totalCount: number;
@@ -22,6 +23,7 @@ export interface MasterCodeState {
 export const initialState: MasterCodeState = {
     masterCodes: [],
     masterCodeTypes: [],
+    masterCodeAllTypes: [],
     selectedMasterCode: null,
     selectedId: 0,
     totalCount: 0,
@@ -84,6 +86,22 @@ const masterCodeSlice = createSlice({
             state.masterCodeTypes = action.payload.data;
         })
         .addCase(fetchTypesMasterCodes.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch All Types  
+        .addCase(fetchAllCodeTypesMasterCodes.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllCodeTypesMasterCodes.fulfilled, (state, action) => {
+              console.log("action.payload", action.payload);
+
+            state.loading = false;
+            state.success = true;
+            state.masterCodeAllTypes = action.payload.data;
+        })
+        .addCase(fetchAllCodeTypesMasterCodes.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

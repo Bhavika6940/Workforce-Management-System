@@ -54,7 +54,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<UpdateMasterCodeDto, MasterCode>();
             CreateMap<MasterCode, MasterCodeDto>();
             CreateMap<MasterCode, MasterCodeListDto>();
-
+            
             //Menu Mappings
             CreateMap<Menu, MenuDto>().ForMember(dest => dest.ChildMenus,
                 opt => opt.MapFrom(src => src.ChildMenus.Any() ? src.ChildMenus.OrderBy(c => c.SortOrder) : null));

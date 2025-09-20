@@ -113,6 +113,32 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        ///// Get all master code types 
+        ///// </summary>
+        ///// <returns>List of master codes with all code types</returns>
+        [HttpGet("types/get/all")]
+        public async Task<IActionResult> GetAllMasterCodeTypes()
+        {
+            try
+            {
+                var result = await _masterCodeService.GetAllMasterCodeTypes();
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<List<string>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<string>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetching master code types : " + ex.Message);
+                return BadRequest(ApiResponse<List<string>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Master codes types request completed.");
+            }
+        }
+
+        /// <summary>
         /// Add new master code
         /// </summary>
         /// <param name="createMasterCodeDto">Master code id, code type, code name and display name.</param>

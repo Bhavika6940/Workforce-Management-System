@@ -15,6 +15,18 @@ export const fetchAllMasterCodes = createAsyncThunk<ApiResponse<PaginatedRespons
     }
 );
 
+export const fetchAllCodeTypesMasterCodes = createAsyncThunk<ApiResponse<string[]>, void>(
+    "masterCodes/fetchAllCodeTypes",
+    async (_, {rejectWithValue}) => {
+        try {
+            return await masterCodeService.getAllMasterCodeTypes();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
 export const fetchTypesMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeTypesDto[]>, string>(
     "masterCodes/fetchTypes",
     async (codeType, {rejectWithValue}) => {
