@@ -47,13 +47,11 @@ const MasterCodeDetails = () => {
 
     const masterCodeDetails = [
         {label: "ID", value: selectedMasterCode.id},
-        {label: "MasterCode Code", value: selectedMasterCode.masterCodeCode},
-        {label: "Title", value: selectedMasterCode.title},
-        {label: "Department" , value: selectedMasterCode.department},
-        {label: "Location", value: selectedMasterCode.location},
-        {label: "Description", value: selectedMasterCode.masterCodeDescription },
-        {label: "Salary", value: selectedMasterCode.salary },
-        {label: "Status", value: selectedMasterCode.status }
+        {label: "Code Name", value: selectedMasterCode.codeName},
+        {label: "Code Type", value: selectedMasterCode.codeType},
+        {label: "Display Name" , value: selectedMasterCode.displayName},
+        {label: "Sort Order", value: selectedMasterCode.sortOrder},
+        {label: "Is Active", value: !!selectedMasterCode.isActive ? "Yes" : "No"}
     ];
 
     return (
@@ -80,7 +78,7 @@ const MasterCodeDetails = () => {
                     styleType="contained" 
                     variant="primary" 
                     type="button" 
-                    onClick={() => navigate(`/masterCodes/edit/${selectedMasterCode.id}`)}
+                    onClick={() => navigate(`/mastercodes/edit/${selectedMasterCode.id}`)}
                 />
                 <Button 
                     label="Back to List" 

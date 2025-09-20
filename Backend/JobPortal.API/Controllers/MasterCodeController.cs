@@ -1,4 +1,5 @@
 ﻿using JobPortal.API.Common;
+using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.MasterCodes;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Domain.Constants;
@@ -27,6 +28,62 @@ namespace JobPortal.API.Controllers
         }
 
         #region MasterCode Endpoints
+
+        /// <summary>
+        /// Get a paginated, sortable and searchable list of master codes. 
+        /// </summary>
+        /// <param name="masterCodeFiltersDto">Pagination, sorting and search parameters.</param>
+        /// <returns>A paginated list of master codes with metadata.</returns>
+        [HttpGet("get")]
+        public async Task<IActionResult> GetAllMasterCodes([FromQuery] MasterCodeFiltersDto masterCodeFiltersDto)
+        {
+            try
+            {
+                _logger.LogInformation("Received request to get all master codes");
+
+                var result = await _masterCodeService.GetAllAsync(masterCodeFiltersDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<PaginatedResponse<MasterCodeListDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<PaginatedResponse<MasterCodeListDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetching all master codes : " + ex.Message);
+                return BadRequest(ApiResponse<PaginatedResponse<MasterCodeListDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all master codes request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Get a master code by their unique ID.
+        /// </summary>
+        /// <param name="id">Master Code ID.</param>
+        /// <returns>Master code details if found; otherwise not found result.</returns>
+        [HttpGet("get/{id}")]
+        public async Task<IActionResult> GetByMasterCodeId(int id)
+        {
+            try
+            {
+                var result = await _masterCodeService.GetByMasterCodeIdAsync(id);
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<MasterCodeDto>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<MasterCodeDto>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetching master code by id : " + ex.Message);
+                return BadRequest(ApiResponse<MasterCodeDto>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get master code by id request completed for master code {id}", id);
+            }
+        }
 
         /// <summary>
         /// Get master code from type

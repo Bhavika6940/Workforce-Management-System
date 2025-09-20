@@ -15,14 +15,47 @@ namespace JobPortal.Application.Services
         private readonly IMapper _mapper;
         private readonly ICacheService _cache;
         private readonly IUserContextService _userContext;
-        public MasterCodeService(ILogger<MasterCodeService> logger, IUnitOfWork uow, 
-            IMapper mapper, ICacheService cache, IUserContextService userContext) 
+        public MasterCodeService(ILogger<MasterCodeService> logger, IUnitOfWork uow,
+            IMapper mapper, ICacheService cache, IUserContextService userContext)
         {
             _logger = logger;
             _uow = uow;
             _mapper = mapper;
             _cache = cache;
             _userContext = userContext;
+        }
+
+        public async Task<Result<PaginatedResponse<MasterCodeListDto>>> GetAllAsync(MasterCodeFiltersDto masterCodeFilterDto)
+        {
+            _logger.LogInformation("Get all master codes called.");
+            var (masterCodes, totalCount) = await _uow.MasterCodes.GetAllAsync(masterCodeFilterDto);
+            var masterCodeDtos = _mapper.Map<List<MasterCodeListDto>>(masterCodes);
+
+            var result = new PaginatedResponse<MasterCodeListDto>(masterCodeDtos, totalCount,
+                masterCodeFilterDto.PageNumber, masterCodeFilterDto.PageSize);
+
+            if (result == null)
+            {
+                _logger.LogWarning("Master codes not found");
+                return Result<PaginatedResponse<MasterCodeListDto>>.Fail("Master codes not found");
+            }
+
+            return Result<PaginatedResponse<MasterCodeListDto>>.Success(result, "Master codes retrieved successfully.");
+        }
+
+        public async Task<Result<MasterCodeDto>> GetByMasterCodeIdAsync(int id)
+        {
+            //Find master code data using id
+            var masterCode = await _uow.MasterCodes.GetByIdAsync(id);
+            if (masterCode == null)
+            {
+                _logger.LogWarning("Master Code not found in GetByMasterCodeId with id : {id}", id);
+                return Result<MasterCodeDto>.Fail("Master Code not found");
+            }
+
+            //Map master code and roles with id and name
+            var result = _mapper.Map<MasterCodeDto>(masterCode);
+            return Result<MasterCodeDto>.Success(result, "Master Code by id retrieved successfully.");
         }
 
         public async Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string codeType)

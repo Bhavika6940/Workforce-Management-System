@@ -29,7 +29,7 @@ const DataTableGrid = <T extends { id: string | number}>({
         headerName: "Actions",
         sortable: false,
         filterable: false,
-        width: 200,
+        minWidth: 250,
         renderCell: (params) => actions ? actions(params.row) : null
     };
 

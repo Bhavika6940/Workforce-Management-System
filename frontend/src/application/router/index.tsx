@@ -7,6 +7,10 @@ import ForgotPasswordPage from '../../ui/pages/auth/ForgotPasswordPage';
 import LogoutPage from '../../ui/pages/auth/LogoutPage';
 import MainLayout from '../../ui/layouts/MainLayout';
 import Dashboard from '../../ui/components/dashboard/Dashboard';
+import MasterCodesListPage from '../../ui/pages/masterCodes/MasterCodeListPage';
+import MasterCodeAddPage from '../../ui/pages/masterCodes/MasterCodeAddPage';
+import MasterCodeEditPage from '../../ui/pages/masterCodes/MasterCodeEditPage';
+import MasterCodeViewPage from '../../ui/pages/masterCodes/MasterCodeViewPage';
 import UsersListPage from '../../ui/pages/users/UserListPage';
 import UserViewPage from '../../ui/pages/users/UserViewPage';
 import UserEditPage from '../../ui/pages/users/UserEditPage';
@@ -34,6 +38,11 @@ const AppRouter = () => {
       <Route element={ <MainLayout />}>
         <Route element={<PrivateRoute />}>
             <Route path={ROUTES.DASHBAORD} element={ <Dashboard /> } />
+            {/* Master Codes Route */}
+            <Route path={ROUTES.MASTERCODES} element={ <MasterCodesListPage /> } />
+            <Route path={ROUTES.MASTERCODEVIEW} element={ <MasterCodeViewPage /> } />
+            <Route path={ROUTES.MASTERCODEADD} element={ <MasterCodeAddPage /> } />
+            <Route path={ROUTES.MASTERCODEEDIT} element={ <MasterCodeEditPage /> } />
             {/* Users Route */}
             <Route path={ROUTES.USERS} element={ <UsersListPage /> } />
             <Route path={ROUTES.USERVIEW} element={ <UserViewPage /> } />

@@ -25,14 +25,11 @@ const MasterCodesList = () =>  {
     }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
-        { field: 'masterCodeCode', headerName: 'MasterCode Code', width: 150 },
-        { field: 'title', headerName: 'Title', width: 150 },
-        { field: 'department', headerName: 'Department', width: 150 },
-        { field: 'location', headerName: 'Location', width: 200 },
-        { field: 'masterCodeDescription', headerName: 'MasterCode Description', width: 200 },
-        { field: 'salary', headerName: 'Salary', width: 200 },
-        { field: 'status', headerName: 'Status', width: 200 }
+        { field: 'id', headerName: 'ID', width: 100 },
+        { field: 'codeName', headerName: 'Code Name', width: 300 },
+        { field: 'codeType', headerName: 'Code Type', width: 200 },
+        { field: 'displayName', headerName: 'Display Name', width: 300 },
+        { field: 'sortOrder', headerName: 'Sort Order', width: 100 },
     ];
 
     const handlePageChange = (newPage: number) => {
@@ -68,18 +65,18 @@ const MasterCodesList = () =>  {
         <Typography variant="h6" >MasterCodes</Typography>
         <Box sx={{ pt: 2, pb: 2 }}>
             <Button 
-                label="Add New MasterCode" 
+                label="Add New Master Code" 
                 styleType="contained" 
                 variant="primary" 
                 type="button" 
-                onClick={() => navigate("/masterCodes/add")}
+                onClick={() => navigate("/mastercodes/add")}
             />
         </Box>
 
         <Input  
             label="Search"
             name="search"
-            placeholder="Enter masterCode code, title, department, description or location"
+            placeholder="Enter master code name, code type and display name"
             value={searchTerm}
             onChange={(e) => dispatch(setSearchTerm(e.target.value))}
             fullWidth
@@ -96,10 +93,10 @@ const MasterCodesList = () =>  {
             actions={(row) => (
             <>
                 <Button label="View" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/masterCodes/view/${row.id}`)}
+                    onClick={() => navigate(`/mastercodes/view/${row.id}`)}
                 />
                 <Button label="Edit" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/masterCodes/edit/${row.id}`)}
+                    onClick={() => navigate(`/mastercodes/edit/${row.id}`)}
                 />
                 <Button label="Delete" variant="primary" styleType="text" type="button"
                     onClick={() => handleOpenDelete(row.id)}
@@ -109,8 +106,8 @@ const MasterCodesList = () =>  {
 
         <Dialog 
             open={openDelete} 
-            title="Delete MasterCode"
-            description={"Are you sure you want to delete this masterCode? This action cannot be undone."}
+            title="Delete Master Code"
+            description={"Are you sure you want to delete this master code? This action cannot be undone."}
             onClose={handleCloseDelete}
             onConfirm={handleConfirmDelete}
         />

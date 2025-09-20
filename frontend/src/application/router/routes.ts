@@ -11,10 +11,10 @@ export const ROUTES = {
     ROLECODEADD:"/roles/add",
     ROLECODEEDIT:"/roles/edit/:id",
     //Master Codes
-    MASTERCODES: "/masterCodes",
-    MASTERCODEVIEW:"/masterCodes/view/:id",
-    MASTERCODEADD:"/masterCodes/add",
-    MASTERCODEEDIT:"/masterCodes/edit/:id",
+    MASTERCODES: "/mastercodes",
+    MASTERCODEVIEW:"/mastercodes/view/:id",
+    MASTERCODEADD:"/mastercodes/add",
+    MASTERCODEEDIT:"/mastercodes/edit/:id",
     //Users
     USERS: "/users",
     USERVIEW:"/users/view/:id",

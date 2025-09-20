@@ -13,7 +13,6 @@ const MasterCodeAdd = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  
   const { showMessage } = useAppSnackbar();
   const { control, handleSubmit } = useForm<MasterCodeAddFormData>({ resolver: zodResolver(masterCodeAddSchema),
     defaultValues: {
@@ -27,7 +26,7 @@ const MasterCodeAdd = () => {
     const result = await dispatch(createMasterCode(data)).unwrap();
     if (result.success) {
       showMessage(result.message, "success");
-      navigate('/masterCodes');
+      navigate('/mastercodes');
     }
     else {
       showMessage(result.message, "error");

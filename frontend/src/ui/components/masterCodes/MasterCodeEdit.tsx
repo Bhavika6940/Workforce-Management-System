@@ -22,19 +22,17 @@ const MasterCodeEdit = () => {
   const { control, handleSubmit, reset } = useForm<MasterCodeEditFormData>({ resolver: zodResolver(masterCodeEditSchema),
     defaultValues: {
         id: 0,
-        masterCodeCode: '',
-        title: '',
-        department: '',
-        location: '',
-        masterCodeDescription: '',
-        salary: 0
+        codeName: '',
+        codeType: '',
+        displayName: '',
+        sortOrder: 0,
   }});
 
   const onSubmit = async (data: MasterCodeEditFormData) => {
   const result = await dispatch(updateMasterCode(data)).unwrap();
     if (result.success) {
       showMessage(result.message, "success");
-      navigate('/masterCodes', {state: {message: result.message }});
+      navigate('/mastercodes', {state: {message: result.message }});
     }
     else {
       showMessage(result.message, "error");
@@ -54,12 +52,10 @@ const MasterCodeEdit = () => {
         if(selectedMasterCode) {
             reset({
                 id: selectedMasterCode.id,
-                masterCodeCode: selectedMasterCode.masterCodeCode,
-                title: selectedMasterCode.title,
-                department: selectedMasterCode.department,
-                location: selectedMasterCode.location,
-                masterCodeDescription: selectedMasterCode.masterCodeDescription,
-                salary: selectedMasterCode.salary,
+                codeName: selectedMasterCode.codeName,
+                codeType: selectedMasterCode.codeType,
+                displayName: selectedMasterCode.displayName,
+                sortOrder: selectedMasterCode.sortOrder,
                 isActive: selectedMasterCode.isActive,
             })
         }
@@ -77,28 +73,22 @@ const MasterCodeEdit = () => {
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>
                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="masterCodeCode" control={control} label="MasterCode Code" disabled required fullWidth/>
+                        <ControlledInput name="codeName" control={control} label="Code Name" disabled required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="title" control={control} label="Title" required fullWidth />
+                        <ControlledInput name="codeType" control={control} label="Code Type" disabled required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="department" control={control} label="Department" required fullWidth/>
+                        <ControlledInput name="displayName" control={control} label="Display Name" required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="location" control={control} label="Location" required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="salary" control={control} type="number" label="Salary"  required fullWidth/>
-                    </Grid>
-                    <Grid size={12}>
-                        <ControlledInput name="masterCodeDescription" control={control} label="MasterCode Description" multiline={true} rows={4} required fullWidth/>
+                        <ControlledInput name="sortOrder" control={control} label="Sort Order" type="number" required fullWidth/>
                     </Grid>
                 </Grid>   
                 <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                     <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
-                        onClick={() => navigate(`/masterCodes`)}    
+                        onClick={() => navigate(`/mastercodes`)}    
                     />
                     <Button label="Save" styleType="contained" variant="primary" type="submit" />
                 </Box>  

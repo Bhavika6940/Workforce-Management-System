@@ -53,6 +53,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateMasterCodeDto, MasterCode>();
             CreateMap<UpdateMasterCodeDto, MasterCode>();
             CreateMap<MasterCode, MasterCodeDto>();
+            CreateMap<MasterCode, MasterCodeListDto>();
 
             //Menu Mappings
             CreateMap<Menu, MenuDto>().ForMember(dest => dest.ChildMenus,
