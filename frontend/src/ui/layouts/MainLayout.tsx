@@ -25,13 +25,15 @@ const MainLayout: React.FC = () => {
                 <Sidebar open={openDrawer} onClose={handleToggleDrawer} />
                 
                 {/* Main content renders here */}
-                <Box component="main" sx={{ 
-                    p:1, 
-                    flex: 1, 
-                    overflow: "auto",
-                    position: "relative",
-                    zIndex: 1,
-                }}>
+                <Box component="main" 
+                    sx={{ 
+                        flex: 1, 
+                        overflow: "auto",
+                        position: "relative",
+                        maxWidth: "100vw",     // Prevents overflow beyond viewport
+                        zIndex: 1,
+                    }}
+                >
                     <Outlet />
                 </Box>
                 

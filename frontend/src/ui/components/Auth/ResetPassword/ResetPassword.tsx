@@ -92,19 +92,21 @@ const ResetPassword = () => {
             />
 
            <Box gap={1} sx={{ mt: 2, display: "flex", justifyContent: "center"}}>
-                <Button 
-                    label="Save" 
-                    variant="primary" 
-                    styleType="contained" 
-                    disabled={loading} 
-                    type="submit"/>
-                <Button 
-                    label="Back to Login" 
-                    variant="primary" 
-                    styleType="outlined" 
-                    disabled={loading} 
-                    type="button" 
-                    onClick={() => navigate('/login')} />
+              <Button 
+                label="Back to Login" 
+                variant="primary" 
+                styleType="outlined" 
+                disabled={loading} 
+                type="button" 
+                onClick={() => navigate('/login')} 
+              />
+              <Button 
+                label="Save" 
+                variant="primary" 
+                styleType="contained" 
+                disabled={loading} 
+                type="submit"
+              />
             </Box>
         </form>
       </Paper>
