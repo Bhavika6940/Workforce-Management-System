@@ -6,6 +6,7 @@ export interface GetAllJobsDto {
     location: string;
     jobDescription: string;
     salary: number;
+    statusId: number;
     status: string;
 }
 
@@ -17,7 +18,7 @@ export interface GetJobDto {
     location: string;
     jobDescription: string;
     salary: number;
-    statusId: string;
+    statusId: number;
     status: string;
     isActive: boolean;
 }
@@ -39,4 +40,11 @@ export interface EditJobDto {
     jobDescription: string;
     salary: number;
     isActive: boolean;
+}
+
+export interface SetJobStatusDto {
+    id: number;
+    jobCode: string;
+    statusId: number;
+    statusCodeType: string;
 }

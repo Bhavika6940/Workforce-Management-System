@@ -13,11 +13,13 @@ interface DialogProps {
   open: boolean;
   title: string;
   description?: string; 
+  content?: React.ReactNode;
+  actions?: React.ReactNode;
   onClose: () => void;
   onConfirm: () => void;
 }
 
-const Dialog: React.FC<DialogProps> = ({ open, title, description, onClose, onConfirm }) => {
+const Dialog: React.FC<DialogProps> = ({ open, title, description, content, onClose, onConfirm }) => {
   return (
     <MuiDialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>{title}</DialogTitle>
@@ -25,10 +27,11 @@ const Dialog: React.FC<DialogProps> = ({ open, title, description, onClose, onCo
         <DialogContentText>
           {description}
         </DialogContentText>
+        {content}
       </DialogContent>
       <DialogActions>
         <Button label="Cancel" variant="primary" onClick={onClose} styleType="outlined" />
-        <Button label="Confirm" variant="primary" onClick={onConfirm} styleType="contained" />
+        <Button label="Confirm" variant="primary" onClick={onConfirm} styleType="contained"  />
       </DialogActions>
     </MuiDialog>
   );

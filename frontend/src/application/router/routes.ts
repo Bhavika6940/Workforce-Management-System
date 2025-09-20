@@ -5,6 +5,16 @@ export const ROUTES = {
     RESET_PASSWORD : "/reset-password",
     LOGOUT : "/logout",
     DASHBAORD: "/dashboard",
+    //Roles
+    ROLECODES: "/roles",
+    ROLECODEVIEW:"/roles/view/:id",
+    ROLECODEADD:"/roles/add",
+    ROLECODEEDIT:"/roles/edit/:id",
+    //Master Codes
+    MASTERCODES: "/masterCodes",
+    MASTERCODEVIEW:"/masterCodes/view/:id",
+    MASTERCODEADD:"/masterCodes/add",
+    MASTERCODEEDIT:"/masterCodes/edit/:id",
     //Users
     USERS: "/users",
     USERVIEW:"/users/view/:id",

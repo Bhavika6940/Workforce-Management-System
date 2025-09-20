@@ -64,8 +64,9 @@ namespace JobPortal.Application.Mappings
             CreateMap<Job, JobDto>()
                 .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.Id))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.DisplayName));
-            CreateMap<Job, JobListDto>().ForMember(dest => dest.Status,
-             opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.DisplayName));
+            CreateMap<Job, JobListDto>()
+                .ForMember(dest => dest.StatusId, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.Id))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.JobStatusMappings.FirstOrDefault().MasterCode.DisplayName));
             CreateMap<JobFilterDto, Job>();
 
             //Applicant Mapping

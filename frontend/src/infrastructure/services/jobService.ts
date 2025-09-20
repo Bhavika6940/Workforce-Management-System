@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllJobsDto, GetJobDto, CreateJobDto, EditJobDto } from "../../domain/dto/job.dto";
+import type { GetAllJobsDto, GetJobDto, CreateJobDto, EditJobDto, SetJobStatusDto } from "../../domain/dto/job.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const jobService = {
@@ -8,7 +8,7 @@ export const jobService = {
         return res.data;
     },
 
-      async getJob(id: string) : Promise<ApiResponse<GetJobDto>> {
+    async getJob(id: string) : Promise<ApiResponse<GetJobDto>> {
         const res = await api.get<ApiResponse<GetJobDto>>(`/api/job/get/${id}`);
         return res.data;
     },
@@ -26,5 +26,11 @@ export const jobService = {
     async deleteJob(id: number) : Promise<ApiResponse<number>> {
         const res = await api.delete<ApiResponse<number>>(`/api/job/delete/${id}`);
         return res.data;
-    }
+    },
+
+    async setJobStatus(dto: SetJobStatusDto) : Promise<ApiResponse<number>> {
+        const res = await api.patch<ApiResponse<number>>("/api/job/set-status", dto);
+        return res.data;
+    },
+
 };

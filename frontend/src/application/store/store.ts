@@ -6,11 +6,13 @@ import snackbarReducer from "../features/snackbar/snackbarSlice";
 import userReducer  from "../features/user/userSlice";
 import jobReducer  from "../features/job/jobSlice";
 import applicantReducer  from "../features/applicant/applicantSlice";
+import masteCodeReducer from "../features/masterCode/masterCodeSlice";
 
 export const store = configureStore({
     reducer: {
         snackbar: snackbarReducer,
         auth: authReducer,
+        masterCode: masteCodeReducer,
         role: roleReducer,
         menu: menuReducer,
         user: userReducer,
