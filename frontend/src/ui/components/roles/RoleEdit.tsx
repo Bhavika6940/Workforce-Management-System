@@ -11,7 +11,6 @@ import { useEffect } from 'react';
 import { clearSelectedRole } from '../../../application/features/role/roleSlice';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
-import { permission } from 'process';
 import type { EditRoleDto } from '../../../domain/dto/role.dto';
 
 const RoleEdit = () => {
@@ -39,7 +38,6 @@ const RoleEdit = () => {
             })) ?? []
     }
 
-    console.log(payload);
     const result = await dispatch(updateRole(payload)).unwrap();
         if (result.success) {
         showMessage(result.message, "success");
