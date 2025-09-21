@@ -9,7 +9,7 @@ export const roleEditSchema = z.object({
     id: z.number().min(1, "Role ID is required"),
     displayName: z.string().min(1, "Role display name is required"),
     isActive: z.boolean(),
-    permissions: z.array(EditPermissionDtoSchema).optional(), // 👈 optional array
+    permissions: z.array(EditPermissionDtoSchema).optional(), 
 });
 
 export type RoleEditFormData = z.infer<typeof roleEditSchema>;

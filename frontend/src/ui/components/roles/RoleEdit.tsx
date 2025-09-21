@@ -12,6 +12,7 @@ import { clearSelectedRole } from '../../../application/features/role/roleSlice'
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import type { EditRoleDto } from '../../../domain/dto/role.dto';
+import Checkbox from '../common/checkbox/Checkbox';
 
 const RoleEdit = () => {
   const dispatch = useAppDispatch();
@@ -31,21 +32,20 @@ const RoleEdit = () => {
         id: data.id,
         displayName: data.displayName,
         isActive: data.isActive,
-        permissions: selectedRole?.permissions
-            .map((permission) => ({
-                permissionId: permission.permissionId, 
-                isActive: permission.isActive
-            })) ?? []
-    }
+        permissions: data.permissions?.map((p) => ({
+                    permissionId: p.permissionId,
+                    isActive: p.isActive
+        })) ?? [],
+    };
 
     const result = await dispatch(updateRole(payload)).unwrap();
-        if (result.success) {
+    if (result.success) {
         showMessage(result.message, "success");
         navigate('/roles', {state: {message: result.message }});
-        }
-        else {
+    }
+    else {
         showMessage(result.message, "error");
-        }
+    }
   };
 
     useEffect(() => {
@@ -62,7 +62,11 @@ const RoleEdit = () => {
             reset({
                 id: selectedRole.id,
                 displayName: selectedRole.displayName,
-                isActive: selectedRole.isActive
+                isActive: selectedRole.isActive,
+                permissions: selectedRole?.permissions.map((p) => ({
+                    permissionId: p.permissionId,
+                    isActive: p.isActive
+                }))
             })
         }
     }, [selectedRole, reset]);
@@ -81,8 +85,27 @@ const RoleEdit = () => {
                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="displayName" control={control} label="Role Code" required fullWidth/>
                     </Grid>
-                </Grid>   
-                <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                         <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <Typography variant="h6">Permissions</Typography>
+                    </Grid>
+                    {selectedRole?.permissions.length === 0 ? 
+                            (<Typography color="textSecondary">No permission assigned</Typography>) 
+                            : (selectedRole?.permissions?.map((p, index) => (
+                                <Grid size={{ xs: 12, md: 4 }}>
+                                    <ControlledCheckbox 
+                                        key={p.permissionId}
+                                        name={`permissions.${index}.isActive` as const} 
+                                        control={control} 
+                                        label={`${p.name} - ${p.displayName}`}
+                                    />
+                                </Grid>
+                                ))
+                            )
+                     } 
+                </Grid>
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                     <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
                         onClick={() => navigate(`/roles`)}    

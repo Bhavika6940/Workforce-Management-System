@@ -44,7 +44,7 @@ const RoleAdd = () => {
                         <ControlledInput name="name" control={control} label="Role Name" required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="displayName" control={control} label="Role Display Name" required fullWidth />
+                        <ControlledInput name="displayName" control={control} label="Display Name" required fullWidth />
                     </Grid>
                 </Grid>   
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>

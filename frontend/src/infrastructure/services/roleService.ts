@@ -1,6 +1,6 @@
 import api from "../../infrastructure/api/apiClient";
 import type { GetAllRolesDto, GetRoleDto, CreateRoleDto, EditRoleDto } from "../../domain/dto/role.dto";
-import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
+import type { ApiResponse } from "../../domain/shared/apiResponse";
 
 export const roleService = {
     async getRoles() : Promise<ApiResponse<GetAllRolesDto[]>> {
