@@ -23,13 +23,13 @@ namespace JobPortal.Application.Mappings
 {
     public class AutoMapperProfile : Profile
     {
-        public AutoMapperProfile() 
+        public AutoMapperProfile()
         {
             //User Mappings
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
             CreateMap<User, UserDto>().ForMember(dest => dest.Roles,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName}).ToList()));
+             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName }).ToList()));
             CreateMap<User, UserListDto>().ForMember(dest => dest.RoleNames,
              opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
 
@@ -41,20 +41,25 @@ namespace JobPortal.Application.Mappings
               urm => new PermissionWithStatusDto
               {
                   PermissionId = urm.PermissionId,
+                  Name = ExtractPrefix(urm.Permission.Name),
                   DisplayName = urm.Permission.DisplayName,
                   IsActive = urm.IsActive
               }).ToList()));
             CreateMap<Role, RoleListDto>().ForMember(dest => dest.Permissions,
-              opt => opt.MapFrom(src => src.RolePermissionMapping.Select(
-              urm => new PermissionWithStatusDto { PermissionId = urm.PermissionId, 
-              DisplayName = urm.Permission.DisplayName, IsActive = urm.IsActive }).ToList())); 
+              opt => opt.MapFrom(src => src.RolePermissionMapping.Select(urm => new PermissionWithStatusDto
+              {
+                  PermissionId = urm.PermissionId,
+                  Name = ExtractPrefix(urm.Permission.Name),
+                  DisplayName = urm.Permission.DisplayName,
+                  IsActive = urm.IsActive
+              }).ToList()));
 
             //Master Code Mappings
             CreateMap<CreateMasterCodeDto, MasterCode>();
             CreateMap<UpdateMasterCodeDto, MasterCode>();
             CreateMap<MasterCode, MasterCodeDto>();
             CreateMap<MasterCode, MasterCodeListDto>();
-            
+
             //Menu Mappings
             CreateMap<Menu, MenuDto>().ForMember(dest => dest.ChildMenus,
                 opt => opt.MapFrom(src => src.ChildMenus.Any() ? src.ChildMenus.OrderBy(c => c.SortOrder) : null));
@@ -112,7 +117,12 @@ namespace JobPortal.Application.Mappings
             CreateMap<InterviewRound, InterviewRoundDto>()
                 .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
-        
+
+        }
+
+        private string? ExtractPrefix(string name)
+        {
+            return name?.Contains('.') == true ? name.Split('.')[0] : name;
         }
     }
 }

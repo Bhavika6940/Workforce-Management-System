@@ -23,6 +23,10 @@ import ApplicantsListPage from '../../ui/pages/applicants/ApplicantListPage';
 import ApplicantAddPage from '../../ui/pages/applicants/ApplicantAddPage';
 import ApplicantEditPage from '../../ui/pages/applicants/ApplicantEditPage';
 import ApplicantViewPage from '../../ui/pages/applicants/ApplicantViewPage';
+import RolesListPage from '../../ui/pages/roles/RoleListPage';
+import RoleAddPage from '../../ui/pages/roles/RoleAddPage';
+import RoleEditPage from '../../ui/pages/roles/RoleEditPage';
+import RoleViewPage from '../../ui/pages/roles/RoleViewPage';
 
 const AppRouter = () => {
   return (
@@ -38,6 +42,11 @@ const AppRouter = () => {
       <Route element={ <MainLayout />}>
         <Route element={<PrivateRoute />}>
             <Route path={ROUTES.DASHBAORD} element={ <Dashboard /> } />
+            {/* Roles Route */}
+            <Route path={ROUTES.ROLES} element={ <RolesListPage /> } />
+            <Route path={ROUTES.ROLEVIEW} element={ <RoleViewPage /> } />
+            <Route path={ROUTES.ROLEADD} element={ <RoleAddPage /> } />
+            <Route path={ROUTES.ROLEEDIT} element={ <RoleEditPage /> } />
             {/* Master Codes Route */}
             <Route path={ROUTES.MASTERCODES} element={ <MasterCodesListPage /> } />
             <Route path={ROUTES.MASTERCODEVIEW} element={ <MasterCodeViewPage /> } />

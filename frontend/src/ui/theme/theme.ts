@@ -89,6 +89,14 @@ const theme = createTheme({
                 },
             },
         },
+        MuiAccordionSummary: {
+            styleOverrides: {
+                root: {
+                    // backgroundColor: 'primary.main',
+                    color: 'primary.main'
+                },
+            },
+        },
     },
     palette: {
         primary: {

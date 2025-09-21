@@ -38,9 +38,10 @@ export interface EditUserDto {
 
 export interface Permission
 {
-    permissionId: string;
+    permissionId: number;
+    name: string;
     displayName: string;
-    isActive: string;
+    isActive: boolean;
 }
 
 export interface Role {

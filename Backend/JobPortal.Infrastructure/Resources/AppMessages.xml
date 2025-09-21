@@ -12,8 +12,8 @@
 	<RoleNameIsRequired>Role name id is required.</RoleNameIsRequired>
 	<RoleNameLengthIsRequired>Role name must not exceed 200 characters.</RoleNameLengthIsRequired>
 	
-	<RoleDispNameIsRequired>Role dispaly name id is required.</RoleDispNameIsRequired>
-	<RoleDispNameLenIsRequired>Role dispaly name must not exceed 200 characters.</RoleDispNameLenIsRequired>
+	<RoleDisplayNameIsRequired>Role dispaly name id is required.</RoleDisplayNameIsRequired>
+	<RoleDisplayNameLenIsRequired>Role dispaly name must not exceed 200 characters.</RoleDisplayNameLenIsRequired>
 
 	<!--User Field -->
 	<UsernameIsRequired>Username field is required.</UsernameIsRequired>

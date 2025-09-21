@@ -1,5 +1,5 @@
 import React from 'react';
-import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
+import { Controller, type Control, type ControllerRenderProps, type FieldValues, type Path } from 'react-hook-form';
 import Checkbox from '../checkbox/Checkbox';
 
 interface ControlledCheckboxProps<T extends FieldValues> {
@@ -7,6 +7,7 @@ interface ControlledCheckboxProps<T extends FieldValues> {
   control: Control<T>;
   label: string;
   disabled?: boolean;
+  render?: (field: ControllerRenderProps<T, any>) => React.ReactNode;
 }
 
 function ControlledCheckbox<T extends FieldValues>({

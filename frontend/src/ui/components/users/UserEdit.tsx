@@ -10,7 +10,7 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';
 import { clearSelectedUser } from '../../../application/features/user/userSlice';
-import { fetchRoles } from '../../../application/features/role/roleThunk';
+import { fetchAllRoles } from '../../../application/features/role/roleThunk';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 
@@ -47,7 +47,7 @@ const UserEdit = () => {
         if(id) {
             dispatch(fetchUser(id));
         }
-        dispatch(fetchRoles());
+        dispatch(fetchAllRoles());
         return () => {
             dispatch(clearSelectedUser());
         };

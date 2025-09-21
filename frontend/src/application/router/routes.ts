@@ -6,10 +6,10 @@ export const ROUTES = {
     LOGOUT : "/logout",
     DASHBAORD: "/dashboard",
     //Roles
-    ROLECODES: "/roles",
-    ROLECODEVIEW:"/roles/view/:id",
-    ROLECODEADD:"/roles/add",
-    ROLECODEEDIT:"/roles/edit/:id",
+    ROLES: "/roles",
+    ROLEVIEW:"/roles/view/:id",
+    ROLEADD:"/roles/add",
+    ROLEEDIT:"/roles/edit/:id",
     //Master Codes
     MASTERCODES: "/mastercodes",
     MASTERCODEVIEW:"/mastercodes/view/:id",

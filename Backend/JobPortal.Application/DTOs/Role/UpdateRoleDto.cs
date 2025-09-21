@@ -8,8 +8,11 @@ namespace JobPortal.Application.DTOs.Role
         public int Id { get; set; }
 
         [Required(ErrorMessage = "RoleDisplayNameIsRequired")]
-        [StringLength(200, ErrorMessage = "RoleDispNameLenIsRequired")]
+        [StringLength(200, ErrorMessage = "RoleDisplayNameLenIsRequired")]
         public string DisplayName { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; }
+        
         public List<PermissionStatusUpdate> Permissions { get; set; }
     }
 }
