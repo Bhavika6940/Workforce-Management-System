@@ -43,3 +43,8 @@ export interface EditApplicantDto {
     technologyStack: string;
     totalExperience: number;
 }
+
+export interface LinkApplicantDto {
+    applicantId: number;
+    jobId: number;
+}

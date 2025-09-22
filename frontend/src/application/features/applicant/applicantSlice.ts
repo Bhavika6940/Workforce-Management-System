@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant } from "./applicantThunk";
+import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant } from "./applicantThunk";
 import type { GetAllApplicantsDto, GetApplicantDto } from "../../../domain/dto/applicant.dto";
 
 export interface ApplicantState {
@@ -82,6 +82,20 @@ const applicantSlice = createSlice({
             state.selectedApplicant = action.payload.data;
         })
         .addCase(fetchApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Link 
+        .addCase(linkApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(linkApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.message = action.payload.message;
+        })
+        .addCase(linkApplicant.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

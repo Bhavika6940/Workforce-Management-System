@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { jobService } from "../../../infrastructure/services/jobService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateJobDto, GetAllJobsDto, GetJobDto, EditJobDto, SetJobStatusDto } from "../../../domain/dto/job.dto";
+import type { CreateJobDto, GetAllJobsDto, GetJobDto, EditJobDto, SetJobStatusDto, JobCodesDto } from "../../../domain/dto/job.dto";
 
 export const fetchAllJobs = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllJobsDto>>, PaginatedApiParams>(
     "jobs/fetchAll",
@@ -20,6 +20,18 @@ export const fetchJob = createAsyncThunk<ApiResponse<GetJobDto>, string>(
     async (id, {rejectWithValue}) => {
         try {
            return await jobService.getJob(id);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message);    
+        }
+    }
+);
+
+export const fetchAllJobCodes = createAsyncThunk<ApiResponse<JobCodesDto[]>>(
+    "jobs/fetchAllCodes",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await jobService.getAllJobCodes();
         } 
         catch (error: any) {
             return rejectWithValue(error.message);    

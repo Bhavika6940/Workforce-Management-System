@@ -196,13 +196,13 @@ const JobsList = () =>  {
                 open={openChangeStatus} 
                 title="Change Job Status"
                 content = {
-                        <ControlledSelect 
-                            control={control} 
-                            label="Status" 
-                            id='job-statusCodeType'
-                            name="statusId"
-                            options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
-                        />
+                    <ControlledSelect 
+                        control={control} 
+                        label="Status" 
+                        id='job-statusCodeType'
+                        name="statusId"
+                        options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
+                    />
                 }
                 onClose={handleCloseChangeStatus}
                 onConfirm={handleConfirmChangeStatus}

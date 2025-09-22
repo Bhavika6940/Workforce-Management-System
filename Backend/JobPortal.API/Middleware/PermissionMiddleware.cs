@@ -23,6 +23,7 @@ namespace JobPortal.API.Middleware
             "/api/menu/get",
             "/api/types/get",
             "/api/types/get/all",
+            "/api/job/get/all",
             "/swagger"
         };
 

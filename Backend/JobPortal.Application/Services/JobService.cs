@@ -41,6 +41,19 @@ namespace JobPortal.Application.Services
 
             return Result<PaginatedResponse<JobListDto>>.Success(result, "Jobs retrieved successfully.");
         }
+        
+         public async Task<Result<List<JobCodesDto>>> GetAllJobsAsync()
+         {
+            //Find all jobs
+            var jobs = await _uow.Jobs.GetAllAsync();
+            if (jobs == null || jobs.Count <= 0)
+            {
+                _logger.LogWarning("Jobs not found.");
+                return Result<List<JobCodesDto>>.Fail("Jobs not found.");
+            }
+
+            return Result<List<JobCodesDto>>.Success(jobs, "Job retrieved successfully.");
+         }
 
         public async Task<Result<JobDto>> GetJobByIdAsync(int id) 
         {

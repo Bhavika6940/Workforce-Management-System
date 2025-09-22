@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteApplicant, fetchAllApplicants } from "../../../application/features/applicant/applicantThunk";
+import { deleteApplicant, fetchAllApplicants, linkApplicant } from "../../../application/features/applicant/applicantThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -11,18 +11,31 @@ import type { GetAllApplicantsDto } from "../../../domain/dto/applicant.dto";
 import { Box, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { useForm } from "react-hook-form";
+import { applicantLinkSchema, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import ControlledSelect from "../common/select/ControlledSelect";
+import { fetchAllJobCodes } from "../../../application/features/job/jobThunk";
 
 const ApplicantsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { allJobCodes } = useAppSelector((state) => state.job);
     const {applicants, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicant);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantId, setSelectedApplicantId] = useState<number | null>(null);
+    const [openLinkApplicant, setOpenLinkApplicant] = useState(false);
 
     useEffect(() => {
         dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
     }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    useEffect(()=> {
+        if(openLinkApplicant) {
+           dispatch(fetchAllJobCodes());
+        }
+    }, [openLinkApplicant, dispatch])
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
@@ -63,6 +76,44 @@ const ApplicantsList = () =>  {
         setOpenDelete(false);
     }
 
+    //Link applicant dialog box
+    const { control, trigger, getValues }  = useForm<ApplicantLinkFormData>({ resolver: zodResolver(applicantLinkSchema),
+        defaultValues: {
+            applicantId: 0,
+            jobId: 0,
+        }
+    });
+
+    const handleOpenApplicantLink = async(id: number) => {
+        setSelectedApplicantId(id);
+        setOpenLinkApplicant(true);
+    }
+
+    const handleCloseApplicantLink = () => {
+        setSelectedApplicantId(null);
+        setOpenLinkApplicant(false);
+    }
+
+    const handleConfirmApplicantLink = async () => {
+        const valid = await trigger("jobId");
+        if(!valid) return;
+        if(!selectedApplicantId) return;
+
+        const values = getValues();
+        values.applicantId = selectedApplicantId;
+        console.log(values);
+
+        const result = await dispatch(linkApplicant(values));
+        if (linkApplicant.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
+            dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        }
+        else {
+            showMessage(result.payload as string, "error");
+        }
+        setOpenLinkApplicant(false);
+    };
+
     return (
     <Box sx={{ p: 1 }}>
         <Typography variant="h6" >Applicants</Typography>
@@ -95,6 +146,9 @@ const ApplicantsList = () =>  {
             onPageChange={handlePageChange}
             actions={(row) => (
             <>
+                <Button label="Link to Job" variant="primary" styleType="text" type="button"
+                    onClick={() => handleOpenApplicantLink(row.id)}
+                />
                 <Button label="View" variant="primary" styleType="text" type="button" 
                     onClick={() => navigate(`/applicants/view/${row.id}`)}
                 />
@@ -114,6 +168,28 @@ const ApplicantsList = () =>  {
             onClose={handleCloseDelete}
             onConfirm={handleConfirmDelete}
         />
+
+        {/* Job Link Dialog */}
+        <form>
+            <Dialog 
+                open={openLinkApplicant} 
+                title="Link Applicant"
+                description={"Please check the job details and code before confirmation."}
+                content = {
+                    <Box sx={{ p: 1 }}>
+                        <ControlledSelect 
+                            control={control} 
+                            label="Job Id" 
+                            id='link-jobId'
+                            name="jobId"
+                            options={allJobCodes.map((jobs) => ({ label: jobs.jobCode, value: jobs.id }))} 
+                        />
+                    </Box>
+                }
+                onClose={handleCloseApplicantLink}
+                onConfirm={handleConfirmApplicantLink}
+            />
+        </form>
     </Box>)
 
 };

@@ -27,3 +27,10 @@ export const applicantAddSchema = z.object({
 });
 
 export type ApplicantAddFormData = z.infer<typeof applicantAddSchema>;
+
+export const applicantLinkSchema = z.object({
+    applicantId: z.number().min(1, "Applicant ID is required"),
+    jobId: z.number().min(1, "Job ID is required")
+});
+
+export type ApplicantLinkFormData = z.infer<typeof applicantLinkSchema>;

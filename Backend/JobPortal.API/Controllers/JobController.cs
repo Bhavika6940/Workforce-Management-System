@@ -60,6 +60,32 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        /// Get all jobs.
+        /// </summary>
+        /// <returns>Job details if found; otherwise not found result.</returns>
+        [HttpGet("get/all")]
+        public async Task<IActionResult> GetAllJobs()
+        {
+            try
+            {
+                var result = await _jobService.GetAllJobsAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<JobCodesDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<JobCodesDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetch all jobs: " + ex.Message);
+                return BadRequest(ApiResponse<List<JobCodesDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all jobs request completed.");
+            }
+        }
+
+        /// <summary>
         /// Get the details of a specific job by ID.
         /// </summary>
         /// <param name="id">The unique ID of the job.</param>
