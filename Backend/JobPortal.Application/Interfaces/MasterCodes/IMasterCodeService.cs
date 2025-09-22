@@ -5,7 +5,10 @@ namespace JobPortal.Application.Interfaces.MasterCodes
 {
     public interface IMasterCodeService
     {
+        Task<Result<PaginatedResponse<MasterCodeListDto>>> GetAllAsync(MasterCodeFiltersDto masterCodeFiltersDto);
+        Task<Result<MasterCodeDto>> GetByMasterCodeIdAsync(int id);
         Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string CodeType);
+        Task<Result<List<string>>> GetAllMasterCodeTypes();
         Task<Result<bool>> CheckValidMasterCodeAsync(int id, string codeType);
         Task<Result<int>> AddMasterCodeAsync(CreateMasterCodeDto createMasterCodeDto);
         Task<Result<int>> UpdateMasterCodeAsync(UpdateMasterCodeDto updateMasterCodeDto);

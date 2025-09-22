@@ -1,29 +1,34 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteJob, fetchAllJobs } from "../../../application/features/job/jobThunk";
+import { deleteJob, fetchAllJobs, setJobStatus } from "../../../application/features/job/jobThunk";
+import { setSearchTerm, setPageNumber } from "../../../application/features/job/jobSlice";
+import { useNavigate } from "react-router-dom";
+import { Box, Typography } from "@mui/material";
+import { masterCodeSetStatusSchema, type MasterCodeSetStatusFormData } from "../../../domain/validations/masterCodeSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { fetchTypesMasterCodes } from "../../../application/features/masterCode/masterCodeThunk";
+import { MasterCodeTypeConstant } from "../../../domain/shared/constants"
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
-import type { GridColDef } from "@mui/x-data-grid";
-import { setSearchTerm, setPageNumber } from "../../../application/features/job/jobSlice";
-import { useNavigate } from "react-router-dom";
-import type { GetAllJobsDto } from "../../../domain/dto/job.dto";
-import { Box, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
-import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import ControlledSelect from "../common/select/ControlledSelect";
+import type { GridColDef } from "@mui/x-data-grid";
+import type { GetAllJobsDto, SetJobStatusDto } from "../../../domain/dto/job.dto";
 
 const JobsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
-    const {jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.job);
-    const [openDelete, setOpenDelete] = useState(false);
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const { jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.job);
     const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
-
-    useEffect(() => {
-        dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
-
+    const [selectedJobRow, setSelectedJobRow] = useState<GetAllJobsDto | null>(null);
+    const [openDelete, setOpenDelete] = useState(false);
+    const [openChangeStatus, setOpenChangeStatus] = useState(false);
+    
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
@@ -32,13 +37,14 @@ const JobsList = () =>  {
         { field: 'location', headerName: 'Location', width: 200 },
         { field: 'jobDescription', headerName: 'Job Description', width: 200 },
         { field: 'salary', headerName: 'Salary', width: 200 },
-        { field: 'status', headerName: 'Status', width: 200 }
+        { field: 'status', headerName: 'Status', width: 100 }
     ];
 
     const handlePageChange = (newPage: number) => {
         dispatch(setPageNumber(newPage));
     }
 
+    //Delete Dialog Box
     const handleOpenDelete = async(id: number) => {
         setSelectedJobId(id);
         setOpenDelete(true);
@@ -62,6 +68,71 @@ const JobsList = () =>  {
         }
         setOpenDelete(false);
     }
+
+    //Change status dialog box
+    const { control, trigger, getValues, reset }  = useForm<MasterCodeSetStatusFormData>({ resolver: zodResolver(masterCodeSetStatusSchema),
+        defaultValues: {
+            id: 0,
+            jobCode: '',
+            statusId: 0,
+            statusCodeType: '',
+        }
+    });
+
+    const handleOpenChangeStatus = async(row : GetAllJobsDto) => {
+        setSelectedJobRow(row);
+        setOpenChangeStatus(true);
+    }
+
+    const handleCloseChangeStatus = () => {
+        setSelectedJobRow(null);
+        setOpenChangeStatus(false);
+    }
+
+    const handleConfirmChangeStatus = async () => {
+        const valid = await trigger("statusId");
+        if(!valid) return;
+        if(!selectedJobRow) return;
+
+        const values = getValues();
+        const payload : SetJobStatusDto = {
+            id: selectedJobRow?.id,
+            jobCode: selectedJobRow?.jobCode,
+            statusId: values.statusId, 
+            statusCodeType: MasterCodeTypeConstant.JobStatus
+        };
+
+        const result = await dispatch(setJobStatus(payload)).unwrap();
+        if (result.success) {
+          showMessage(result.message, "success");
+          dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        }
+        else {
+          showMessage(result.message, "error");
+        }
+        setOpenChangeStatus(false);
+    };
+
+    useEffect(() => {
+        dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    useEffect(() => {
+        if(openChangeStatus) {
+            dispatch(fetchTypesMasterCodes(MasterCodeTypeConstant.JobStatus));
+        }
+    }, [openChangeStatus, dispatch]);
+       
+    useEffect(() => {
+        if(selectedJobRow) {
+            reset({
+                id: 0,
+                jobCode: '',
+                statusId: selectedJobRow.statusId,
+                statusCodeType: '',
+            })
+        }
+    }, [selectedJobRow, reset]);
 
     return (
     <Box sx={{ p: 1 }}>
@@ -95,6 +166,9 @@ const JobsList = () =>  {
             onPageChange={handlePageChange}
             actions={(row) => (
             <>
+                <Button label="Change Status" variant="primary" styleType="text" type="button" 
+                    onClick={() => handleOpenChangeStatus(row)}
+                />
                 <Button label="View" variant="primary" styleType="text" type="button" 
                     onClick={() => navigate(`/jobs/view/${row.id}`)}
                 />
@@ -107,6 +181,7 @@ const JobsList = () =>  {
             </>
         )} />
 
+        {/* Delete Dialog Box */}
         <Dialog 
             open={openDelete} 
             title="Delete Job"
@@ -114,8 +189,28 @@ const JobsList = () =>  {
             onClose={handleCloseDelete}
             onConfirm={handleConfirmDelete}
         />
-    </Box>)
 
+        {/* Change Status Dialog */}
+        <form>
+            <Dialog 
+                open={openChangeStatus} 
+                title="Change Job Status"
+                content = {
+                        <ControlledSelect 
+                            control={control} 
+                            label="Status" 
+                            id='job-statusCodeType'
+                            name="statusId"
+                            options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
+                        />
+                }
+                onClose={handleCloseChangeStatus}
+                onConfirm={handleConfirmChangeStatus}
+            />
+        </form>
+
+    </Box>
+    )
 };
 
 export default JobsList;

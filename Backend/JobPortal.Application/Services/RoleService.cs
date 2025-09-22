@@ -35,7 +35,7 @@ namespace JobPortal.Application.Services
             }
 
             var result = _mapper.Map<List<RoleListDto>>(roles);
-            return Result<List<RoleListDto>>.Success(result, "Role by roleid retrieved successfully.");
+            return Result<List<RoleListDto>>.Success(result, "Role by role id retrieved successfully.");
         }
 
         public async Task<Result<RoleDto>> GetByRoleIdAsync(int id)
@@ -49,7 +49,7 @@ namespace JobPortal.Application.Services
 
             //Map roles with id and name
             var result = _mapper.Map<RoleDto>(roles);
-            return Result<RoleDto>.Success(result, "Role by roleid retrieved successfully.");
+            return Result<RoleDto>.Success(result, "Role by role id retrieved successfully.");
         }
 
         public async Task<Result<int>> AddRoleAsync(CreateRoleDto createRoleDto)
@@ -122,7 +122,7 @@ namespace JobPortal.Application.Services
             _uow.Roles.Update(role);
             await _uow.SaveChangesAsync();
 
-            return Result<int>.Success(role.Id, "User updated successfully.");
+            return Result<int>.Success(role.Id, "Role updated successfully.");
         }
         public async Task<Result<int>> DeleteRoleAsync(int roleId)
         {
@@ -147,11 +147,11 @@ namespace JobPortal.Application.Services
             role.ModifiedBy = currentUserId;
             role.ModifiedOn = date;
             role.IsDeleted = true;
-            var perimssionMappings = role.RolePermissionMapping;
+            var permissionMappings = role.RolePermissionMapping;
 
-            if (perimssionMappings != null)
+            if (permissionMappings != null)
             {
-                foreach (var permission in perimssionMappings)
+                foreach (var permission in permissionMappings)
                 {
                     var mapping = role.RolePermissionMapping.
                         FirstOrDefault(rpm => rpm.PermissionId == permission.PermissionId);

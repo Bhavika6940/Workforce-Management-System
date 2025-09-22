@@ -51,7 +51,8 @@ const UserDetails = () => {
         {label: "First Name", value: selectedUser.firstName},
         {label: "Last Name" , value: selectedUser.lastName},
         {label: "Email", value: selectedUser.email},
-        {label: "Roles", value: selectedUser.roles.map(r => r.displayName).join(",") }
+        {label: "Roles", value: selectedUser.roles.map(r => r.displayName).join(",") },
+        {label: "Is Active", value: !!selectedUser.isActive ? "Yes" : "No"}
     ];
 
     return (
@@ -74,18 +75,18 @@ const UserDetails = () => {
 
             <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                 <Button 
-                    label="Edit" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
-                />
-                <Button 
                     label="Back to List" 
                     styleType="outlined" 
                     variant="primary" 
                     type="button" 
                     onClick={() => navigate(`/users`)}    
+                />
+                <Button 
+                    label="Edit" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
                 />
             </Box>
         </Paper>

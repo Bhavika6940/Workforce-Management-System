@@ -5,6 +5,16 @@ export const ROUTES = {
     RESET_PASSWORD : "/reset-password",
     LOGOUT : "/logout",
     DASHBAORD: "/dashboard",
+    //Roles
+    ROLES: "/roles",
+    ROLEVIEW:"/roles/view/:id",
+    ROLEADD:"/roles/add",
+    ROLEEDIT:"/roles/edit/:id",
+    //Master Codes
+    MASTERCODES: "/mastercodes",
+    MASTERCODEVIEW:"/mastercodes/view/:id",
+    MASTERCODEADD:"/mastercodes/add",
+    MASTERCODEEDIT:"/mastercodes/edit/:id",
     //Users
     USERS: "/users",
     USERVIEW:"/users/view/:id",
@@ -15,4 +25,9 @@ export const ROUTES = {
     JOBVIEW:"/jobs/view/:id",
     JOBADD:"/jobs/add",
     JOBEDIT:"/jobs/edit/:id",
+    //Applicants
+    APPLICANTS: "/applicants",
+    APPLICANTVIEW:"/applicants/view/:id",
+    APPLICANTADD:"/applicants/add",
+    APPLICANTEDIT:"/applicants/edit/:id",
 }

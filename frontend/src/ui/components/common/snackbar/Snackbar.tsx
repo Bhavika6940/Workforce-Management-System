@@ -13,7 +13,7 @@ const Snackbar: React.FC<SnackbarProps> = ({
   open,
   message,
   severity = 'success',
-  autoHideDuration = 3000,
+  autoHideDuration = 5000,
   onClose,
 }) => {
   return (

@@ -9,7 +9,7 @@ namespace JobPortal.Infrastructure.Seeder
         {
             modelBuilder.Entity<Menu>().HasData(
               new Menu { Id = 1, Title = "Dashboard", Route = "/dashboard", Icon = "Home", SortOrder = 10, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-              new Menu { Id = 2, Title = "MasterCodes", Route = "/mastercodes", Icon = "Groups", SortOrder = 20, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Menu { Id = 2, Title = "Master Codes", Route = "/mastercodes", Icon = "Groups", SortOrder = 20, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
               new Menu { Id = 3, Title = "Roles", Route = "/roles", Icon = "ManageAccounts", SortOrder = 30, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
               new Menu { Id = 4, Title = "Users", Route = "/users", Icon = "Groups", SortOrder = 40, IsUniversal = false, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
               new Menu { Id = 5, Title = "Jobs", Route = "/jobs", Icon = "Work", CreatedBy = 1, SortOrder = 50, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },

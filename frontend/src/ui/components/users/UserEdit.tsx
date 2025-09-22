@@ -10,7 +10,7 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';
 import { clearSelectedUser } from '../../../application/features/user/userSlice';
-import { fetchRoles } from '../../../application/features/role/roleThunk';
+import { fetchAllRoles } from '../../../application/features/role/roleThunk';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 
@@ -47,7 +47,7 @@ const UserEdit = () => {
         if(id) {
             dispatch(fetchUser(id));
         }
-        dispatch(fetchRoles());
+        dispatch(fetchAllRoles());
         return () => {
             dispatch(clearSelectedUser());
         };
@@ -69,28 +69,28 @@ const UserEdit = () => {
 
   return (
     <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, width: 800, borderRadius: 2, textAlign: "left" }}>
+        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
             <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
                 User Details
             </Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={2}>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="username" control={control} label="Username" required disabled fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="firstName" control={control} label="First Name" required fullWidth />
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="lastName" control={control} label="Last Name" required fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="email" control={control} label="Email" type="email" required fullWidth/>
                     </Grid>
-                    <Grid size={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledSelect name="roleIds"control={control} label="Roles" id='multi-select' multiple={true}
                             options={roles.map((role) => ({ label: role.displayName, value: role.id }))}
                         />

@@ -53,7 +53,8 @@ const JobDetails = () => {
         {label: "Location", value: selectedJob.location},
         {label: "Description", value: selectedJob.jobDescription },
         {label: "Salary", value: selectedJob.salary },
-        {label: "Status", value: selectedJob.status }
+        {label: "Status", value: selectedJob.status },
+        {label: "Is Active", value: !!selectedJob.isActive ? "Yes" : "No"}
     ];
 
     return (
@@ -76,18 +77,18 @@ const JobDetails = () => {
 
             <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                 <Button 
-                    label="Edit" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/jobs/edit/${selectedJob.id}`)}
-                />
-                <Button 
                     label="Back to List" 
                     styleType="outlined" 
                     variant="primary" 
                     type="button" 
                     onClick={() => navigate(`/jobs`)}    
+                />
+                <Button 
+                    label="Edit" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate(`/jobs/edit/${selectedJob.id}`)}
                 />
             </Box>
         </Paper>

@@ -29,7 +29,7 @@ const DataTableGrid = <T extends { id: string | number}>({
         headerName: "Actions",
         sortable: false,
         filterable: false,
-        width: 250,
+        minWidth: 250,
         renderCell: (params) => actions ? actions(params.row) : null
     };
 
@@ -39,11 +39,10 @@ const DataTableGrid = <T extends { id: string | number}>({
     });
 
     return (
-        <Box style={{ width: "100%" }}>
+        <Box style={{ width: "100%", height: "auto" }}>
             <DataGrid 
                 rows={rows}
                 columns={[...columns, actionCoumn]}
-                autoHeight
                 pagination
                 paginationMode="server"
                 rowCount={totalRows}

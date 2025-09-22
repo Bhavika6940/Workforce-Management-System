@@ -30,6 +30,5 @@ namespace JobPortal.Application.DTOs.Applicant
         public decimal TotalExperience { get; set; } = 0.0m;
         public IFormFile Resume { get; set; }
         public IFormFile? CoverLetter { get; set; }
-        public bool IsActive { get; set; } = true;
     }
 }

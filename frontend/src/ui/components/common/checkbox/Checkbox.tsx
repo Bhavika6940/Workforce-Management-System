@@ -4,7 +4,7 @@ import { Checkbox as MuiCheckbox, FormControlLabel } from '@mui/material';
 export interface CheckboxProps {
   label: string;
   checked: boolean;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
   id?: string;
 }
