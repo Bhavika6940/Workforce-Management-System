@@ -48,3 +48,10 @@ export interface LinkApplicantDto {
     applicantId: number;
     jobId: number;
 }
+
+export interface TrackApplicantDto {
+    applicantId: number;
+    applicantName: string; 
+    jobId: number;
+    status: string;
+}
