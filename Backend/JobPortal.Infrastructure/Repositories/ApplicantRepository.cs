@@ -64,6 +64,16 @@ namespace JobPortal.Infrastructure.Repositories
             return query;
         }
 
+        public async Task<bool> isExistingEmailId(string emailId)
+        {
+            return await _dbContext.Applicants.AnyAsync(applicant => applicant.Email == emailId);
+        }
+
+        public async Task<bool> isExistingPhone(string phoneNumber)
+        {
+            return await _dbContext.Applicants.AnyAsync(applicant => applicant.Phone == phoneNumber);
+        }
+
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)
         {
             return await _dbContext.ApplicantJobMappings

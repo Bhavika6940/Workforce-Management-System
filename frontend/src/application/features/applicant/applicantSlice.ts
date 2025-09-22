@@ -93,7 +93,7 @@ const applicantSlice = createSlice({
         .addCase(createApplicant.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.selectedId = action.payload.data;
+            state.message = action.payload.message;
         })
         .addCase(createApplicant.rejected, (state, action) => {
             state.loading = false;

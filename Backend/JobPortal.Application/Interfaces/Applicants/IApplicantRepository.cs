@@ -7,6 +7,8 @@ namespace JobPortal.Application.Interfaces.Applicants
     {
         Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto);
         Task<Applicant> GetByIdAsync(int id);
+        Task<bool> isExistingEmailId(string emailId);
+        Task<bool> isExistingPhone(string phoneNumber);
         Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id);
         Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping);
         Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int resumeId);

@@ -40,8 +40,6 @@ const MasterCodeAdd = () => {
     dispatch(fetchAllCodeTypesMasterCodes());
   }, [dispatch]);
 
-  console.log("masterCodeAllTypes", masterCodeAllTypes);
-
   return (
        <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>

@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllApplicantsDto, GetApplicantDto, CreateApplicantDto, EditApplicantDto } from "../../domain/dto/applicant.dto";
+import type { GetAllApplicantsDto, GetApplicantDto, EditApplicantDto } from "../../domain/dto/applicant.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantService = {
@@ -13,8 +13,8 @@ export const applicantService = {
         return res.data;
     },
 
-    async createApplicant(dto: CreateApplicantDto) : Promise<ApiResponse<number>> {
-        const res = await api.post<ApiResponse<number>>("/api/applicant/add", dto);
+    async createApplicant(data: FormData) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/applicant/add", data);
         return res.data;
     },
 

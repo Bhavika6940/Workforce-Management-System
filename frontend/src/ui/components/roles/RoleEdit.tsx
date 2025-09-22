@@ -12,7 +12,6 @@ import { clearSelectedRole } from '../../../application/features/role/roleSlice'
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import type { EditRoleDto } from '../../../domain/dto/role.dto';
-import Checkbox from '../common/checkbox/Checkbox';
 
 const RoleEdit = () => {
   const dispatch = useAppDispatch();

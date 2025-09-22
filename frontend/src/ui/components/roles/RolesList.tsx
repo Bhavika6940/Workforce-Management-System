@@ -49,7 +49,7 @@ const RolesList = () =>  {
     <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Paper elevation={3} sx={{ p: 2, borderRadius: 2, width: "100%",  textAlign: "left" }}>
             <Typography variant="h6" >Roles</Typography>
-            <Box sx={{ pt: 2, pb: 2 }}>
+            {/* <Box sx={{ pt: 2, pb: 2 }}>
                 <Button 
                     label="Add New Role" 
                     styleType="contained" 
@@ -57,10 +57,10 @@ const RolesList = () =>  {
                     type="button" 
                     onClick={() => navigate("/roles/add")}
                 />
-            </Box>
+            </Box> */}
 
             {roles && roles.map(role => (
-                <Accordion key={role.id}>
+                <Accordion key={role.id} sx={{ mt: 2}}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} >
                     <Typography>{role.displayName}</Typography>
                     </AccordionSummary>

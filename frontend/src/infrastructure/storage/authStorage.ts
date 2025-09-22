@@ -9,5 +9,5 @@ export const AuthStorage = {
         const raw = localStorage.getItem("auth");
         return raw ? JSON.parse(raw) : null;
     },
-    clear: () => localStorage.removeItem("auth")
+    clear: () => localStorage.removeItem("auth"),
 }

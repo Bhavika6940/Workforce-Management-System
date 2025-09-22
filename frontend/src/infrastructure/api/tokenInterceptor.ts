@@ -24,8 +24,9 @@ export function setupTokenInterCeptor (api: AxiosInstance)
         if (status === 401 || status === 403) {
             store.dispatch(clearAuth());
             AuthStorage.clear();
+            
             // Redirect to login
-            window.location.href = '/login';
+           // window.location.href = '/login';
         }
 
         return Promise.reject({ status, message });

@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { clearSelectedApplicant } from '../../../application/features/applicant/applicantSlice';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import type { EditApplicantDto } from '../../../domain/dto/applicant.dto';
 
 const ApplicantEdit = () => {
   const dispatch = useAppDispatch();
@@ -28,19 +29,24 @@ const ApplicantEdit = () => {
         email: '',
         phone: '',
         technologyStack: '',
-        totalExperience: 0
+        totalExperience: 0,
   }});
 
   const onSubmit = async (data: ApplicantEditFormData) => {
-  const result = await dispatch(updateApplicant(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
-      navigate('/applicants', {state: {message: result.message }});
+    const payload : EditApplicantDto = {
+        ...data,
+        middleName: data.middleName ?? ''
+    };
+
+    const result = await dispatch(updateApplicant(payload));
+    if (updateApplicant.fulfilled.match(result)) {
+        showMessage(result.payload.message, "success");
+        navigate('/applicants');
     }
     else {
-      showMessage(result.message, "error");
+        showMessage(result.payload as string, "error");
     }
-  };
+  }
 
     useEffect(() => {
         if(id) {

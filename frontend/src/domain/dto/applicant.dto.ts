@@ -23,18 +23,20 @@ export interface GetApplicantDto {
 
 export interface CreateApplicantDto {
     firstName: string;
-    middleName: string;
+    middleName?: string;
     lastName: string;
     email: string;
     phone: string;
     technologyStack: string;
     totalExperience: number;
+    resume: File;
+    coverLetter: File;
 }
 
 export interface EditApplicantDto {
     id: number;
     firstName: string;
-    middleName: string;
+    middleName?: string;
     lastName: string;
     email: string;
     phone: string;
