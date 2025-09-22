@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteApplicant, fetchAllApplicants, linkApplicant } from "../../../application/features/applicant/applicantThunk";
+import { deleteApplicant, fetchAllApplicants, linkApplicant, trackApplicant } from "../../../application/features/applicant/applicantThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -8,8 +8,9 @@ import type { GridColDef } from "@mui/x-data-grid";
 import { setSearchTerm, setPageNumber } from "../../../application/features/applicant/applicantSlice";
 import { useNavigate } from "react-router-dom";
 import type { GetAllApplicantsDto } from "../../../domain/dto/applicant.dto";
-import { Box, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
+import Modal from "../common/modal/Modal";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useForm } from "react-hook-form";
 import { applicantLinkSchema, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
@@ -22,20 +23,11 @@ const ApplicantsList = () =>  {
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const { allJobCodes } = useAppSelector((state) => state.job);
-    const {applicants, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicant);
+    const {applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicant);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantId, setSelectedApplicantId] = useState<number | null>(null);
     const [openLinkApplicant, setOpenLinkApplicant] = useState(false);
-
-    useEffect(() => {
-        dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
-
-    useEffect(()=> {
-        if(openLinkApplicant) {
-           dispatch(fetchAllJobCodes());
-        }
-    }, [openLinkApplicant, dispatch])
+    const [openTrackApplicant, setOpenTrackApplicant] = useState(false);
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
@@ -101,7 +93,6 @@ const ApplicantsList = () =>  {
 
         const values = getValues();
         values.applicantId = selectedApplicantId;
-        console.log(values);
 
         const result = await dispatch(linkApplicant(values));
         if (linkApplicant.fulfilled.match(result)) {
@@ -113,6 +104,45 @@ const ApplicantsList = () =>  {
         }
         setOpenLinkApplicant(false);
     };
+
+   //Track applicant modal
+    const handleOpenApplicantTrack = async(id: number) => {
+        setSelectedApplicantId(id);
+        
+        const result = await dispatch(trackApplicant(String(id)));
+        if (trackApplicant.fulfilled.match(result)) {
+            setOpenTrackApplicant(true);
+        }
+        else 
+        {
+            setSelectedApplicantId(null);
+            setOpenTrackApplicant(false);
+            showMessage(result.payload as string, "error");
+            dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        }
+    }
+
+    const handleCloseApplicantTrack = () => {
+        setSelectedApplicantId(null);
+        setOpenTrackApplicant(false);
+    }
+    
+    const trackApplicantDetails = [
+        {label: "ID", value: trackSelectedApplicant?.applicantId},
+        {label: "Applicant Name", value: trackSelectedApplicant?.applicantName},
+        {label: "Job Code", value: trackSelectedApplicant?.jobCode},
+        {label: "Status" , value: trackSelectedApplicant?.status},
+    ];
+
+    useEffect(() => {
+        dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    useEffect(()=> {
+        if(openLinkApplicant) {
+           dispatch(fetchAllJobCodes());
+        }
+    }, [openLinkApplicant, dispatch])
 
     return (
     <Box sx={{ p: 1 }}>
@@ -144,8 +174,12 @@ const ApplicantsList = () =>  {
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
+            actionWidth={500}
             actions={(row) => (
             <>
+                <Button label="Track Progress" variant="primary" styleType="text" type="button"
+                    onClick={() => handleOpenApplicantTrack(row.id)}
+                />
                 <Button label="Link to Job" variant="primary" styleType="text" type="button"
                     onClick={() => handleOpenApplicantLink(row.id)}
                 />
@@ -179,7 +213,7 @@ const ApplicantsList = () =>  {
                     <Box sx={{ p: 1 }}>
                         <ControlledSelect 
                             control={control} 
-                            label="Job Id" 
+                            label="Select Job Code" 
                             id='link-jobId'
                             name="jobId"
                             options={allJobCodes.map((jobs) => ({ label: jobs.jobCode, value: jobs.id }))} 
@@ -190,6 +224,27 @@ const ApplicantsList = () =>  {
                 onConfirm={handleConfirmApplicantLink}
             />
         </form>
+
+        {/* Track Applicant Progress */}
+          <Modal 
+                isOpen={openTrackApplicant} 
+                title="Track Applicant Progress"
+                children = {
+                    <Box sx={{ p: 4 }}>
+                        {trackApplicantDetails.map((item) => (
+                            <Grid container spacing={2} columns={12}>
+                                <Grid size={4}>
+                                    <Typography>{item.label}:</Typography>
+                                </Grid>
+                                <Grid size={8}>
+                                    <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
+                                </Grid>
+                            </Grid>
+                        ))}
+                    </Box>
+                }
+                onClose={handleCloseApplicantTrack}
+            />
     </Box>)
 
 };

@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant } from "./applicantThunk";
-import type { GetAllApplicantsDto, GetApplicantDto } from "../../../domain/dto/applicant.dto";
+import type { GetAllApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
 
 export interface ApplicantState {
     applicants: GetAllApplicantsDto[];
     selectedApplicant: GetApplicantDto | null;
+    trackSelectedApplicant: TrackApplicantDto | null;
     selectedId: number;
     totalCount: number;
     pageNumber: number;
@@ -21,6 +22,7 @@ export interface ApplicantState {
 export const initialState: ApplicantState = {
     applicants: [],
     selectedApplicant: null,
+    trackSelectedApplicant: null,
     selectedId: 0,
     totalCount: 0,
     pageNumber: 1,
@@ -107,7 +109,7 @@ const applicantSlice = createSlice({
         .addCase(trackApplicant.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.message = action.payload.message;
+            state.trackSelectedApplicant = action.payload.data;
         })
         .addCase(trackApplicant.rejected, (state, action) => {
             state.loading = false;

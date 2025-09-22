@@ -12,6 +12,7 @@ interface DataTableGridProps<T>
     pageSize: number;
     onPageChange: (page: number) => void;
     actions?: (row: T) => React.ReactNode;
+    actionWidth?: number; 
 }
 
 const DataTableGrid = <T extends { id: string | number}>({
@@ -22,6 +23,7 @@ const DataTableGrid = <T extends { id: string | number}>({
     pageSize = 10,
     onPageChange,
     actions,
+    actionWidth
 } : DataTableGridProps<T>) => {
 
     const actionCoumn : GridColDef = {
@@ -29,7 +31,7 @@ const DataTableGrid = <T extends { id: string | number}>({
         headerName: "Actions",
         sortable: false,
         filterable: false,
-        minWidth: 250,
+        minWidth: actionWidth ?? 250,
         renderCell: (params) => actions ? actions(params.row) : null
     };
 

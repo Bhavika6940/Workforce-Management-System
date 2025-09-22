@@ -88,7 +88,7 @@ namespace JobPortal.API.Controllers
         /// <summary>
         ///  Track applicant progress by their unique ID.
         /// </summary>
-        /// <param name="id">Applican id</param>
+        /// <param name="id">Applicant id</param>
         /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("track-applicant/{id}")]
         public async Task<IActionResult> TrackApplicantProgress(int id)

@@ -5,7 +5,7 @@ import CloseIcon from "@mui/icons-material/Close"
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm?: () => void;
   title: string;
   footer?: React.ReactNode;
   children?: React.ReactNode;
@@ -22,7 +22,7 @@ const Modal : React.FC<ModalProps> = ({
         <MuiModal open={isOpen} onClose={onClose}>
             <Paper sx={{ width: { xs: "90%", sm: 400 }, maxHeight: "80vh", overflowY: "auto" }}>
                 <Box display="flex" justifyContent="space-between" alignItems="center">
-                    <Typography variant="h6">{title}</Typography>
+                    <Typography variant="h6" sx={{ p:2 }}>{title}</Typography>
                     <IconButton onClick={onClose}>
                         <CloseIcon />
                     </IconButton>

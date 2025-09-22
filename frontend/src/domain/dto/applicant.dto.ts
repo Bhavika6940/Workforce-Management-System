@@ -52,6 +52,6 @@ export interface LinkApplicantDto {
 export interface TrackApplicantDto {
     applicantId: number;
     applicantName: string; 
-    jobId: number;
+    jobCode: number;
     status: string;
 }

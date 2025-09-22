@@ -19,7 +19,7 @@ export const applicantService = {
     },
 
     async trackApplicant(id: string) : Promise<ApiResponse<TrackApplicantDto>> {
-        const res = await api.post<ApiResponse<TrackApplicantDto>>(`/api/applicant/track-applicant/${id}`);
+        const res = await api.get<ApiResponse<TrackApplicantDto>>(`/api/applicant/track-applicant/${id}`);
         return res.data;
     },
 
