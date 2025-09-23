@@ -5,6 +5,7 @@ import InputFileUpload, { type InputFileUploadProps } from '../inputFileUpload/I
 interface ControlledFileUploadProps<T extends FieldValues> extends Omit<InputFileUploadProps, 'onFileSelect'> {
   name: Path<T>;
   control: Control<T>;
+  variant?: 'contained'| 'outlined' | 'text'  ;
 }
 
 function ControlledInputFileUpload<T extends FieldValues>({

@@ -71,13 +71,15 @@ const RoleEdit = () => {
     }, [selectedRole, reset]);
 
   return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                Role Details
-            </Typography>
-            <form onSubmit={handleSubmit(onSubmit)}>
+    <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Grid container spacing={2} rowSpacing={1}>
                 <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <Typography variant="h5" sx={{ textAlign: "center"}}>
+                            Role Details
+                        </Typography>
+                    </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>
@@ -90,29 +92,36 @@ const RoleEdit = () => {
                     <Grid size={{ xs: 12, md: 12 }}>
                         <Typography variant="h6">Permissions</Typography>
                     </Grid>
-                    {selectedRole?.permissions.length === 0 ? 
-                            (<Typography color="textSecondary">No permission assigned</Typography>) 
-                            : (selectedRole?.permissions?.map((p, index) => (
-                                <Grid size={{ xs: 12, md: 4 }}>
-                                    <ControlledCheckbox 
-                                        key={p.permissionId}
-                                        name={`permissions.${index}.isActive` as const} 
-                                        control={control} 
-                                        label={`${p.name} - ${p.displayName}`}
-                                    />
-                                </Grid>
-                                ))
-                            )
-                     } 
+                    <Grid container>
+                        {selectedRole?.permissions.length === 0 ? 
+                        (
+                        <Grid size={{ xs: 12, md: 12 }}>
+                            <Typography color="textSecondary">No permission assigned</Typography>
+                        </Grid>
+                        ) 
+                        : (selectedRole?.permissions?.map((p, index) => (
+                            <Grid size={{ xs: 12, md: 4 }}>
+                                <ControlledCheckbox 
+                                    key={p.permissionId}
+                                    name={`permissions.${index}.isActive` as const} 
+                                    control={control} 
+                                    label={`${p.name} - ${p.displayName}`}
+                                />
+                            </Grid>
+                            ))
+                        )
+                     }
+                    </Grid>
+                     
                 </Grid>
-                <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
-                        onClick={() => navigate(`/roles`)}    
-                    />
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
-                </Box>  
-            </form>
-        </Paper>
+            </Grid>
+            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    onClick={() => navigate(`/roles`)}    
+                />
+                <Button label="Save" styleType="contained" variant="primary" type="submit" />
+            </Box>  
+        </form>
     </Box>
   );
 };

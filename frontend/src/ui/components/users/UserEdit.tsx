@@ -68,43 +68,45 @@ const UserEdit = () => {
     }, [selectedUser, reset]);
 
   return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                User Details
-            </Typography>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="username" control={control} label="Username" required disabled fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="firstName" control={control} label="First Name" required fullWidth />
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="lastName" control={control} label="Last Name" required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="email" control={control} label="Email" type="email" required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledSelect name="roleIds"control={control} label="Roles" id='multi-select' multiple={true}
-                            options={roles.map((role) => ({ label: role.displayName, value: role.id }))}
-                        />
-                    </Grid>
-                </Grid>   
-                <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
-                <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
-                        onClick={() => navigate(`/users`)}    
+     <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Grid container spacing={2} rowSpacing={1}>
+                <Grid size={{ xs: 12, md: 12 }}>
+                    <Typography variant="h5" sx={{ pb: 2, textAlign: "center"}}>
+                        User Details
+                </Typography>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="username" control={control} label="Username" required disabled fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="firstName" control={control} label="First Name" required fullWidth />
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="lastName" control={control} label="Last Name" required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="email" control={control} label="Email" type="email" required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledSelect name="roleIds"control={control} label="Roles" id='multi-select' multiple={true}
+                        options={roles.map((role) => ({ label: role.displayName, value: role.id }))}
                     />
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
-                </Box>  
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                </Grid>
+            </Grid>   
+            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    onClick={() => navigate(`/users`)}    
+                />
+                <Button label="Save" styleType="contained" variant="primary" type="submit" />
+            </Box>  
             </form>
-        </Paper>
     </Box>
   );
 };

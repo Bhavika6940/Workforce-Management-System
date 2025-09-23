@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { type UploadCoverLetterFormData, uploadCoverLetterSchema } from "../../../domain/validations/fileSchema";
 import ControlledInputFileUpload from "../common/inputFileUpload/ControlledInputFileUpload";
 import { useCoverLetter } from "../../../application/hooks/coverLetter";
+import Button from "../common/button/Button";
 
 interface CoverLetterUploadProps {
     applicantId: number;
@@ -31,15 +32,17 @@ const UploadCoverLetter: React.FC<CoverLetterUploadProps> = ({ applicantId, onUp
     };
 
     return (
-        <Grid container rowSpacing={1} spacing={2}>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <Grid size={{ xs: 12, md: 12 }}>
+       <Box sx={{ p: 3, display: "flex", justifyContent: "initial", alignItems: "initial" }}>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, md: 12 }} >  
                         <ControlledInputFileUpload 
                             name="file" 
                             control={control} 
-                            label="Upload CoverLetter" 
+                            label="Upload Cover Letter" 
                             accept=".pdf,.docx" 
                             multiple={false}
+                            variant="outlined"
                         />
                         {selectedCoverLetterFile && (
                             <Typography variant="body2" sx={{ pt: 1 }}>
@@ -47,8 +50,12 @@ const UploadCoverLetter: React.FC<CoverLetterUploadProps> = ({ applicantId, onUp
                             </Typography>
                             )}
                     </Grid>
-                </form>
-            </Grid>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <Button label="Save File" variant="primary" styleType="contained" type="submit"  />
+                    </Grid>
+                </Grid>
+            </form>
+        </Box>
     );
 }
 

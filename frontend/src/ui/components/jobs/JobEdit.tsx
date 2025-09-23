@@ -66,44 +66,49 @@ const JobEdit = () => {
     }, [selectedJob, reset]);
 
   return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                Job Details
-            </Typography>
-            <form onSubmit={handleSubmit(onSubmit)}>
+    <Box sx={{ px: 8, py: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Grid container spacing={2} rowSpacing={1}>
                 <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <Typography variant="h5" sx={{ textAlign: "center"}}>
+                            Job Details
+                        </Typography>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
                     </Grid>
-                   <Grid size={{ xs: 12, md: 6 }}>
+                   <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="jobCode" control={control} label="Job Code" disabled required fullWidth/>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="title" control={control} label="Title" required fullWidth />
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="department" control={control} label="Department" required fullWidth/>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="location" control={control} label="Location" required fullWidth/>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="salary" control={control} type="number" label="Salary"  required fullWidth/>
                     </Grid>
-                    <Grid size={12}>
-                        <ControlledInput name="jobDescription" control={control} label="Job Description" multiline={true} rows={4} required fullWidth/>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <ControlledInput name="jobDescription" control={control} label="Job Description" multiline={true} rows={3} required fullWidth/>
                     </Grid>
-                </Grid>   
-                <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
-                <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
-                        onClick={() => navigate(`/jobs`)}    
-                    />
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
-                </Box>  
-            </form>
-        </Paper>
+                    <Grid size={{ xs: 12, md: 12}}>
+                        <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                    </Grid>
+                </Grid>  
+            </Grid>
+
+            <Box gap={1} sx={{ pt: 3, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    onClick={() => navigate(`/jobs`)}    
+                />
+                <Button label="Save" styleType="contained" variant="primary" type="submit" />
+            </Box>  
+        </form>
     </Box>
   );
 };
