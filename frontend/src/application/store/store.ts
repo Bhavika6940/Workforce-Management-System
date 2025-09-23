@@ -2,11 +2,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
 import menuReducer from "../features/menu/menuSlice";
 import roleReducer from "../features/role/roleSlice";
+import masteCodeReducer from "../features/masterCode/masterCodeSlice";
 import snackbarReducer from "../features/snackbar/snackbarSlice";
 import userReducer  from "../features/user/userSlice";
 import jobReducer  from "../features/job/jobSlice";
 import applicantReducer  from "../features/applicant/applicantSlice";
-import masteCodeReducer from "../features/masterCode/masterCodeSlice";
+import resumeReducer  from "../features/resume/resumeSlice";
 
 export const store = configureStore({
     reducer: {
@@ -17,7 +18,8 @@ export const store = configureStore({
         menu: menuReducer,
         user: userReducer,
         job: jobReducer,
-        applicant: applicantReducer
+        applicant: applicantReducer,
+        resume: resumeReducer
     }
 });
 

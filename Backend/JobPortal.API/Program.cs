@@ -205,8 +205,10 @@ void ConfigureCors(WebApplicationBuilder builder)
         options.AddPolicy("allowSpecificOrigins", policy =>
         {
             policy.WithOrigins(allowedOrigins) //for frontend
+                    .WithExposedHeaders("Content-Disposition")
                    .AllowAnyHeader()
                    .AllowAnyMethod();
+
         });
     });
 }

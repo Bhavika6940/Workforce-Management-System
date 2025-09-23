@@ -164,6 +164,7 @@ const JobsList = () =>  {
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
+            actionWidth={350}
             actions={(row) => (
             <>
                 <Button label="Change Status" variant="primary" styleType="text" type="button" 

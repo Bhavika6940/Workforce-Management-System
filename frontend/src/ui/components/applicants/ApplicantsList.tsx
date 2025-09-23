@@ -174,7 +174,7 @@ const ApplicantsList = () =>  {
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
-            actionWidth={500}
+            actionWidth={450}
             actions={(row) => (
             <>
                 <Button label="Track Progress" variant="primary" styleType="text" type="button"
