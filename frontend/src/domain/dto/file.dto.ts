@@ -1,6 +1,6 @@
 export interface FileUploadDto {
     applicantId: number;
-    file: File;
+    file: File | null;
 }
 
 export interface FileDto {

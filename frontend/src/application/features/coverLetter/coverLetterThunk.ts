@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { coverLetterService } from "../../../infrastructure/services/coverLetterSerivce";
-import type { FileDto, FileUploadDto } from "../../../domain/dto/file.dto";
+import type { FileDto } from "../../../domain/dto/file.dto";
 import type { ApiResponse } from "../../../domain/shared/apiResponse";
 
-export const fetchUploadCoverLetter = createAsyncThunk<ApiResponse<number>, FileUploadDto>(
+export const fetchUploadCoverLetter = createAsyncThunk<ApiResponse<number>, FormData>(
     "coverLetter/upload",
     async (dto, {rejectWithValue}) => {
         try {

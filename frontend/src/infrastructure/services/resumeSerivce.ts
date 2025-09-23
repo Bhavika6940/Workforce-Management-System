@@ -1,9 +1,8 @@
 import api from "../../infrastructure/api/apiClient";
-import type { FileUploadDto } from "../../domain/dto/file.dto";
 import type { ApiResponse } from "../../domain/shared/apiResponse";
 
 export const resumeService = {   
-    async uploadResume(dto: FileUploadDto) : Promise<ApiResponse<number>> {
+    async uploadResume(dto: FormData) : Promise<ApiResponse<number>> {
         const res = await api.post<ApiResponse<number>>("/api/resume/upload", dto);
         return res.data;
     },

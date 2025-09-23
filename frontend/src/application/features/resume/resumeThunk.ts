@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { resumeService } from "../../../infrastructure/services/resumeSerivce";
-import type { FileDto, FileUploadDto } from "../../../domain/dto/file.dto";
+import type { FileDto } from "../../../domain/dto/file.dto";
 import type { ApiResponse } from "../../../domain/shared/apiResponse";
 
-export const fetchUploadResume = createAsyncThunk<ApiResponse<number>, FileUploadDto>(
+export const fetchUploadResume = createAsyncThunk<ApiResponse<number>, FormData>(
     "resume/upload",
     async (dto, {rejectWithValue}) => {
         try {

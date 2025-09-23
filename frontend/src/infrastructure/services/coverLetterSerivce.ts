@@ -1,9 +1,8 @@
 import api from "../../infrastructure/api/apiClient";
-import type { FileUploadDto } from "../../domain/dto/file.dto";
 import type { ApiResponse } from "../../domain/shared/apiResponse";
 
 export const coverLetterService = {   
-    async uploadCoverLetter(dto: FileUploadDto) : Promise<ApiResponse<number>> {
+    async uploadCoverLetter(dto: FormData) : Promise<ApiResponse<number>> {
         const res = await api.post<ApiResponse<number>>("/api/coverLetter/upload", dto);
         return res.data;
     },

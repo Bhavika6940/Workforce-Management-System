@@ -89,24 +89,24 @@ const ApplicantAdd = () => {
                         <ControlledInput name="technologyStack" control={control} label="Technology Stack" multiline={true} rows={2} required fullWidth/>
                     </Grid>
                 </Grid>   
-                    <Grid container rowSpacing={1} spacing={2}>
-                        <Grid size={{ xs: 12, md: 12 }}>
-                            <ControlledInputFileUpload name="resume"control={control} label="Upload Resume" accept=".pdf,.docx" multiple={false}/>
-                            {selectedResumeFile && (
-                                <Typography variant="body2" sx={{ pt: 1 }}>
-                                    Uploaded Resume File: {selectedResumeFile.name}
-                                </Typography>
-                            )}
-                        </Grid>
-                        <Grid size={{ xs: 12, md: 12 }} >
-                            <ControlledInputFileUpload name="coverLetter"control={control} label="Upload Cover Letter" accept=".pdf,.docx" multiple={false}/>
-                            {selectedCoverLetterFile && (
-                                <Typography variant="body2" sx={{ pt: 1 }}>
-                                    Uploaded Cover Letter File: {selectedCoverLetterFile.name}
-                                </Typography>
-                            )}
-                        </Grid>
+                <Grid container rowSpacing={1} spacing={2}>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <ControlledInputFileUpload name="resume"control={control} label="Upload Resume" accept=".pdf,.docx" multiple={false}/>
+                        {selectedResumeFile && (
+                            <Typography variant="body2" sx={{ pt: 1 }}>
+                                Uploaded Resume File: {selectedResumeFile.name}
+                            </Typography>
+                        )}
                     </Grid>
+                    <Grid size={{ xs: 12, md: 12 }} >
+                        <ControlledInputFileUpload name="coverLetter"control={control} label="Upload Cover Letter" accept=".pdf,.docx" multiple={false}/>
+                        {selectedCoverLetterFile && (
+                            <Typography variant="body2" sx={{ pt: 1 }}>
+                                Uploaded Cover Letter File: {selectedCoverLetterFile.name}
+                            </Typography>
+                        )}
+                    </Grid>
+                </Grid>
                 <Box gap={1} sx={{ pt: 3, display: "flex", justifyContent: "center", alignItems:"center"}}>
                     <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
                         onClick={() => navigate(`/applicants`)}    

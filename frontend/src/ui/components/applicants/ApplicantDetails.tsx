@@ -9,7 +9,6 @@ import { fetchDownloadResume, fetchViewResume } from "../../../application/featu
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import ButtonLink from "../common/buttonLink/ButtonLink";
 import { fetchDownloadCoverLetter, fetchViewCoverLetter } from "../../../application/features/coverLetter/coverLetterThunk";
-import FileDownloadIcon from '@mui/icons-material/FileDownload';
 
 const ApplicantDetails = () => {
     const { id } = useParams<{ id: string}>();
@@ -151,7 +150,7 @@ const ApplicantDetails = () => {
             {/* Cover letter view and download  */}
             <Grid container spacing={2} columns={12}>
                 <Grid size={4}>
-                        <Typography>Cover Letter:</Typography>
+                    <Typography>Cover Letter:</Typography>
                 </Grid>
                 <Grid size={4}>
                     <ButtonLink
@@ -167,7 +166,7 @@ const ApplicantDetails = () => {
                         onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
                         variant="body1"
                         sx={{ color: "primary.main", fontWeight: "bold" }}
-                    />                
+                    />  
                 </Grid>
             </Grid>
 
