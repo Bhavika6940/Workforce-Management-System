@@ -5,10 +5,10 @@
         public int Id { get; set; }
 
         public int ApplicantId { get; set; }
-        public Applicant Applicant { get; set; } = new();
+        public Applicant Applicant { get; set; }
 
         public int CoverLetterId { get; set; }
-        public CoverLetter CoverLetter { get; set; } = new();
+        public CoverLetter CoverLetter { get; set; }
 
         public int CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;

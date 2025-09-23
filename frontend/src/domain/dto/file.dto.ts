@@ -1,9 +1,4 @@
-export interface ResumeUploadDto {
-    applicantId: number;
-    file: File;
-}
-
-export interface CoverletterUploadDto {
+export interface FileUploadDto {
     applicantId: number;
     file: File;
 }

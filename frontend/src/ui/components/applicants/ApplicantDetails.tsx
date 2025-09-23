@@ -8,6 +8,8 @@ import Button from "../common/button/Button";
 import { fetchDownloadResume, fetchViewResume } from "../../../application/features/resume/resumeThunk";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import ButtonLink from "../common/buttonLink/ButtonLink";
+import { fetchDownloadCoverLetter, fetchViewCoverLetter } from "../../../application/features/coverLetter/coverLetterThunk";
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
 
 const ApplicantDetails = () => {
     const { id } = useParams<{ id: string}>();
@@ -16,6 +18,7 @@ const ApplicantDetails = () => {
     const { showMessage } = useAppSnackbar();
     const { selectedApplicant, loading, error, message } = useAppSelector((state) => state.applicant);
     
+    //View and Download Resume
     const handleViewResume = async (id: number) => {
         const result = await dispatch(fetchViewResume(String(id)));
         if (fetchViewResume.fulfilled.match(result)) {
@@ -30,6 +33,28 @@ const ApplicantDetails = () => {
     const handleDownloadResume = async (id: number) => {
         const result = await dispatch(fetchDownloadResume(String(id)));
         if (fetchDownloadResume.fulfilled.match(result)) {
+            showMessage(result.payload as string, "success");
+        } 
+        else {
+            showMessage(result.payload as string, "error");
+        }
+    };
+
+    //View and Dowload Cover Letter
+    const handleViewCoverLetter = async (id: number) => {
+        const result = await dispatch(fetchViewCoverLetter(String(id)));
+        if (fetchViewCoverLetter.fulfilled.match(result)) {
+            showMessage(result.payload as string, "success");
+        } 
+        else 
+        {
+            showMessage(result.payload as string, "error");
+        }
+    };
+
+    const handleDownloadCoverLetter = async (id: number) => {
+        const result = await dispatch(fetchDownloadCoverLetter(String(id)));
+        if (fetchDownloadCoverLetter.fulfilled.match(result)) {
             showMessage(result.payload as string, "success");
         } 
         else {
@@ -100,6 +125,7 @@ const ApplicantDetails = () => {
                 </Grid>
             ))}
 
+            {/* Resume view and download */}
             <Grid container spacing={2} columns={12}>
                 <Grid size={4}>
                         <Typography>Resume:</Typography>
@@ -116,6 +142,29 @@ const ApplicantDetails = () => {
                      <ButtonLink
                         label="Download"
                         onClick={() => handleDownloadResume(selectedApplicant.id)}
+                        variant="body1"
+                        sx={{ color: "primary.main", fontWeight: "bold" }}
+                    />                
+                </Grid>
+            </Grid>
+
+            {/* Cover letter view and download  */}
+            <Grid container spacing={2} columns={12}>
+                <Grid size={4}>
+                        <Typography>Cover Letter:</Typography>
+                </Grid>
+                <Grid size={4}>
+                    <ButtonLink
+                        label="View"
+                        onClick={() => handleViewCoverLetter(selectedApplicant.id)}
+                        variant="body1"
+                        sx={{ color: "primary.main", fontWeight: "bold" }}
+                    />
+                </Grid>
+                <Grid size={4}>
+                     <ButtonLink
+                        label="Download"
+                        onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
                         variant="body1"
                         sx={{ color: "primary.main", fontWeight: "bold" }}
                     />                

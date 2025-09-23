@@ -13,10 +13,13 @@ import Dialog from "../common/dialog/Dialog";
 import Modal from "../common/modal/Modal";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useForm } from "react-hook-form";
-import { applicantLinkSchema, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
+import { applicantLinkSchema, uploadResumeSchema, type ApplicantLinkFormData, type UploadResumeFormData } from "../../../domain/validations/applicantSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ControlledSelect from "../common/select/ControlledSelect";
 import { fetchAllJobCodes } from "../../../application/features/job/jobThunk";
+import ControlledInputFileUpload from "../common/inputFileUpload/ControlledInputFileUpload";
+import { fetchUploadResume } from "../../../application/features/resume/resumeThunk";
+import type { file } from "zod";
 
 const ApplicantsList = () =>  {
     const dispatch = useAppDispatch();
@@ -134,6 +137,31 @@ const ApplicantsList = () =>  {
         {label: "Status" , value: trackSelectedApplicant?.status},
     ];
 
+    //Upload Resume
+    //   const { control, handleSubmit, watch } = useForm<UploadResumeFormData>({ resolver: zodResolver(uploadResumeSchema),
+    //     defaultValues: {
+    //         applicantId: 0,
+    //         file: undefined,
+    //   }});
+    //   const selectedResumeFile = watch('file');
+
+    //   const onSubmit = async (data: UploadResumeFormData) => {
+    //     const formData = new FormData();
+    //     formData.append("applicantId", String(data.applicantId));
+    //     if (data.file) {
+    //         formData.append("file", data.file);
+    //     }
+    
+    //     const result = await dispatch(fetchUploadResume(formData));
+    //     if (fetchUploadResume.fulfilled.match(result)) {
+    //       showMessage(result.payload.message, "success");
+    //       navigate('/applicants');
+    //     }
+    //     else {
+    //       showMessage(result.payload as string, "error");
+    //     }
+    //   };
+
     useEffect(() => {
         dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
     }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
@@ -192,6 +220,14 @@ const ApplicantsList = () =>  {
                 <Button label="Delete" variant="primary" styleType="text" type="button"
                     onClick={() => handleOpenDelete(row.id)}
                 />
+                {/* <form onSubmit={handleSubmit(onSubmit)}>
+                    <ControlledInputFileUpload name="file"control={uploadControl} label="Upload Resume" accept=".pdf,.docx" multiple={false}/>
+                    {selectedResumeFile && (
+                        <Typography variant="body2" sx={{ pt: 1 }}>
+                            Uploaded Resume File: {selectedResumeFile.file}
+                        </Typography>
+                    )}
+                </form> */}
             </>
         )} />
 

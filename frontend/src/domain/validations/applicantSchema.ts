@@ -34,3 +34,17 @@ export const applicantLinkSchema = z.object({
 });
 
 export type ApplicantLinkFormData = z.infer<typeof applicantLinkSchema>;
+
+export const uploadResumeSchema = z.object({
+   applicantId: z.number().min(1, "Applicant ID is required"),
+   file: z.any().refine((file: File | File [] | null) => {return file !== null && file !== undefined}, "Resume file is required"),
+});
+
+export type UploadResumeFormData = z.infer<typeof uploadResumeSchema>;
+
+export const coverLetterResumeSchema = z.object({
+   applicantId: z.number().min(1, "Applicant ID is required"),
+   file: z.any().refine((file: File | File [] | null) => {return file !== null && file !== undefined}, "Cover Letter file is required"),
+});
+
+export type CoverLetterFormData = z.infer<typeof coverLetterResumeSchema>;
