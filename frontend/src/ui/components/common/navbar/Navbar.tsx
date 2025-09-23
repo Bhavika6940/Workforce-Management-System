@@ -39,6 +39,10 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleDrawer }) => {
     dispatch(clearAuth());
     navigate("/login");
   };
+  
+  const handleProfile = () => {
+    navigate("/profile");
+  };
 
   return (
     <AppBar position="static" color="primary">
@@ -78,8 +82,7 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleDrawer }) => {
               transformOrigin={{ vertical: 'top', horizontal: 'right' }}
             >
                 
-              <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-              <MenuItem onClick={handleMenuClose}>My Account</MenuItem>
+              <MenuItem onClick={handleProfile}>Profile</MenuItem>
               <MenuItem onClick={handleLogout}>Logout</MenuItem>
             </Menu>
           </Box>

@@ -7,6 +7,7 @@ import ForgotPasswordPage from '../../ui/pages/auth/ForgotPasswordPage';
 import LogoutPage from '../../ui/pages/auth/LogoutPage';
 import MainLayout from '../../ui/layouts/MainLayout';
 import Dashboard from '../../ui/components/dashboard/Dashboard';
+import ProfilePage from '../../ui/pages/profile/ProfilePage';
 import MasterCodesListPage from '../../ui/pages/masterCodes/MasterCodeListPage';
 import MasterCodeAddPage from '../../ui/pages/masterCodes/MasterCodeAddPage';
 import MasterCodeEditPage from '../../ui/pages/masterCodes/MasterCodeEditPage';
@@ -42,6 +43,7 @@ const AppRouter = () => {
       <Route element={ <MainLayout />}>
         <Route element={<PrivateRoute />}>
             <Route path={ROUTES.DASHBAORD} element={ <Dashboard /> } />
+            <Route path={ROUTES.PROFILE} element={ <ProfilePage /> } />
             {/* Roles Route */}
             <Route path={ROUTES.ROLES} element={ <RolesListPage /> } />
             <Route path={ROUTES.ROLEVIEW} element={ <RoleViewPage /> } />
