@@ -67,10 +67,10 @@ const UserDetails = () => {
                             <Grid size={{ xs: 12, md: 4}}>
                                 <Box>
                                     <Typography variant="subtitle2" color="text.secondary">
-                                    {item.label}
+                                        {item.label}
                                     </Typography>
                                     <Typography variant="body1">
-                                    {item.value}
+                                        {item.value}
                                     </Typography>
                                 </Box>
                             </Grid>

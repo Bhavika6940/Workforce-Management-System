@@ -10,7 +10,7 @@ export const fetchAllMasterCodes = createAsyncThunk<ApiResponse<PaginatedRespons
             return await masterCodeService.getMasterCodes(params);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -22,7 +22,7 @@ export const fetchAllCodeTypesMasterCodes = createAsyncThunk<ApiResponse<string[
             return await masterCodeService.getAllMasterCodeTypes();
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -34,7 +34,7 @@ export const fetchTypesMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeT
             return await masterCodeService.getMasterCodeTypes(codeType);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -46,7 +46,7 @@ export const fetchMasterCode = createAsyncThunk<ApiResponse<GetMasterCodeDto>, s
            return await masterCodeService.getMasterCode(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -58,7 +58,7 @@ export const createMasterCode = createAsyncThunk<ApiResponse<number>, CreateMast
             return await masterCodeService.createMasterCode(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -70,7 +70,7 @@ export const updateMasterCode = createAsyncThunk<ApiResponse<number>, EditMaster
             return await masterCodeService.updateMasterCode(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -82,7 +82,7 @@ export const deleteMasterCode = createAsyncThunk<ApiResponse<number>, number>(
             return  await masterCodeService.deleteMasterCode(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

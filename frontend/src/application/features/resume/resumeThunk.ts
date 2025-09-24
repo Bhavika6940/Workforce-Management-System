@@ -10,7 +10,7 @@ export const fetchUploadResume = createAsyncThunk<ApiResponse<number>, FormData>
             return await resumeService.uploadResume(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

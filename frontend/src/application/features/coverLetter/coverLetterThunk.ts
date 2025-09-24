@@ -10,7 +10,7 @@ export const fetchUploadCoverLetter = createAsyncThunk<ApiResponse<number>, Form
             return await coverLetterService.uploadCoverLetter(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

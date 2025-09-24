@@ -33,13 +33,13 @@ const UserEdit = () => {
   }});
 
   const onSubmit = async (data: UserEditFormData) => {
-  const result = await dispatch(updateUser(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
-      navigate('/users', {state: {message: result.message }});
+  const result = await dispatch(updateUser(data));
+    if (updateUser.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
+      navigate('/users');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

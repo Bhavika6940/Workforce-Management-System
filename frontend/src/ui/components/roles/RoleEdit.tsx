@@ -37,13 +37,13 @@ const RoleEdit = () => {
         })) ?? [],
     };
 
-    const result = await dispatch(updateRole(payload)).unwrap();
-    if (result.success) {
-        showMessage(result.message, "success");
+    const result = await dispatch(updateRole(payload));
+    if (updateRole.fulfilled.match(result)) {
+        showMessage(result.payload.message, "success");
         navigate('/roles', {state: {message: result.message }});
     }
     else {
-        showMessage(result.message, "error");
+        showMessage(result.payload as string, "error");
     }
   };
 

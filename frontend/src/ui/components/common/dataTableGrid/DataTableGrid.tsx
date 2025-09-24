@@ -41,7 +41,7 @@ const DataTableGrid = <T extends { id: string | number}>({
     });
 
     return (
-        <Box style={{ width: "100%", height: "auto" }}>
+        <Box sx={{ width: "100%", height: { xs:'auto', md: 350 } }}>
             <DataGrid 
                 rows={rows}
                 columns={[...columns, actionCoumn]}
@@ -53,10 +53,9 @@ const DataTableGrid = <T extends { id: string | number}>({
                 hideFooter
             />
         
-
         { /* pagination component */ }
         {   
-            <Box mt={2} display="flex" justifyContent="center">
+            <Box mt={1} display="flex" justifyContent="center">
                 <Pagination 
                     totalPages={Math.ceil(totalRows/pageSize)}
                     currentPage={currentPage}

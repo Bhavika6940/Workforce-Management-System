@@ -8,7 +8,7 @@ import type { GridColDef } from "@mui/x-data-grid";
 import { setSearchTerm, setPageNumber } from "../../../application/features/masterCode/masterCodeSlice";
 import { useNavigate } from "react-router-dom";
 import type { GetAllMasterCodesDto } from "../../../domain/dto/masterCode.dto";
-import { Box, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 
@@ -48,30 +48,34 @@ const MasterCodesList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedMasterCodeId) return;
-        const result = await dispatch(deleteMasterCode(selectedMasterCodeId)).unwrap();
+        const result = await dispatch(deleteMasterCode(selectedMasterCodeId));
 
-        if(result.success) {
-            showMessage(result.message, "success");
+        if(deleteMasterCode.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
             dispatch(fetchAllMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         } 
         else {
-            showMessage(result.message, "error");
+            showMessage(result.payload as string, "error");
         }
         setOpenDelete(false);
     }
 
     return (
-    <Box sx={{ p: 1 }}>
-        <Typography variant="h6" >MasterCodes</Typography>
-        <Box sx={{ pt: 2, pb: 2 }}>
-            <Button 
-                label="Add New Master Code" 
-                styleType="contained" 
-                variant="primary" 
-                type="button" 
-                onClick={() => navigate("/mastercodes/add")}
-            />
-        </Box>
+    <Box sx={{ px: 2, py: 1 }}>
+         <Grid container sx={{ py: 1 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+                <Typography variant="h6" >Master Codes</Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                <Button 
+                    label="Add New" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate("/mastercodes/add")}
+                />
+            </Grid>
+        </Grid>
 
         <Input  
             label="Search"

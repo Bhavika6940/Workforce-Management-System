@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector } from "../../../application/store/hook"
 import { deleteJob, fetchAllJobs, setJobStatus } from "../../../application/features/job/jobThunk";
 import { setSearchTerm, setPageNumber } from "../../../application/features/job/jobSlice";
 import { useNavigate } from "react-router-dom";
-import { Box, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { masterCodeSetStatusSchema, type MasterCodeSetStatusFormData } from "../../../domain/validations/masterCodeSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -57,14 +57,14 @@ const JobsList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedJobId) return;
-        const result = await dispatch(deleteJob(selectedJobId)).unwrap();
+        const result = await dispatch(deleteJob(selectedJobId));
 
-        if(result.success) {
-            showMessage(result.message, "success");
+        if(deleteJob.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
             dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         } 
         else {
-            showMessage(result.message, "error");
+            showMessage(result.payload as string, "error");
         }
         setOpenDelete(false);
     }
@@ -102,13 +102,13 @@ const JobsList = () =>  {
             statusCodeType: MasterCodeTypeConstant.JobStatus
         };
 
-        const result = await dispatch(setJobStatus(payload)).unwrap();
-        if (result.success) {
-          showMessage(result.message, "success");
+        const result = await dispatch(setJobStatus(payload));
+        if (setJobStatus.fulfilled.match(result)) {
+          showMessage(result.payload.message, "success");
           dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         }
         else {
-          showMessage(result.message, "error");
+          showMessage(result.payload as string, "error");
         }
         setOpenChangeStatus(false);
     };
@@ -135,18 +135,22 @@ const JobsList = () =>  {
     }, [selectedJobRow, reset]);
 
     return (
-    <Box sx={{ p: 1 }}>
-        <Typography variant="h6" >Jobs</Typography>
-        <Box sx={{ pt: 2, pb: 2 }}>
-            <Button 
-                label="Add New Job" 
-                styleType="contained" 
-                variant="primary" 
-                type="button" 
-                onClick={() => navigate("/jobs/add")}
-            />
-        </Box>
-
+    <Box sx={{ px: 2, py: 1 }}>
+         <Grid container sx={{ py: 1 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+                <Typography variant="h6" >Jobs</Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                <Button 
+                    label="Add New" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate("/jobs/add")}
+                 />
+            </Grid>
+        </Grid>
+    
         <Input  
             label="Search"
             name="search"

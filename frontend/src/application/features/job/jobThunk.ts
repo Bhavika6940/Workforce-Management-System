@@ -10,7 +10,7 @@ export const fetchAllJobs = createAsyncThunk<ApiResponse<PaginatedResponse<GetAl
             return await jobService.getJobs(params);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -22,7 +22,7 @@ export const fetchJob = createAsyncThunk<ApiResponse<GetJobDto>, string>(
            return await jobService.getJob(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -34,7 +34,7 @@ export const fetchAllJobCodes = createAsyncThunk<ApiResponse<JobCodesDto[]>>(
            return await jobService.getAllJobCodes();
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -46,7 +46,7 @@ export const createJob = createAsyncThunk<ApiResponse<number>, CreateJobDto>(
             return await jobService.createJob(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -58,7 +58,7 @@ export const updateJob = createAsyncThunk<ApiResponse<number>, EditJobDto>(
             return await jobService.updateJob(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -70,7 +70,7 @@ export const deleteJob = createAsyncThunk<ApiResponse<number>, number>(
             return  await jobService.deleteJob(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -82,7 +82,7 @@ export const setJobStatus = createAsyncThunk<ApiResponse<number>, SetJobStatusDt
             return  await jobService.setJobStatus(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

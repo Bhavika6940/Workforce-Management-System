@@ -66,6 +66,20 @@ namespace JobPortal.Application.Services
             var result = _mapper.Map<ApplicantDto>(applicant);
             return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
         }
+        
+        public async Task<Result<List<GetAllApplicantDto>>> GetAllApplicantsAsync()
+        {
+            var applicant = await _uow.Applicants.GetAllApplicantsAsync();
+
+            if (applicant == null)
+            {
+                _logger.LogWarning("Applicants not found.");
+                return Result<List<GetAllApplicantDto>>.Fail("Applicants not found.");
+            }
+
+            var result = _mapper.Map<List<GetAllApplicantDto>>(applicant);
+            return Result<List<GetAllApplicantDto>>.Success(result, "Applicants retrieved successfully.");
+        }
 
         public async Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto)
         {

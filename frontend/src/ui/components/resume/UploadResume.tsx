@@ -23,7 +23,6 @@ const UploadResume: React.FC<ResumeUploadProps> = ({ applicantId, onUploaded }) 
     const selectedResumeFile = watch('file');
 
     const onSubmit = async (data: UploadResumeFormData) => {
-        console.log("data", data)
         const formData = new FormData();
         formData.append("applicantId", String(data.applicantId));
         if (data.file) {

@@ -28,6 +28,10 @@ import RolesListPage from '../../ui/pages/roles/RoleListPage';
 import RoleAddPage from '../../ui/pages/roles/RoleAddPage';
 import RoleEditPage from '../../ui/pages/roles/RoleEditPage';
 import RoleViewPage from '../../ui/pages/roles/RoleViewPage';
+import ApplicantEvaluationAddPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationAddPage';
+import ApplicantEvaluationEditPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationEditPage';
+import ApplicantEvaluationsListPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationListPage';
+import ApplicantEvaluationViewPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationViewPage';
 
 const AppRouter = () => {
   return (
@@ -69,6 +73,11 @@ const AppRouter = () => {
             <Route path={ROUTES.APPLICANTVIEW} element={ <ApplicantViewPage /> } />
             <Route path={ROUTES.APPLICANTADD} element={ <ApplicantAddPage /> } />
             <Route path={ROUTES.APPLICANTEDIT} element={ <ApplicantEditPage /> } />
+            {/* Applicant Evaluation Routes */}
+            <Route path={ROUTES.APPLICANTEVALUATIONS} element={ <ApplicantEvaluationsListPage /> } />
+            <Route path={ROUTES.APPLICANTEVALUATIONVIEW} element={ <ApplicantEvaluationViewPage /> } />
+            <Route path={ROUTES.APPLICANTEVALUATIONASSIGN} element={ <ApplicantEvaluationAddPage /> } />
+            <Route path={ROUTES.APPLICANTEVALUATIONEDIT} element={ <ApplicantEvaluationEditPage /> } />
         </Route>
       </Route>
 

@@ -97,6 +97,18 @@ const theme = createTheme({
                 },
             },
         },
+        MuiGrid: {
+            styleOverrides: {
+                root: {
+                    '&.textAlignResponsive': {
+                        textAlign: 'left',
+                        '@media (min-width:600px)': {
+                            textAlign: 'right',
+                        },
+                    },
+                },
+            },
+        },
     },
     palette: {
         primary: {

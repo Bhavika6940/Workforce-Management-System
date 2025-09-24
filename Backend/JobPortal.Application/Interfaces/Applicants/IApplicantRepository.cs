@@ -6,6 +6,7 @@ namespace JobPortal.Application.Interfaces.Applicants
     public interface IApplicantRepository
     {
         Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto);
+        Task<List<Applicant>> GetAllApplicantsAsync();
         Task<Applicant> GetByIdAsync(int id);
         Task<bool> isExistingEmailId(string emailId);
         Task<bool> isExistingPhone(string phoneNumber);

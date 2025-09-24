@@ -1,9 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant } from "./applicantThunk";
-import type { GetAllApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
+import { fetchAllFilterApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant, fetchAllApplicant } from "./applicantThunk";
+import type { GetAllApplicantsDto, GetAllFilterApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
 
 export interface ApplicantState {
-    applicants: GetAllApplicantsDto[];
+    applicants: GetAllFilterApplicantsDto[];
+    allApplicants: GetAllApplicantsDto [];
     selectedApplicant: GetApplicantDto | null;
     trackSelectedApplicant: TrackApplicantDto | null;
     selectedId: number;
@@ -21,6 +22,7 @@ export interface ApplicantState {
 
 export const initialState: ApplicantState = {
     applicants: [],
+    allApplicants: [],
     selectedApplicant: null,
     trackSelectedApplicant: null,
     selectedId: 0,
@@ -55,11 +57,11 @@ const applicantSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-        //Fetch All
-        .addCase(fetchAllApplicants.pending, (state) => {
+        //Fetch All Filter Applicant
+        .addCase(fetchAllFilterApplicants.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllApplicants.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterApplicants.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -69,7 +71,21 @@ const applicantSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchAllApplicants.rejected, (state, action) => {
+        .addCase(fetchAllFilterApplicants.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch All Applicants
+        .addCase(fetchAllApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allApplicants = action.payload.data; 
+        })
+        .addCase(fetchAllApplicant.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

@@ -1,10 +1,15 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto } from "../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto } from "../../domain/dto/applicant.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantService = {
-    async getApplicants(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantsDto>>> {
-        const res = await api.get<ApiResponse<PaginatedResponse<GetAllApplicantsDto>>>("/api/applicant/get", {params});
+    async getAllFilterApplicants(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>> {
+        const res = await api.get<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>>("/api/applicant/get", {params});
+        return res.data;
+    },
+    
+    async getAllApplicants() : Promise<ApiResponse<GetAllApplicantsDto[]>> {
+        const res = await api.get<ApiResponse<GetAllApplicantsDto[]>>("/api/applicant/get/all");
         return res.data;
     },
 

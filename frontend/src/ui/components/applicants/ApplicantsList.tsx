@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteApplicant, fetchAllApplicants, linkApplicant, trackApplicant } from "../../../application/features/applicant/applicantThunk";
+import { deleteApplicant, fetchAllFilterApplicants, linkApplicant, trackApplicant } from "../../../application/features/applicant/applicantThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
 import type { GridColDef } from "@mui/x-data-grid";
 import { setSearchTerm, setPageNumber } from "../../../application/features/applicant/applicantSlice";
 import { useNavigate } from "react-router-dom";
-import type { GetAllApplicantsDto } from "../../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto } from "../../../domain/dto/applicant.dto";
 import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import Modal from "../common/modal/Modal";
@@ -56,14 +56,14 @@ const ApplicantsList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedApplicantId) return;
-        const result = await dispatch(deleteApplicant(selectedApplicantId)).unwrap();
+        const result = await dispatch(deleteApplicant(selectedApplicantId));
 
-        if(result.success) {
-            showMessage(result.message, "success");
-            dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        if(deleteApplicant.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
+            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         } 
         else {
-            showMessage(result.message, "error");
+            showMessage(result.payload as string, "error");
         }
         setOpenDelete(false);
     }
@@ -97,7 +97,7 @@ const ApplicantsList = () =>  {
         const result = await dispatch(linkApplicant(values));
         if (linkApplicant.fulfilled.match(result)) {
             showMessage(result.payload.message, "success");
-            dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         }
         else {
             showMessage(result.payload as string, "error");
@@ -118,7 +118,7 @@ const ApplicantsList = () =>  {
             setSelectedApplicantId(null);
             setOpenTrackApplicant(false);
             showMessage(result.payload as string, "error");
-            dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
         }
     }
 
@@ -135,7 +135,7 @@ const ApplicantsList = () =>  {
     ];
 
     useEffect(() => {
-        dispatch(fetchAllApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
     }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     useEffect(()=> {
@@ -145,17 +145,21 @@ const ApplicantsList = () =>  {
     }, [openLinkApplicant, dispatch])
 
     return (
-    <Box sx={{ p: 1 }}>
-        <Typography variant="h6" >Applicants</Typography>
-        <Box sx={{ pt: 2, pb: 2 }}>
-            <Button 
-                label="Add New Applicant" 
-                styleType="contained" 
-                variant="primary" 
-                type="button" 
-                onClick={() => navigate("/applicants/add")}
-            />
-        </Box>
+    <Box sx={{ px: 2, py : 1 }}>
+         <Grid container sx={{ py: 1 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+                <Typography variant="h6" >Applicants</Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                <Button 
+                    label="Add New" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate("/applicants/add")}
+                />
+            </Grid>
+        </Grid>
 
         <Input  
             label="Search"
@@ -167,7 +171,7 @@ const ApplicantsList = () =>  {
         />
 
         {loading && <p>Loading...</p>}
-        <DataTableGrid<GetAllApplicantsDto>
+        <DataTableGrid<GetAllFilterApplicantsDto>
             rows={applicants}
             columns={columns}
             totalRows={totalCount}

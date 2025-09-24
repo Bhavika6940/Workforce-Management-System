@@ -31,13 +31,13 @@ const JobEdit = () => {
   }});
 
   const onSubmit = async (data: JobEditFormData) => {
-  const result = await dispatch(updateJob(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
-      navigate('/jobs', {state: {message: result.message }});
+  const result = await dispatch(updateJob(data));
+    if (updateJob.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
+      navigate('/jobs');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

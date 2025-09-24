@@ -29,13 +29,13 @@ const MasterCodeEdit = () => {
   }});
 
   const onSubmit = async (data: MasterCodeEditFormData) => {
-  const result = await dispatch(updateMasterCode(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
-      navigate('/mastercodes', {state: {message: result.message }});
+  const result = await dispatch(updateMasterCode(data));
+    if (updateMasterCode.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
+      navigate('/mastercodes');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

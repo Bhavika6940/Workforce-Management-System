@@ -1,4 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
@@ -50,6 +51,14 @@ namespace JobPortal.Infrastructure.Repositories
                 .ToListAsync();
 
             return (applicants, totalCount);
+        }
+
+        public async Task<List<Applicant>> GetAllApplicantsAsync()
+        {
+            var query = await _dbContext.Applicants
+             .Where(a => a.IsActive)
+             .ToListAsync();
+            return query;
         }
 
         public async Task<Applicant> GetByIdAsync(int id)

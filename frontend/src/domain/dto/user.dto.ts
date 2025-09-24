@@ -1,10 +1,16 @@
-export interface GetAllUsersDto {
+export interface GetAllFilterUsersDto {
     id: number;
     username: string;
     firstName: string;
     lastName: string;
     email: string;
     roles: string[];
+}
+
+export interface GetAllUsersDto {
+    id: number;
+    fullName: string;
+    email: string;
 }
 
 export interface GetUserDto {

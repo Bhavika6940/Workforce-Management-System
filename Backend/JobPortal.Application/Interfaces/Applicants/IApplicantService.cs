@@ -6,6 +6,7 @@ namespace JobPortal.Application.Interfaces.Applicants
     public interface IApplicantService
     {
         Task<Result<PaginatedResponse<ApplicantListDto>>> GetAllApplicantsAsync(ApplicantFilterDto applicantFilterDto);
+        Task<Result<List<GetAllApplicantDto>>> GetAllApplicantsAsync();
         Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id);
         Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id);
         Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto);

@@ -1,16 +1,28 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { userService } from "../../../infrastructure/services/userService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateUserDto, GetAllUsersDto, GetUserDto, EditUserDto } from "../../../domain/dto/user.dto";
+import type { CreateUserDto, GetAllFilterUsersDto, GetUserDto, EditUserDto, GetAllUsersDto } from "../../../domain/dto/user.dto";
 
-export const fetchAllUsers = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllUsersDto>>, PaginatedApiParams>(
-    "users/fetchAll",
+export const fetchAllFilterUsers = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterUsersDto>>, PaginatedApiParams>(
+    "users/fetchAllFilterUsers",
     async (params, {rejectWithValue}) => {
         try {
-            return await userService.getUsers(params);
+            return await userService.getAllFilterUsers(params);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
+        }
+    }
+);
+
+export const fetchAllUsers = createAsyncThunk<ApiResponse<GetAllUsersDto[]>>(
+    "users/fetchAllUsers",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await userService.getAllUsers();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -22,7 +34,7 @@ export const fetchUser = createAsyncThunk<ApiResponse<GetUserDto>, string>(
            return await userService.getUser(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -34,7 +46,7 @@ export const createUser = createAsyncThunk<ApiResponse<number>, CreateUserDto>(
             return await userService.createUser(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -46,7 +58,7 @@ export const updateUser = createAsyncThunk<ApiResponse<number>, EditUserDto>(
             return await userService.updateUser(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -58,7 +70,7 @@ export const deleteUser = createAsyncThunk<ApiResponse<number>, number>(
             return  await userService.deleteUser(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

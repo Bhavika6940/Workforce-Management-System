@@ -30,13 +30,13 @@ const UserAdd = () => {
   }});
 
   const onSubmit = async (data: UserAddFormData) => {
-    const result = await dispatch(createUser(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
+    const result = await dispatch(createUser(data));
+    if (createUser.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
       navigate('/users');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

@@ -22,13 +22,13 @@ const RoleAdd = () => {
   }});
 
   const onSubmit = async (data: RoleAddFormData) => {
-    const result = await dispatch(createRole(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
+    const result = await dispatch(createRole(data));
+    if (createRole.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
       navigate('/roles');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

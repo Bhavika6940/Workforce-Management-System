@@ -26,13 +26,13 @@ const MasterCodeAdd = () => {
   }});
 
   const onSubmit = async (data: MasterCodeAddFormData) => {
-    const result = await dispatch(createMasterCode(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
+    const result = await dispatch(createMasterCode(data));
+    if (createMasterCode.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
       navigate('/mastercodes');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

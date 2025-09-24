@@ -1,4 +1,4 @@
-export interface GetAllApplicantsDto {
+export interface GetAllFilterApplicantsDto {
     id: number;
     firstName: string;
     middleName: string;
@@ -7,6 +7,12 @@ export interface GetAllApplicantsDto {
     phone: string;
     technologyStack: string;
     totalExperience: number;
+}
+
+export interface GetAllApplicantsDto {
+    id: number;
+    applicantName: string;
+    email: string;
 }
 
 export interface GetApplicantDto {

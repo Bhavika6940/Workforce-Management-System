@@ -28,10 +28,12 @@ namespace JobPortal.Application.Mappings
             //User Mappings
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
-            CreateMap<User, UserDto>().ForMember(dest => dest.Roles,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName }).ToList()));
-            CreateMap<User, UserListDto>().ForMember(dest => dest.RoleNames,
-             opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
+            CreateMap<User, UserDto>()
+                .ForMember(dest => dest.Roles, opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName }).ToList()));
+            CreateMap<User, UserListDto>()
+                .ForMember(dest => dest.RoleNames, opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
+            CreateMap<User, GetAllUsersDto>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => $"{src.FirstName} {src.LastName}"));
 
             //Role Mappings
             CreateMap<CreateRoleDto, Role>();
@@ -86,8 +88,11 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
                 .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.MasterCode.CodeName));
+            CreateMap<Applicant, GetAllApplicantDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.FirstName} {src.MiddleName} {src.LastName}"));
             CreateMap<FileResponseDto, Resume>().ReverseMap();
             CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
+
 
             //Applicant Evaluation Mapping
             CreateMap<AssignHiringManagerDto, ApplicantEvaluation>();
@@ -95,6 +100,7 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.HiringManagerName, opt => opt.MapFrom(src => $"{src.HiringManager.FirstName} {src.HiringManager.LastName}"))
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
                 .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode))
+                .ForMember(dest => dest.StatusCodeId, opt => opt.MapFrom(src => src.StatusCode.Id))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
 

@@ -1,0 +1,123 @@
+import { useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
+import { deleteApplicantEvaluation, fetchAllApplicantEvaluations } from "../../../application/features/applicantEvaluation/applicantEvaluationThunk";
+import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
+import Button from "../common/button/Button";
+import Input from "../common/input/Input";
+import type { GridColDef } from "@mui/x-data-grid";
+import { setSearchTerm, setPageNumber } from "../../../application/features/applicantEvaluation/applicantEvaluationSlice";
+import { useNavigate } from "react-router-dom";
+import type { GetAllApplicantEvaluationsDto } from "../../../domain/dto/applicantEvaluation.dto";
+import { Box, Grid, Typography } from "@mui/material";
+import Dialog from "../common/dialog/Dialog";
+import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+
+const ApplicantEvaluationsList = () =>  {
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const { showMessage } = useAppSnackbar();
+    const {applicantEvaluations, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicantEvaluation);
+    const [openDelete, setOpenDelete] = useState(false);
+    const [selectedApplicantEvaluationId, setSelectedApplicantEvaluationId] = useState<number | null>(null);
+
+    useEffect(() => {
+        dispatch(fetchAllApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    const columns: GridColDef[] = [
+        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'hiringManagerName', headerName: 'Hiring Manager Name', width: 200 },
+        { field: 'applicantName', headerName: 'Applicant Name', width: 200 },
+        { field: 'jobCode', headerName: 'Job Code', width: 200 },
+        { field: 'status', headerName: 'Status', width: 200 },
+        { field: 'rejectionReason', headerName: 'Rejection Reason', width: 200 },
+    ];
+
+    const handlePageChange = (newPage: number) => {
+        dispatch(setPageNumber(newPage));
+    }
+
+    const handleOpenDelete = async(id: number) => {
+        setSelectedApplicantEvaluationId(id);
+        setOpenDelete(true);
+    }
+
+    const handleCloseDelete = () => {
+        setSelectedApplicantEvaluationId(null);
+        setOpenDelete(false);
+    }
+
+    const handleConfirmDelete = async () => {
+        if(!selectedApplicantEvaluationId) return;
+        const result = await dispatch(deleteApplicantEvaluation(selectedApplicantEvaluationId));
+
+        if(deleteApplicantEvaluation.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
+            dispatch(fetchAllApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        } 
+        else {
+            showMessage(result.payload as string, "error");
+        }
+        setOpenDelete(false);
+    }
+
+    return (
+    <Box sx={{ px: 2, py : 1 }}>
+        <Grid container sx={{ py: 1 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+                <Typography variant="h6" >ApplicantEvaluations</Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                <Button 
+                    label="Add New" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate("/applicantEvaluations/assign")}
+                />
+            </Grid>
+        </Grid>
+
+        <Input  
+            label="Search"
+            name="search"
+            placeholder="Enter Hiring Manager Name, Applicant Name, Email, Job Code or Status"
+            value={searchTerm}
+            onChange={(e) => dispatch(setSearchTerm(e.target.value))}
+            fullWidth
+        />
+
+        {loading && <p>Loading...</p>}
+        <DataTableGrid<GetAllApplicantEvaluationsDto>
+            rows={applicantEvaluations}
+            columns={columns}
+            totalRows={totalCount}
+            currentPage={pageNumber}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            actions={(row) => (
+            <>
+                <Button label="View" variant="primary" styleType="text" type="button" 
+                    onClick={() => navigate(`/applicantEvaluations/view/${row.id}`)}
+                />
+                <Button label="Edit" variant="primary" styleType="text" type="button" 
+                    onClick={() => navigate(`/applicantEvaluations/edit/${row.id}`)}
+                />
+                <Button label="Delete" variant="primary" styleType="text" type="button"
+                    onClick={() => handleOpenDelete(row.id)}
+                />
+            </>
+        )} />
+
+        <Dialog 
+            open={openDelete} 
+            title="Delete Applicant Evaluation"
+            description={"Are you sure you want to delete this Applicant Evaluation? This action cannot be undone."}
+            onClose={handleCloseDelete}
+            onConfirm={handleConfirmDelete}
+        />
+    </Box>)
+
+};
+
+export default ApplicantEvaluationsList;

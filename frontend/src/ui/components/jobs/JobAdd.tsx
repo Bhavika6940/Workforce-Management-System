@@ -26,13 +26,13 @@ const JobAdd = () => {
   }});
 
   const onSubmit = async (data: JobAddFormData) => {
-    const result = await dispatch(createJob(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
+    const result = await dispatch(createJob(data));
+    if (createJob.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
       navigate('/jobs');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 

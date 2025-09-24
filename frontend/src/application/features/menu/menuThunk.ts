@@ -10,7 +10,7 @@ export const fetchMenus = createAsyncThunk<ApiResponse<GetMenuDto[]>>(
             return await menuService.getMenus();
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

@@ -10,7 +10,7 @@ export const fetchAllRoles = createAsyncThunk<ApiResponse<GetAllRolesDto[]>, voi
             return await roleService.getRoles();
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -22,7 +22,7 @@ export const fetchRole = createAsyncThunk<ApiResponse<GetRoleDto>, string>(
            return await roleService.getRole(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -34,7 +34,7 @@ export const createRole = createAsyncThunk<ApiResponse<number>, CreateRoleDto>(
             return await roleService.createRole(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -46,7 +46,7 @@ export const updateRole = createAsyncThunk<ApiResponse<number>, EditRoleDto>(
             return await roleService.updateRole(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -58,7 +58,7 @@ export const deleteRole = createAsyncThunk<ApiResponse<number>, number>(
             return  await roleService.deleteRole(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

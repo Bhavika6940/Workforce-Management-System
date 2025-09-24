@@ -15,7 +15,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.HiringManager)]
+    [Authorize]
     public class ApplicantController : ControllerBase
     {
         private readonly ILogger<ApplicantController> _logger;
@@ -55,6 +55,33 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Get all applicant request completed.");
+            }
+        }
+
+
+        /// <summary>
+        /// Get all applicants.
+        /// </summary>
+        /// <returns>Applicants details if found; otherwise not found result.</returns>
+        [HttpGet("get/all")]
+        public async Task<IActionResult> GetAllApplicants()
+        {
+            try
+            {
+                var result = await _applicantService.GetAllApplicantsAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<GetAllApplicantDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<GetAllApplicantDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetch all applicants: " + ex.Message);
+                return BadRequest(ApiResponse<List<GetAllApplicantDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all applicants request completed.");
             }
         }
 

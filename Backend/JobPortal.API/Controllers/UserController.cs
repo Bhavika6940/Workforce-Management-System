@@ -15,7 +15,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.Admin)]
+    [Authorize]
     public class UserController : ControllerBase
     {
         private readonly ILogger<UserController> _logger;
@@ -35,13 +35,13 @@ namespace JobPortal.API.Controllers
         /// <param name="userFiltersDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of users with metadata.</returns>
         [HttpGet("get")]
-        public async Task<IActionResult> GetAllUsers([FromQuery] UserFiltersDto userFiltersDto)
+        public async Task<IActionResult> GetAllFilterUsers([FromQuery] UserFiltersDto userFiltersDto)
         {
             try
             {
                 _logger.LogInformation("Received request to get all users");
                 
-                var result = await _userService.GetAllAsync(userFiltersDto);
+                var result = await _userService.GetAllFilterAsync(userFiltersDto);
                 if(!result.IsSuccess)
                     return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(result.Message));
 
@@ -51,6 +51,32 @@ namespace JobPortal.API.Controllers
             {
                 _logger.LogError("Exception occurred while fetching all users : " + ex.Message);
                 return BadRequest(ApiResponse<PaginatedResponse<UserListDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all users request completed.");
+            }
+        }
+
+        /// <summary>
+        /// Get all users.
+        /// </summary>
+        /// <returns>Users details if found; otherwise not found result.</returns>
+        [HttpGet("get/all")]
+        public async Task<IActionResult> GetAllUsers()
+        {
+            try
+            {
+                var result = await _userService.GetAllUsersAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<GetAllUsersDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<GetAllUsersDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetch all users: " + ex.Message);
+                return BadRequest(ApiResponse<List<GetAllUsersDto>>.FailResponse(ex.Message));
             }
             finally
             {

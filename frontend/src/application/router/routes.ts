@@ -31,4 +31,9 @@ export const ROUTES = {
     APPLICANTVIEW:"/applicants/view/:id",
     APPLICANTADD:"/applicants/add",
     APPLICANTEDIT:"/applicants/edit/:id",
+    //Applicant Evaluations
+    APPLICANTEVALUATIONS: "/applicantevaluations",
+    APPLICANTEVALUATIONVIEW:"/applicantevaluations/view/:id",
+    APPLICANTEVALUATIONASSIGN:"/applicantevaluations/assign",
+    APPLICANTEVALUATIONEDIT:"/applicantevaluations/edit/:id",
 }
