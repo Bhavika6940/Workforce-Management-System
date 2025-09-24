@@ -4,7 +4,7 @@ import { useAppDispatch } from '../../../application/store/hook';
 import { createApplicant } from '../../../application/features/applicant/applicantThunk';
 import { useNavigate } from 'react-router-dom';
 import { applicantAddSchema, type ApplicantAddFormData } from '../../../domain/validations/applicantSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';

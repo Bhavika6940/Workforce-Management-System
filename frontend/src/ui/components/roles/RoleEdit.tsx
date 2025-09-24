@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { fetchRole, updateRole } from '../../../application/features/role/roleThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { roleEditSchema, type RoleEditFormData } from '../../../domain/validations/roleSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';

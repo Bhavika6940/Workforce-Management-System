@@ -233,13 +233,15 @@ const ApplicantsList = () =>  {
                 children = {
                     <Box sx={{ p: 4 }}>
                         {trackApplicantDetails.map((item) => (
-                            <Grid container spacing={2} columns={12}>
-                                <Grid size={4}>
-                                    <Typography>{item.label}:</Typography>
-                                </Grid>
-                                <Grid size={8}>
-                                    <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
-                                </Grid>
+                            <Grid size={{ xs: 12, md: 6}}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        {item.label}
+                                    </Typography>
+                                    <Typography variant="body1">
+                                        {item.value}
+                                    </Typography>
+                                </Box>
                             </Grid>
                         ))}
                     </Box>

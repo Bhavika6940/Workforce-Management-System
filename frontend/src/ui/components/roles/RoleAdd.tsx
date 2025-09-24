@@ -4,7 +4,7 @@ import { useAppDispatch } from '../../../application/store/hook';
 import { createRole } from '../../../application/features/role/roleThunk';
 import { useNavigate } from 'react-router-dom';
 import { roleAddSchema, type RoleAddFormData } from '../../../domain/validations/roleSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';

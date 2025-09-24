@@ -6,7 +6,6 @@ import { type UploadResumeFormData, uploadResumeSchema } from "../../../domain/v
 import ControlledInputFileUpload from "../common/inputFileUpload/ControlledInputFileUpload";
 import { useResume } from "../../../application/hooks/resume";
 import Button from "../common/button/Button";
-import { da } from "zod/v4/locales";
 
 interface ResumeUploadProps {
     applicantId: number;

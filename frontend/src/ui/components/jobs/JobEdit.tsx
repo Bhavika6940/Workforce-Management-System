@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { fetchJob, updateJob } from '../../../application/features/job/jobThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { jobEditSchema, type JobEditFormData } from '../../../domain/validations/jobSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';

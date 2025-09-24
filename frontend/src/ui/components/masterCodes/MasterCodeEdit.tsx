@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { fetchMasterCode, updateMasterCode } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { masterCodeEditSchema, type MasterCodeEditFormData } from '../../../domain/validations/masterCodeSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';

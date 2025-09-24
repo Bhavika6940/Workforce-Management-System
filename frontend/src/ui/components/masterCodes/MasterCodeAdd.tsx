@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { createMasterCode, fetchAllCodeTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate } from 'react-router-dom';
 import { masterCodeAddSchema, type MasterCodeAddFormData } from '../../../domain/validations/masterCodeSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';

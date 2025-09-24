@@ -20,15 +20,21 @@ const Modal : React.FC<ModalProps> = ({
 }) => {
     return (
         <MuiModal open={isOpen} onClose={onClose}>
-            <Paper sx={{ width: { xs: "90%", sm: 400 }, maxHeight: "80vh", overflowY: "auto" }}>
-                <Box display="flex" justifyContent="space-between" alignItems="center">
-                    <Typography variant="h6" sx={{ p:2 }}>{title}</Typography>
+            <Paper sx={{ width: { xs: "100%", sm: 400 }, maxHeight: "80vh", overflowY: "auto" }}>
+                <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ pt : 2, px: 3}}>
+                    <Typography variant="h6" color="text.secondary">{title}</Typography>
                     <IconButton onClick={onClose}>
                         <CloseIcon />
                     </IconButton>
                 </Box>
-                <Box mt={2}>{children}</Box>
-                { footer && <Box mt={3}>{footer}</Box> }
+                <Box>
+                    {children}
+                </Box>
+                { footer && 
+                <Box mt={1}>
+                    {footer}
+                </Box> 
+                }
             </Paper>
         </MuiModal>
     );

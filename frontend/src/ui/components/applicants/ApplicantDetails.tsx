@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchApplicant } from "../../../application/features/applicant/applicantThunk";
 import { clearSelectedApplicant } from "../../../application/features/applicant/applicantSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, CircularProgress, Alert, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 import { fetchDownloadResume, fetchViewResume } from "../../../application/features/resume/resumeThunk";
@@ -107,87 +108,101 @@ const ApplicantDetails = () => {
     ];
 
     return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, width: 500, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                Applicant Details
-            </Typography>
-            
-            {applicantDetails.map((item) => (
-                <Grid container spacing={2} columns={12}>
-                    <Grid size={4}>
-                        <Typography>{item.label}:</Typography>
+        <Box  sx={{ p: 4 }}>
+            <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
+                <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid>
+                        <Typography variant="subtitle1" color="text.primary" sx={{ pb: 3 }}>Applicant Details</Typography>
                     </Grid>
-                    <Grid size={8}>
-                        <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
+                    <Grid container spacing={2}>
+                        {applicantDetails.map((item) => (
+                            <Grid size={{ xs: 12, md: 4}}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        {item.label}
+                                    </Typography>
+                                    <Typography variant="body1">
+                                        {item.value}
+                                    </Typography>
+                                </Box>
+                            </Grid>
+                        ))}
+
+                        <Grid container size={{ xs: 12, md: 12 }}>
+                            {/* Resume view and download */}
+                            <Grid size={{ xs: 12, md: 4 }}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        Resume
+                                    </Typography>
+                                    <Grid container>
+                                        <Grid size={{ xs: 12, md: 12 }}>
+                                            <ButtonLink
+                                                label="View"
+                                                onClick={() => handleViewResume(selectedApplicant.id)}
+                                                variant="body1"
+                                                sx={{ color: "primary.main", fontWeight: "bold" }}
+                                            />
+                                        </Grid>
+                                        <Grid size={{ xs: 12, md: 12 }}>
+                                            <ButtonLink
+                                                label="Download"
+                                                onClick={() => handleDownloadResume(selectedApplicant.id)}
+                                                variant="body1"
+                                                sx={{ color: "primary.main", fontWeight: "bold" }}
+                                            />  
+                                        </Grid>   
+                                    </Grid>           
+                                </Box>
+                            </Grid>
+
+                            {/* Cover letter view and download  */}
+                            <Grid size={{ xs: 12, md: 4 }}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        Cover Letter
+                                    </Typography>
+                                    <Grid container>
+                                        <Grid size={{ xs: 12, md: 12 }}>
+                                            <ButtonLink
+                                                label="View"
+                                                onClick={() => handleViewCoverLetter(selectedApplicant.id)}
+                                                variant="body1"
+                                                sx={{ color: "primary.main", fontWeight: "bold" }}
+                                            />
+                                        </Grid>
+                                        <Grid size={{ xs: 12, md: 12 }}>
+                                            <ButtonLink   label="Download"
+                                                onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
+                                                variant="body1"
+                                                sx={{ color: "primary.main", fontWeight: "bold" }}
+                                            />  
+                                        </Grid>
+                                    </Grid>
+                                </Box>
+                            </Grid>
+                        </Grid>
                     </Grid>
-                </Grid>
-            ))}
 
-            {/* Resume view and download */}
-            <Grid container spacing={2} columns={12}>
-                <Grid size={4}>
-                        <Typography>Resume:</Typography>
+                    <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                        <Button 
+                            label="Back to List" 
+                            styleType="outlined" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/applicants`)}    
+                        />
+                        <Button 
+                            label="Edit" 
+                            styleType="contained" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/applicants/edit/${selectedApplicant.id}`)}
+                        />
+                    </Box>
                 </Grid>
-                <Grid size={4}>
-                    <ButtonLink
-                        label="View"
-                        onClick={() => handleViewResume(selectedApplicant.id)}
-                        variant="body1"
-                        sx={{ color: "primary.main", fontWeight: "bold" }}
-                    />
-                </Grid>
-                <Grid size={4}>
-                     <ButtonLink
-                        label="Download"
-                        onClick={() => handleDownloadResume(selectedApplicant.id)}
-                        variant="body1"
-                        sx={{ color: "primary.main", fontWeight: "bold" }}
-                    />                
-                </Grid>
-            </Grid>
-
-            {/* Cover letter view and download  */}
-            <Grid container spacing={2} columns={12}>
-                <Grid size={4}>
-                    <Typography>Cover Letter:</Typography>
-                </Grid>
-                <Grid size={4}>
-                    <ButtonLink
-                        label="View"
-                        onClick={() => handleViewCoverLetter(selectedApplicant.id)}
-                        variant="body1"
-                        sx={{ color: "primary.main", fontWeight: "bold" }}
-                    />
-                </Grid>
-                <Grid size={4}>
-                     <ButtonLink
-                        label="Download"
-                        onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
-                        variant="body1"
-                        sx={{ color: "primary.main", fontWeight: "bold" }}
-                    />  
-                </Grid>
-            </Grid>
-
-            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                <Button 
-                    label="Back to List" 
-                    styleType="outlined" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/applicants`)}    
-                />
-                <Button 
-                    label="Edit" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/applicants/edit/${selectedApplicant.id}`)}
-                />
-            </Box>
-        </Paper>
-    </Box>
+            </Paper>
+        </Box>
     );
 };
 

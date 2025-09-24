@@ -53,41 +53,45 @@ const RoleDetails = () => {
     ];
 
     return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, width: 550, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                Role Details
-            </Typography>
-            
-            {roleDetails.map((item) => (
-                <Grid container spacing={2} columns={12}>
-                    <Grid size={4}>
-                        <Typography>{item.label}:</Typography>
+        <Box sx={{ p: 4 }}>
+            <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
+                <Grid size={{ xs: 12, md: 6}}>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <Typography variant="subtitle1" color="text.primary" sx={{ pb: 3 }}>Role Details</Typography>
                     </Grid>
-                    <Grid size={8}>
-                        <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
+                    <Grid container spacing={2}>
+                        {roleDetails.map((item) => (
+                            <Grid size={{ xs: 12, md: 4}}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        {item.label}
+                                    </Typography>
+                                    <Typography variant="body1">
+                                        {item.value}
+                                    </Typography>
+                                </Box>
+                         </Grid>
+                        ))}
                     </Grid>
+                    <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                        <Button 
+                            label="Back to List" 
+                            styleType="outlined" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/roles`)}    
+                        />
+                        <Button 
+                            label="Edit" 
+                            styleType="contained" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/roles/edit/${selectedRole.id}`)}
+                        />
+                    </Box>
                 </Grid>
-            ))}
-
-            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                <Button 
-                    label="Back to List" 
-                    styleType="outlined" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/roles`)}    
-                />
-                <Button 
-                    label="Edit" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/roles/edit/${selectedRole.id}`)}
-                />
-            </Box>
-        </Paper>
-    </Box>
+           </Paper>
+        </Box>
     );
 };
 

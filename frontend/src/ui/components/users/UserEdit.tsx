@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { fetchUser, updateUser } from '../../../application/features/user/userThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import { userEditSchema, type UserEditFormData } from '../../../domain/validations/userSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
