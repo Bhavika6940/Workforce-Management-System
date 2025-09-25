@@ -9,15 +9,16 @@ import Button from '../common/button/Button';
 import { useEffect } from 'react';
 import ControlledSelect from '../common/select/ControlledSelect';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import { fetchAllUsers } from '../../../application/features/user/userThunk';
 import { fetchAllApplicant } from '../../../application/features/applicant/applicantThunk';
 import { fetchAllJobCodes } from '../../../application/features/job/jobThunk';
+import { useUserActions } from '../../../application/hooks/user';
 
 const ApplicantEvaluationAdd = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { showMessage } = useAppSnackbar();
+  const { fetchAllUsers } = useUserActions();
   const { allUsers } = useAppSelector((state) => state.user);
   const { allApplicants } = useAppSelector((state) => state.applicant);
   const { allJobCodes } = useAppSelector((state) => state.job);
@@ -41,10 +42,10 @@ const ApplicantEvaluationAdd = () => {
   };
 
   useEffect(() => {
-      dispatch(fetchAllUsers());
+      fetchAllUsers();
       dispatch(fetchAllApplicant());
       dispatch(fetchAllJobCodes());
-  }, [dispatch]);
+  }, [dispatch, fetchAllUsers]);
 
   return (
     <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>

@@ -5,10 +5,11 @@ import Button from "../../common/button/Button";
 import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
 import { type ResetPasswordFormData } from "../../../../domain/validations/resetPasswordSchema";
-import { resetPasswordUserUseCase } from "../../../../domain/usecases/resetPasswordUseCase";
+import { useAuthActions } from "../../../../application/hooks/auth";
 
 const ResetPassword = () => {
   const [searchParam] = useSearchParams();
+  const { resetUserPasword } = useAuthActions();
   const navigate = useNavigate();
   const tokenFromParam = searchParam.get("token");
 
@@ -37,7 +38,7 @@ const ResetPassword = () => {
       ...formData
     };
     
-    const result = await resetPasswordUserUseCase(resetPasswordFormData);
+    const result = await resetUserPasword(resetPasswordFormData);
 
     if(!result.success) 
     {

@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchJob } from "../../../application/features/job/jobThunk";
 import { clearSelectedJob } from "../../../application/features/job/jobSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const JobDetails = () => {
     const { id } = useParams<{ id: string}>();
@@ -24,7 +25,7 @@ const JobDetails = () => {
     if(loading) {
         return (
             <Box textAlign="center" mt={4}>
-                <CircularProgress />
+                <CircularLoader />
             </Box>
         );
     }

@@ -4,7 +4,7 @@ import { deleteJob, fetchAllJobs, setJobStatus } from "../../../application/feat
 import { setSearchTerm, setPageNumber } from "../../../application/features/job/jobSlice";
 import { useNavigate } from "react-router-dom";
 import { Box, Grid, Typography } from "@mui/material";
-import { masterCodeSetStatusSchema, type MasterCodeSetStatusFormData } from "../../../domain/validations/masterCodeSchema";
+import { jobSetStatusSchema, type JobSetStatusFormData } from "../../../domain/validations/jobSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
@@ -70,7 +70,7 @@ const JobsList = () =>  {
     }
 
     //Change status dialog box
-    const { control, trigger, getValues, reset }  = useForm<MasterCodeSetStatusFormData>({ resolver: zodResolver(masterCodeSetStatusSchema),
+    const { control, trigger, getValues, reset }  = useForm<JobSetStatusFormData>({ resolver: zodResolver(jobSetStatusSchema),
         defaultValues: {
             id: 0,
             jobCode: '',

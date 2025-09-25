@@ -40,7 +40,7 @@ const RoleEdit = () => {
     const result = await dispatch(updateRole(payload));
     if (updateRole.fulfilled.match(result)) {
         showMessage(result.payload.message, "success");
-        navigate('/roles', {state: {message: result.message }});
+        navigate('/roles');
     }
     else {
         showMessage(result.payload as string, "error");

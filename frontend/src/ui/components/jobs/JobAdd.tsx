@@ -8,36 +8,41 @@ import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import type { CreateJobDto } from '../../../domain/dto/job.dto';
 
 const JobAdd = () => {
 
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
   
-  const { showMessage } = useAppSnackbar();
-  const { control, handleSubmit } = useForm<JobAddFormData>({ resolver: zodResolver(jobAddSchema),
-    defaultValues: {
+    const { showMessage } = useAppSnackbar();
+    const { control, handleSubmit } = useForm<JobAddFormData>({ resolver: zodResolver(jobAddSchema),
+        defaultValues: {
         jobCode: '',
         title: '',
         department: '',
         location: '',
         jobDescription: '',
-        salary: 0.0,
-  }});
+        salary: '',
+    }});
 
-  const onSubmit = async (data: JobAddFormData) => {
-    const result = await dispatch(createJob(data));
-    if (createJob.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
-      navigate('/jobs');
-    }
-    else {
-      showMessage(result.payload as string, "error");
-    }
-  };
+    const onSubmit = async (data: JobAddFormData) => {
+        const payload : CreateJobDto = {
+            ...data,
+            salary: Number(data.salary)
+        }
+        const result = await dispatch(createJob(payload));
+        if (createJob.fulfilled.match(result)) {
+        showMessage(result.payload.message, "success");
+        navigate('/jobs');
+        }
+        else {
+        showMessage(result.payload as string, "error");
+        }
+    };
 
-  return (
-      <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+    return (
+    <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <form onSubmit={handleSubmit(onSubmit)}>
             <Grid container spacing={2} rowSpacing={1}>
                 <Grid size={{ xs: 12, md: 12 }}>
@@ -58,7 +63,7 @@ const JobAdd = () => {
                     <ControlledInput name="location" control={control} label="Location" required fullWidth/>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="salary" control={control} label="Salary" type="number" required fullWidth/>
+                    <ControlledInput name="salary" control={control} label="Salary" required fullWidth/>
                 </Grid>
                 <Grid size={12}>
                     <ControlledInput name="jobDescription" control={control} label="Job Description" multiline={true} rows={4} required fullWidth/>
@@ -72,7 +77,7 @@ const JobAdd = () => {
             </Box>  
         </form>
     </Box>       
-  );
+    );
 };
 
 export default JobAdd;

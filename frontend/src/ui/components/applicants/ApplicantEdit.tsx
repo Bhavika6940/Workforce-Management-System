@@ -33,12 +33,13 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
         email: '',
         phone: '',
         technologyStack: '',
-        totalExperience: 0,
+        totalExperience: '',
   }});
 
   const onSubmit = async (data: ApplicantEditFormData) => {
     const payload : EditApplicantDto = {
         ...data,
+        totalExperience: Number(data.totalExperience),
         middleName: data.middleName ?? ''
     };
 
@@ -71,7 +72,7 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
                 email: selectedApplicant.email,
                 phone: selectedApplicant.phone,
                 technologyStack: selectedApplicant.technologyStack,
-                totalExperience: selectedApplicant.totalExperience,
+                totalExperience: String(selectedApplicant.totalExperience),
                 isActive: selectedApplicant.isActive
             })
         }
@@ -103,7 +104,7 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
                     <ControlledInput name="technologyStack" control={control} label="Technology Stack" multiline={true} rows={4} required fullWidth/>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="totalExperience" control={control} label="Total Experience" type="number" required fullWidth/>
+                    <ControlledInput name="totalExperience" control={control} label="Total Experience" required fullWidth/>
                     <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
                 </Grid>
             </Grid>   

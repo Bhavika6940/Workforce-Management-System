@@ -1,22 +1,21 @@
 import { resetPasswordSchema, type ResetPasswordFormData } from "../validations/resetPasswordSchema";
 import { resetPasswordUser } from "../../application/features/auth/authThunk";
-import { store } from "../../application/store/store";
 
-export const resetPasswordUserUseCase =  async (formData: ResetPasswordFormData) => {
+export const resetPasswordUserUseCase =  async (dispatch: any, formData: ResetPasswordFormData) => {
 
-    //Validation using zod
-    const result = resetPasswordSchema.safeParse(formData);
-    if (!result.success) {
-      return { success: false, error: true, message: result.error?.issues[0]?.message || "Invalid Input" };
+    //Validate Form
+    const formResult = resetPasswordSchema.safeParse(formData);
+    if (!formResult.success) {
+      return { success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
     }
 
-    //Dispatch resetPassword thunk
-    const res = await store.dispatch(resetPasswordUser(formData));
-    if(res.meta.requestStatus === "fulfilled") 
+    //Dispatch Thunk
+    const result = await dispatch(resetPasswordUser(formData));
+    if(resetPasswordUser.fulfilled.match(result)) 
     {
-      return {success: true }
+      return { success: true, data: result.payload.data, message: result.payload.message };
     } 
     else {
-      return { success: false, error: true, message: (res.payload as any).message || "Invalid Input"}
+    return { success: false, error: true, message: result.payload as string || "Invalid Input"}
     }
 }

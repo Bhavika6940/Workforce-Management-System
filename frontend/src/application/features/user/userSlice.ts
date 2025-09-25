@@ -51,7 +51,7 @@ const userSlice = createSlice({
         },
         clearSelectedUser(state) {
             state.selectedUser = null;
-        } 
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -77,6 +77,9 @@ const userSlice = createSlice({
         //Fetch All Users
         .addCase(fetchAllUsers.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(fetchAllUsers.fulfilled, (state, action) => {
             state.loading = false;
@@ -91,6 +94,9 @@ const userSlice = createSlice({
         //Fetch Single
         .addCase(fetchUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(fetchUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -105,6 +111,9 @@ const userSlice = createSlice({
         //Create
         .addCase(createUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(createUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -119,6 +128,9 @@ const userSlice = createSlice({
          //Update
         .addCase(updateUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(updateUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -133,6 +145,9 @@ const userSlice = createSlice({
         //Delete
         .addCase(deleteUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(deleteUser.fulfilled, (state, action) => {
             state.loading = false;

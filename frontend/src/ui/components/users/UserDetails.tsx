@@ -1,30 +1,32 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchUser } from "../../../application/features/user/userThunk";
 import { clearSelectedUser } from "../../../application/features/user/userSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
+import { useUserActions } from "../../../application/hooks/user";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const UserDetails = () => {
     const { id } = useParams<{ id: string}>();
+    const { fetchUser }  = useUserActions();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const { selectedUser, loading, error, message } = useAppSelector((state) => state.user);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchUser(id));
+            fetchUser(id);
         }
         return () => {
             dispatch(clearSelectedUser());
         };
-    }, [id, dispatch]);
+    }, [id, dispatch, fetchUser]);
 
     if(loading) {
         return (
             <Box textAlign="center" mt={4}>
-                <CircularProgress />
+                <CircularLoader />
             </Box>
         );
     }

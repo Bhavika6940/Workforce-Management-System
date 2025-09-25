@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchRole } from "../../../application/features/role/roleThunk";
 import { clearSelectedRole } from "../../../application/features/role/roleSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const RoleDetails = () => {
     const { id } = useParams<{ id: string}>();
@@ -24,7 +25,7 @@ const RoleDetails = () => {
     if(loading) {
         return (
             <Box textAlign="center" mt={4}>
-                <CircularProgress />
+                <CircularLoader />
             </Box>
         );
     }

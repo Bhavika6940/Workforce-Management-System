@@ -1,3 +1,5 @@
+import type { Role } from "./role.dto";
+
 export interface GetAllFilterUsersDto {
     id: number;
     username: string;
@@ -40,19 +42,4 @@ export interface EditUserDto {
     email: string;
     isActive: boolean;
     roleIds: number[];
-}
-
-export interface Permission
-{
-    permissionId: number;
-    name: string;
-    displayName: string;
-    isActive: boolean;
-}
-
-export interface Role {
-    id: number;
-    name: string;
-    displayName: string;
-    permission: Permission[];
 }

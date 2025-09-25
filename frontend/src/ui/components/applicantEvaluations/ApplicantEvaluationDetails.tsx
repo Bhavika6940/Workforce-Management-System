@@ -24,7 +24,7 @@ const ApplicantEvaluationDetails = () => {
     if(loading) {
         return (
             <Box textAlign="center" mt={4}>
-                <CircularProgress />
+                <CircularLoader />
             </Box>
         );
     }

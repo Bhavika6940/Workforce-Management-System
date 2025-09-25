@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchUser, updateUser } from '../../../application/features/user/userThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import { userEditSchema, type UserEditFormData } from '../../../domain/validations/userSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -13,45 +12,48 @@ import { clearSelectedUser } from '../../../application/features/user/userSlice'
 import { fetchAllRoles } from '../../../application/features/role/roleThunk';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useUserActions } from '../../../application/hooks/user';
 
 const UserEdit = () => {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
-  const { showMessage } = useAppSnackbar();
-  const { roles } = useAppSelector((state) => state.role);
-  const { id } = useParams<{ id: string}>();
-  const { selectedUser } = useAppSelector((state) => state.user);
-  const { control, handleSubmit, reset } = useForm<UserEditFormData>({ resolver: zodResolver(userEditSchema),
-    defaultValues: {
-        id: 0,
-        username: '',
-        firstName: '',
-        lastName: '',
-        email: '',
-        roleIds: []
-  }});
+    const { showMessage } = useAppSnackbar();
+    const { updateUser, fetchUser }  = useUserActions();
+    const { id } = useParams<{ id: string}>();
+    const { roles } = useAppSelector((state) => state.role);
+    const { selectedUser } = useAppSelector((state) => state.user);
+    const { control, handleSubmit, reset } = useForm<UserEditFormData>({ resolver: zodResolver(userEditSchema),
+        defaultValues: {
+            id: 0,
+            username: '',
+            firstName: '',
+            lastName: '',
+            email: '',
+            roleIds: []
+    }});
 
-  const onSubmit = async (data: UserEditFormData) => {
-  const result = await dispatch(updateUser(data));
-    if (updateUser.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
-      navigate('/users');
-    }
-    else {
-      showMessage(result.payload as string, "error");
-    }
-  };
+    const onSubmit = async (data: UserEditFormData) => {
+        const result = await updateUser(data);
+
+        if (result.success) {
+          showMessage(result.message, "success");
+          navigate('/users');
+        }
+        else {
+          showMessage(result.message, "error");
+        }
+    };
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchUser(id));
+            fetchUser(id);
         }
         dispatch(fetchAllRoles());
         return () => {
             dispatch(clearSelectedUser());
         };
-    }, [id, dispatch]);
+    }, [id, dispatch, fetchUser]);
 
     useEffect(() => {
         if(selectedUser) {
@@ -67,8 +69,8 @@ const UserEdit = () => {
         }
     }, [selectedUser, reset]);
 
-  return (
-     <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+    return (
+    <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <form onSubmit={handleSubmit(onSubmit)}>
             <Grid container spacing={2} rowSpacing={1}>
                 <Grid size={{ xs: 12, md: 12 }}>
@@ -108,7 +110,7 @@ const UserEdit = () => {
             </Box>  
             </form>
     </Box>
-  );
+    );
 };
 
 export default UserEdit;

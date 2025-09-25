@@ -24,7 +24,7 @@ const ApplicantAdd = () => {
         email: '',
         phone: '',
         technologyStack: '',
-        totalExperience: 0,
+        totalExperience: '',
         resume: undefined,
         coverLetter: undefined
   }});
@@ -82,7 +82,7 @@ const ApplicantAdd = () => {
                     <ControlledInput name="phone" control={control} label="Phone Number" required fullWidth/>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="totalExperience" control={control} label="Total Experience" type="number" fullWidth/>
+                    <ControlledInput name="totalExperience" control={control} label="Total Experience" fullWidth/>
                 </Grid>
                 <Grid size={12}>
                     <ControlledInput name="technologyStack" control={control} label="Technology Stack" multiline={true} rows={2} required fullWidth/>

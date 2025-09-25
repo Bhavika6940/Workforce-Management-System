@@ -11,35 +11,40 @@ import { useEffect } from 'react';
 import { clearSelectedJob } from '../../../application/features/job/jobSlice';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import type { EditJobDto } from '../../../domain/dto/job.dto';
 
 const JobEdit = () => {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
-  const { showMessage } = useAppSnackbar();
-  const { id } = useParams<{ id: string}>();
-  const { selectedJob } = useAppSelector((state) => state.job);
-  const { control, handleSubmit, reset } = useForm<JobEditFormData>({ resolver: zodResolver(jobEditSchema),
-    defaultValues: {
+    const { showMessage } = useAppSnackbar();
+    const { id } = useParams<{ id: string}>();
+    const { selectedJob } = useAppSelector((state) => state.job);
+    const { control, handleSubmit, reset } = useForm<JobEditFormData>({ resolver: zodResolver(jobEditSchema),
+        defaultValues: {
         id: 0,
         jobCode: '',
         title: '',
         department: '',
         location: '',
         jobDescription: '',
-        salary: 0
-  }});
+        salary: '',
+    }});
 
-  const onSubmit = async (data: JobEditFormData) => {
-  const result = await dispatch(updateJob(data));
-    if (updateJob.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
-      navigate('/jobs');
-    }
-    else {
-      showMessage(result.payload as string, "error");
-    }
-  };
+    const onSubmit = async (data: JobEditFormData) => {
+        const payload : EditJobDto = {
+            ...data,
+            salary: Number(data.salary)
+        }
+        const result = await dispatch(updateJob(payload));
+            if (updateJob.fulfilled.match(result)) {
+            showMessage(result.payload.message, "success");
+            navigate('/jobs');
+            }
+            else {
+            showMessage(result.payload as string, "error");
+        }
+    };
 
     useEffect(() => {
         if(id) {
@@ -59,13 +64,13 @@ const JobEdit = () => {
                 department: selectedJob.department,
                 location: selectedJob.location,
                 jobDescription: selectedJob.jobDescription,
-                salary: selectedJob.salary,
+                salary: String(selectedJob.salary),
                 isActive: selectedJob.isActive,
             })
         }
     }, [selectedJob, reset]);
 
-  return (
+    return (
     <Box sx={{ px: 8, py: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <form onSubmit={handleSubmit(onSubmit)}>
             <Grid container spacing={2} rowSpacing={1}>
@@ -91,7 +96,7 @@ const JobEdit = () => {
                         <ControlledInput name="location" control={control} label="Location" required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 4 }}>
-                        <ControlledInput name="salary" control={control} type="number" label="Salary"  required fullWidth/>
+                        <ControlledInput name="salary" control={control} label="Salary" required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 12 }}>
                         <ControlledInput name="jobDescription" control={control} label="Job Description" multiline={true} rows={3} required fullWidth/>
@@ -110,7 +115,7 @@ const JobEdit = () => {
             </Box>  
         </form>
     </Box>
-  );
+    );
 };
 
 export default JobEdit;

@@ -26,7 +26,7 @@ export function setupTokenInterCeptor (api: AxiosInstance)
             AuthStorage.clear();
             
             // Redirect to login
-           // window.location.href = '/login';
+           window.location.href = '/login';
         }
 
         return Promise.reject({ status, message });

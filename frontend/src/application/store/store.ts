@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
+import snackbarReducer from "../features/snackbar/snackbarSlice";
+import loadingReducer from "../features/loading/loadingSlice";
 import authReducer from "../features/auth/authSlice";
 import menuReducer from "../features/menu/menuSlice";
 import roleReducer from "../features/role/roleSlice";
 import masteCodeReducer from "../features/masterCode/masterCodeSlice";
-import snackbarReducer from "../features/snackbar/snackbarSlice";
 import userReducer  from "../features/user/userSlice";
 import jobReducer  from "../features/job/jobSlice";
 import applicantReducer  from "../features/applicant/applicantSlice";
@@ -14,6 +15,7 @@ import applicantEvaluationReducer  from "../features/applicantEvaluation/applica
 export const store = configureStore({
     reducer: {
         snackbar: snackbarReducer,
+        loading: loadingReducer,
         auth: authReducer,
         masterCode: masteCodeReducer,
         role: roleReducer,

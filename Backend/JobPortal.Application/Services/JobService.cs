@@ -71,6 +71,13 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> AddJobAsync(CreateJobDto createJobDto)
         {
+            bool isJobCodeAlreadyExists = await _uow.Jobs.isJobCodeAlreadyExists(createJobDto.JobCode);
+            if (isJobCodeAlreadyExists)
+            {
+                _logger.LogWarning("Job code already exists : {id}", createJobDto.JobCode);
+                return Result<int>.Fail("Same Job Code already exist. Try using different Job Code.");
+            }
+
             //Get current user id and date for job creation
             var currentUserId = _userContext.GetCurrentUserId();
 

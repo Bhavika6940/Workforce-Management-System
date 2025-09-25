@@ -1,4 +1,17 @@
-import type { Permission } from "./user.dto";
+export interface Permission
+{
+    permissionId: number;
+    name: string;
+    displayName: string;
+    isActive: boolean;
+}
+
+export interface Role {
+    id: number;
+    name: string;
+    displayName: string;
+    permission: Permission[];
+}
 
 export interface GetAllRolesDto {
     id: number;

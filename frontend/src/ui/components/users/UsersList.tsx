@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteUser, fetchAllFilterUsers } from "../../../application/features/user/userThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -11,18 +10,20 @@ import type { GetAllFilterUsersDto } from "../../../domain/dto/user.dto";
 import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { useUserActions } from "../../../application/hooks/user";
 
 const UsersList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { deleteUser, fetchAllFilterUsers }  = useUserActions();
     const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.user);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+       fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch, fetchAllFilterUsers, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
@@ -50,14 +51,15 @@ const UsersList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedUserId) return;
-        const result = await dispatch(deleteUser(selectedUserId));
 
-        if(deleteUser.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        const result = await deleteUser(selectedUserId);
+
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }
