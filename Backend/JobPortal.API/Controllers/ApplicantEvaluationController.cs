@@ -15,7 +15,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.HiringManager)]
+    [Authorize]
     public class ApplicantEvaluationController : ControllerBase
     {
         private readonly ILogger<ApplicantEvaluationController> _logger;

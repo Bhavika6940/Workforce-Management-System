@@ -1,14 +1,19 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllUsersDto, GetUserDto, CreateUserDto, EditUserDto } from "../../domain/dto/user.dto";
+import type { GetAllFilterUsersDto, GetUserDto, CreateUserDto, EditUserDto, GetAllUsersDto } from "../../domain/dto/user.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const userService = {
-    async getUsers(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllUsersDto>>> {
-        const res = await api.get<ApiResponse<PaginatedResponse<GetAllUsersDto>>>("/api/user/get", {params});
+    async getAllFilterUsers(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllFilterUsersDto>>> {
+        const res = await api.get<ApiResponse<PaginatedResponse<GetAllFilterUsersDto>>>("/api/user/get", {params});
         return res.data;
     },
 
-      async getUser(id: string) : Promise<ApiResponse<GetUserDto>> {
+    async getAllUsers() : Promise<ApiResponse<GetAllUsersDto[]>> {
+        const res = await api.get<ApiResponse<GetAllUsersDto[]>>("/api/user/get/all");
+        return res.data;
+    },
+
+    async getUser(id: string) : Promise<ApiResponse<GetUserDto>> {
         const res = await api.get<ApiResponse<GetUserDto>>(`/api/user/get/${id}`);
         return res.data;
     },

@@ -27,7 +27,7 @@ namespace JobPortal.Application.Services
             _uow = uow;
         }
 
-        public async Task<Result<PaginatedResponse<UserListDto>>> GetAllAsync(UserFiltersDto userFiltersDto)
+        public async Task<Result<PaginatedResponse<UserListDto>>> GetAllFilterAsync(UserFiltersDto userFiltersDto)
         {
             _logger.LogInformation("Get all users called.");
             var (users, totalCount) = await _uow.Users.GetAllAsync(userFiltersDto);
@@ -43,6 +43,20 @@ namespace JobPortal.Application.Services
             }
 
             return Result<PaginatedResponse<UserListDto>>.Success(result, "Users retrieved successfully.");
+        }
+
+        public async Task<Result<List<GetAllUsersDto>>> GetAllUsersAsync()
+        {
+            var users = await _uow.Users.GetAllUsersAsync();
+
+            if (users == null)
+            {
+                _logger.LogWarning("Users not found.");
+                return Result<List<GetAllUsersDto>>.Fail("Users not found.");
+            }
+
+            var result = _mapper.Map<List<GetAllUsersDto>>(users);
+            return Result<List<GetAllUsersDto>>.Success(result, "Users retrieved successfully.");
         }
 
         public async Task<Result<UserDto>> GetByUsernameAsync(string username)

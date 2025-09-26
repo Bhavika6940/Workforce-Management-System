@@ -4,19 +4,19 @@ import { store } from "../../application/store/store";
 
 export const forgotPasswordUserUseCase =  async (formData: ForgotPasswordFormData) => {
 
-    //Validation using zod
+    //Validate Form
     const result = forgotPasswordSchema.safeParse(formData);
     if (!result.success) {
       return { success: false, error: true, message: result.error?.issues[0]?.message || "Invalid Input" };
     }
 
-    //Dispatch forgotPassword thunk
+    //Disptach Thunk
     const res = await store.dispatch(forgotPasswordUser(formData));
     if(res.meta.requestStatus === "fulfilled") 
     {
       return {success: true }
     } 
     else {
-      return { success: false, error: true, message: (res.payload as any).message || "Invalid Input"}
+      return { success: false, error: true, message: res.payload as string || "Invalid Input"}
     }
 }

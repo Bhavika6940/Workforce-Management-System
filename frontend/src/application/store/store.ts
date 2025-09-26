@@ -1,23 +1,31 @@
 import { configureStore } from "@reduxjs/toolkit";
+import snackbarReducer from "../features/snackbar/snackbarSlice";
+import loadingReducer from "../features/loading/loadingSlice";
 import authReducer from "../features/auth/authSlice";
 import menuReducer from "../features/menu/menuSlice";
 import roleReducer from "../features/role/roleSlice";
-import snackbarReducer from "../features/snackbar/snackbarSlice";
+import masteCodeReducer from "../features/masterCode/masterCodeSlice";
 import userReducer  from "../features/user/userSlice";
 import jobReducer  from "../features/job/jobSlice";
 import applicantReducer  from "../features/applicant/applicantSlice";
-import masteCodeReducer from "../features/masterCode/masterCodeSlice";
+import resumeReducer  from "../features/resume/resumeSlice";
+import coverLetterReducer  from "../features/coverLetter/coverLetterSlice";
+import applicantEvaluationReducer  from "../features/applicantEvaluation/applicantEvaluationSlice";
 
 export const store = configureStore({
     reducer: {
         snackbar: snackbarReducer,
+        loading: loadingReducer,
         auth: authReducer,
         masterCode: masteCodeReducer,
         role: roleReducer,
         menu: menuReducer,
         user: userReducer,
         job: jobReducer,
-        applicant: applicantReducer
+        applicant: applicantReducer,
+        resume: resumeReducer,
+        coverLetter: coverLetterReducer,
+        applicantEvaluation: applicantEvaluationReducer
     }
 });
 

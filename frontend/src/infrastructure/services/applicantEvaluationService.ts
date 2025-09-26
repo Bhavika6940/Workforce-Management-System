@@ -1,0 +1,30 @@
+import api from "../../infrastructure/api/apiClient";
+import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateApplicantEvaluationDto, EditApplicantEvaluationDto } from "../../domain/dto/applicantEvaluation.dto";
+import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
+
+export const applicantEvaluationService = {
+    async getApplicantEvaluations(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>> {
+        const res = await api.get<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>>("/api/applicantEvaluation/get", {params});
+        return res.data;
+    },
+
+    async getApplicantEvaluation(id: string) : Promise<ApiResponse<GetApplicantEvaluationDto>> {
+        const res = await api.get<ApiResponse<GetApplicantEvaluationDto>>(`/api/applicantEvaluation/get/${id}`);
+        return res.data;
+    },
+
+    async createApplicantEvaluation(dto: CreateApplicantEvaluationDto) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/applicantEvaluation/assign", dto);
+        return res.data;
+    },
+
+    async updateApplicantEvaluation(dto: EditApplicantEvaluationDto) : Promise<ApiResponse<number>> {
+        const res = await api.put<ApiResponse<number>>("/api/applicantEvaluation/update", dto);
+        return res.data;
+    },
+
+    async deleteApplicantEvaluation(id: number) : Promise<ApiResponse<number>> {
+        const res = await api.delete<ApiResponse<number>>(`/api/applicantEvaluation/delete/${id}`);
+        return res.data;
+    }
+};

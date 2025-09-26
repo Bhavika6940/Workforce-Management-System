@@ -1,4 +1,5 @@
 ﻿using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
@@ -17,7 +18,7 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
         {
-            var query = _dbContext.Applicants.AsQueryable();
+            var query = _dbContext.Applicants.Include(ajm => ajm.ApplicantJobMappings).AsQueryable();
 
             //Filtering applicants
             if (!string.IsNullOrWhiteSpace(applicantFilterDto.SearchTerm))
@@ -52,6 +53,14 @@ namespace JobPortal.Infrastructure.Repositories
             return (applicants, totalCount);
         }
 
+        public async Task<List<Applicant>> GetAllApplicantsAsync()
+        {
+            var query = await _dbContext.Applicants
+             .Where(a => a.IsActive)
+             .ToListAsync();
+            return query;
+        }
+
         public async Task<Applicant> GetByIdAsync(int id)
         {
             var query = await _dbContext.Applicants
@@ -62,6 +71,27 @@ namespace JobPortal.Infrastructure.Repositories
                                 .FirstOrDefaultAsync(a => a.Id == id);
 
             return query;
+        }
+        
+        public async Task<List<ApplicantJobMapping>> GetByAllLinkedJobApplicants()
+        {
+            var query = await _dbContext.ApplicantJobMappings
+                .Include(j => j.Job)
+                .Include(a => a.Applicant)
+                .GroupBy(a => a.ApplicantId)
+                .Select(ajm => ajm.OrderByDescending(x => x.ModifiedOn).FirstOrDefault())
+                .ToListAsync();
+            return query;
+        }
+
+        public async Task<bool> isExistingEmailId(string emailId)
+        {
+            return await _dbContext.Applicants.AnyAsync(applicant => applicant.Email == emailId);
+        }
+
+        public async Task<bool> isExistingPhone(string phoneNumber)
+        {
+            return await _dbContext.Applicants.AnyAsync(applicant => applicant.Phone == phoneNumber);
         }
 
         public async Task<bool> IsApplicantLinkedToJobAsync(int applicantId, int jobId)

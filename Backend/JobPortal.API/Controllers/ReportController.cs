@@ -14,7 +14,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Policy = Policies.AdminOrHRPolicy)]
+    [Authorize]
     public class ReportController : ControllerBase
     {
         private ILogger<ReportController> _logger;

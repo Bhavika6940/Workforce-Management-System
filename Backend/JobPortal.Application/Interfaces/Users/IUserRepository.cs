@@ -5,9 +5,10 @@ namespace JobPortal.Application.Interfaces.Users
 {
     public interface IUserRepository
     {
+        Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
+        Task<List<User>> GetAllUsersAsync();
         Task<User> GetByUsernameAsync(string username);
         Task<User> GetByIdAsync(int id);
-        Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
         Task<bool> IsRoleExistInUser(int id);
         Task AddAsync(User user);
         void Update(User user);

@@ -5,6 +5,7 @@ export interface JwtPayload {
     username: string;
     role: string;
     exp: number;
+    id: string;
 }
 
 export const getUserFromToken = () : JwtPayload | null => {

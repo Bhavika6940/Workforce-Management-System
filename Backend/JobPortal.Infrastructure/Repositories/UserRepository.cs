@@ -20,6 +20,15 @@ namespace JobPortal.Infrastructure.Repositories
                 .FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        
+        public async Task<List<User>> GetAllUsersAsync()
+        {
+            var query = await _dbContext.Users
+             .Where(a => a.IsActive)
+             .ToListAsync();
+            return query;
+        }
+
         public async Task<User> GetByIdAsync(int id)
         {
             return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)

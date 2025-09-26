@@ -1,9 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllUsers, createUser, updateUser, deleteUser, fetchUser } from "./userThunk";
-import type { GetAllUsersDto, GetUserDto } from "../../../domain/dto/user.dto";
+import { fetchAllFilterUsers, createUser, updateUser, deleteUser, fetchUser, fetchAllUsers } from "./userThunk";
+import type { GetAllFilterUsersDto, GetAllUsersDto, GetUserDto } from "../../../domain/dto/user.dto";
 
 export interface UserState {
-    users: GetAllUsersDto[];
+    users: GetAllFilterUsersDto[];
+    allUsers: GetAllUsersDto[];
     selectedUser: GetUserDto | null;
     selectedId: number;
     totalCount: number;
@@ -20,6 +21,7 @@ export interface UserState {
 
 export const initialState: UserState = {
     users: [],
+    allUsers: [],
     selectedUser: null,
     selectedId: 0,
     totalCount: 0,
@@ -49,15 +51,15 @@ const userSlice = createSlice({
         },
         clearSelectedUser(state) {
             state.selectedUser = null;
-        } 
+        }
     },
     extraReducers: (builder) => {
         builder
-        //Fetch All
-        .addCase(fetchAllUsers.pending, (state) => {
+        //Fetch All Filter Users
+        .addCase(fetchAllFilterUsers.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllUsers.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterUsers.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -67,6 +69,23 @@ const userSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
+        .addCase(fetchAllFilterUsers.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch All Users
+        .addCase(fetchAllUsers.pending, (state) => {
+            state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
+        })
+        .addCase(fetchAllUsers.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allUsers = action.payload.data;
+        })
         .addCase(fetchAllUsers.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
@@ -75,6 +94,9 @@ const userSlice = createSlice({
         //Fetch Single
         .addCase(fetchUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(fetchUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -89,6 +111,9 @@ const userSlice = createSlice({
         //Create
         .addCase(createUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(createUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -103,6 +128,9 @@ const userSlice = createSlice({
          //Update
         .addCase(updateUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(updateUser.fulfilled, (state, action) => {
             state.loading = false;
@@ -117,6 +145,9 @@ const userSlice = createSlice({
         //Delete
         .addCase(deleteUser.pending, (state) => {
             state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
         })
         .addCase(deleteUser.fulfilled, (state, action) => {
             state.loading = false;

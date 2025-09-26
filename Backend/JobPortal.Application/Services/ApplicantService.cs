@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.CoverLetters;
@@ -51,6 +52,33 @@ namespace JobPortal.Application.Services
             }
 
             return Result<PaginatedResponse<ApplicantListDto>>.Success(result, "Applicants retrieved successfully.");
+        }
+        
+        public async Task<Result<List<GetAllApplicantDto>>> GetAllApplicantsAsync()
+        {
+            var applicant = await _uow.Applicants.GetAllApplicantsAsync();
+
+            if (applicant == null)
+            {
+                _logger.LogWarning("Applicants not found.");
+                return Result<List<GetAllApplicantDto>>.Fail("Applicants not found.");
+            }
+
+            var result = _mapper.Map<List<GetAllApplicantDto>>(applicant);
+            return Result<List<GetAllApplicantDto>>.Success(result, "Applicants retrieved successfully.");
+        }
+
+        public async Task<Result<List<JobApplicantLinkDto>>> GetAllLinkedJobApplicantAsync()
+        {
+            var linkedJobApplicant = await _uow.Applicants.GetByAllLinkedJobApplicants();
+            if (linkedJobApplicant == null)
+            {
+                _logger.LogWarning("Applicants linked to job not found.");
+                return Result<List<JobApplicantLinkDto>>.Fail("Applicants linked to job not found.");
+            }
+
+            var result = _mapper.Map<List<JobApplicantLinkDto>>(linkedJobApplicant);
+            return Result<List<JobApplicantLinkDto>>.Success(result, "All linked job applicants fetched successfully.");
         }
 
         public async Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id)
@@ -120,6 +148,20 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> AddApplicantAsync(CreateApplicantDto createApplicantDto)
         {
+            bool isEmailIdExists = await _uow.Applicants.isExistingEmailId(createApplicantDto.Email);
+            if (isEmailIdExists)
+            {
+                _logger.LogWarning("Email id already exists for applicant : {email}", createApplicantDto.Email);
+                return Result<int>.Fail("Email id already exists for applicant.");
+            }
+
+            bool isPhoneExists = await _uow.Applicants.isExistingPhone(createApplicantDto.Phone);
+            if (isPhoneExists)
+            {
+                _logger.LogWarning("Phone number already exists for applicant : {email}", createApplicantDto.Email);
+                return Result<int>.Fail("Phone number already exists for applicant");
+            }
+
             //BEGIN TRANSACTION
             await _uow.BeginTransactionAsync();
 
@@ -129,7 +171,6 @@ namespace JobPortal.Application.Services
                 File = createApplicantDto.Resume
             };
 
-
             //STEP 1: Add Resume
             var resume = await _resumeService.AddResumeAsync(resumeFileUploadDto);
             if (!resume.IsSuccess)
@@ -138,7 +179,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail(resume.Message);
             }
 
-            var resumefilePath = resume.Data.FilePath;
+            var resumeFilePath = resume.Data.FilePath;
             var coverLetterFilePath = string.Empty;
 
             try
@@ -198,10 +239,10 @@ namespace JobPortal.Application.Services
             {
                 //ROLL BACK TRANSACTION
                 await _uow.RollbackTransactionAsync();
-                if (resumefilePath != null)
+                if (resumeFilePath != null)
                 {
-                    _fileStorageService.DeleteFileAsync(resumefilePath);
-                    _logger.LogError($"Deleted orphaned resume file : {resumefilePath}");
+                    _fileStorageService.DeleteFileAsync(resumeFilePath);
+                    _logger.LogError($"Deleted orphaned resume file : {resumeFilePath}");
                 }
 
                 if(coverLetterFilePath != null)
@@ -224,6 +265,26 @@ namespace JobPortal.Application.Services
             {
                 _logger.LogWarning("Applicant profile not found in GetById with id : {id}", updateApplicantDto.Id);
                 return Result<int>.Fail("Applicant profile not found");
+            }
+
+            if(applicant.Email != updateApplicantDto.Email)
+            {
+                bool isEmailIdExists = await _uow.Applicants.isExistingEmailId(updateApplicantDto.Email);
+                if (isEmailIdExists)
+                {
+                    _logger.LogWarning("Email id already exists for applicant : {email}", updateApplicantDto.Email);
+                    return Result<int>.Fail("Email id already exists for applicant.");
+                }
+            }
+
+            if (applicant.Phone != updateApplicantDto.Phone)
+            {
+                bool isPhoneExists = await _uow.Applicants.isExistingPhone(updateApplicantDto.Phone);
+                if (isPhoneExists)
+                {
+                    _logger.LogWarning("Phone number already exists for applicant : {email}", updateApplicantDto.Email);
+                    return Result<int>.Fail("Phone number already exists for applicant");
+                }
             }
 
             var currentUserId = _userContext.GetCurrentUserId();

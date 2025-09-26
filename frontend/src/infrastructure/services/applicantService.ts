@@ -1,20 +1,40 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllApplicantsDto, GetApplicantDto, CreateApplicantDto, EditApplicantDto } from "../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto } from "../../domain/dto/applicant.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantService = {
-    async getApplicants(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantsDto>>> {
-        const res = await api.get<ApiResponse<PaginatedResponse<GetAllApplicantsDto>>>("/api/applicant/get", {params});
+    async getAllFilterApplicants(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>> {
+        const res = await api.get<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>>("/api/applicant/get", {params});
+        return res.data;
+    },
+    
+    async getAllApplicants() : Promise<ApiResponse<GetAllApplicantsDto[]>> {
+        const res = await api.get<ApiResponse<GetAllApplicantsDto[]>>("/api/applicant/get/all");
         return res.data;
     },
 
-      async getApplicant(id: string) : Promise<ApiResponse<GetApplicantDto>> {
+    async getAllLinkedJobApplicants() : Promise<ApiResponse<GetAllLinkedJobApplicantsDto[]>> {
+        const res = await api.get<ApiResponse<GetAllLinkedJobApplicantsDto[]>>("/api/applicant/get/all/link/job-applicant");
+        return res.data;
+    },
+
+    async getApplicant(id: string) : Promise<ApiResponse<GetApplicantDto>> {
         const res = await api.get<ApiResponse<GetApplicantDto>>(`/api/applicant/get/${id}`);
         return res.data;
     },
 
-    async createApplicant(dto: CreateApplicantDto) : Promise<ApiResponse<number>> {
-        const res = await api.post<ApiResponse<number>>("/api/applicant/add", dto);
+    async linkApplicant(dto: LinkApplicantDto) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/applicant/link-applicant", dto);
+        return res.data;
+    },
+
+    async trackApplicant(id: string) : Promise<ApiResponse<TrackApplicantDto>> {
+        const res = await api.get<ApiResponse<TrackApplicantDto>>(`/api/applicant/track-applicant/${id}`);
+        return res.data;
+    },
+
+    async createApplicant(data: FormData) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/applicant/add", data);
         return res.data;
     },
 

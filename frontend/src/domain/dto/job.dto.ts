@@ -48,3 +48,8 @@ export interface SetJobStatusDto {
     statusId: number;
     statusCodeType: string;
 }
+
+export interface JobCodesDto {
+    id: number;
+    jobCode: string;
+}

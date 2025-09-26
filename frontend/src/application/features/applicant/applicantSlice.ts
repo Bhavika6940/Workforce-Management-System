@@ -1,10 +1,13 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant } from "./applicantThunk";
-import type { GetAllApplicantsDto, GetApplicantDto } from "../../../domain/dto/applicant.dto";
+import { fetchAllFilterApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant, fetchAllApplicant, fetchAllLinkedJobApplicants } from "./applicantThunk";
+import type { GetAllApplicantsDto, GetAllFilterApplicantsDto, GetAllLinkedJobApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
 
 export interface ApplicantState {
-    applicants: GetAllApplicantsDto[];
+    applicants: GetAllFilterApplicantsDto[];
+    allApplicants: GetAllApplicantsDto [];
+    allLinkedJobApplicants: GetAllLinkedJobApplicantsDto[];
     selectedApplicant: GetApplicantDto | null;
+    trackSelectedApplicant: TrackApplicantDto | null;
     selectedId: number;
     totalCount: number;
     pageNumber: number;
@@ -20,7 +23,10 @@ export interface ApplicantState {
 
 export const initialState: ApplicantState = {
     applicants: [],
+    allApplicants: [],
+    allLinkedJobApplicants: [],
     selectedApplicant: null,
+    trackSelectedApplicant: null,
     selectedId: 0,
     totalCount: 0,
     pageNumber: 1,
@@ -53,11 +59,11 @@ const applicantSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-        //Fetch All
-        .addCase(fetchAllApplicants.pending, (state) => {
+        //Fetch All Filter Applicant
+        .addCase(fetchAllFilterApplicants.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllApplicants.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterApplicants.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -67,7 +73,35 @@ const applicantSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchAllApplicants.rejected, (state, action) => {
+        .addCase(fetchAllFilterApplicants.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch All Applicants
+        .addCase(fetchAllApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allApplicants = action.payload.data; 
+        })
+        .addCase(fetchAllApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        // Fetch All linked Job Applicant
+        .addCase(fetchAllLinkedJobApplicants.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllLinkedJobApplicants.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allLinkedJobApplicants = action.payload.data; 
+        })
+        .addCase(fetchAllLinkedJobApplicants.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;
@@ -86,6 +120,34 @@ const applicantSlice = createSlice({
             state.error = true;
             state.message = action.payload as string;
         })
+        //Link 
+        .addCase(linkApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(linkApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.message = action.payload.message;
+        })
+        .addCase(linkApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+         //Track 
+        .addCase(trackApplicant.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(trackApplicant.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.trackSelectedApplicant = action.payload.data;
+        })
+        .addCase(trackApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
         //Create
         .addCase(createApplicant.pending, (state) => {
             state.loading = true;
@@ -93,7 +155,7 @@ const applicantSlice = createSlice({
         .addCase(createApplicant.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.selectedId = action.payload.data;
+            state.message = action.payload.message;
         })
         .addCase(createApplicant.rejected, (state, action) => {
             state.loading = false;

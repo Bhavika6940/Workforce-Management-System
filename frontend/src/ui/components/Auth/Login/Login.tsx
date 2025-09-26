@@ -5,7 +5,7 @@ import Button from "../../common/button/Button";
 import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
 import { type LoginFormData } from "../../../../domain/validations/loginSchema";
-import { loginUserUseCase } from "../../../../domain/usecases/loginUserUseCase";
+import { useAuthActions } from "../../../../application/hooks/auth";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -22,10 +22,12 @@ const Login = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const { loginUser } = useAuthActions();
+
   const handleLogin = async (e : React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const result = await loginUserUseCase(formData);
+    const result = await loginUser(formData);
     if(!result.success) 
     {
       setValidationError(result.message!);

@@ -10,7 +10,7 @@ export const loginUser = createAsyncThunk("auth/loginUser",
             return await loginService.login(loginFormData);
         } 
         catch (error : any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -21,7 +21,7 @@ export const refreshTokenUser = createAsyncThunk("auth/refreshTokenUser",
             return await loginService.refreshToken();
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -32,7 +32,7 @@ export const forgotPasswordUser = createAsyncThunk("auth/forgotPasswordUser",
             return await loginService.forgotPassword(forgotPasswordFormData);
         } 
         catch (error : any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );
@@ -43,7 +43,7 @@ export const resetPasswordUser = createAsyncThunk("auth/resetPasswordUser",
             return await loginService.resetPassword(resetPasswordFormData);
         } 
         catch (error : any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message);    
         }
     }
 );

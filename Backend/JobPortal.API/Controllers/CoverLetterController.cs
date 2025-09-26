@@ -14,7 +14,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.HiringManager)]
+    [Authorize]
     public class CoverLetterController : ControllerBase
     {
         private readonly ILogger<CoverLetterController> _logger;

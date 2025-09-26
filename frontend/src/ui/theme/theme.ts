@@ -39,6 +39,15 @@ const theme = createTheme({
                 }
             }
         },
+        MuiAutocomplete: {
+            styleOverrides: {
+                inputRoot: {
+                    borderRadius: "4px",
+                    height: 40,
+                    padding: "8px 12px"
+                },
+            },
+        },
         MuiPagination:{
             styleOverrides: {
                 root: {
@@ -76,9 +85,13 @@ const theme = createTheme({
         },
         MuiSelect: {
             styleOverrides: {
+                root: {
+                     "& .MuiOutlinedInput-input": {
+                        borderRadius: '8px',
+                     }
+                },
                 select: {
-                    borderRadius: "8px",
-                    padding: '9px 16px',
+                    padding: '8px 16px',
                 }
             },
         },
@@ -94,6 +107,18 @@ const theme = createTheme({
                 root: {
                     // backgroundColor: 'primary.main',
                     color: 'primary.main'
+                },
+            },
+        },
+        MuiGrid: {
+            styleOverrides: {
+                root: {
+                    '&.textAlignResponsive': {
+                        textAlign: 'left',
+                        '@media (min-width:600px)': {
+                            textAlign: 'right',
+                        },
+                    },
                 },
             },
         },
@@ -116,5 +141,35 @@ const theme = createTheme({
         }
     }
 });
+
+export const flexCenter = {
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+};
+
+export const flexBottom = {
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'flex-end',
+};
+
+export const flexBottomStart = {
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'flex-start',
+};
+
+export const flexBottomLeft = {
+  display: 'flex',
+  justifyContent: 'left',
+  alignItems: 'flex-start',
+};
+
+export const flexBottomRight = {
+  display: 'flex',
+  justifyContent: 'right',
+  alignItems: 'flex-start',
+};
 
 export default theme;

@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllJobsDto, GetJobDto, CreateJobDto, EditJobDto, SetJobStatusDto } from "../../domain/dto/job.dto";
+import type { GetAllJobsDto, GetJobDto, CreateJobDto, EditJobDto, SetJobStatusDto, JobCodesDto } from "../../domain/dto/job.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const jobService = {
@@ -10,6 +10,11 @@ export const jobService = {
 
     async getJob(id: string) : Promise<ApiResponse<GetJobDto>> {
         const res = await api.get<ApiResponse<GetJobDto>>(`/api/job/get/${id}`);
+        return res.data;
+    },
+
+    async getAllJobCodes() : Promise<ApiResponse<JobCodesDto[]>> {
+        const res = await api.get<ApiResponse<JobCodesDto[]>>("/api/job/get/all");
         return res.data;
     },
 

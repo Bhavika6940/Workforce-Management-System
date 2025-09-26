@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../application/store/hook'
 import { fetchMasterCode, updateMasterCode } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { masterCodeEditSchema, type MasterCodeEditFormData } from '../../../domain/validations/masterCodeSchema';
-import { Box, Grid, Paper, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';
@@ -29,13 +29,13 @@ const MasterCodeEdit = () => {
   }});
 
   const onSubmit = async (data: MasterCodeEditFormData) => {
-  const result = await dispatch(updateMasterCode(data)).unwrap();
-    if (result.success) {
-      showMessage(result.message, "success");
-      navigate('/mastercodes', {state: {message: result.message }});
+  const result = await dispatch(updateMasterCode(data));
+    if (updateMasterCode.fulfilled.match(result)) {
+      showMessage(result.payload.message, "success");
+      navigate('/mastercodes');
     }
     else {
-      showMessage(result.message, "error");
+      showMessage(result.payload as string, "error");
     }
   };
 
@@ -62,38 +62,41 @@ const MasterCodeEdit = () => {
     }, [selectedMasterCode, reset]);
 
   return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, min: "100%", maxWidth: 800, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                MasterCode Details
-            </Typography>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
-                    </Grid>
-                   <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="codeName" control={control} label="Code Name" disabled required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="codeType" control={control} label="Code Type" disabled required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="displayName" control={control} label="Display Name" required fullWidth/>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="sortOrder" control={control} label="Sort Order" type="number" required fullWidth/>
-                    </Grid>
-                </Grid>   
-                <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
-                <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
-                        onClick={() => navigate(`/mastercodes`)}    
-                    />
-                    <Button label="Save" styleType="contained" variant="primary" type="submit" />
-                </Box>  
-            </form>
-        </Paper>
+    <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Grid container spacing={2} rowSpacing={1}>
+                <Grid size={{ xs: 12, md: 12 }}>
+                    <Typography variant="h5" sx={{ pb: 2, textAlign: "center"}}>
+                        MasterCode Details
+                    </Typography>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="codeName" control={control} label="Code Name" disabled required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="codeType" control={control} label="Code Type" disabled required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="displayName" control={control} label="Display Name" required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="sortOrder" control={control} label="Sort Order" type="number" required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 12 }}>
+                    <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
+                </Grid>
+            </Grid>
+
+            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    onClick={() => navigate(`/mastercodes`)}    
+                />
+                <Button label="Save" styleType="contained" variant="primary" type="submit" />
+            </Box>  
+        </form>
     </Box>
   );
 };

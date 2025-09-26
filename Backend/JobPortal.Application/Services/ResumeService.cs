@@ -102,6 +102,12 @@ namespace JobPortal.Application.Services
         public async Task<Result<FileResponseDto>> GetResumeFileAsync(int applicantId)
         {
             var appResumeMapping = await _uow.Resumes.GetResumeMappingAsync(applicantId);
+            if(appResumeMapping == null || appResumeMapping.Resume == null || appResumeMapping.Applicant == null)
+            {
+                _logger.LogInformation("File Not Found.");
+                return Result<FileResponseDto>.Fail("File Not Found.");
+            }
+
             var resume = appResumeMapping.Resume;
             var applicant = appResumeMapping.Applicant;
 

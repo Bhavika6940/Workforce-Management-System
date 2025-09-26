@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllJobs, createJob, updateJob, deleteJob, fetchJob, setJobStatus } from "./jobThunk";
-import type { GetAllJobsDto, GetJobDto } from "../../../domain/dto/job.dto";
+import { fetchAllJobs, createJob, updateJob, deleteJob, fetchJob, setJobStatus, fetchAllJobCodes } from "./jobThunk";
+import type { GetAllJobsDto, GetJobDto, JobCodesDto } from "../../../domain/dto/job.dto";
 
 export interface JobState {
     jobs: GetAllJobsDto[];
     selectedJob: GetJobDto | null;
+    allJobCodes : JobCodesDto[];
     selectedId: number;
     totalCount: number;
     pageNumber: number;
@@ -21,6 +22,7 @@ export interface JobState {
 export const initialState: JobState = {
     jobs: [],
     selectedJob: null,
+    allJobCodes: [],
     selectedId: 0,
     totalCount: 0,
     pageNumber: 1,
@@ -82,6 +84,20 @@ const jobSlice = createSlice({
             state.selectedJob = action.payload.data;
         })
         .addCase(fetchJob.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+         //Fetch Job Codes
+        .addCase(fetchAllJobCodes.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllJobCodes.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allJobCodes = action.payload.data;
+        })
+        .addCase(fetchAllJobCodes.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

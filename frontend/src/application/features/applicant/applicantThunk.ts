@@ -1,19 +1,43 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { applicantService } from "../../../infrastructure/services/applicantService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateApplicantDto, GetAllApplicantsDto, GetApplicantDto, EditApplicantDto } from "../../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto } from "../../../domain/dto/applicant.dto";
 
-export const fetchAllApplicants = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllApplicantsDto>>, PaginatedApiParams>(
-    "applicants/fetchAll",
+export const fetchAllFilterApplicants = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>, PaginatedApiParams>(
+    "applicants/fetchAllFilterApplicants",
     async (params, {rejectWithValue}) => {
         try {
-            return await applicantService.getApplicants(params);
+            return await applicantService.getAllFilterApplicants(params);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );
+
+export const fetchAllApplicant = createAsyncThunk<ApiResponse<GetAllApplicantsDto[]>>(
+    "applicants/fetchAllApplicant",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await applicantService.getAllApplicants();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+)
+
+export const fetchAllLinkedJobApplicants = createAsyncThunk<ApiResponse<GetAllLinkedJobApplicantsDto[]>>(
+    "applicants/fetchAllLinkJobApplicant",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await applicantService.getAllLinkedJobApplicants();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+)
 
 export const fetchApplicant = createAsyncThunk<ApiResponse<GetApplicantDto>, string>(
     "applicants/fetchSingle",
@@ -22,43 +46,67 @@ export const fetchApplicant = createAsyncThunk<ApiResponse<GetApplicantDto>, str
            return await applicantService.getApplicant(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );
 
-export const createApplicant = createAsyncThunk<ApiResponse<number>, CreateApplicantDto>(
-    "applicants/create",
-    async (dto: CreateApplicantDto, {rejectWithValue}) => {
+export const linkApplicant = createAsyncThunk<ApiResponse<number>, LinkApplicantDto>(
+    "applicants/link",
+    async (dto, {rejectWithValue}) => {
         try {
-            return await applicantService.createApplicant(dto);
+            return await applicantService.linkApplicant(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+);
+
+export const trackApplicant = createAsyncThunk<ApiResponse<TrackApplicantDto>, string>(
+    "applicants/track",
+    async (id, {rejectWithValue}) => {
+        try {
+            return await applicantService.trackApplicant(id);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+);
+
+export const createApplicant = createAsyncThunk<ApiResponse<number>, FormData>(
+    "applicants/create",
+    async (formData, {rejectWithValue}) => {
+        try {
+            return await applicantService.createApplicant(formData);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );
 
 export const updateApplicant = createAsyncThunk<ApiResponse<number>, EditApplicantDto>(
     "applicants/edit",
-    async (dto: EditApplicantDto, {rejectWithValue}) => {
+    async (dto, {rejectWithValue}) => {
         try {
             return await applicantService.updateApplicant(dto);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );
 
 export const deleteApplicant = createAsyncThunk<ApiResponse<number>, number>(
     "applicants/delete",
-    async (id: number, {rejectWithValue}) => {
+    async (id, {rejectWithValue}) => {
         try {
             return  await applicantService.deleteApplicant(id);
         } 
         catch (error: any) {
-            return rejectWithValue(error.message);    
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );

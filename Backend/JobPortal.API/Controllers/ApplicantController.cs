@@ -1,6 +1,7 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
@@ -15,7 +16,7 @@ namespace JobPortal.API.Controllers
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = RoleConstant.HiringManager)]
+    [Authorize]
     public class ApplicantController : ControllerBase
     {
         private readonly ILogger<ApplicantController> _logger;
@@ -58,6 +59,33 @@ namespace JobPortal.API.Controllers
             }
         }
 
+
+        /// <summary>
+        /// Get all applicants.
+        /// </summary>
+        /// <returns>Applicants details if found; otherwise not found result.</returns>
+        [HttpGet("get/all")]
+        public async Task<IActionResult> GetAllApplicants()
+        {
+            try
+            {
+                var result = await _applicantService.GetAllApplicantsAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<GetAllApplicantDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<GetAllApplicantDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetch all applicants: " + ex.Message);
+                return BadRequest(ApiResponse<List<GetAllApplicantDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get all applicants request completed.");
+            }
+        }
+
         /// <summary>
         /// Get a applicant by their unique ID.
         /// </summary>
@@ -70,14 +98,14 @@ namespace JobPortal.API.Controllers
             {
                 var result = await _applicantService.GetApplicantByIdAsync(id);
                 if (!result.IsSuccess)
-                    return NotFound(ApiResponse<string>.FailResponse(result.Message));
+                    return NotFound(ApiResponse<ApplicantDto>.FailResponse(result.Message));
 
                 return Ok(ApiResponse<ApplicantDto>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occurred while get applicant by id : " + ex.Message);
-                return BadRequest(ApiResponse<string>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<ApplicantDto>.FailResponse(ex.Message));
             }
             finally
             {
@@ -86,9 +114,35 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        /// Get all linked job applicants.
+        /// </summary>
+        /// <returns>Linked Applicant and Job details if found; otherwise not found result.</returns>
+        [HttpGet("get/all/link/job-applicant")]
+        public async Task<IActionResult> GetAllLinkedJobApplicants()
+        {
+            try
+            {
+                var result = await _applicantService.GetAllLinkedJobApplicantAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<JobApplicantLinkDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<JobApplicantLinkDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetching all linked applicant to job: " + ex.Message);
+                return BadRequest(ApiResponse<List<JobApplicantLinkDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get linked applicant to job by id request completed.");
+            }
+        }
+
+        /// <summary>
         ///  Track applicant progress by their unique ID.
         /// </summary>
-        /// <param name="id">Applican id</param>
+        /// <param name="id">Applicant id</param>
         /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("track-applicant/{id}")]
         public async Task<IActionResult> TrackApplicantProgress(int id)

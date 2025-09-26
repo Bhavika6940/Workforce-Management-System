@@ -140,7 +140,7 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<ApplicantEvaluation>> CheckEvaluationStatus(int applicantId, int JobId)
         {
-            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByApplicantandJobAsync(applicantId,
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByApplicantAndJobAsync(applicantId,
             JobId);
 
             if (applicantEvaluation == null)

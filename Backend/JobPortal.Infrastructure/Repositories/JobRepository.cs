@@ -63,6 +63,22 @@ namespace JobPortal.Infrastructure.Repositories
             return query;
         }
 
+        public async Task<List<JobCodesDto>> GetAllAsync()
+        {
+            var query = await _dbContext.Jobs
+                .Where(a => a.IsActive)
+                .Select(j => new JobCodesDto { Id = j.Id, JobCode = j.JobCode })
+                .ToListAsync();
+            return query;
+        }
+
+
+        public async Task<bool> isJobCodeAlreadyExists(string jobCode)
+        {
+            return await _dbContext.Jobs
+            .AnyAsync(j => j.JobCode == jobCode);
+        }
+
         public async Task AddAsync(Job job)
         {
             await _dbContext.Jobs.AddAsync(job);

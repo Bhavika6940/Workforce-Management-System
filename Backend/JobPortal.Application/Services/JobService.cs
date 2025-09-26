@@ -41,6 +41,19 @@ namespace JobPortal.Application.Services
 
             return Result<PaginatedResponse<JobListDto>>.Success(result, "Jobs retrieved successfully.");
         }
+        
+         public async Task<Result<List<JobCodesDto>>> GetAllJobsAsync()
+         {
+            //Find all jobs
+            var jobs = await _uow.Jobs.GetAllAsync();
+            if (jobs == null || jobs.Count <= 0)
+            {
+                _logger.LogWarning("Jobs not found.");
+                return Result<List<JobCodesDto>>.Fail("Jobs not found.");
+            }
+
+            return Result<List<JobCodesDto>>.Success(jobs, "Job retrieved successfully.");
+         }
 
         public async Task<Result<JobDto>> GetJobByIdAsync(int id) 
         {
@@ -58,6 +71,13 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> AddJobAsync(CreateJobDto createJobDto)
         {
+            bool isJobCodeAlreadyExists = await _uow.Jobs.isJobCodeAlreadyExists(createJobDto.JobCode);
+            if (isJobCodeAlreadyExists)
+            {
+                _logger.LogWarning("Job code already exists : {id}", createJobDto.JobCode);
+                return Result<int>.Fail("Same Job Code already exist. Try using different Job Code.");
+            }
+
             //Get current user id and date for job creation
             var currentUserId = _userContext.GetCurrentUserId();
 

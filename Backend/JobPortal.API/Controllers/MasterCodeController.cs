@@ -144,7 +144,6 @@ namespace JobPortal.API.Controllers
         /// <param name="createMasterCodeDto">Master code id, code type, code name and display name.</param>
         /// <returns>Id of the newly added master code.</returns>
         [HttpPost("add")]
-        [Authorize(Roles = RoleConstant.Admin)]
         public async Task<IActionResult> AddMasterCode([FromBody] CreateMasterCodeDto createMasterCodeDto)
         {
             try
@@ -173,7 +172,6 @@ namespace JobPortal.API.Controllers
         /// <param name="updateMasterCodeDto">Master code id, display name and sort order.</param>
         /// <returns>Updated master code id.</returns>
         [HttpPut("update")]
-        [Authorize(Roles = RoleConstant.Admin)]
         public async Task<IActionResult> UpdateMasterCode([FromBody] UpdateMasterCodeDto updateMasterCodeDto)
         {
             try
@@ -202,7 +200,6 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Mastercode id.</param>
         /// <returns>Deleted master code id.</returns>
         [HttpDelete("delete/{id}")]
-        [Authorize(Roles = RoleConstant.Admin)]
         public async Task<IActionResult> DeleteMasterCode(int id)
         {
             try

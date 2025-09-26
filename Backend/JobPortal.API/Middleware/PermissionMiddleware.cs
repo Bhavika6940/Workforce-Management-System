@@ -23,6 +23,9 @@ namespace JobPortal.API.Middleware
             "/api/menu/get",
             "/api/types/get",
             "/api/types/get/all",
+            "/api/users/get/all",
+            "/api/job/get/all",
+            "/api/applicant/get/all",
             "/swagger"
         };
 
@@ -67,7 +70,7 @@ namespace JobPortal.API.Middleware
             if (string.IsNullOrEmpty(roleName))
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                await context.Response.WriteAsync("Your session has expired. Please log in again.");
+                await context.Response.WriteAsync("Your session has expired or you do not have permission to access this page. Please log in again.");
                 return;
             }
 

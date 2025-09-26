@@ -9,7 +9,7 @@ namespace JobPortal.Infrastructure.Seeder
         {
             //User Permission 
             modelBuilder.Entity<Permission>().HasData(
-                 new Permission { Id = 1, Name = "User.GetAllUsers", DisplayName = "ViewAll", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                 new Permission { Id = 1, Name = "User.GetAllFilterUsers", DisplayName = "ViewAll", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 2, Name = "User.GetByUserId", DisplayName = "View", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 3, Name = "User.AddUser", DisplayName = "Create", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                  new Permission { Id = 4, Name = "User.UpdateUser", DisplayName = "Edit", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },

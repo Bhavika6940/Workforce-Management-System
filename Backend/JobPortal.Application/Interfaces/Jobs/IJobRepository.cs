@@ -6,7 +6,9 @@ namespace JobPortal.Application.Interfaces.Jobs
     public interface IJobRepository
     {
         Task<(List<Job>, int count)> GetAllWithFilterAsync(JobFilterDto jobFilterDto);
+        Task<List<JobCodesDto>> GetAllAsync();
         Task<Job> GetByIdAsync(int id);
+        Task<bool> isJobCodeAlreadyExists(string jobCode);
         Task AddAsync(Job job);
         void Update(Job job);
         void Delete(Job job);

@@ -1,28 +1,29 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteUser, fetchAllUsers } from "../../../application/features/user/userThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
 import type { GridColDef } from "@mui/x-data-grid";
 import { setSearchTerm, setPageNumber } from "../../../application/features/user/userSlice";
 import { useNavigate } from "react-router-dom";
-import type { GetAllUsersDto } from "../../../domain/dto/user.dto";
-import { Box, Typography } from "@mui/material";
+import type { GetAllFilterUsersDto } from "../../../domain/dto/user.dto";
+import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { useUserActions } from "../../../application/hooks/user";
 
 const UsersList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { deleteUser, fetchAllFilterUsers }  = useUserActions();
     const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.user);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+       fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch, fetchAllFilterUsers, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
@@ -50,11 +51,12 @@ const UsersList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedUserId) return;
-        const result = await dispatch(deleteUser(selectedUserId)).unwrap();
+
+        const result = await deleteUser(selectedUserId);
 
         if(result.success) {
             showMessage(result.message, "success");
-            dispatch(fetchAllUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+            fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
             showMessage(result.message, "error");
@@ -63,17 +65,21 @@ const UsersList = () =>  {
     }
 
     return (
-    <Box sx={{ p: 1 }}>
-        <Typography variant="h6" >Users</Typography>
-        <Box sx={{ pt: 2, pb: 2 }}>
-            <Button 
-                label="Add New User" 
-                styleType="contained" 
-                variant="primary" 
-                type="button" 
-                onClick={() => navigate("/users/add")}
-            />
-        </Box>
+    <Box sx={{ px: 2, py: 1 }}>
+        <Grid container sx={{ py: 1 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+                <Typography variant="h6" >Users</Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                <Button 
+                    label="Add New" 
+                    styleType="contained" 
+                    variant="primary" 
+                    type="button" 
+                    onClick={() => navigate("/users/add")}
+                />
+            </Grid>
+        </Grid>
 
         <Input  
             label="Search"
@@ -85,7 +91,7 @@ const UsersList = () =>  {
         />
 
         {loading && <p>Loading...</p>}
-        <DataTableGrid<GetAllUsersDto>
+        <DataTableGrid<GetAllFilterUsersDto>
             rows={users}
             columns={columns}
             totalRows={totalCount}

@@ -12,6 +12,7 @@ interface DataTableGridProps<T>
     pageSize: number;
     onPageChange: (page: number) => void;
     actions?: (row: T) => React.ReactNode;
+    actionWidth?: number; 
 }
 
 const DataTableGrid = <T extends { id: string | number}>({
@@ -22,6 +23,7 @@ const DataTableGrid = <T extends { id: string | number}>({
     pageSize = 10,
     onPageChange,
     actions,
+    actionWidth
 } : DataTableGridProps<T>) => {
 
     const actionCoumn : GridColDef = {
@@ -29,7 +31,7 @@ const DataTableGrid = <T extends { id: string | number}>({
         headerName: "Actions",
         sortable: false,
         filterable: false,
-        minWidth: 250,
+        minWidth: actionWidth ?? 250,
         renderCell: (params) => actions ? actions(params.row) : null
     };
 
@@ -39,7 +41,7 @@ const DataTableGrid = <T extends { id: string | number}>({
     });
 
     return (
-        <Box style={{ width: "100%", height: "auto" }}>
+        <Box sx={{ width: "100%", height: { xs:'auto', md: 350 } }}>
             <DataGrid 
                 rows={rows}
                 columns={[...columns, actionCoumn]}
@@ -51,10 +53,9 @@ const DataTableGrid = <T extends { id: string | number}>({
                 hideFooter
             />
         
-
         { /* pagination component */ }
         {   
-            <Box mt={2} display="flex" justifyContent="center">
+            <Box mt={1} display="flex" justifyContent="center">
                 <Pagination 
                     totalPages={Math.ceil(totalRows/pageSize)}
                     currentPage={currentPage}

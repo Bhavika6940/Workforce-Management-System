@@ -9,9 +9,7 @@ namespace JobPortal.Application.DTOs.ApplicantEvaluation
 
         [Required(ErrorMessage = "StatusCodeIdIsRequired")]
         public int StatusCodeId { get; set; }
-
         public string? RejectionReason { get; set; }
-        
         public bool IsActive { get; set; } = true;
     }
 }

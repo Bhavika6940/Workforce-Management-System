@@ -1,30 +1,32 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchUser } from "../../../application/features/user/userThunk";
 import { clearSelectedUser } from "../../../application/features/user/userSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
+import { useUserActions } from "../../../application/hooks/user";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const UserDetails = () => {
     const { id } = useParams<{ id: string}>();
+    const { fetchUser }  = useUserActions();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const { selectedUser, loading, error, message } = useAppSelector((state) => state.user);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchUser(id));
+            fetchUser(id);
         }
         return () => {
             dispatch(clearSelectedUser());
         };
-    }, [id, dispatch]);
+    }, [id, dispatch, fetchUser]);
 
     if(loading) {
         return (
             <Box textAlign="center" mt={4}>
-                <CircularProgress />
+                <CircularLoader />
             </Box>
         );
     }
@@ -56,41 +58,45 @@ const UserDetails = () => {
     ];
 
     return (
-    <Box sx={{ p: 2, display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Paper elevation={3} sx={{ p: 4, width: 550, borderRadius: 2, textAlign: "left" }}>
-            <Typography variant="h5" gutterBottom sx={{ pb: 2, textAlign: "center"}}>
-                User Details
-            </Typography>
-            
-            {userDetails.map((item) => (
-                <Grid container spacing={2} columns={12}>
-                    <Grid size={4}>
-                        <Typography>{item.label}:</Typography>
+        <Box  sx={{ p: 4 }}>
+            <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
+                <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid>
+                        <Typography variant="subtitle1" color="text.primary" sx={{ pb: 3 }}>User Details</Typography>
                     </Grid>
-                    <Grid size={8}>
-                        <Typography sx={{ fontWeight:"bold" }}>{item.value}</Typography>
+                    <Grid container spacing={2}>
+                        {userDetails.map((item) => (
+                            <Grid size={{ xs: 12, md: 4}}>
+                                <Box>
+                                    <Typography variant="subtitle2" color="text.secondary">
+                                        {item.label}
+                                    </Typography>
+                                    <Typography variant="body1">
+                                        {item.value}
+                                    </Typography>
+                                </Box>
+                            </Grid>
+                        ))}
                     </Grid>
+                    <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                        <Button 
+                            label="Back to List" 
+                            styleType="outlined" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/users`)}    
+                        />
+                        <Button 
+                            label="Edit" 
+                            styleType="contained" 
+                            variant="primary" 
+                            type="button" 
+                            onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
+                        />
+                    </Box>
                 </Grid>
-            ))}
-
-            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                <Button 
-                    label="Back to List" 
-                    styleType="outlined" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/users`)}    
-                />
-                <Button 
-                    label="Edit" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
-                />
-            </Box>
-        </Paper>
-    </Box>
+            </Paper>
+        </Box>
     );
 };
 

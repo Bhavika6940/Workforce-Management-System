@@ -64,6 +64,13 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant is not linked to the same job.");
             }
 
+            bool isApplicantEvaluationsExistsAsync = await _uow.ApplicantEvaluations.IsApplicantEvaluationsExistsAsync(assignHiringManagerDto.ApplicantId, assignHiringManagerDto.JobId);
+            if (isApplicantEvaluationsExistsAsync)
+            {
+                _logger.LogWarning("Applicant evaluation already exists for same job id : {id} ", assignHiringManagerDto.JobId);
+                return Result<int>.Fail("Applicant evaluation already exists for same job id.");
+            }
+
             var currentUserId = _userContext.GetCurrentUserId();
             var applicantEvaluation = _mapper.Map<ApplicantEvaluation>(assignHiringManagerDto);
             applicantEvaluation.CreatedBy = currentUserId;
@@ -83,6 +90,12 @@ namespace JobPortal.Application.Services
             {
                 _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", updateApplicantEvaluationDto.Id);
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
+            }
+
+            if (applicantEvaluation.StatusCodeId == InterviewDecisionCodes.Rejected)
+            {
+                _logger.LogWarning("Applicant is already rejected : {id} ", updateApplicantEvaluationDto.Id);
+                return Result<int>.Fail("This applicant has already been rejected. You cannot change the status of a rejected applicant.");
             }
 
             if (updateApplicantEvaluationDto.StatusCodeId == InterviewDecisionCodes.Rejected)
