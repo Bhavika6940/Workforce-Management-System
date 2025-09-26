@@ -8,7 +8,7 @@ export const applicantEvaluationService = {
         return res.data;
     },
 
-      async getApplicantEvaluation(id: string) : Promise<ApiResponse<GetApplicantEvaluationDto>> {
+    async getApplicantEvaluation(id: string) : Promise<ApiResponse<GetApplicantEvaluationDto>> {
         const res = await api.get<ApiResponse<GetApplicantEvaluationDto>>(`/api/applicantEvaluation/get/${id}`);
         return res.data;
     },

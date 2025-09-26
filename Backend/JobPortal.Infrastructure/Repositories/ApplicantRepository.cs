@@ -18,7 +18,7 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
         {
-            var query = _dbContext.Applicants.AsQueryable();
+            var query = _dbContext.Applicants.Include(ajm => ajm.ApplicantJobMappings).AsQueryable();
 
             //Filtering applicants
             if (!string.IsNullOrWhiteSpace(applicantFilterDto.SearchTerm))
@@ -70,6 +70,17 @@ namespace JobPortal.Infrastructure.Repositories
                                     .ThenInclude(r => r.CoverLetter)
                                 .FirstOrDefaultAsync(a => a.Id == id);
 
+            return query;
+        }
+        
+        public async Task<List<ApplicantJobMapping>> GetByAllLinkedJobApplicants()
+        {
+            var query = await _dbContext.ApplicantJobMappings
+                .Include(j => j.Job)
+                .Include(a => a.Applicant)
+                .GroupBy(a => a.ApplicantId)
+                .Select(ajm => ajm.OrderByDescending(x => x.ModifiedOn).FirstOrDefault())
+                .ToListAsync();
             return query;
         }
 

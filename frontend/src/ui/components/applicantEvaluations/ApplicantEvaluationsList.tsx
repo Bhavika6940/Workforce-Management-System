@@ -65,11 +65,11 @@ const ApplicantEvaluationsList = () =>  {
     <Box sx={{ px: 2, py : 1 }}>
         <Grid container sx={{ py: 1 }}>
             <Grid size={{ xs: 12, md: 6 }}>
-                <Typography variant="h6" >ApplicantEvaluations</Typography>
+                <Typography variant="h6" >Applicant Evaluations</Typography>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
                 <Button 
-                    label="Add New" 
+                    label="Assign For Evaluation" 
                     styleType="contained" 
                     variant="primary" 
                     type="button" 

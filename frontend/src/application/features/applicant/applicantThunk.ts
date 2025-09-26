@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { applicantService } from "../../../infrastructure/services/applicantService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto } from "../../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto } from "../../../domain/dto/applicant.dto";
 
 export const fetchAllFilterApplicants = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>, PaginatedApiParams>(
     "applicants/fetchAllFilterApplicants",
@@ -20,6 +20,18 @@ export const fetchAllApplicant = createAsyncThunk<ApiResponse<GetAllApplicantsDt
     async (_, {rejectWithValue}) => {
         try {
            return await applicantService.getAllApplicants();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+)
+
+export const fetchAllLinkedJobApplicants = createAsyncThunk<ApiResponse<GetAllLinkedJobApplicantsDto[]>>(
+    "applicants/fetchAllLinkJobApplicant",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await applicantService.getAllLinkedJobApplicants();
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message || "Something went wrong");    

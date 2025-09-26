@@ -7,12 +7,20 @@ export interface GetAllFilterApplicantsDto {
     phone: string;
     technologyStack: string;
     totalExperience: number;
+    isLinkedToJob: boolean;
 }
 
 export interface GetAllApplicantsDto {
     id: number;
     applicantName: string;
     email: string;
+}
+
+export interface GetAllLinkedJobApplicantsDto {
+    applicantId: number;
+    applicantName: string;
+    jobId: number;
+    jobCode: string;
 }
 
 export interface GetApplicantDto {

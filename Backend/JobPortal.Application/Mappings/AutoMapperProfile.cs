@@ -81,7 +81,8 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateApplicantDto, Applicant>();
             CreateMap<UpdateApplicantDto, Applicant>();
             CreateMap<Applicant, ApplicantDto>();
-            CreateMap<Applicant, ApplicantListDto>();
+            CreateMap<Applicant, ApplicantListDto>()
+                .ForMember(dest => dest.IsLinkedToJob, opt => opt.MapFrom(src => src.ApplicantJobMappings.Any()));
             CreateMap<LinkApplicantDto, ApplicantJobMapping>();
             CreateMap<ApplicantJobMapping, TrackApplicantDto>()
                 .ForMember(dest => dest.ApplicantId, opt => opt.MapFrom(src => src.ApplicantId))
@@ -92,6 +93,9 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.FirstName} {src.MiddleName} {src.LastName}"));
             CreateMap<FileResponseDto, Resume>().ReverseMap();
             CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
+            CreateMap<ApplicantJobMapping, JobApplicantLinkDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
 
 
             //Applicant Evaluation Mapping

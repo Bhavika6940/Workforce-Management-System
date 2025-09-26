@@ -52,7 +52,6 @@ const JobDetails = () => {
         {label: "Title", value: selectedJob.title},
         {label: "Department" , value: selectedJob.department},
         {label: "Location", value: selectedJob.location},
-        {label: "Description", value: selectedJob.jobDescription },
         {label: "Salary", value: selectedJob.salary },
         {label: "Status", value: selectedJob.status },
         {label: "Is Active", value: !!selectedJob.isActive ? "Yes" : "No"}
@@ -78,6 +77,16 @@ const JobDetails = () => {
                                 </Box>
                             </Grid>
                         ))}
+                        <Grid size={{ xs: 12, md: 12 }}>
+                            <Box>
+                                <Typography variant="subtitle2" color="text.secondary">
+                                    Job Description
+                                </Typography>
+                                <Typography variant="body1">
+                                    {selectedJob?.jobDescription}
+                                </Typography>
+                            </Box>                                          
+                        </Grid>
                     </Grid>
                     <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
                     <Button 

@@ -14,15 +14,17 @@ interface ControlledSelectProps<T extends FieldValues> {
   fullWidth?: boolean;
 }
 
+
 function ControlledSelect<T extends FieldValues>({
   name,
   control,
-  label,
+  label = "Select..",
   options,
   multiple = false,
   disabled = false,
   id,
   fullWidth,
+
 }: ControlledSelectProps<T>) {
   return (
     <Controller

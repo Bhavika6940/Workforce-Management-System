@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllFilterApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant, fetchAllApplicant } from "./applicantThunk";
-import type { GetAllApplicantsDto, GetAllFilterApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
+import { fetchAllFilterApplicants, createApplicant, updateApplicant, deleteApplicant, fetchApplicant, linkApplicant, trackApplicant, fetchAllApplicant, fetchAllLinkedJobApplicants } from "./applicantThunk";
+import type { GetAllApplicantsDto, GetAllFilterApplicantsDto, GetAllLinkedJobApplicantsDto, GetApplicantDto, TrackApplicantDto } from "../../../domain/dto/applicant.dto";
 
 export interface ApplicantState {
     applicants: GetAllFilterApplicantsDto[];
     allApplicants: GetAllApplicantsDto [];
+    allLinkedJobApplicants: GetAllLinkedJobApplicantsDto[];
     selectedApplicant: GetApplicantDto | null;
     trackSelectedApplicant: TrackApplicantDto | null;
     selectedId: number;
@@ -23,6 +24,7 @@ export interface ApplicantState {
 export const initialState: ApplicantState = {
     applicants: [],
     allApplicants: [],
+    allLinkedJobApplicants: [],
     selectedApplicant: null,
     trackSelectedApplicant: null,
     selectedId: 0,
@@ -86,6 +88,20 @@ const applicantSlice = createSlice({
             state.allApplicants = action.payload.data; 
         })
         .addCase(fetchAllApplicant.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        // Fetch All linked Job Applicant
+        .addCase(fetchAllLinkedJobApplicants.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllLinkedJobApplicants.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.allLinkedJobApplicants = action.payload.data; 
+        })
+        .addCase(fetchAllLinkedJobApplicants.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

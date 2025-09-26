@@ -1,6 +1,7 @@
 ﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 

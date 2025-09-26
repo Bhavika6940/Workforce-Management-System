@@ -181,9 +181,12 @@ const ApplicantsList = () =>  {
             actionWidth={450}
             actions={(row) => (
             <>
+                {row.isLinkedToJob ? (
                 <Button label="Track Progress" variant="primary" styleType="text" type="button"
                     onClick={() => handleOpenApplicantTrack(row.id)}
-                />
+                />) : (
+                <Button label="No Job Linked" variant="primary" styleType="text" type="button" disabled />
+                )}
                 <Button label="Link to Job" variant="primary" styleType="text" type="button"
                     onClick={() => handleOpenApplicantLink(row.id)}
                 />

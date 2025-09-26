@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchApplicant } from "../../../application/features/applicant/applicantThunk";
 import { clearSelectedApplicant } from "../../../application/features/applicant/applicantSlice";
-import { Box, Paper, CircularProgress, Alert, Typography } from "@mui/material";
+import { Box, Paper, Alert, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
@@ -10,6 +10,7 @@ import { fetchDownloadResume, fetchViewResume } from "../../../application/featu
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import ButtonLink from "../common/buttonLink/ButtonLink";
 import { fetchDownloadCoverLetter, fetchViewCoverLetter } from "../../../application/features/coverLetter/coverLetterThunk";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const ApplicantDetails = () => {
     const { id } = useParams<{ id: string}>();

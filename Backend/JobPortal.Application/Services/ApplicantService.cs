@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
+using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.CoverLetters;
@@ -52,20 +53,6 @@ namespace JobPortal.Application.Services
 
             return Result<PaginatedResponse<ApplicantListDto>>.Success(result, "Applicants retrieved successfully.");
         }
-
-        public async Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id)
-        {
-            var applicant = await _uow.Applicants.GetByIdAsync(id);
-
-            if (applicant == null)
-            {
-                _logger.LogWarning("Applicant profile not found in GetById with id : {id}", id);
-                return Result<ApplicantDto>.Fail("Applicant profile not found");
-            }
-
-            var result = _mapper.Map<ApplicantDto>(applicant);
-            return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
-        }
         
         public async Task<Result<List<GetAllApplicantDto>>> GetAllApplicantsAsync()
         {
@@ -79,6 +66,33 @@ namespace JobPortal.Application.Services
 
             var result = _mapper.Map<List<GetAllApplicantDto>>(applicant);
             return Result<List<GetAllApplicantDto>>.Success(result, "Applicants retrieved successfully.");
+        }
+
+        public async Task<Result<List<JobApplicantLinkDto>>> GetAllLinkedJobApplicantAsync()
+        {
+            var linkedJobApplicant = await _uow.Applicants.GetByAllLinkedJobApplicants();
+            if (linkedJobApplicant == null)
+            {
+                _logger.LogWarning("Applicants linked to job not found.");
+                return Result<List<JobApplicantLinkDto>>.Fail("Applicants linked to job not found.");
+            }
+
+            var result = _mapper.Map<List<JobApplicantLinkDto>>(linkedJobApplicant);
+            return Result<List<JobApplicantLinkDto>>.Success(result, "All linked job applicants fetched successfully.");
+        }
+
+        public async Task<Result<ApplicantDto>> GetApplicantByIdAsync(int id)
+        {
+            var applicant = await _uow.Applicants.GetByIdAsync(id);
+
+            if (applicant == null)
+            {
+                _logger.LogWarning("Applicant profile not found in GetById with id : {id}", id);
+                return Result<ApplicantDto>.Fail("Applicant profile not found");
+            }
+
+            var result = _mapper.Map<ApplicantDto>(applicant);
+            return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
         }
 
         public async Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto)

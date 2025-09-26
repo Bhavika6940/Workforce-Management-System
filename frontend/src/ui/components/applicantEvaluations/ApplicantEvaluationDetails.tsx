@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchApplicantEvaluation } from "../../../application/features/applicantEvaluation/applicantEvaluationThunk";
 import { clearSelectedApplicantEvaluation } from "../../../application/features/applicantEvaluation/applicantEvaluationSlice";
-import { Box, Paper, CircularProgress, Alert, Typography, Grid } from "@mui/material";
+import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
+import CircularLoader from "../common/circularLoader/CircularLoader";
 
 const ApplicantEvaluationDetails = () => {
     const { id } = useParams<{ id: string}>();

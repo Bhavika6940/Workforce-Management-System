@@ -1,5 +1,6 @@
 ﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 
 namespace JobPortal.Application.Interfaces.ApplicantEvaluations
 {
