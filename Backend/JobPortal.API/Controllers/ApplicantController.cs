@@ -1,7 +1,6 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;

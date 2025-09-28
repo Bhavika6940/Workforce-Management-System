@@ -1,5 +1,6 @@
 ﻿using JobPortal.API.Common;
 using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Domain.Constants;
@@ -53,6 +54,32 @@ namespace JobPortal.API.Controllers
             finally
             {
                 _logger.LogInformation("Get all applicant evaluation attempt completed.");
+            }
+        }
+
+        /// <summary>
+        /// Get all evaluated applicants.
+        /// </summary>
+        /// <returns>All evaluated applicants details if found; otherwise not found result.</returns>
+        [HttpGet("get/all/evaluated/job-applicant")]
+        public async Task<IActionResult> GetAllEvaluatedApplicants()
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.GetAllEvaluatedApplicantAsync();
+                if (!result.IsSuccess)
+                    return NotFound(ApiResponse<List<EvaluatedApplicantDto>>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<List<EvaluatedApplicantDto>>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while fetching all evaluated applicants: " + ex.Message);
+                return BadRequest(ApiResponse<List<EvaluatedApplicantDto>>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Get evaluated applicants request completed.");
             }
         }
 

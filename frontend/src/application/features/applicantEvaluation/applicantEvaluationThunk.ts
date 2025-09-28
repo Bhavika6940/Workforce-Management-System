@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { applicantEvaluationService } from "../../../infrastructure/services/applicantEvaluationService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateApplicantEvaluationDto, GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, EditApplicantEvaluationDto } from "../../../domain/dto/applicantEvaluation.dto";
+import type { CreateApplicantEvaluationDto, GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants } from "../../../domain/dto/applicantEvaluation.dto";
 
 export const fetchAllApplicantEvaluations = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>, PaginatedApiParams>(
     "applicantEvaluations/fetchAll",
@@ -14,6 +14,18 @@ export const fetchAllApplicantEvaluations = createAsyncThunk<ApiResponse<Paginat
         }
     }
 );
+
+export const fetchAllEvaluatedApplicants = createAsyncThunk<ApiResponse<GetAllEvaluatedApplicants[]>>(
+    "applicants/fetchAllEvaluatedApplicants",
+    async (_, {rejectWithValue}) => {
+        try {
+           return await applicantEvaluationService.getAllEvaluatedApplicants();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+)
 
 export const fetchApplicantEvaluation = createAsyncThunk<ApiResponse<GetApplicantEvaluationDto>, string>(
     "applicantEvaluations/fetchSingle",

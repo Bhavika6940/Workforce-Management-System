@@ -61,18 +61,6 @@ namespace JobPortal.Infrastructure.Repositories
             return query;
         }
 
-        public async Task<Applicant> GetByIdAsync(int id)
-        {
-            var query = await _dbContext.Applicants
-                                .Include(arm => arm.ApplicantResumeMappings)
-                                    .ThenInclude(r => r.Resume)
-                                .Include(acm => acm.ApplicantCoverLetterMappings)
-                                    .ThenInclude(r => r.CoverLetter)
-                                .FirstOrDefaultAsync(a => a.Id == id);
-
-            return query;
-        }
-        
         public async Task<List<ApplicantJobMapping>> GetByAllLinkedJobApplicants()
         {
             var query = await _dbContext.ApplicantJobMappings
@@ -84,6 +72,18 @@ namespace JobPortal.Infrastructure.Repositories
             return query;
         }
 
+        public async Task<Applicant> GetByIdAsync(int id)
+        {
+            var query = await _dbContext.Applicants
+                                .Include(arm => arm.ApplicantResumeMappings)
+                                    .ThenInclude(r => r.Resume)
+                                .Include(acm => acm.ApplicantCoverLetterMappings)
+                                    .ThenInclude(r => r.CoverLetter)
+                                .FirstOrDefaultAsync(a => a.Id == id);
+
+            return query;
+        }
+   
         public async Task<bool> isExistingEmailId(string emailId)
         {
             return await _dbContext.Applicants.AnyAsync(applicant => applicant.Email == emailId);

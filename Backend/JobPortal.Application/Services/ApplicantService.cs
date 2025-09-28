@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
-using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.CoverLetters;

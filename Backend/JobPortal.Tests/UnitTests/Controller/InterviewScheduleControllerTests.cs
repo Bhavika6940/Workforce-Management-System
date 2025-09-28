@@ -276,7 +276,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             int applicantid = 25;
             int jobId = 3;
             int interviewId = 9;
-            string message = "Feedback and rating added succesffuly.";
+            string message = "Feedback and rating added successfully.";
             var dto = new AddRoundFeedbackDto { ApplicantId = applicantid, JobId = jobId };
             
             var serviceResult = Result<int>.Success(interviewId, message);
@@ -359,7 +359,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             int id = 3;
             int interviewId = 9;
             int interviewRndId = 7;
-            string message = "Interview round updated succesffuly.";
+            string message = "Interview round updated successfully.";
             var dto = new UpdateInterviewRoundDto {Id=id, InterviewerId=interviewId  };
             
             var serviceResult = Result<int>.Success(interviewRndId, message);
@@ -443,7 +443,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             //Arrange
             int id = 3;
             int interviewRndId = 7;
-            string message = "Interview round deleted succesffuly.";
+            string message = "Interview round deleted successfully.";
             
             var serviceResult = Result<int>.Success(interviewRndId, message);
             

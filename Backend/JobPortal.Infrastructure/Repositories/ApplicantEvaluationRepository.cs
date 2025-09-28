@@ -1,5 +1,6 @@
 ﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using JobPortal.Infrastructure.Data;
@@ -59,6 +60,28 @@ namespace JobPortal.Infrastructure.Repositories
                 .ToListAsync();
 
             return (applicantEvaluations, totalCount);
+        }
+
+        public async Task<List<ApplicantEvaluation>> GetByAllEvaluatedApplicants()
+        {
+            //Get SelectedCodeId Once
+            var selectedCodeId = await _dbContext.MasterCodes
+               .Where(mc => mc.Id == ApplicantEvaluationCodes.Selected)
+               .Select(mc => mc.Id)
+               .FirstOrDefaultAsync();
+
+            //Materialize and group data first
+            var evaluatedApplicants = await _dbContext.ApplicantEvaluations
+                .Include(j => j.Job)
+                .Include(a => a.Applicant)
+                .GroupBy(a => a.ApplicantId)
+                .Select(ae => ae.OrderByDescending(x => x.ModifiedOn).FirstOrDefault())
+                .ToListAsync();
+
+            //Apply condition in memory
+            var query = evaluatedApplicants.Where(ae => ae.StatusCodeId == selectedCodeId).ToList();
+
+            return query;
         }
 
         public async Task<ApplicantEvaluation> GetByIdAsync(int id)

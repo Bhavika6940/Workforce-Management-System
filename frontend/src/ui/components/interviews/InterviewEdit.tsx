@@ -1,0 +1,143 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
+import { useNavigate, useParams } from 'react-router-dom';
+import { interviewEditSchema, type InterviewEditFormData } from '../../../domain/validations/interviewSchema';
+import { Box, Grid, Typography } from '@mui/material';
+import ControlledInput from '../common/input/ControlledInput';
+import Button from '../common/button/Button';
+import { useEffect } from 'react';
+import { clearSelectedInterview } from '../../../application/features/interview/interviewSlice';
+import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useInterviewActions } from '../../../application/hooks/interview';
+import type { RequestInterviewScheduleDto } from '../../../domain/dto/interview.dto';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
+import { useUserActions } from '../../../application/hooks/user';
+import ControlledSelect from '../common/select/ControlledSelect';
+import { fetchTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
+import { MasterCodeTypeConstant } from '../../../domain/shared/constants';
+
+const InterviewEdit = () => {
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+
+    const { showMessage } = useAppSnackbar();
+    const { updateInterview, fetchInterview }  = useInterviewActions();
+    const { fetchAllUsers } = useUserActions();
+    const { id, roundNumber } = useParams<{ id: string; roundNumber: string}>();
+    const { selectedInterview } = useAppSelector((state) => state.interview);
+    const { allUsers } = useAppSelector((state) => state.user);
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    
+    const { control, handleSubmit, reset } = useForm<InterviewEditFormData>({ 
+        resolver: zodResolver(interviewEditSchema),
+        defaultValues: {
+            id: 0,
+            interviewerId: 0,
+            interviewDate: new Date(),
+            interviewDetails: '',
+            statusCodeId: 0,
+    }});
+
+    const onSubmit = async (data: InterviewEditFormData) => {
+        const result = await updateInterview(data);
+
+        if (result.success) {
+          showMessage(result.message, "success");
+          navigate('/interviews');
+        }
+        else {
+          showMessage(result.message, "error");
+        }
+    };
+
+    useEffect(() => {
+        const requestDto : RequestInterviewScheduleDto = {
+            id: Number(id),
+            interviewRoundNumber: Number(roundNumber)
+        };
+
+        if(requestDto) {
+            fetchAllUsers();
+            dispatch(fetchTypesMasterCodes(MasterCodeTypeConstant.InterviewRound));
+            fetchInterview(requestDto);
+        }
+        return () => {
+            dispatch(clearSelectedInterview());
+        };
+    }, [dispatch, fetchInterview, fetchAllUsers, id, roundNumber]);
+
+    useEffect(() => {
+        if(selectedInterview) {
+            const interviewRound = selectedInterview.interviewRounds.flatMap((round: any) => ({
+                //Interview round fields
+                interviewRoundId: round.id,
+                interviewerId: round.interviewerId,
+                interviewDetails: round.interviewDetails,
+                interviewDateFormatted: round.interviewDateFormatted,
+                statusCodeId: round.statusCodeId,
+            }));
+
+            reset({
+                id: interviewRound[0]?.interviewRoundId,
+                interviewerId: interviewRound[0]?.interviewerId,
+                interviewDate: new Date(interviewRound[0]?.interviewDateFormatted),
+                interviewDetails: interviewRound[0]?.interviewDetails,
+                statusCodeId: interviewRound[0]?.statusCodeId,
+            })
+        }
+    }, [selectedInterview, reset]);
+
+    return (
+    <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Grid container spacing={2} rowSpacing={1}>
+                <Grid size={{ xs: 12, md: 12 }}>
+                    <Typography variant="h5" sx={{ pb: 2, textAlign: "center"}}>
+                        Interview Details
+                </Typography>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }} sx={{display: "none" }}>
+                    <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden"  />
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <Box sx={{ minWidth: 350  }}>
+                        <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
+                            options={allUsers.map((user) => ({ label: user.fullName, value: user.id }))}
+                        />
+                    </Box>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <Box sx={{ minWidth: 350  }}>
+                        <ControlledSelect name="statusCodeId" control={control} label="Status" id='statusCodeId-select'
+                            options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                        />  
+                    </Box>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <ControlledDateTimePicker
+                            name="interviewDate"
+                            control={control}
+                            label="Interview Date"
+                        />
+                    </LocalizationProvider>
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
+                </Grid>
+            </Grid>   
+            <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
+                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    onClick={() => navigate(`/interviews`)}    
+                />
+                <Button label="Save" styleType="contained" variant="primary" type="submit" />
+            </Box>  
+        </form>
+    </Box>
+    );
+};
+
+export default InterviewEdit;

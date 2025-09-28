@@ -36,4 +36,9 @@ export const ROUTES = {
     APPLICANTEVALUATIONVIEW:"/applicantevaluations/view/:id",
     APPLICANTEVALUATIONASSIGN:"/applicantevaluations/assign",
     APPLICANTEVALUATIONEDIT:"/applicantevaluations/edit/:id",
+    //Interview
+    INTERVIEWS: "/interviews",
+    INTERVIEWVIEW:"/interviews/view/:id/:roundNumber",
+    INTERVIEWADD:"/interviews/add",
+    INTERVIEWEDIT:"/interviews/edit/:id/:roundNumber",
 }

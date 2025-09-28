@@ -1,6 +1,7 @@
 ﻿using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Domain.Entities.Interview;
+using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -65,11 +66,13 @@ namespace JobPortal.Infrastructure.Repositories
             var query = await _dbContext.InterviewSchedules
                 .Include(a => a.Applicant)
                 .Include(j => j.Job)
-                .Include(irs => irs.InterviewRounds)
+                .Include(irs => irs.InterviewRounds
+                    .Where(r => r.InterviewRoundNumber == requestInterviewScheduleDto.InterviewRoundNumber))
                 .ThenInclude(u => u.Interviewer)
-                .FirstOrDefaultAsync(a => a.ApplicantId == requestInterviewScheduleDto.ApplicantId 
-                && a.JobId == requestInterviewScheduleDto.JobId);
-
+                .Include(irs => irs.InterviewRounds)
+                    .ThenInclude(m => m.StatusCode)
+                .FirstOrDefaultAsync(a => a.Id == requestInterviewScheduleDto.Id);
+  
             return query;
         }
 
@@ -78,7 +81,12 @@ namespace JobPortal.Infrastructure.Repositories
             return await _dbContext.InterviewSchedules.Include(irs => irs.InterviewRounds).FirstOrDefaultAsync(a => a.ApplicantId == applicantId && a.JobId == JobId); 
         }
 
-        public async Task<bool> IsAppEvalulationLinkedToIntSchedules(int applicantEvaluationId)
+        public async Task<InterviewSchedule> GetByIdAsync(int Id)
+        {
+            return await _dbContext.InterviewSchedules.FirstAsync(x => x.Id == Id);
+        }
+
+        public async Task<bool> IsAppEvaluationLinkedToIntSchedules(int applicantEvaluationId)
         {
             return await _dbContext.InterviewSchedules
                 .AnyAsync(ajm => ajm.ApplicantEvaluationId == applicantEvaluationId);
@@ -87,6 +95,11 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task AddAsync(InterviewSchedule interviewSchedule)
         {
             await _dbContext.InterviewSchedules.AddAsync(interviewSchedule);
+        }
+
+        public void Delete(InterviewSchedule interviewSchedule)
+        {
+            _dbContext.InterviewSchedules.Update(interviewSchedule);
         }
     }
 }

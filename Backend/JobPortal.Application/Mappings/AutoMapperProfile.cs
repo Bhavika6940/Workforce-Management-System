@@ -107,6 +107,9 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.StatusCodeId, opt => opt.MapFrom(src => src.StatusCode.Id))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
+            CreateMap<ApplicantEvaluation, EvaluatedApplicantDto>()
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
+                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
 
             //Interview Schedule
             CreateMap<CreateInterviewScheduleDto, InterviewSchedule>();
@@ -126,7 +129,9 @@ namespace JobPortal.Application.Mappings
             CreateMap<UpdateInterviewRoundDto, InterviewRound>();
             CreateMap<InterviewRound, InterviewRoundDto>()
                 .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName));
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.CodeName))
+                .ForMember(dest => dest.InterviewDateFormatted, 
+                    opt => opt.MapFrom(src => src.InterviewDate.Value.ToString("dd-MMM-yyyy HH:mm")));
 
         }
 
