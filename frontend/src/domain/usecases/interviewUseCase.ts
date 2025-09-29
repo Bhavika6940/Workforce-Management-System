@@ -62,7 +62,11 @@ export const createInterviewUseCase  = async (dispatch: any, data: InterviewAddF
     }
 
     //Dispatch thunk
-    const payload: CreateInterviewDto = { ...data ,interviewDate: data.interviewDate.toISOString() }
+    const payload: CreateInterviewDto = { 
+      ...data, 
+      interviewStart: data.interviewStart.toISOString(),
+      interviewEnd: data.interviewEnd.toISOString() 
+    }
     const result = await dispatch(createInterview(payload));
     if (createInterview.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   
@@ -72,15 +76,22 @@ export const createInterviewUseCase  = async (dispatch: any, data: InterviewAddF
 }
 
 export const updateInterviewUseCase = async (dispatch: any, data: InterviewEditFormData) => {
+    if (data.interviewEnd <= data.interviewStart) {
+        return { success: false, error: true, message: "End date must be after start date" };
+    }
+
    //Validate Form
     const formResult = interviewEditSchema.safeParse(data)
     if(!formResult.success) {
-      return { 
-        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+      return { success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
     }
 
     //Dispatch thunk
-    const payload: EditInterviewDto = { ...data ,interviewDate: data.interviewDate.toISOString() }
+    const payload: EditInterviewDto = { 
+      ...data,
+      interviewStart: data.interviewStart.toISOString(),
+      interviewEnd: data.interviewEnd.toISOString()  
+    }
     const result = await dispatch(updateInterview(payload));
     if (updateInterview.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   

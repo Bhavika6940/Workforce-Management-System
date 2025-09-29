@@ -10,6 +10,7 @@ interface DateTimePickerProps {
   error?: boolean | undefined;
   helperText?: string | undefined;
   minDateTime?: Date | undefined;
+  maxDateTime?: Date | undefined;
   disabled?: boolean | undefined;
   required?: boolean | undefined;
 }
@@ -22,6 +23,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
   error = false, 
   helperText = "", 
   minDateTime = new Date(),
+  maxDateTime,
   disabled = false,
   required = false
 }) => {
@@ -33,23 +35,24 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
           </Typography>
       )}
       <MuiDateTimePicker
-      value={value}
-      onChange={onChange}
-      minDateTime={minDateTime}
-      disabled={disabled}
-      ampm={ampm} 
-      slotProps={{
-        textField: {
-          error: Boolean(error),
-          helperText: helperText,
-          fullWidth: true,
-          sx: { 
-              '& .MuiPickersInputBase-sectionsContainer': {
-                padding: '8px 16px',
-            },
-          }
-        },
-      }}
+        value={value}
+        onChange={onChange}
+        minDateTime={minDateTime}
+        disabled={disabled}
+        ampm={ampm} 
+        slotProps={{
+          textField: {
+            error: Boolean(error),
+            helperText: helperText,
+            fullWidth: true,
+            sx: { 
+                '& .MuiPickersInputBase-sectionsContainer': {
+                  padding: '8px 16px',
+              },
+            }
+          },
+        }}
+        {...(maxDateTime ? { maxDateTime } : {})}    
     />
     </Box>
   );

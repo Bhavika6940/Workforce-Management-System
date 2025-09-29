@@ -123,15 +123,18 @@ namespace JobPortal.Application.Mappings
             //Interview Round
             CreateMap<CreateInterviewScheduleDto, InterviewRound>()
                 .ForMember(dest => dest.InterviewerId, opt => opt.MapFrom(src => src.InterviewerId))
-                .ForMember(dest => dest.InterviewDate, opt => opt.MapFrom(src => src.InterviewDate))
+                .ForMember(dest => dest.InterviewStart, opt => opt.MapFrom(src => src.InterviewStart))
+                .ForMember(dest => dest.InterviewEnd, opt => opt.MapFrom(src => src.InterviewEnd))
                 .ForMember(dest => dest.InterviewDetails, opt => opt.MapFrom(src => src.InterviewDetails));
             CreateMap<AddRoundFeedbackDto, InterviewRound>();
             CreateMap<UpdateInterviewRoundDto, InterviewRound>();
             CreateMap<InterviewRound, InterviewRoundDto>()
                 .ForMember(dest => dest.InterviewerName, opt => opt.MapFrom(src => $"{src.Interviewer.FirstName} {src.Interviewer.LastName}"))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.DisplayName))
-                .ForMember(dest => dest.InterviewDateFormatted, 
-                    opt => opt.MapFrom(src => src.InterviewDate.Value.ToString("dd-MMM-yyyy HH:mm")));
+                .ForMember(dest => dest.InterviewStartDateFormatted, 
+                    opt => opt.MapFrom(src => src.InterviewStart.Value.ToString("dd-MMM-yyyy HH:mm")))
+                .ForMember(dest => dest.InterviewEndDateFormatted,
+                    opt => opt.MapFrom(src => src.InterviewEnd.Value.ToString("dd-MMM-yyyy HH:mm")));
 
         }
 

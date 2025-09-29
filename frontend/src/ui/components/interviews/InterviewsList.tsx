@@ -39,7 +39,8 @@ const InterviewsList = () =>  {
             interviewRoundId: round.id,
             interviewRoundNumber: round.interviewRoundNumber,
             interviewerName: round.interviewerName,
-            interviewDateFormatted: round.interviewDateFormatted,
+            interviewStartDateFormatted: round.interviewStartDateFormatted,
+            interviewEndDateFormatted: round.interviewEndDateFormatted,
             interviewDetails: round.interviewDetails,
             feedback: round.feedback,
             rating: round.rating,
@@ -58,7 +59,8 @@ const InterviewsList = () =>  {
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },
         { field: 'interviewerName', headerName: 'Interviewer Name', width: 200 },
-        { field: 'interviewDateFormatted', headerName: 'Interview Date', width: 200 },
+        { field: 'interviewStartDateFormatted', headerName: 'Interview Start Date', width: 200 },
+        { field: 'interviewEndDateFormatted', headerName: 'Interview End Date', width: 200 },
         { field: 'interviewDetails', headerName: 'Interview Details', width: 200 },
         { field: 'feedback', headerName: 'Feedback', width: 200 },
         { field: 'rating', headerName: 'Rating', width: 100 },
@@ -242,7 +244,7 @@ const InterviewsList = () =>  {
         {/*Add Feedback Dialog Box */}
         <Dialog 
             open={openAddFeedback} 
-            title="Add Interview Feedback"
+            title="Add Interview Round Feedback"
             content = {
                 <Grid container>
                     <Grid size={{ xs: 12, md: 12 }}>

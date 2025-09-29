@@ -59,7 +59,8 @@ const InterviewDetails = () => {
         interviewerName: round.interviewerName,
         interviewRoundNumber: round.interviewRoundNumber,
         interviewerId: round.interviewerId,
-        interviewDateFormatted: round.interviewDateFormatted, 
+        interviewStartDateFormatted: round.interviewStartDateFormatted, 
+        interviewEndDateFormatted: round.interviewEndDateFormatted, 
         interviewDetails: round.interviewDetails,
         feedback: round.feedback,
         rating: round.rating,
@@ -71,7 +72,8 @@ const InterviewDetails = () => {
         {label: "Job Code", value: selectedInterview.jobCode},
         {label: "Interviewer Name" , value: interviewRound[0]?.interviewerName},
         {label: "Interview Round Number", value: interviewRound[0]?.interviewRoundNumber},
-        {label: 'Interview Date', value: interviewRound[0]?.interviewDateFormatted },
+        {label: 'Interview Start Date', value: interviewRound[0]?.interviewStartDateFormatted },
+        {label: 'Interview End Date', value: interviewRound[0]?.interviewEndDateFormatted },
         {label: "Feedback", value: interviewRound[0]?.feedback ?? "-"},
         {label: "Rating", value: interviewRound[0]?.rating ?? "-"},
         {label: "Status", value: interviewRound[0]?.status ?? "-"}
@@ -111,7 +113,7 @@ const InterviewDetails = () => {
                             styleType="contained" 
                             variant="primary" 
                             type="button" 
-                            onClick={() => navigate(`/interviews/edit/${selectedInterview.id}`)}
+                            onClick={() => navigate(`/interviews/edit/${selectedInterview.id}/${selectedInterview.interviewRounds[0]?.interviewRoundNumber}`)}
                         />
                     </Box>
                 </Grid>

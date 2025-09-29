@@ -84,9 +84,14 @@ namespace JobPortal.Application.Services
                 {
                     var interviewSchedule = _mapper.Map<InterviewSchedule>(createInterviewScheduleDto);
 
-                    if (createInterviewScheduleDto.InterviewDate < DateTime.Now)
+                    if (createInterviewScheduleDto.InterviewStart < DateTime.Now)
                     {
-                        return Result<int>.Fail("Interview schedule date cannot be in the past.");
+                        return Result<int>.Fail("Interview schedule start date cannot be in the past.");
+                    }
+
+                    if (createInterviewScheduleDto.InterviewEnd < createInterviewScheduleDto.InterviewStart)
+                    {
+                        return Result<int>.Fail("Interview schedule end date cannot be less than start date.");
                     }
 
                     interviewSchedule.CreatedBy = currentUserId;

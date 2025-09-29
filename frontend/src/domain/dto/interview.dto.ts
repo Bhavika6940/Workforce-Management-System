@@ -3,7 +3,8 @@ export interface InterviewRounds {
     interviewerName: string;
     interviewRoundNumber: string;
     interviewerId: number;
-    interviewDateFormatted: string;
+    interviewStartDateFormatted: string;
+    interviewEndDateFormatted: string;
     interviewDetails: string;
     feedback: string;
     rating: string;
@@ -30,7 +31,8 @@ export interface FlatDataGridInterviewsDto {
     interviewerName: string;
     interviewRoundNumber: string;
     interviewerId: number;
-    interviewDateFormatted: string;
+    interviewStartDateFormatted: string;
+    interviewEndDateFormatted: string;
     interviewDetails: string;
     feedback: string;
     rating: string;
@@ -60,14 +62,16 @@ export interface CreateInterviewDto {
     applicantId: number;
     jobId: number;
     interviewerId: number;
-    interviewDate: string;
+    interviewStart: string;
+    interviewEnd: string;
     interviewDetails: string;
 }
 
 export interface EditInterviewDto {
     id: number;
     interviewerId: number;
-    interviewDate: string;
+    interviewStart: string;
+    interviewEnd: string;
     interviewDetails: string;
     statusCodeId: number;
 }

@@ -15,7 +15,10 @@ namespace JobPortal.Application.DTOs.Interview
         public int InterviewerId { get; set; }
 
         [Required(ErrorMessage = "IntDateTimeRequired")]
-        public DateTime InterviewDate { get; set; }
+        public DateTime InterviewStart { get; set; }
+
+        [Required(ErrorMessage = "IntDateTimeRequired")]
+        public DateTime InterviewEnd { get; set; }
 
         public string? InterviewDetails { get; set; }
         

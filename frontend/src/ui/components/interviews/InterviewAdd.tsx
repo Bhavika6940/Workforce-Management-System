@@ -17,7 +17,6 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import ControlledInput from '../common/input/ControlledInput';
 
-
 const InterviewAdd = () => {
 
     const dispatch = useAppDispatch();
@@ -25,23 +24,23 @@ const InterviewAdd = () => {
 
     const { showMessage } = useAppSnackbar();
     const { createInterview } = useInterviewActions();
-
     const { fetchAllUsers } = useUserActions();
     const { allUsers } = useAppSelector((state) => state.user);
-    
     const { evaluatedApplicants } = useAppSelector((state) => state.applicantEvaluation);
     const { selectedJob } = useAppSelector((state) => state.job);
-
     const { control, handleSubmit, setValue, watch  } = useForm<InterviewAddFormData>({
         resolver: zodResolver(interviewAddSchema),
         defaultValues: {
             applicantId: 0,
             jobId: 0,
             interviewerId: 0,
-            interviewDate: new Date(),
             interviewDetails: '',
         }
     });
+
+    const startDate = watch('interviewStart');
+    const selectedApplicantId = watch('applicantId');
+    const maxDateTime = startDate ? new Date(startDate.getTime() + 24 * 60 * 60 * 1000) : undefined;
 
     const onSubmit = async (data: InterviewAddFormData) => {
         const result = await createInterview(data);
@@ -53,13 +52,11 @@ const InterviewAdd = () => {
             showMessage(result.message, "error");
         }
     };
-
+    
     useEffect(() => {
         fetchAllUsers();
         dispatch(fetchAllEvaluatedApplicants());
     }, [dispatch, fetchAllUsers]);
-
-    const selectedApplicantId = watch('applicantId');
 
     useEffect(() => {
         if (selectedApplicantId) {
@@ -98,17 +95,26 @@ const InterviewAdd = () => {
                         <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
                             options={allUsers.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
-                    </Grid>
-              
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <LocalizationProvider dateAdapter={AdapterDateFns}>
+                    </Grid>   
+                    <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <Grid size={{ xs: 12, md: 4 }}>
                             <ControlledDateTimePicker
-                                name="interviewDate"
+                                name="interviewStart"
                                 control={control}
-                                label="Interview Date"
+                                label="Interview Start Date"
                             />
-                        </LocalizationProvider>
-                    </Grid>
+                        </Grid>
+                        <Grid size={{ xs: 12, md: 4 }}>
+                            <ControlledDateTimePicker
+                                name="interviewEnd"
+                                control={control}
+                                label="Interview End Date"
+                                disabled={!startDate}
+                                minDateTime={startDate}
+                                maxDateTime={maxDateTime}
+                            />
+                        </Grid>
+                    </LocalizationProvider>
                     <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
                     </Grid>

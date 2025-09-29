@@ -8,6 +8,7 @@ interface ControlledDateTimePickerProps {
   control: Control<any>;
   label: string;
   minDateTime?: Date | undefined;
+  maxDateTime?: Date | undefined;
   disabled?: boolean;
   required?: boolean;
   ampm?: boolean;
@@ -18,6 +19,7 @@ const ControlledDateTimePicker: React.FC<ControlledDateTimePickerProps> = ({
   control,
   label,
   minDateTime,
+  maxDateTime,
   disabled = false,
   required = false,
   ampm = false
@@ -26,11 +28,6 @@ const ControlledDateTimePicker: React.FC<ControlledDateTimePickerProps> = ({
     <Controller
       name={name}
       control={control}
-      // rules={{
-      //   required: "Interview date is required",
-      //   validate: (value) =>
-      //     value && value > new Date() ? true : "Date must be in the future",
-      // }}
       render={({ field, fieldState }) => (
         <DateTimePicker
           label={label}
@@ -39,6 +36,7 @@ const ControlledDateTimePicker: React.FC<ControlledDateTimePickerProps> = ({
           error={!!fieldState.error}
           helperText={fieldState.error?.message}
           minDateTime={minDateTime}
+          maxDateTime={maxDateTime}
           disabled={disabled}
           required={required}
           ampm={ampm}

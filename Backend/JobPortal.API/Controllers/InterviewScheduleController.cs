@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace JobPortal.API.Controllers
 {
     /// <summary>
-    /// Handles interviewschedule-related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
+    /// Handles interview schedule related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
     /// </summary>
     [EnableCors("allowSpecificOrigins")]
     [ApiController]

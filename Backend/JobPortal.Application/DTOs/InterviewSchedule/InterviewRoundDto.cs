@@ -6,7 +6,8 @@
         public string InterviewerName { get; set; } = string.Empty;
         public int InterviewRoundNumber { get; set; }
         public int InterviewerId { get; set; }
-        public string? InterviewDateFormatted { get; set; } = string.Empty;
+        public string? InterviewStartDateFormatted { get; set; } = string.Empty;
+        public string? InterviewEndDateFormatted { get; set; } = string.Empty;
         public string? InterviewDetails { get; set; }
         public string? Feedback { get; set; }
         public int? Rating { get; set; }

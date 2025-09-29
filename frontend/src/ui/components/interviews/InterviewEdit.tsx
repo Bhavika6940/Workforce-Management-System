@@ -6,7 +6,7 @@ import { interviewEditSchema, type InterviewEditFormData } from '../../../domain
 import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { clearSelectedInterview } from '../../../application/features/interview/interviewSlice';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useInterviewActions } from '../../../application/hooks/interview';
@@ -30,16 +30,17 @@ const InterviewEdit = () => {
     const { selectedInterview } = useAppSelector((state) => state.interview);
     const { allUsers } = useAppSelector((state) => state.user);
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
-    
     const { control, handleSubmit, reset } = useForm<InterviewEditFormData>({ 
         resolver: zodResolver(interviewEditSchema),
         defaultValues: {
             id: 0,
             interviewerId: 0,
-            interviewDate: new Date(),
+            interviewStart: new Date(),
+            interviewEnd: new Date(),
             interviewDetails: '',
             statusCodeId: 0,
     }});
+    const [isRescheduling, setIsRescheduling] = useState(false);
 
     const onSubmit = async (data: InterviewEditFormData) => {
         const result = await updateInterview(data);
@@ -76,14 +77,16 @@ const InterviewEdit = () => {
                 interviewRoundId: round.id,
                 interviewerId: round.interviewerId,
                 interviewDetails: round.interviewDetails,
-                interviewDateFormatted: round.interviewDateFormatted,
+                interviewStartDateFormatted: round.interviewStartDateFormatted,
+                interviewEndDateFormatted: round.interviewEndDateFormatted,
                 statusCodeId: round.statusCodeId,
             }));
 
             reset({
                 id: interviewRound[0]?.interviewRoundId,
                 interviewerId: interviewRound[0]?.interviewerId,
-                interviewDate: new Date(interviewRound[0]?.interviewDateFormatted),
+                interviewStart: new Date(interviewRound[0]?.interviewStartDateFormatted),
+                interviewEnd: new Date(interviewRound[0]?.interviewEndDateFormatted),
                 interviewDetails: interviewRound[0]?.interviewDetails,
                 statusCodeId: interviewRound[0]?.statusCodeId,
             })
@@ -117,20 +120,41 @@ const InterviewEdit = () => {
                     </Box>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <ControlledDateTimePicker
-                            name="interviewDate"
-                            control={control}
-                            label="Interview Date"
-                        />
-                    </LocalizationProvider>
-                </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>
                     <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
+                </Grid>
+                <LocalizationProvider dateAdapter={AdapterDateFns}>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                        <ControlledDateTimePicker
+                            name="interviewStart"
+                            control={control}
+                            label="Interview Start Date"
+                            disabled={!isRescheduling}
+                        />
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                        <ControlledDateTimePicker
+                            name="interviewEnd"
+                            control={control}
+                            label="Interview Start End"
+                            disabled={!isRescheduling}
+                        />
+                    </Grid>
+                </LocalizationProvider>
+                <Grid size={{ xs: 12, md: 12 }}>
+                    <Button
+                        label="Reschedule Interview Round"
+                        onClick={() => setIsRescheduling(true)}
+                        variant="primary"
+                        styleType="contained"
+                    /> 
                 </Grid>
             </Grid>   
             <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                <Button 
+                    label="Back to List" 
+                    styleType="outlined" 
+                    variant="primary" 
+                    type="button" 
                     onClick={() => navigate(`/interviews`)}    
                 />
                 <Button label="Save" styleType="contained" variant="primary" type="submit" />
