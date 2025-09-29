@@ -15,6 +15,7 @@ import ControlledInput from "../common/input/ControlledInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { type InterviewFeedbackFormData, interviewFeedbackSchema } from "../../../domain/validations/interviewSchema";
+import Modal from "../common/modal/Modal";
 
 const InterviewsList = () =>  {
     const dispatch = useAppDispatch();
@@ -23,7 +24,8 @@ const InterviewsList = () =>  {
     const { addInterviewFeedback ,deleteInterview, fetchAllFilterInterviews }  = useInterviewActions();
     const {interviews, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.interview);
     const [openDelete, setOpenDelete] = useState(false);
-    const [openFeedback, setOpenFeedback] = useState(false);
+    const [openAddFeedback, setOpenAddFeedback] = useState(false);
+    const [openViewFeedback, setOpenViewFeedback] = useState(false);
     const [selectedInterviewId, setSelectedInterviewId] = useState<number | null>(null);
     const [selectedInterviewRow, setSelectedInterviewRow] = useState<FlatDataGridInterviewsDto | null>(null);
     
@@ -44,11 +46,24 @@ const InterviewsList = () =>  {
             status: round.status
     })));
 
-    //Show ID's on grid as incremented numbers 
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
     const numberedRows = rows.map((row, index) => ({
         dataGridId: index + 1,
         ...row
     }))
+    
+    const columns: GridColDef[] = [
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
+        { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
+        { field: 'jobCode', headerName: 'Job Code', width: 150 },
+        { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },
+        { field: 'interviewerName', headerName: 'Interviewer Name', width: 200 },
+        { field: 'interviewDateFormatted', headerName: 'Interview Date', width: 200 },
+        { field: 'interviewDetails', headerName: 'Interview Details', width: 200 },
+        { field: 'feedback', headerName: 'Feedback', width: 200 },
+        { field: 'rating', headerName: 'Rating', width: 100 },
+        { field: 'status', headerName: 'Status', width: 200 },
+    ];
     
     const handlePageChange = (newPage: number) => {
         dispatch(setPageNumber(newPage));
@@ -79,7 +94,7 @@ const InterviewsList = () =>  {
         setOpenDelete(false);
     }
 
-    //Feeback Operation
+    //Add Feeback Operation
     const { control, trigger, reset, getValues }   = useForm<InterviewFeedbackFormData>({ resolver: zodResolver(interviewFeedbackSchema),
         defaultValues: {
             id: 0,
@@ -92,12 +107,12 @@ const InterviewsList = () =>  {
 
     const handleOpenFeedback = async(row: FlatDataGridInterviewsDto) => {
         setSelectedInterviewRow(row);
-        setOpenFeedback(true);
+        setOpenAddFeedback(true);
     }
 
     const handleCloseFeedback = () => {
         setSelectedInterviewRow(null);
-        setOpenFeedback(false);
+        setOpenAddFeedback(false);
     }
 
     const handleConfirmFeedback = async () => {
@@ -115,20 +130,23 @@ const InterviewsList = () =>  {
         else {
             showMessage(result.message, "error");
         }
-        setOpenFeedback(false);
+        setOpenAddFeedback(false);
     }
 
-    const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 50 },
-        { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
-        { field: 'jobCode', headerName: 'Job Code', width: 150 },
-        { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },
-        { field: 'interviewerName', headerName: 'Interviewer Name', width: 200 },
-        { field: 'interviewDateFormatted', headerName: 'Interview Date', width: 200 },
-        { field: 'interviewDetails', headerName: 'Interview Details', width: 200 },
-        { field: 'feedback', headerName: 'Feedback', width: 200 },
-        { field: 'rating', headerName: 'Rating', width: 100 },
-        { field: 'status', headerName: 'Status', width: 200 },
+    //View Feedback Operation
+    const handleOpenViewFeedback = async(row: FlatDataGridInterviewsDto) => {
+        setSelectedInterviewRow(row);
+        setOpenViewFeedback(true);
+    }
+
+    const handleCloseViewFeedback = () => {
+        setSelectedInterviewRow(null);
+        setOpenViewFeedback(false);
+    }
+    
+    const viewFeedbackDetails = [
+        {label: "Feedback", value: selectedInterviewRow?.feedback},
+        {label: "Rating", value: selectedInterviewRow?.rating},
     ];
     
     useEffect(() => {
@@ -181,13 +199,13 @@ const InterviewsList = () =>  {
             onPageChange={handlePageChange}
             actionWidth={350}
             actions={(row) => (
-            <>
+            <>{}
             <Button 
                 label={row.feedback || row.rating ? "View Feedback" : "Add Feedback"} 
                 variant="primary"
                 styleType="text" 
                 type="button"
-                onClick={() => handleOpenFeedback(row)}
+                onClick={row.feedback || row.rating ? () => handleOpenViewFeedback(row) :() => handleOpenFeedback(row)}
             />
             <Button 
                 label="View"
@@ -221,9 +239,9 @@ const InterviewsList = () =>  {
             onConfirm={handleConfirmDelete}
         />
 
-        {/* Feedback Dialog Box */}
+        {/*Add Feedback Dialog Box */}
         <Dialog 
-            open={openFeedback} 
+            open={openAddFeedback} 
             title="Add Interview Feedback"
             content = {
                 <Grid container>
@@ -238,6 +256,29 @@ const InterviewsList = () =>  {
             disabled={isFeedbackSubmitted}
             onClose={handleCloseFeedback}
             onConfirm={handleConfirmFeedback}
+        />
+        
+        {/*View Feedback Modal */}
+        <Modal 
+            isOpen={openViewFeedback} 
+            title="View Feedback"
+            children = {
+                <Box>
+                    {viewFeedbackDetails.map((item) => (
+                        <Grid size={{ xs: 12, md: 6}} sx={{ p: 1}}>
+                            <Box>
+                                <Typography variant="subtitle2" color="text.secondary">
+                                    {item.label}
+                                </Typography>
+                                <Typography variant="body1">
+                                    {item.value}
+                                </Typography>
+                            </Box>
+                        </Grid>
+                    ))}
+                </Box>
+            }
+            onClose={handleCloseViewFeedback}
         />
     </Box>)
 
