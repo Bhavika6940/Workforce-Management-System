@@ -119,7 +119,7 @@ namespace JobPortal.API.Controllers
         /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
         /// <returns>Interview round id</returns>
         [HttpPost("add/feedback")]
-        public async Task<IActionResult> AddRoundFeebackandRating(AddRoundFeedbackDto addRoundFeedbackDto)
+        public async Task<IActionResult> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
             try
             {

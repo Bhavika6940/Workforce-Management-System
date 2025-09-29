@@ -1693,7 +1693,7 @@ namespace JobPortal.Infrastructure.Migrations
                             IsDeleted = false,
                             ModifiedBy = 1,
                             ModifiedOn = new DateTime(2025, 9, 20, 20, 11, 18, 699, DateTimeKind.Local).AddTicks(765),
-                            Name = "InterviewSchedule.AddRoundFeebackandRating"
+                            Name = "InterviewSchedule.AddRoundFeedbackAndRating"
                         },
                         new
                         {

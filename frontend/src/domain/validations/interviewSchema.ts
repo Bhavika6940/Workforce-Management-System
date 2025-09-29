@@ -29,3 +29,16 @@ export const interviewAddSchema = z.object({
 });
 
 export type InterviewAddFormData = z.infer<typeof interviewAddSchema>;
+
+export const interviewFeedbackSchema = z.object({
+    id: z.number().min(1, "Interview round  id is required"),
+    feedback: z.string()
+        .nonempty("Interview feedback is required")
+        .min(1, "Interview feedback must be atleast 1 character")
+        .max(500, "Interview feedback must be at most 500 characters"),
+    rating: z.string()
+        .nonempty("Rating is required")
+        .regex(/^[1-5]$/, { message: 'Rating must be a number between 1 and 5' })
+});
+
+export type InterviewFeedbackFormData = z.infer<typeof interviewFeedbackSchema>;

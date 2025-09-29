@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { interviewService } from "../../../infrastructure/services/interviewService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateInterviewDto, GetAllFilterInterviewsDto, GetInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto } from "../../../domain/dto/interview.dto";
+import type { CreateInterviewDto, GetAllFilterInterviewsDto, GetInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
 
 export const fetchAllFilterInterviews = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterInterviewsDto>>, PaginatedApiParams>(
     "interviews/fetchAllFilterInterviews",
@@ -32,6 +32,18 @@ export const fetchInterview = createAsyncThunk<ApiResponse<GetInterviewDto>, Req
     async (dto, {rejectWithValue}) => {
         try {
            return await interviewService.getInterview(dto);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message);    
+        }
+    }
+);
+
+export const addInterviewFeedback = createAsyncThunk<ApiResponse<number>, InterviewFeedbackDto>(
+    "interviews/feedback",
+    async (dto: InterviewFeedbackDto, {rejectWithValue}) => {
+        try {
+            return await interviewService.addInterviewFeedback(dto);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    

@@ -1,6 +1,6 @@
-import { fetchAllFilterInterviews, fetchAllInterviews, fetchInterview, createInterview, deleteInterview, updateInterview } from "../../application/features/interview/interviewThunk";
-import { interviewAddSchema, interviewEditSchema, type InterviewAddFormData, type InterviewEditFormData } from "../../domain/validations/interviewSchema";
-import type { CreateInterviewDto, EditInterviewDto, RequestInterviewScheduleDto } from "../dto/interview.dto";
+import { fetchAllFilterInterviews, fetchAllInterviews, fetchInterview, addInterviewFeedback, createInterview, deleteInterview, updateInterview } from "../../application/features/interview/interviewThunk";
+import { interviewAddSchema, interviewEditSchema, interviewFeedbackSchema, type InterviewAddFormData, type InterviewEditFormData, type InterviewFeedbackFormData } from "../../domain/validations/interviewSchema";
+import type { CreateInterviewDto, EditInterviewDto, InterviewFeedbackDto, RequestInterviewScheduleDto } from "../dto/interview.dto";
 import type { PaginatedApiParams } from "../shared/apiResponse";
 
 export const fetchAllFilterInterviewUseCase = async (dispatch: any,
@@ -33,6 +33,24 @@ export const fetchInterviewUseCase = async (dispatch: any, dto: RequestInterview
     }
 
     return {success: false, error: true, message: result.payload as string || "Failed to fecth interview by id" };
+}
+
+export const addInterviewFeedbackUseCase  = async (dispatch: any, data: InterviewFeedbackFormData) => {
+    //Validate Form
+    const formResult = interviewFeedbackSchema.safeParse(data)
+    if(!formResult.success) {
+      return { 
+        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+    }
+
+    //Dispatch thunk
+    const payload : InterviewFeedbackDto = { ...data, rating: Number(data.rating) }
+    const result = await dispatch(addInterviewFeedback(payload));
+    if (addInterviewFeedback.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to update interview feedback" };
 }
 
 export const createInterviewUseCase  = async (dispatch: any, data: InterviewAddFormData) => {

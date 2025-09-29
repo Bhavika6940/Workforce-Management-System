@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { fetchAllFilterInterviewUseCase,  fetchAllInterviewUseCase, fetchInterviewUseCase, createInterviewUseCase, deleteInterviewUseCase, updateInterviewUseCase } from "../../domain/usecases/interviewUseCase";
+import { fetchAllFilterInterviewUseCase,  fetchAllInterviewUseCase, fetchInterviewUseCase, addInterviewFeedbackUseCase, createInterviewUseCase, deleteInterviewUseCase, updateInterviewUseCase } from "../../domain/usecases/interviewUseCase";
 import { useAppDispatch } from "../store/hook"
 import type { PaginatedApiParams } from "../../domain/shared/apiResponse";
 
@@ -20,6 +20,10 @@ export const useInterviewActions = () => {
         return await fetchInterviewUseCase(dispatch, formdata);
     }, [dispatch]);
 
+    const addInterviewFeedback = useCallback(async(formData: any) => {
+        return await addInterviewFeedbackUseCase(dispatch, formData);
+    },[dispatch]);
+
     const createInterview = useCallback(async(formData: any) => {
         return await createInterviewUseCase(dispatch, formData);
     },[dispatch]);
@@ -32,5 +36,5 @@ export const useInterviewActions = () => {
         return await deleteInterviewUseCase(dispatch, id);
     },[dispatch]);
 
-    return {  fetchAllFilterInterviews, fetchAllInterviews, fetchInterview, createInterview, updateInterview, deleteInterview,  };
+    return {  fetchAllFilterInterviews, fetchAllInterviews, fetchInterview, addInterviewFeedback, createInterview, updateInterview, deleteInterview,  };
 }

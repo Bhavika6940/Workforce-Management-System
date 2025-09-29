@@ -167,8 +167,7 @@ namespace JobPortal.Application.Services
         public async Task<Result<int>> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
             //Get interview round details
-            var interviewRound = await _uow.InterviewRounds.GetByApplicantIdAndRoundAsync(addRoundFeedbackDto.ApplicantId,
-                addRoundFeedbackDto.JobId, addRoundFeedbackDto.InterviewRoundNumber);
+            var interviewRound = await _uow.InterviewRounds.GetByIdAsync(addRoundFeedbackDto.Id);
             
             if(interviewRound == null)
             {

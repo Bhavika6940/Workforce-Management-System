@@ -53,7 +53,7 @@ namespace JobPortal.Infrastructure.Seeder
             modelBuilder.Entity<Permission>().HasData(
                   new Permission { Id = 25, Name = "InterviewSchedule.GetAllInterviewSchedule", DisplayName = "ViewAll", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 26, Name = "InterviewSchedule.GetInterviewSchedules", DisplayName = "View", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Permission { Id = 27, Name = "InterviewSchedule.AddRoundFeebackandRating", DisplayName = "Feedback", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+                  new Permission { Id = 27, Name = "InterviewSchedule.AddRoundFeedbackAndRating", DisplayName = "Feedback", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 28, Name = "InterviewSchedule.ScheduleInterview", DisplayName = "Create", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 29, Name = "InterviewSchedule.UpdateInterviewRound", DisplayName = "Update", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
                   new Permission { Id = 30, Name = "InterviewSchedule.DeleteInterviewRound", DisplayName = "Delete", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }

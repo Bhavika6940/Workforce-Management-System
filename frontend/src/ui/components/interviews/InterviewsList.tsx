@@ -11,16 +11,22 @@ import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useInterviewActions } from "../../../application/hooks/interview";
+import ControlledInput from "../common/input/ControlledInput";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { type InterviewFeedbackFormData, interviewFeedbackSchema } from "../../../domain/validations/interviewSchema";
 
 const InterviewsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
-    const { deleteInterview, fetchAllFilterInterviews }  = useInterviewActions();
+    const { addInterviewFeedback ,deleteInterview, fetchAllFilterInterviews }  = useInterviewActions();
     const {interviews, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.interview);
     const [openDelete, setOpenDelete] = useState(false);
+    const [openFeedback, setOpenFeedback] = useState(false);
     const [selectedInterviewId, setSelectedInterviewId] = useState<number | null>(null);
-
+    const [selectedInterviewRow, setSelectedInterviewRow] = useState<FlatDataGridInterviewsDto | null>(null);
+    
     const rows = interviews.flatMap((interviewSchedule: any) => 
         interviewSchedule.interviewRounds.map((round: any, index: number) => ({
             interviewScheduleId: interviewSchedule.id,
@@ -33,8 +39,8 @@ const InterviewsList = () =>  {
             interviewerName: round.interviewerName,
             interviewDateFormatted: round.interviewDateFormatted,
             interviewDetails: round.interviewDetails,
-            feedback: round.feedbcak || '-',
-            rating: round.rating || '-',
+            feedback: round.feedback,
+            rating: round.rating,
             status: round.status
     })));
 
@@ -48,6 +54,7 @@ const InterviewsList = () =>  {
         dispatch(setPageNumber(newPage));
     }
 
+    //Delete Operation 
     const handleOpenDelete = async(id: number) => {
         setSelectedInterviewId(id);
         setOpenDelete(true);
@@ -72,22 +79,71 @@ const InterviewsList = () =>  {
         setOpenDelete(false);
     }
 
+    //Feeback Operation
+    const { control, trigger, reset, getValues }   = useForm<InterviewFeedbackFormData>({ resolver: zodResolver(interviewFeedbackSchema),
+        defaultValues: {
+            id: 0,
+            feedback: '',
+            rating: '',
+        }
+    });
+
+    const isFeedbackSubmitted = !!selectedInterviewRow?.feedback || !!selectedInterviewRow?.rating;
+
+    const handleOpenFeedback = async(row: FlatDataGridInterviewsDto) => {
+        setSelectedInterviewRow(row);
+        setOpenFeedback(true);
+    }
+
+    const handleCloseFeedback = () => {
+        setSelectedInterviewRow(null);
+        setOpenFeedback(false);
+    }
+
+    const handleConfirmFeedback = async () => {
+
+        const isValid = await trigger();
+        if(!isValid) return;
+        if(!selectedInterviewRow) return;
+
+        const values = getValues();
+        const result = await addInterviewFeedback(values);
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterInterviews({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+        } 
+        else {
+            showMessage(result.message, "error");
+        }
+        setOpenFeedback(false);
+    }
+
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
-        { field: 'interviewRoundNumber', headerName: 'Round Number', width: 200 },
+        { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },
         { field: 'interviewerName', headerName: 'Interviewer Name', width: 200 },
         { field: 'interviewDateFormatted', headerName: 'Interview Date', width: 200 },
         { field: 'interviewDetails', headerName: 'Interview Details', width: 200 },
         { field: 'feedback', headerName: 'Feedback', width: 200 },
-        { field: 'rating', headerName: 'Rating', width: 200 },
+        { field: 'rating', headerName: 'Rating', width: 100 },
         { field: 'status', headerName: 'Status', width: 200 },
     ];
     
     useEffect(() => {
        fetchAllFilterInterviews({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
     }, [dispatch, fetchAllFilterInterviews, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    useEffect(() => {
+        if(selectedInterviewRow) {
+            reset({
+                id: selectedInterviewRow.interviewRoundId ?? 0,
+                feedback: selectedInterviewRow.feedback ?? "",
+                rating: selectedInterviewRow.rating ?? "",
+            })
+        }
+    }, [selectedInterviewRow, reset]);
 
     return (
     <Box sx={{ px: 2, py: 1 }}>
@@ -123,26 +179,65 @@ const InterviewsList = () =>  {
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
+            actionWidth={350}
             actions={(row) => (
             <>
-                <Button label="View" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/interviews/view/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
-                />
-                <Button label="Edit" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/interviews/edit/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
-                />
-                <Button label="Delete" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenDelete(row.interviewRoundId)}
-                />
+            <Button 
+                label={row.feedback || row.rating ? "View Feedback" : "Add Feedback"} 
+                variant="primary"
+                styleType="text" 
+                type="button"
+                onClick={() => handleOpenFeedback(row)}
+            />
+            <Button 
+                label="View"
+                variant="primary" 
+                styleType="text" type="button" 
+                onClick={() => navigate(`/interviews/view/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
+            />
+            <Button 
+                label="Edit" 
+                variant="primary" 
+                styleType="text" 
+                type="button" 
+                onClick={() => navigate(`/interviews/edit/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
+            />
+            <Button 
+                label="Delete" 
+                variant="primary" 
+                styleType="text" 
+                type="button"
+                onClick={() => handleOpenDelete(row.interviewRoundId)}
+            />
             </>
         )} />
 
+        {/* Delete Dialog Box */}
         <Dialog 
             open={openDelete} 
             title="Delete Interview"
             description={"Are you sure you want to delete this interview? This action cannot be undone."}
             onClose={handleCloseDelete}
             onConfirm={handleConfirmDelete}
+        />
+
+        {/* Feedback Dialog Box */}
+        <Dialog 
+            open={openFeedback} 
+            title="Add Interview Feedback"
+            content = {
+                <Grid container>
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <ControlledInput name="feedback" control={control} label="Feedback" disabled={isFeedbackSubmitted} required fullWidth/>
+                    </Grid> 
+                    <Grid size={{ xs: 12, md: 12 }}>
+                        <ControlledInput name="rating" control={control} label="Rating" disabled={isFeedbackSubmitted} required fullWidth/>
+                    </Grid>
+                </Grid>
+            }
+            disabled={isFeedbackSubmitted}
+            onClose={handleCloseFeedback}
+            onConfirm={handleConfirmFeedback}
         />
     </Box>)
 

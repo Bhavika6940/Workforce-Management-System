@@ -71,3 +71,9 @@ export interface EditInterviewDto {
     interviewDetails: string;
     statusCodeId: number;
 }
+
+export interface InterviewFeedbackDto {
+    id: number;
+    feedback: string;
+    rating: number;
+}

@@ -1,11 +1,12 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllFilterInterviews, createInterview, updateInterview, deleteInterview, fetchInterview, fetchAllInterviews } from "./interviewThunk";
-import type { GetAllFilterInterviewsDto, GetAllInterviewsDto, GetInterviewDto } from "../../../domain/dto/interview.dto";
+import { fetchAllFilterInterviews, createInterview, updateInterview, deleteInterview, fetchInterview, fetchAllInterviews, addInterviewFeedback } from "./interviewThunk";
+import type { GetAllFilterInterviewsDto, GetAllInterviewsDto, GetInterviewDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
 
 export interface InterviewState {
     interviews: GetAllFilterInterviewsDto[];
     allInterviews: GetAllInterviewsDto[];
     selectedInterview: GetInterviewDto | null;
+    interviewFeedback : InterviewFeedbackDto | null;
     selectedId: number;
     totalCount: number;
     pageNumber: number;
@@ -23,6 +24,7 @@ export const initialState: InterviewState = {
     interviews: [],
     allInterviews: [],
     selectedInterview: null,
+    interviewFeedback: null,
     selectedId: 0,
     totalCount: 0,
     pageNumber: 1,
@@ -104,6 +106,23 @@ const interviewSlice = createSlice({
             state.selectedInterview = action.payload.data;
         })
         .addCase(fetchInterview.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Interview Feedback
+        .addCase(addInterviewFeedback.pending, (state) => {
+            state.loading = true;
+            state.error = false;
+            state.success = false;
+            state.message = null;
+        })
+        .addCase(addInterviewFeedback.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedId = action.payload.data;
+        })
+        .addCase(addInterviewFeedback.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

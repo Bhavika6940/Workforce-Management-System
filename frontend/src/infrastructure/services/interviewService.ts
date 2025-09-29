@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllFilterInterviewsDto, GetInterviewDto, CreateInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto } from "../../domain/dto/interview.dto";
+import type { GetAllFilterInterviewsDto, GetInterviewDto, CreateInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../domain/dto/interview.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const interviewService = {
@@ -15,6 +15,11 @@ export const interviewService = {
 
     async getInterview(params: RequestInterviewScheduleDto) : Promise<ApiResponse<GetInterviewDto>> {
         const res = await api.post<ApiResponse<GetInterviewDto>>("/api/interviewschedule/get", params);
+        return res.data;
+    },
+
+    async addInterviewFeedback(dto: InterviewFeedbackDto) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/interviewschedule/add/feedback", dto);
         return res.data;
     },
 
