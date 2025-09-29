@@ -29,7 +29,7 @@ const InterviewsList = () =>  {
     
     const rows = interviews.flatMap((interviewSchedule: any) => 
         interviewSchedule.interviewRounds.map((round: any, index: number) => ({
-            interviewScheduleId: interviewSchedule.id,
+            id: interviewSchedule.id,
             applicantName: interviewSchedule.applicantName,
             jobCode: interviewSchedule.jobCode,
 
@@ -46,7 +46,7 @@ const InterviewsList = () =>  {
 
     //Show ID's on grid as incremented numbers 
     const numberedRows = rows.map((row, index) => ({
-        id: index + 1,
+        dataGridId: index + 1,
         ...row
     }))
     
@@ -119,7 +119,7 @@ const InterviewsList = () =>  {
     }
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },
@@ -193,14 +193,14 @@ const InterviewsList = () =>  {
                 label="View"
                 variant="primary" 
                 styleType="text" type="button" 
-                onClick={() => navigate(`/interviews/view/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
+                onClick={() => navigate(`/interviews/view/${row.id}/${row.interviewRoundNumber}`)}
             />
             <Button 
                 label="Edit" 
                 variant="primary" 
                 styleType="text" 
                 type="button" 
-                onClick={() => navigate(`/interviews/edit/${row.interviewScheduleId}/${row.interviewRoundNumber}`)}
+                onClick={() => navigate(`/interviews/edit/${row.id}/${row.interviewRoundNumber}`)}
             />
             <Button 
                 label="Delete" 
