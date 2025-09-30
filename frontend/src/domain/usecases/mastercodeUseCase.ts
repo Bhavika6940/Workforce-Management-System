@@ -11,7 +11,7 @@ export const fetchAllFilterMasterCodeUseCase = async (dispatch: any,
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth masterCode by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch all filter master codes" };
 }
 
 export const fetchAllCodeTypeMasterCodeUseCase = async (dispatch: any) => {
@@ -21,7 +21,7 @@ export const fetchAllCodeTypeMasterCodeUseCase = async (dispatch: any) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth masterCode by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch all code types of master code" };
 }
 
 export const fetchCodeTypeMasterCodesUseCase = async (dispatch: any, type: string) => {
@@ -31,7 +31,7 @@ export const fetchCodeTypeMasterCodesUseCase = async (dispatch: any, type: strin
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth masterCode by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch code types of master codes" };
 }
 
 export const fetchMasterCodeUseCase = async (dispatch: any, id: string) => {
