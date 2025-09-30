@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteMasterCode, fetchAllMasterCodes } from "../../../application/features/masterCode/masterCodeThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -11,18 +10,20 @@ import type { GetAllMasterCodesDto } from "../../../domain/dto/masterCode.dto";
 import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { useMasterCodeActions } from "../../../application/hooks/masterCode";
 
 const MasterCodesList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { fetchAllFilterMasterCodes, deleteMasterCode } = useMasterCodeActions();
     const {masterCodes, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.masterCode);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedMasterCodeId, setSelectedMasterCodeId] = useState<number | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+        fetchAllFilterMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch, fetchAllFilterMasterCodes, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 100 },
@@ -48,14 +49,14 @@ const MasterCodesList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedMasterCodeId) return;
-        const result = await dispatch(deleteMasterCode(selectedMasterCodeId));
+        const result = await deleteMasterCode(selectedMasterCodeId);
 
-        if(deleteMasterCode.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }

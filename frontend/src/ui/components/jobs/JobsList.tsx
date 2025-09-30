@@ -8,7 +8,6 @@ import { jobSetStatusSchema, type JobSetStatusFormData } from "../../../domain/v
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
-import { fetchTypesMasterCodes } from "../../../application/features/masterCode/masterCodeThunk";
 import { MasterCodeTypeConstant } from "../../../domain/shared/constants"
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
@@ -17,12 +16,14 @@ import Dialog from "../common/dialog/Dialog";
 import ControlledSelect from "../common/select/ControlledSelect";
 import type { GridColDef } from "@mui/x-data-grid";
 import type { GetAllJobsDto, SetJobStatusDto } from "../../../domain/dto/job.dto";
+import { useMasterCodeActions } from "../../../application/hooks/masterCode";
 
 const JobsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.job);
     const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
     const [selectedJobRow, setSelectedJobRow] = useState<GetAllJobsDto | null>(null);
@@ -119,9 +120,9 @@ const JobsList = () =>  {
 
     useEffect(() => {
         if(openChangeStatus) {
-            dispatch(fetchTypesMasterCodes(MasterCodeTypeConstant.JobStatus));
+            fetchCodeTypeMasterCode(MasterCodeTypeConstant.JobStatus);
         }
-    }, [openChangeStatus, dispatch]);
+    }, [dispatch, fetchCodeTypeMasterCode, openChangeStatus]);
        
     useEffect(() => {
         if(selectedJobRow) {

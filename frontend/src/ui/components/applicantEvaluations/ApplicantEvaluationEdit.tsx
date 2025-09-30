@@ -8,22 +8,24 @@ import { Box, Grid, Typography } from '@mui/material';
 import { useEffect } from 'react';
 import { clearSelectedApplicantEvaluation } from '../../../application/features/applicantEvaluation/applicantEvaluationSlice';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import { fetchTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
 import ControlledInput from '../common/input/ControlledInput';
 import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { MasterCodeTypeConstant, MasterCodeIdConstant } from '../../../domain/shared/constants';
 import type { EditApplicantEvaluationDto } from '../../../domain/dto/applicantEvaluation.dto';
+import { useMasterCodeActions } from '../../../application/hooks/masterCode';
 
 
 const ApplicantEvaluationEdit = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
+    const { id } = useParams<{ id: string}>();
     const { showMessage } = useAppSnackbar();
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
-    const { id } = useParams<{ id: string}>();
+    const { fetchCodeTypeMasterCode } = useMasterCodeActions();
+    
     const { selectedApplicantEvaluation } = useAppSelector((state) => state.applicantEvaluation);
     const { control, handleSubmit, reset, watch } = useForm<ApplicantEvaluationEditFormData>({ resolver: zodResolver(applicantEvaluationEditSchema),
         defaultValues: {
@@ -55,11 +57,11 @@ const ApplicantEvaluationEdit = () => {
         if(id) {
             dispatch(fetchApplicantEvaluation(id));
         }
-        dispatch(fetchTypesMasterCodes(MasterCodeTypeConstant.ApplicantEvaluation));
+        fetchCodeTypeMasterCode(MasterCodeTypeConstant.ApplicantEvaluation);
         return () => {
             dispatch(clearSelectedApplicantEvaluation());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchCodeTypeMasterCode, id]);
 
     useEffect(() => {
         if(selectedApplicantEvaluation) {

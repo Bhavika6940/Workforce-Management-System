@@ -47,7 +47,6 @@ const UsersList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedUserId) return;
-
         const result = await deleteUser(selectedUserId);
 
         if(result.success) {
