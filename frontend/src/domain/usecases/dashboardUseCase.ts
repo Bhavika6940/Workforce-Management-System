@@ -7,5 +7,5 @@ export const fetchDashboardUseCase = async (dispatch: any) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth Dashboard" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch Dashboard" };
 }

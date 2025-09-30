@@ -12,7 +12,7 @@ export const fetchAllFilterInterviewUseCase = async (dispatch: any,
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth interview by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch interview by id" };
 }
 
 export const fetchAllInterviewUseCase = async (dispatch: any) => {
@@ -22,7 +22,7 @@ export const fetchAllInterviewUseCase = async (dispatch: any) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth interview by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch interview by id" };
 }
 
 export const fetchInterviewUseCase = async (dispatch: any, dto: RequestInterviewScheduleDto) => {
@@ -32,7 +32,7 @@ export const fetchInterviewUseCase = async (dispatch: any, dto: RequestInterview
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth interview by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch interview by id" };
 }
 
 export const addInterviewFeedbackUseCase  = async (dispatch: any, data: InterviewFeedbackFormData) => {

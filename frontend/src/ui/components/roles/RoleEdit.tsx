@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchRole, updateRole } from '../../../application/features/role/roleThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { roleEditSchema, type RoleEditFormData } from '../../../domain/validations/roleSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -11,14 +10,16 @@ import { useEffect } from 'react';
 import { clearSelectedRole } from '../../../application/features/role/roleSlice';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
-import type { EditRoleDto } from '../../../domain/dto/role.dto';
+import { useRoleActions } from '../../../application/hooks/role';
 
 const RoleEdit = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+    const { id } = useParams<{ id: string}>();
+
 
   const { showMessage } = useAppSnackbar();
-  const { id } = useParams<{ id: string}>();
+  const { fetchRole, updateRole } = useRoleActions();
   const { selectedRole } = useAppSelector((state) => state.role);
   const { control, handleSubmit, reset } = useForm<RoleEditFormData>({ resolver: zodResolver(roleEditSchema),
     defaultValues: {
@@ -27,34 +28,24 @@ const RoleEdit = () => {
   }});
 
   const onSubmit = async (data: RoleEditFormData) => {
-    const payload : EditRoleDto = {
-        id: data.id,
-        displayName: data.displayName,
-        isActive: data.isActive,
-        permissions: data.permissions?.map((p) => ({
-                    permissionId: p.permissionId,
-                    isActive: p.isActive
-        })) ?? [],
-    };
-
-    const result = await dispatch(updateRole(payload));
-    if (updateRole.fulfilled.match(result)) {
-        showMessage(result.payload.message, "success");
+    const result = await updateRole(data);
+    if (result.success) {
+        showMessage(result.message, "success");
         navigate('/roles');
     }
     else {
-        showMessage(result.payload as string, "error");
+        showMessage(result.message, "error");
     }
   };
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchRole(id));
+            fetchRole(id);
         }
         return () => {
             dispatch(clearSelectedRole());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchRole, id]);
 
     useEffect(() => {
         if(selectedRole) {

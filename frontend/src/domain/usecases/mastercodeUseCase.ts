@@ -41,7 +41,7 @@ export const fetchMasterCodeUseCase = async (dispatch: any, id: string) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth masterCode by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch masterCode by id" };
 }
 
 export const createMasterCodeUseCase  = async (dispatch: any, data: MasterCodeAddFormData) => {
