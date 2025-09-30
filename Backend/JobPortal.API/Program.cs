@@ -32,6 +32,8 @@ using JobPortal.Application.Interfaces.CoverLetters;
 using JobPortal.Application.Interfaces.Roles;
 using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Domain.Constants;
+using JobPortal.Application.Interfaces.Dashboard;
+using JobPortal.Application.Providers;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,7 +49,7 @@ builder.Services.AddDbContext<AppDBContext>(options =>
      options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
 ));
 
-//Services and repositories injection
+//External Services Injection
 builder.Services.AddSingleton<IXmlLocalizationProvider, XmlLocalizationProvider>();
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidationAttributeAdapterProvider>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
@@ -59,6 +61,7 @@ builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 builder.Services.AddScoped<ICacheService, CacheService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 
+//Repositories Injection
 builder.Services.AddScoped<IMasterCodeRepository, MasterCodeRepository>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
@@ -74,7 +77,12 @@ builder.Services.AddScoped<IInterviewScheduleRepository, InterviewScheduleReposi
 builder.Services.AddScoped<IInterviewRoundRepository, InterviewRoundRepository>();
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
 builder.Services.AddScoped<IMenuRepository, MenuRepository>();
+builder.Services.AddScoped<IAdminDashboardRepository, AdminDashboardRepository>();
+builder.Services.AddScoped<IHRManagerDashboardRepository, HRManagerDashboardRepository>();
+builder.Services.AddScoped<IHiringManagerDashboardRepository, HiringMangerDashboardRepository>();
+builder.Services.AddScoped<IInterviewerDashboardRepository, InterviewerDashboardRepository>();
 
+//Database Operation Services Injection
 builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
@@ -87,7 +95,15 @@ builder.Services.AddScoped<IApplicantEvaluationService, ApplicantEvaluationServi
 builder.Services.AddScoped<IInterviewScheduleService, InterviewScheduleService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 builder.Services.AddScoped<IMenuService, MenuService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
+//Providers Injection
+builder.Services.AddScoped<IDashboardProvider, AdminDashboardProvider>();
+builder.Services.AddScoped<IDashboardProvider, HRManagerDashboardProvider>();
+builder.Services.AddScoped<IDashboardProvider, HiringManagerDashboardProvider>();
+builder.Services.AddScoped<IDashboardProvider, InterviewerDashboardProvider>();
+
+//Configuration Services Injection
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
 builder.Services.AddControllers().AddDataAnnotationsLocalization();

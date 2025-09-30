@@ -173,7 +173,7 @@ const InterviewsList = () =>  {
             </Grid>
             <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
                 <Button 
-                    label="Add New" 
+                    label="Schedule Interview" 
                     styleType="contained" 
                     variant="primary" 
                     type="button" 
