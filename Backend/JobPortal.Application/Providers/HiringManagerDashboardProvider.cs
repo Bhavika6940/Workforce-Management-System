@@ -20,7 +20,12 @@ namespace JobPortal.Application.Providers
 
             return new List<DashboardModuleDto>
             {
-                new DashboardModuleDto { Name = "AssignedApplicantEvaluations", Data = new { ApplicantEvaluations = applicantEvaluations } },
+                new DashboardModuleDto 
+                { 
+                    Name = nameof(DashboardConstant.ApplicantEvaluations),
+                    DisplayName = DashboardConstant.ApplicantEvaluations,
+                    Data = new { ApplicantEvaluations = applicantEvaluations } 
+                },
             };
         }
     }

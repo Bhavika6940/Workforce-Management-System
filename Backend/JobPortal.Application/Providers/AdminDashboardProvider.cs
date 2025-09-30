@@ -21,8 +21,18 @@ namespace JobPortal.Application.Providers
             var openJobs = await _adminDashboardRepository.GetOpenJobsAsync();
 
             return new List<DashboardModuleDto> {
-                   new DashboardModuleDto { Name="UserStatus", Data = new { TotalUsers = totalUsers } },
-                   new DashboardModuleDto { Name="JobStatus", Data = new { OpenJobs = openJobs} }
+                   new DashboardModuleDto 
+                   { 
+                       Name = nameof(DashboardConstant.TotalUsers),
+                       DisplayName = DashboardConstant.TotalUsers,
+                       Data = new { TotalUsers = totalUsers } 
+                   },
+                   new DashboardModuleDto 
+                   { 
+                       Name = nameof(DashboardConstant.OpenJobs),
+                       DisplayName = DashboardConstant.OpenJobs,
+                       Data = new { OpenJobs = openJobs} 
+                   }
             };
         }
     }

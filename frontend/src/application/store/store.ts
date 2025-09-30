@@ -12,11 +12,13 @@ import resumeReducer  from "../features/resume/resumeSlice";
 import coverLetterReducer  from "../features/coverLetter/coverLetterSlice";
 import applicantEvaluationReducer  from "../features/applicantEvaluation/applicantEvaluationSlice";
 import interviewReducer from "../features/interview/interviewSlice";
+import dashboardReducer from "../features/dashboard/dashboardSlice";
 
 export const store = configureStore({
     reducer: {
         snackbar: snackbarReducer,
         loading: loadingReducer,
+        dashboard: dashboardReducer,
         auth: authReducer,
         masterCode: masteCodeReducer,
         role: roleReducer,
@@ -30,7 +32,6 @@ export const store = configureStore({
         interview: interviewReducer
     }
 });
-
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

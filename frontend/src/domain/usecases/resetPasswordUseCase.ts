@@ -1,7 +1,7 @@
 import { resetPasswordSchema, type ResetPasswordFormData } from "../validations/resetPasswordSchema";
 import { resetPasswordUser } from "../../application/features/auth/authThunk";
 
-export const resetPasswordUserUseCase =  async (dispatch: any, formData: ResetPasswordFormData) => {
+export const resetPasswordUseCase =  async (dispatch: any, formData: ResetPasswordFormData) => {
 
     //Validate Form
     const formResult = resetPasswordSchema.safeParse(formData);
@@ -16,6 +16,6 @@ export const resetPasswordUserUseCase =  async (dispatch: any, formData: ResetPa
       return { success: true, data: result.payload.data, message: result.payload.message };
     } 
     else {
-    return { success: false, error: true, message: result.payload as string || "Invalid Input"}
+      return { success: false, error: true, message: result.payload as string || "Invalid Input"}
     }
 }
