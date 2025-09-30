@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteJob, fetchAllJobs, setJobStatus } from "../../../application/features/job/jobThunk";
 import { setSearchTerm, setPageNumber } from "../../../application/features/job/jobSlice";
 import { useNavigate } from "react-router-dom";
 import { Box, Grid, Typography } from "@mui/material";
@@ -15,14 +14,17 @@ import Input from "../common/input/Input";
 import Dialog from "../common/dialog/Dialog";
 import ControlledSelect from "../common/select/ControlledSelect";
 import type { GridColDef } from "@mui/x-data-grid";
-import type { GetAllJobsDto, SetJobStatusDto } from "../../../domain/dto/job.dto";
+import type { GetAllJobsDto } from "../../../domain/dto/job.dto";
 import { useMasterCodeActions } from "../../../application/hooks/masterCode";
+import { useJobActions } from "../../../application/hooks/job";
 
 const JobsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
     const { showMessage } = useAppSnackbar();
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const { fetchAllFilterJobs, deleteJob, setJobStatus } = useJobActions(); 
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.job);
     const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
@@ -58,14 +60,14 @@ const JobsList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedJobId) return;
-        const result = await dispatch(deleteJob(selectedJobId));
+        const result = await deleteJob(selectedJobId);
 
-        if(deleteJob.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }
@@ -91,32 +93,25 @@ const JobsList = () =>  {
     }
 
     const handleConfirmChangeStatus = async () => {
-        const valid = await trigger("statusId");
+        const valid = await trigger();
         if(!valid) return;
         if(!selectedJobRow) return;
 
         const values = getValues();
-        const payload : SetJobStatusDto = {
-            id: selectedJobRow?.id,
-            jobCode: selectedJobRow?.jobCode,
-            statusId: values.statusId, 
-            statusCodeType: MasterCodeTypeConstant.JobStatus
-        };
-
-        const result = await dispatch(setJobStatus(payload));
-        if (setJobStatus.fulfilled.match(result)) {
-          showMessage(result.payload.message, "success");
-          dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        const result = await setJobStatus(values);
+        if (result.success) {
+          showMessage(result.message, "success");
+          fetchAllFilterJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         }
         else {
-          showMessage(result.payload as string, "error");
+          showMessage(result.message, "error");
         }
         setOpenChangeStatus(false);
     };
 
     useEffect(() => {
-        dispatch(fetchAllJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+        fetchAllFilterJobs({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch,fetchAllFilterJobs, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     useEffect(() => {
         if(openChangeStatus) {
@@ -127,10 +122,10 @@ const JobsList = () =>  {
     useEffect(() => {
         if(selectedJobRow) {
             reset({
-                id: 0,
-                jobCode: '',
+                id: selectedJobRow.id,
+                jobCode: selectedJobRow.jobCode,
                 statusId: selectedJobRow.statusId,
-                statusCodeType: '',
+                statusCodeType: MasterCodeTypeConstant.JobStatus,
             })
         }
     }, [selectedJobRow, reset]);
@@ -197,24 +192,21 @@ const JobsList = () =>  {
         />
 
         {/* Change Status Dialog */}
-        <form>
-            <Dialog 
-                open={openChangeStatus} 
-                title="Change Job Status"
-                content = {
-                    <ControlledSelect 
-                        control={control} 
-                        label="Status" 
-                        id='job-statusCodeType'
-                        name="statusId"
-                        options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
-                    />
-                }
-                onClose={handleCloseChangeStatus}
-                onConfirm={handleConfirmChangeStatus}
-            />
-        </form>
-
+        <Dialog 
+            open={openChangeStatus} 
+            title="Change Job Status"
+            content = {
+                <ControlledSelect 
+                    control={control} 
+                    label="Status" 
+                    id='job-statusCodeType'
+                    name="statusId"
+                    options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
+                />
+            }
+            onClose={handleCloseChangeStatus}
+            onConfirm={handleConfirmChangeStatus}
+        />
     </Box>
     )
 };

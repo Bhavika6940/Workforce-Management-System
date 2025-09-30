@@ -3,23 +3,11 @@ import { jobService } from "../../../infrastructure/services/jobService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
 import type { CreateJobDto, GetAllJobsDto, GetJobDto, EditJobDto, SetJobStatusDto, JobCodesDto } from "../../../domain/dto/job.dto";
 
-export const fetchAllJobs = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllJobsDto>>, PaginatedApiParams>(
+export const fetchAllFilterJobs = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllJobsDto>>, PaginatedApiParams>(
     "jobs/fetchAll",
     async (params, {rejectWithValue}) => {
         try {
-            return await jobService.getJobs(params);
-        } 
-        catch (error: any) {
-            return rejectWithValue(error.message.message);    
-        }
-    }
-);
-
-export const fetchJob = createAsyncThunk<ApiResponse<GetJobDto>, string>(
-    "jobs/fetchSingle",
-    async (id, {rejectWithValue}) => {
-        try {
-           return await jobService.getJob(id);
+            return await jobService.getAllFilterJobs(params);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    
@@ -32,6 +20,18 @@ export const fetchAllJobCodes = createAsyncThunk<ApiResponse<JobCodesDto[]>>(
     async (_, {rejectWithValue}) => {
         try {
            return await jobService.getAllJobCodes();
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message);    
+        }
+    }
+);
+
+export const fetchJob = createAsyncThunk<ApiResponse<GetJobDto>, string>(
+    "jobs/fetchSingle",
+    async (id, {rejectWithValue}) => {
+        try {
+           return await jobService.getJob(id);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    

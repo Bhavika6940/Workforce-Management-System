@@ -1,26 +1,28 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchJob } from "../../../application/features/job/jobThunk";
 import { clearSelectedJob } from "../../../application/features/job/jobSlice";
 import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import { useJobActions } from "../../../application/hooks/job";
 
 const JobDetails = () => {
-    const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const { id } = useParams<{ id: string}>();
+
+    const { fetchJob } = useJobActions(); 
     const { selectedJob, loading, error, message } = useAppSelector((state) => state.job);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchJob(id));
+            fetchJob(id);
         }
         return () => {
             dispatch(clearSelectedJob());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchJob, id]);
 
     if(loading) {
         return (
@@ -66,7 +68,7 @@ const JobDetails = () => {
                     </Grid>
                     <Grid container spacing={2}>
                         {jobDetails.map((item) => (
-                           <Grid size={{ xs: 12, md: 6}}>
+                           <Grid size={{ xs: 12, md: 4 }}>
                                 <Box>
                                     <Typography variant="subtitle2" color="text.secondary">
                                         {item.label}
