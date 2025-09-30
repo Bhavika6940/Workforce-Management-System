@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using JobPortal.Application.Common;
+using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
@@ -41,6 +42,19 @@ namespace JobPortal.Application.Services
 
             return Result<PaginatedResponse<ApplicantEvaluationDto>>.Success(result, "Applicants retrieved successfully.");
         }
+        
+        public async Task<Result<List<EvaluatedApplicantDto>>> GetAllEvaluatedApplicantAsync()
+        {
+            var evaluatedApplicants = await _uow.ApplicantEvaluations.GetByAllEvaluatedApplicants();
+            if (evaluatedApplicants == null)
+            {
+                _logger.LogWarning("Evaluated applicants not found.");
+                return Result<List<EvaluatedApplicantDto>>.Fail("Evaluated applicants not found.");
+            }
+
+            var result = _mapper.Map<List<EvaluatedApplicantDto>>(evaluatedApplicants);
+            return Result<List<EvaluatedApplicantDto>>.Success(result, "All evaluated applicants fetched successfully.");
+        }
 
         public async Task<Result<ApplicantEvaluationDto>> GetApplicantEvaluationAsync(int id)
         {
@@ -75,7 +89,7 @@ namespace JobPortal.Application.Services
             var applicantEvaluation = _mapper.Map<ApplicantEvaluation>(assignHiringManagerDto);
             applicantEvaluation.CreatedBy = currentUserId;
             applicantEvaluation.ModifiedBy = currentUserId;
-            applicantEvaluation.StatusCodeId = InterviewDecisionCodes.Pending;
+            applicantEvaluation.StatusCodeId = ApplicantEvaluationCodes.Pending;
 
             await _uow.ApplicantEvaluations.AddAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
@@ -92,13 +106,13 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
             }
 
-            if (applicantEvaluation.StatusCodeId == InterviewDecisionCodes.Rejected)
+            if (applicantEvaluation.StatusCodeId == ApplicantEvaluationCodes.Rejected)
             {
                 _logger.LogWarning("Applicant is already rejected : {id} ", updateApplicantEvaluationDto.Id);
                 return Result<int>.Fail("This applicant has already been rejected. You cannot change the status of a rejected applicant.");
             }
 
-            if (updateApplicantEvaluationDto.StatusCodeId == InterviewDecisionCodes.Rejected)
+            if (updateApplicantEvaluationDto.StatusCodeId == ApplicantEvaluationCodes.Rejected)
             {
                 if (updateApplicantEvaluationDto.RejectionReason == null)
                 {
@@ -131,7 +145,7 @@ namespace JobPortal.Application.Services
             }
 
             //Check if applicant evalition is linked to interview schedule
-            bool IsAppEvalLinked = await _uow.InterviewSchedules.IsAppEvalulationLinkedToIntSchedules(applicantEvaluation.Id);
+            bool IsAppEvalLinked = await _uow.InterviewSchedules.IsAppEvaluationLinkedToIntSchedules(applicantEvaluation.Id);
             if (IsAppEvalLinked)
             {
                 _logger.LogWarning("Cannot delete the applicant evalutaions as interview is schedule with applicant evaluation id : {id} ", id);

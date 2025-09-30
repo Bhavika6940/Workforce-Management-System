@@ -14,7 +14,8 @@ namespace JobPortal.Domain.Entities.Interviews
         public User Interviewer { get; set; }
 
         public int InterviewRoundNumber { get; set; }
-        public DateTime? InterviewDate { get; set; }
+        public DateTime? InterviewStart { get; set; }
+        public DateTime? InterviewEnd { get; set; }
         public string? InterviewDetails { get; set; }
         public string? Feedback { get; set; }
         public int? Rating { get; set; }

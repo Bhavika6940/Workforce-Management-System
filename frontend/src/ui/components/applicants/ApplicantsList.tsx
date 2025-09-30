@@ -212,49 +212,47 @@ const ApplicantsList = () =>  {
         />
 
         {/* Job Link Dialog */}
-        <form>
-            <Dialog 
-                open={openLinkApplicant} 
-                title="Link Applicant"
-                description={"Please check the job details and code before confirmation."}
-                content = {
-                    <Box sx={{ p: 1 }}>
-                        <ControlledSelect 
-                            control={control} 
-                            label="Select Job Code" 
-                            id='link-jobId'
-                            name="jobId"
-                            options={allJobCodes.map((jobs) => ({ label: jobs.jobCode, value: jobs.id }))} 
-                        />
-                    </Box>
-                }
-                onClose={handleCloseApplicantLink}
-                onConfirm={handleConfirmApplicantLink}
-            />
-        </form>
+        <Dialog 
+            open={openLinkApplicant} 
+            title="Link Applicant"
+            description={"Please check the job details and code before confirmation."}
+            content = {
+                <Box sx={{ p: 1 }}>
+                    <ControlledSelect 
+                        control={control} 
+                        label="Select Job Code" 
+                        id='link-jobId'
+                        name="jobId"
+                        options={allJobCodes.map((jobs) => ({ label: jobs.jobCode, value: jobs.id }))} 
+                    />
+                </Box>
+            }
+            onClose={handleCloseApplicantLink}
+            onConfirm={handleConfirmApplicantLink}
+        />
 
         {/* Track Applicant Progress */}
-          <Modal 
-                isOpen={openTrackApplicant} 
-                title="Track Applicant Progress"
-                children = {
-                    <Box sx={{ p: 4 }}>
-                        {trackApplicantDetails.map((item) => (
-                            <Grid size={{ xs: 12, md: 6}}>
-                                <Box>
-                                    <Typography variant="subtitle2" color="text.secondary">
-                                        {item.label}
-                                    </Typography>
-                                    <Typography variant="body1">
-                                        {item.value}
-                                    </Typography>
-                                </Box>
-                            </Grid>
-                        ))}
-                    </Box>
-                }
-                onClose={handleCloseApplicantTrack}
-            />
+        <Modal 
+            isOpen={openTrackApplicant} 
+            title="Track Applicant Progress"
+            children = {
+                <Box>
+                    {trackApplicantDetails.map((item) => (
+                        <Grid size={{ xs: 12, md: 6}} sx={{ p: 1}}>
+                            <Box>
+                                <Typography variant="subtitle2" color="text.secondary">
+                                    {item.label}
+                                </Typography>
+                                <Typography variant="body1">
+                                    {item.value}
+                                </Typography>
+                            </Box>
+                        </Grid>
+                    ))}
+                </Box>
+            }
+            onClose={handleCloseApplicantTrack}
+        />
     </Box>)
 
 };

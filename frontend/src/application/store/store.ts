@@ -11,6 +11,7 @@ import applicantReducer  from "../features/applicant/applicantSlice";
 import resumeReducer  from "../features/resume/resumeSlice";
 import coverLetterReducer  from "../features/coverLetter/coverLetterSlice";
 import applicantEvaluationReducer  from "../features/applicantEvaluation/applicantEvaluationSlice";
+import interviewReducer from "../features/interview/interviewSlice";
 
 export const store = configureStore({
     reducer: {
@@ -25,7 +26,8 @@ export const store = configureStore({
         applicant: applicantReducer,
         resume: resumeReducer,
         coverLetter: coverLetterReducer,
-        applicantEvaluation: applicantEvaluationReducer
+        applicantEvaluation: applicantEvaluationReducer,
+        interview: interviewReducer
     }
 });
 

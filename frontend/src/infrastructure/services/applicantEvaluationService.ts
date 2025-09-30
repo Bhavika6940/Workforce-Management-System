@@ -1,10 +1,15 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateApplicantEvaluationDto, EditApplicantEvaluationDto } from "../../domain/dto/applicantEvaluation.dto";
+import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants } from "../../domain/dto/applicantEvaluation.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantEvaluationService = {
     async getApplicantEvaluations(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>> {
         const res = await api.get<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>>("/api/applicantEvaluation/get", {params});
+        return res.data;
+    },
+
+    async getAllEvaluatedApplicants() : Promise<ApiResponse<GetAllEvaluatedApplicants[]>> {
+        const res = await api.get<ApiResponse<GetAllEvaluatedApplicants[]>>("/api/applicantevaluation/get/all/evaluated/job-applicant");
         return res.data;
     },
 

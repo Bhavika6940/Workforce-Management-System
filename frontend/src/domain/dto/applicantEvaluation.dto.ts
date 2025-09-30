@@ -7,6 +7,13 @@ export interface GetAllApplicantEvaluationsDto {
     rejectionReason: string;
 }
 
+export interface GetAllEvaluatedApplicants {
+    applicantId: number;
+    applicantName: string;
+    jobId: number;
+    jobCode: string;
+}
+
 export interface GetApplicantEvaluationDto {
     id: number;
     hiringManagerName: string;

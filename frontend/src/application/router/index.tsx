@@ -32,6 +32,10 @@ import ApplicantEvaluationAddPage from '../../ui/pages/applicantEvaluations/Appl
 import ApplicantEvaluationEditPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationEditPage';
 import ApplicantEvaluationsListPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationListPage';
 import ApplicantEvaluationViewPage from '../../ui/pages/applicantEvaluations/ApplicantEvaluationViewPage';
+import InterviewAddPage from '../../ui/pages/interviews/InterviewAddPage';
+import InterviewEditPage from '../../ui/pages/interviews/InterviewEditPage';
+import InterviewsListPage from '../../ui/pages/interviews/InterviewListPage';
+import InterviewViewPage from '../../ui/pages/interviews/InterviewViewPage';
 
 const AppRouter = () => {
   return (
@@ -78,6 +82,11 @@ const AppRouter = () => {
             <Route path={ROUTES.APPLICANTEVALUATIONVIEW} element={ <ApplicantEvaluationViewPage /> } />
             <Route path={ROUTES.APPLICANTEVALUATIONASSIGN} element={ <ApplicantEvaluationAddPage /> } />
             <Route path={ROUTES.APPLICANTEVALUATIONEDIT} element={ <ApplicantEvaluationEditPage /> } />
+            {/* Interviews */}
+            <Route path={ROUTES.INTERVIEWS} element={ <InterviewsListPage /> } />
+            <Route path={ROUTES.INTERVIEWVIEW} element={ <InterviewViewPage /> } />
+            <Route path={ROUTES.INTERVIEWADD} element={ <InterviewAddPage /> } />
+            <Route path={ROUTES.INTERVIEWEDIT} element={ <InterviewEditPage /> } />
         </Route>
       </Route>
 

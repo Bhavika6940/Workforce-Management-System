@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace JobPortal.API.Controllers
 {
     /// <summary>
-    /// Handles interviewschedule-related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
+    /// Handles interview schedule related operations such as scheduling, updating, deleting and retrieving interview schedule and rounds.
     /// </summary>
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
@@ -118,8 +118,8 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
         /// <returns>Interview round id</returns>
-        [HttpPost("add/feeback")]
-        public async Task<IActionResult> AddRoundFeebackandRating(AddRoundFeedbackDto addRoundFeedbackDto)
+        [HttpPost("add/feedback")]
+        public async Task<IActionResult> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
             try
             {
@@ -136,7 +136,7 @@ namespace JobPortal.API.Controllers
             }
             finally
             {
-                _logger.LogInformation("Add round feeback and rating");
+                _logger.LogInformation("Add round feedback and rating");
             }
         }
 

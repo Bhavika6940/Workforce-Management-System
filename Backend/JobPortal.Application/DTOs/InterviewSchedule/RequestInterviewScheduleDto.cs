@@ -4,10 +4,10 @@ namespace JobPortal.Application.DTOs.InterviewSchedule
 {
     public class RequestInterviewScheduleDto
     {
-        [Required(ErrorMessage = "AppIdIsRequired")]
-        public int ApplicantId { get; set; }
+        [Required(ErrorMessage = "IdIsRequired")]
+        public int Id { get; set; }
 
-        [Required(ErrorMessage = "JobIdIsRequired")]
-        public int JobId { get; set; }
+        [Required(ErrorMessage = "IntRoundIsRequired")]
+        public int InterviewRoundNumber { get; set; }
     }
 }

@@ -58,7 +58,7 @@ namespace JobPortal.Application.Services
             }
 
             var result = _mapper.Map<InterviewScheduleDto>(existingSchedule);
-            return Result<InterviewScheduleDto>.Success(result, "Interview scheduled with first round created succesffuly.");
+            return Result<InterviewScheduleDto>.Success(result, "Interview scheduled with first round created successfully.");
         }
 
         public async Task<Result<int>> AddInterviewScheduleAsync(CreateInterviewScheduleDto createInterviewScheduleDto)
@@ -84,9 +84,14 @@ namespace JobPortal.Application.Services
                 {
                     var interviewSchedule = _mapper.Map<InterviewSchedule>(createInterviewScheduleDto);
 
-                    if (createInterviewScheduleDto.InterviewDate < DateTime.Now)
+                    if (createInterviewScheduleDto.InterviewStart < DateTime.Now)
                     {
-                        return Result<int>.Fail("Interview schedule date cannot be in the past.");
+                        return Result<int>.Fail("Interview schedule start date cannot be in the past.");
+                    }
+
+                    if (createInterviewScheduleDto.InterviewEnd < createInterviewScheduleDto.InterviewStart)
+                    {
+                        return Result<int>.Fail("Interview schedule end date cannot be less than start date.");
                     }
 
                     interviewSchedule.CreatedBy = currentUserId;
@@ -109,7 +114,7 @@ namespace JobPortal.Application.Services
 
                     //COMMIT TRANSACTION
                     await _uow.CommitTransactionAsync();
-                    return Result<int>.Success(interviewRound.Id, "Interview scheduled with first round created succesffuly.");
+                    return Result<int>.Success(interviewRound.Id, "Interview scheduled with first round created successfully.");
                 }
                 catch (Exception ex)
                 {
@@ -134,7 +139,7 @@ namespace JobPortal.Application.Services
 
                 await _uow.InterviewRounds.AddAsync(interviewRound);
                 await _uow.SaveChangesAsync();
-                return Result<int>.Success(interviewRound.Id, "New interview round for existing scheduled created succesffuly.");
+                return Result<int>.Success(interviewRound.Id, "New interview round for existing scheduled created successfully.");
             }
         }
 
@@ -149,13 +154,13 @@ namespace JobPortal.Application.Services
                 return Result<ApplicantEvaluation>.Fail("Applicant evaluation can not be found for the applied job and applicant.");
             }
 
-            if (applicantEvaluation.StatusCode.Id == InterviewDecisionCodes.Pending)
+            if (applicantEvaluation.StatusCode.Id == ApplicantEvaluationCodes.Pending)
             {
                 _logger.LogWarning("Applicant evaluation is still in pending state. Please Contact hiring manager for approval.");
                 return Result<ApplicantEvaluation>.Fail("Applicant evaluation is still in pending state. Please Contact hiring manager for approval.");
             }
 
-            if (applicantEvaluation.StatusCode.Id == InterviewDecisionCodes.Rejected)
+            if (applicantEvaluation.StatusCode.Id == ApplicantEvaluationCodes.Rejected)
             {
                 _logger.LogWarning("The applicant is rejected you cannot schedule the interview for the same applicant and job.");
                 return Result<ApplicantEvaluation>.Fail("The applicant is rejected you cannot schedule the interview for the same applicant and job.");
@@ -167,8 +172,7 @@ namespace JobPortal.Application.Services
         public async Task<Result<int>> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
             //Get interview round details
-            var interviewRound = await _uow.InterviewRounds.GetByApplicantIdAndRoundAsync(addRoundFeedbackDto.ApplicantId,
-                addRoundFeedbackDto.JobId, addRoundFeedbackDto.InterviewRoundNumber);
+            var interviewRound = await _uow.InterviewRounds.GetByIdAsync(addRoundFeedbackDto.Id);
             
             if(interviewRound == null)
             {
@@ -192,7 +196,7 @@ namespace JobPortal.Application.Services
             var result = _mapper.Map(addRoundFeedbackDto, interviewRound);
             _uow.InterviewRounds.Update(result);
             await _uow.SaveChangesAsync();
-            return Result<int>.Success(interviewRound.Id, "Feedback and rating added succesffuly.");
+            return Result<int>.Success(interviewRound.Id, "Feedback and rating added successfully.");
         }
 
         public async Task<Result<int>> UpdateInterviewRoundAsync(UpdateInterviewRoundDto updateInterviewRoundDto)
@@ -206,7 +210,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Record not found for updating interview round.");
             }
 
-            //Map interview deatils
+            //Map interview details
             var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
@@ -215,7 +219,7 @@ namespace JobPortal.Application.Services
             var result = _mapper.Map(updateInterviewRoundDto, interviewRound);
             _uow.InterviewRounds.Update(result);
             await _uow.SaveChangesAsync();
-            return Result<int>.Success(interviewRound.Id, "Interview round updated succesffuly.");
+            return Result<int>.Success(interviewRound.Id, "Interview round updated successfully.");
         }
 
         public async Task<Result<int>> DeleteRoundAsync(int id)
@@ -223,8 +227,8 @@ namespace JobPortal.Application.Services
             var interviewRound = await _uow.InterviewRounds.GetByIdAsync(id);
             if (interviewRound == null)
             {
-                _logger.LogWarning("Record not found for deleteing interview round.");
-                return Result<int>.Fail("Record not found for deleteing interview round.");
+                _logger.LogWarning("Record not found for deleting interview round.");
+                return Result<int>.Fail("Record not found for deleting interview round.");
             }
 
             //Soft delete interview round
@@ -232,12 +236,23 @@ namespace JobPortal.Application.Services
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;
-            interviewRound.IsActive = false;
             interviewRound.IsDeleted = true;
+
+            if (interviewRound.InterviewRoundNumber == 1)
+            {
+                //Soft delete interview schedule
+                _logger.LogInformation("Soft deleting interview schedule of round number 1. of id : {interviewScheduleId}", interviewRound.InterviewScheduleId);
+                var interviewSchedule = await _uow.InterviewSchedules.GetByIdAsync(interviewRound.InterviewScheduleId);
+                interviewSchedule.ModifiedBy = currentUserId;
+                interviewSchedule.ModifiedOn = date;
+                interviewSchedule.IsDeleted = true;
+                _uow.InterviewSchedules.Delete(interviewSchedule);
+                await _uow.SaveChangesAsync();
+            }
 
             _uow.InterviewRounds.Delete(interviewRound);
             await _uow.SaveChangesAsync();
-            return Result<int>.Success(interviewRound.Id, "Interview round updated succesffuly.");
+            return Result<int>.Success(interviewRound.Id, "Interview round updated successfully.");
         }
     }
 }

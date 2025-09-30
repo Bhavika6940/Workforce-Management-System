@@ -4,7 +4,7 @@ import { Button as MuiButton } from '@mui/material';
 export interface ButtonProps {
   label: string;
   type?: "button" | "submit" | "reset"; 
-  variant?: "primary" | "secondary" | "danger";
+  variant?: "primary" | "secondary" | "danger" | "success";
   styleType?: "contained" | "outlined" | "text";
   size?: "small" | "medium" | "large";
   disabled?: boolean;
@@ -22,9 +22,10 @@ const Button : React.FC<ButtonProps> = ({
     fullWidth = false, 
     onClick 
 }) => {
-  let color: "primary" | "secondary" | "error" = "primary";
+  let color: "primary" | "secondary" | "error" | "success" = "primary";
   if (variant === "secondary") color = "secondary";
   if (variant === "danger") color = "error"
+  if(variant === "success") color ="success"
 
   return (
     <MuiButton 

@@ -16,7 +16,7 @@
         public const int OfferSent = 108;
     }
 
-    public static class InterviewDecisionCodes
+    public static class ApplicantEvaluationCodes
     {
         public const int Pending = 109;
         public const int Selected = 110;

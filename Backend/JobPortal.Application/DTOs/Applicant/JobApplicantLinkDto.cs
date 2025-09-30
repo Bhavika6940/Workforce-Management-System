@@ -1,4 +1,4 @@
-﻿namespace JobPortal.Application.DTOs.ApplicantEvaluation
+﻿namespace JobPortal.Application.DTOs.Applicant
 {
     public class JobApplicantLinkDto
     {

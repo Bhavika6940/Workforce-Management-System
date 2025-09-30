@@ -270,13 +270,13 @@ namespace JobPortal.Tests.UnitTests.Controller
         }
 
         [Fact]
-        public async Task AddRoundFeebackandRating_ReturnsOk_WithSuccess()
+        public async Task AddRoundFeedbackAndRating_ReturnsOk_WithSuccess()
         {
             //Arrange
             int applicantid = 25;
             int jobId = 3;
             int interviewId = 9;
-            string message = "Feedback and rating added succesffuly.";
+            string message = "Feedback and rating added successfully.";
             var dto = new AddRoundFeedbackDto { ApplicantId = applicantid, JobId = jobId };
             
             var serviceResult = Result<int>.Success(interviewId, message);
@@ -286,7 +286,7 @@ namespace JobPortal.Tests.UnitTests.Controller
                 .ReturnsAsync(serviceResult);
             
             //Act
-            var response = await _controller.AddRoundFeebackandRating(dto);
+            var response = await _controller.AddRoundFeedbackAndRating(dto);
             
             //Assert
             Assert.NotNull(response);
@@ -299,7 +299,7 @@ namespace JobPortal.Tests.UnitTests.Controller
         }
 
         [Fact]
-        public async Task AddRoundFeebackandRating_ReturnsBadRequest_WithFail()
+        public async Task AddRoundFeedbackAndRating_ReturnsBadRequest_WithFail()
         {
             //Arrange
             int applicantid = 99;
@@ -314,7 +314,7 @@ namespace JobPortal.Tests.UnitTests.Controller
                 .ReturnsAsync(serviceResult);
             
             //Act
-            var response = await _controller.AddRoundFeebackandRating(dto);
+            var response = await _controller.AddRoundFeedbackAndRating(dto);
             
             //Assert
             Assert.NotNull(response);
@@ -327,7 +327,7 @@ namespace JobPortal.Tests.UnitTests.Controller
         }
 
         [Fact]
-        public async Task AddRoundFeebackandRating_ReturnsBadRequest_WithException()
+        public async Task AddRoundFeedbackAndRating_ReturnsBadRequest_WithException()
         {
             //Arrange
             int applicantid = 9;
@@ -340,7 +340,7 @@ namespace JobPortal.Tests.UnitTests.Controller
                 .ThrowsAsync(new Exception(message));
             
             //Act
-            var response = await _controller.AddRoundFeebackandRating(dto);
+            var response = await _controller.AddRoundFeedbackAndRating(dto);
             
             //Assert
             Assert.NotNull(response);
@@ -359,7 +359,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             int id = 3;
             int interviewId = 9;
             int interviewRndId = 7;
-            string message = "Interview round updated succesffuly.";
+            string message = "Interview round updated successfully.";
             var dto = new UpdateInterviewRoundDto {Id=id, InterviewerId=interviewId  };
             
             var serviceResult = Result<int>.Success(interviewRndId, message);
@@ -443,7 +443,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             //Arrange
             int id = 3;
             int interviewRndId = 7;
-            string message = "Interview round deleted succesffuly.";
+            string message = "Interview round deleted successfully.";
             
             var serviceResult = Result<int>.Success(interviewRndId, message);
             

@@ -1691,7 +1691,7 @@ namespace JobPortal.Infrastructure.Migrations
                             IsDeleted = false,
                             ModifiedBy = 1,
                             ModifiedOn = new DateTime(2025, 9, 12, 10, 47, 19, 387, DateTimeKind.Local).AddTicks(5243),
-                            Name = "InterviewSchedule.AddRoundFeebackandRating"
+                            Name = "InterviewSchedule.AddRoundFeedbackAndRating"
                         },
                         new
                         {

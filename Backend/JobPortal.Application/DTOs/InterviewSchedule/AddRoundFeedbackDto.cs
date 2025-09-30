@@ -4,14 +4,8 @@ namespace JobPortal.Application.DTOs.InterviewSchedule
 {
     public class AddRoundFeedbackDto
     {
-        [Required(ErrorMessage = "AppIdIsRequired")]
-        public int ApplicantId { get; set; }
-
-        [Required(ErrorMessage = "JobIdIsRequired")]
-        public int JobId { get; set; }
-
-        [Required(ErrorMessage = "IntRoundIsRequired")]
-        public int InterviewRoundNumber { get; set; }
+        [Required(ErrorMessage = "IdIsRequired")]
+        public int Id { get; set; }
 
         [Required(ErrorMessage = "FeedbackIsRequired")]
         [StringLength(500, ErrorMessage = "AppFirstNameLengthInvalid")]

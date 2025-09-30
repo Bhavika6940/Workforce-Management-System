@@ -12,8 +12,8 @@ interface ControlledSelectProps<T extends FieldValues> {
   disabled?: boolean;
   id: string;
   fullWidth?: boolean;
+  required?: boolean;
 }
-
 
 function ControlledSelect<T extends FieldValues>({
   name,
@@ -23,8 +23,8 @@ function ControlledSelect<T extends FieldValues>({
   multiple = false,
   disabled = false,
   id,
-  fullWidth,
-
+  fullWidth = true,
+  required = false
 }: ControlledSelectProps<T>) {
   return (
     <Controller
@@ -43,7 +43,8 @@ function ControlledSelect<T extends FieldValues>({
           disabled={disabled}
           error={!!fieldState.error}
           helperText={fieldState.error?.message}
-          fullWidth
+          fullWidth={fullWidth}
+          required={required}
         />
       )}
     />

@@ -28,7 +28,7 @@ const theme = createTheme({
                     },
                     "& .MuiOutlinedInput-notchedOutline": {
                         borderColor: '#ccc', 
-                    } 
+                    }, 
                 }
             }
         },

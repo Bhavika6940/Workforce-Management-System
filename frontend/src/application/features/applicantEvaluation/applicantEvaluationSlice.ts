@@ -1,9 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllApplicantEvaluations, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation, fetchApplicantEvaluation } from "./applicantEvaluationThunk";
-import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto } from "../../../domain/dto/applicantEvaluation.dto";
+import { fetchAllApplicantEvaluations, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation, fetchApplicantEvaluation, fetchAllEvaluatedApplicants } from "./applicantEvaluationThunk";
+import type { GetAllApplicantEvaluationsDto, GetAllEvaluatedApplicants, GetApplicantEvaluationDto } from "../../../domain/dto/applicantEvaluation.dto";
 
 export interface ApplicantEvaluationState {
     applicantEvaluations: GetAllApplicantEvaluationsDto[];
+    evaluatedApplicants: GetAllEvaluatedApplicants[];
     selectedApplicantEvaluation: GetApplicantEvaluationDto | null;
     selectedId: number;
     totalCount: number;
@@ -20,6 +21,7 @@ export interface ApplicantEvaluationState {
 
 export const initialState: ApplicantEvaluationState = {
     applicantEvaluations: [],
+    evaluatedApplicants: [],
     selectedApplicantEvaluation: null,
     selectedId: 0,
     totalCount: 0,
@@ -68,6 +70,20 @@ const applicantEvaluationSlice = createSlice({
             state.pageSize = apiData.pageSize;
         })
         .addCase(fetchAllApplicantEvaluations.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Fetch All Evaluated Applicants
+        .addCase(fetchAllEvaluatedApplicants.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(fetchAllEvaluatedApplicants.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.evaluatedApplicants = action.payload.data;
+        })
+        .addCase(fetchAllEvaluatedApplicants.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

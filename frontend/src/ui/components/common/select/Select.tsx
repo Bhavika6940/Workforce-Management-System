@@ -65,6 +65,7 @@ const Select: React.FC<SelectProps> = ({
         fullWidth={fullWidth}
         error={error}
       >
+        <MenuItem value={value} disabled>Select an option</MenuItem>
         {options.map((option) => (
           <MenuItem key={option.value} value={option.value}>
             {multiple && (
