@@ -9,8 +9,6 @@ export const jobSetStatusSchema = z.object({
     statusId: z.number().min(1, "Status ID is required"),
     statusCodeType: z.string()
         .nonempty("Status Code Type is required")
-        .min(2, "Status Code Type must be at least 2 characters")
-        .max(200, "Status Code Type be at most 200 characters"),
 });
 
 export type JobSetStatusFormData = z.infer<typeof jobSetStatusSchema>;

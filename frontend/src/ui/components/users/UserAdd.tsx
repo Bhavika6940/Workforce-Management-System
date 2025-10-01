@@ -1,17 +1,16 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-//import { createUser } from '../../../application/features/user/userThunk';
 import { useNavigate } from 'react-router-dom';
 import { userAddSchema, type UserAddFormData } from '../../../domain/validations/userSchema';
 import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';
-import { fetchAllRoles } from '../../../application/features/role/roleThunk';
 import ControlledSelect from '../common/select/ControlledSelect';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useUserActions } from '../../../application/hooks/user';
+import { useRoleActions } from '../../../application/hooks/role';
 
 const UserAdd = () => {
 
@@ -20,6 +19,7 @@ const UserAdd = () => {
   
   const { showMessage } = useAppSnackbar();
   const { createUser } = useUserActions(); 
+  const { fetchAllRoles } = useRoleActions();
   const { roles } = useAppSelector((state) => state.role);
   const { control, handleSubmit } = useForm<UserAddFormData>({ resolver: zodResolver(userAddSchema),
     defaultValues: {
@@ -44,8 +44,8 @@ const UserAdd = () => {
   };
 
   useEffect(() => {
-      dispatch(fetchAllRoles());
-  }, [dispatch]);
+      fetchAllRoles();
+  }, [dispatch, fetchAllRoles]);
 
   return (
     <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>

@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchJob, updateJob } from '../../../application/features/job/jobThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { jobEditSchema, type JobEditFormData } from '../../../domain/validations/jobSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -11,14 +10,15 @@ import { useEffect } from 'react';
 import { clearSelectedJob } from '../../../application/features/job/jobSlice';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import type { EditJobDto } from '../../../domain/dto/job.dto';
+import { useJobActions } from '../../../application/hooks/job';
 
 const JobEdit = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const { id } = useParams<{ id: string}>();
 
     const { showMessage } = useAppSnackbar();
-    const { id } = useParams<{ id: string}>();
+    const { fetchJob, updateJob } = useJobActions(); 
     const { selectedJob } = useAppSelector((state) => state.job);
     const { control, handleSubmit, reset } = useForm<JobEditFormData>({ resolver: zodResolver(jobEditSchema),
         defaultValues: {
@@ -32,28 +32,24 @@ const JobEdit = () => {
     }});
 
     const onSubmit = async (data: JobEditFormData) => {
-        const payload : EditJobDto = {
-            ...data,
-            salary: Number(data.salary)
-        }
-        const result = await dispatch(updateJob(payload));
-            if (updateJob.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            navigate('/jobs');
+        const result = await updateJob(data);
+            if (result.success) {
+                showMessage(result.message, "success");
+                navigate('/jobs');
             }
             else {
-            showMessage(result.payload as string, "error");
-        }
+                showMessage(result.message, "error");
+            }
     };
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchJob(id));
+            fetchJob(id);
         }
         return () => {
             dispatch(clearSelectedJob());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchJob, id]);
 
     useEffect(() => {
         if(selectedJob) {

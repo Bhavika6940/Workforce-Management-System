@@ -1,21 +1,18 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppDispatch } from '../../../application/store/hook';
-import { createJob } from '../../../application/features/job/jobThunk';
 import { useNavigate } from 'react-router-dom';
 import { jobAddSchema, type JobAddFormData } from '../../../domain/validations/jobSchema';
 import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import type { CreateJobDto } from '../../../domain/dto/job.dto';
+import { useJobActions } from '../../../application/hooks/job';
 
 const JobAdd = () => {
-
-    const dispatch = useAppDispatch();
     const navigate = useNavigate();
-  
+      
     const { showMessage } = useAppSnackbar();
+    const { createJob } = useJobActions(); 
     const { control, handleSubmit } = useForm<JobAddFormData>({ resolver: zodResolver(jobAddSchema),
         defaultValues: {
         jobCode: '',
@@ -27,17 +24,13 @@ const JobAdd = () => {
     }});
 
     const onSubmit = async (data: JobAddFormData) => {
-        const payload : CreateJobDto = {
-            ...data,
-            salary: Number(data.salary)
-        }
-        const result = await dispatch(createJob(payload));
-        if (createJob.fulfilled.match(result)) {
-        showMessage(result.payload.message, "success");
-        navigate('/jobs');
+        const result = await createJob(data);
+        if (result.success) {
+            showMessage(result.message, "success");
+            navigate('/jobs');
         }
         else {
-        showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
     };
 

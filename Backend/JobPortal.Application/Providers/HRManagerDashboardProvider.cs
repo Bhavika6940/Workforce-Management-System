@@ -20,8 +20,18 @@ namespace JobPortal.Application.Providers
 
             return new List<DashboardModuleDto>
             {
-                new DashboardModuleDto { Name = "Applicants", Data = new { TotalApplicants = applicants } },
-                new DashboardModuleDto { Name = "Interviews", Data = new { PendingInterviews = pendingInterviews } }
+                new DashboardModuleDto 
+                { 
+                    Name = nameof(DashboardConstant.TotalApplicants),
+                    DisplayName = DashboardConstant.TotalApplicants,
+                    Data = new { TotalApplicants = applicants } 
+                },
+                new DashboardModuleDto 
+                { 
+                    Name = nameof(DashboardConstant.PendingInterviews),
+                    DisplayName = DashboardConstant.PendingInterviews,
+                    Data = new { PendingInterviews = pendingInterviews } 
+                }
             };
         }
     }

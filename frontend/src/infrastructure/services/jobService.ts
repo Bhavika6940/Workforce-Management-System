@@ -3,18 +3,18 @@ import type { GetAllJobsDto, GetJobDto, CreateJobDto, EditJobDto, SetJobStatusDt
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const jobService = {
-    async getJobs(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllJobsDto>>> {
+    async getAllFilterJobs(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllJobsDto>>> {
         const res = await api.get<ApiResponse<PaginatedResponse<GetAllJobsDto>>>("/api/job/get", {params});
-        return res.data;
-    },
-
-    async getJob(id: string) : Promise<ApiResponse<GetJobDto>> {
-        const res = await api.get<ApiResponse<GetJobDto>>(`/api/job/get/${id}`);
         return res.data;
     },
 
     async getAllJobCodes() : Promise<ApiResponse<JobCodesDto[]>> {
         const res = await api.get<ApiResponse<JobCodesDto[]>>("/api/job/get/all");
+        return res.data;
+    },
+    
+    async getJob(id: string) : Promise<ApiResponse<GetJobDto>> {
+        const res = await api.get<ApiResponse<GetJobDto>>(`/api/job/get/${id}`);
         return res.data;
     },
 

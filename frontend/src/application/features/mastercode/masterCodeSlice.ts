@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllMasterCodes, createMasterCode, updateMasterCode, deleteMasterCode, fetchMasterCode, fetchTypesMasterCodes, fetchAllCodeTypesMasterCodes } from "../masterCode/masterCodeThunk";
+import { fetchAllFilterMasterCodes, createMasterCode, updateMasterCode, deleteMasterCode, fetchMasterCode, fetchCodeTypeMasterCodes, fetchAllCodeTypeMasterCodes } from "../masterCode/masterCodeThunk";
 import type { GetAllMasterCodesDto, GetMasterCodeDto, GetMasterCodeTypesDto } from "../../../domain/dto/masterCode.dto";
 
 export interface MasterCodeState {
@@ -58,10 +58,10 @@ const masterCodeSlice = createSlice({
     extraReducers: (builder) => {
         builder
         //Fetch All
-        .addCase(fetchAllMasterCodes.pending, (state) => {
+        .addCase(fetchAllFilterMasterCodes.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllMasterCodes.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterMasterCodes.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -71,35 +71,35 @@ const masterCodeSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchAllMasterCodes.rejected, (state, action) => {
+        .addCase(fetchAllFilterMasterCodes.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;
         })
         //Fetch Types Group 
-        .addCase(fetchTypesMasterCodes.pending, (state) => {
+        .addCase(fetchCodeTypeMasterCodes.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchTypesMasterCodes.fulfilled, (state, action) => {
+        .addCase(fetchCodeTypeMasterCodes.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
             state.masterCodeTypes = action.payload.data;
         })
-        .addCase(fetchTypesMasterCodes.rejected, (state, action) => {
+        .addCase(fetchCodeTypeMasterCodes.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;
         })
         //Fetch All Types  
-        .addCase(fetchAllCodeTypesMasterCodes.pending, (state) => {
+        .addCase(fetchAllCodeTypeMasterCodes.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllCodeTypesMasterCodes.fulfilled, (state, action) => {
+        .addCase(fetchAllCodeTypeMasterCodes.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
             state.masterCodeAllTypes = action.payload.data;
         })
-        .addCase(fetchAllCodeTypesMasterCodes.rejected, (state, action) => {
+        .addCase(fetchAllCodeTypeMasterCodes.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

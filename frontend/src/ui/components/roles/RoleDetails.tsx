@@ -1,26 +1,28 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchRole } from "../../../application/features/role/roleThunk";
 import { clearSelectedRole } from "../../../application/features/role/roleSlice";
 import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import { useRoleActions } from "../../../application/hooks/role";
 
 const RoleDetails = () => {
-    const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    
+    const { id } = useParams<{ id: string}>();
+    const { fetchRole } = useRoleActions();
     const { selectedRole, loading, error, message } = useAppSelector((state) => state.role);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchRole(id));
+            fetchRole(id);
         }
         return () => {
             dispatch(clearSelectedRole());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchRole, id]);
 
     if(loading) {
         return (

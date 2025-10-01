@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { createMasterCode, fetchAllCodeTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate } from 'react-router-dom';
 import { masterCodeAddSchema, type MasterCodeAddFormData } from '../../../domain/validations/masterCodeSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -10,12 +9,14 @@ import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useEffect } from 'react';
 import ControlledSelect from '../common/select/ControlledSelect';
+import { useMasterCodeActions } from '../../../application/hooks/masterCode';
 
 const MasterCodeAdd = () => {
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { showMessage } = useAppSnackbar();
+  const { fetchAllCodeTypeMasterCodes, createMasterCode } = useMasterCodeActions();
   const { masterCodeAllTypes } = useAppSelector((state) => state.masterCode);
   const { control, handleSubmit } = useForm<MasterCodeAddFormData>({ resolver: zodResolver(masterCodeAddSchema),
     defaultValues: {
@@ -26,19 +27,19 @@ const MasterCodeAdd = () => {
   }});
 
   const onSubmit = async (data: MasterCodeAddFormData) => {
-    const result = await dispatch(createMasterCode(data));
-    if (createMasterCode.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
+    const result = await createMasterCode(data);
+    if (result.success) {
+      showMessage(result.message, "success");
       navigate('/mastercodes');
     }
     else {
-      showMessage(result.payload as string, "error");
+      showMessage(result.message, "error");
     }
   };
 
   useEffect(() => {
-    dispatch(fetchAllCodeTypesMasterCodes());
-  }, [dispatch]);
+    fetchAllCodeTypeMasterCodes();
+  }, [dispatch, fetchAllCodeTypeMasterCodes]);
 
   return (
     <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>

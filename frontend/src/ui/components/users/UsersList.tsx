@@ -21,10 +21,6 @@ const UsersList = () =>  {
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
-    useEffect(() => {
-       fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
-    }, [dispatch, fetchAllFilterUsers, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
-
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
         { field: 'username', headerName: 'Username', width: 200 },
@@ -51,7 +47,6 @@ const UsersList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedUserId) return;
-
         const result = await deleteUser(selectedUserId);
 
         if(result.success) {
@@ -63,6 +58,10 @@ const UsersList = () =>  {
         }
         setOpenDelete(false);
     }
+
+    useEffect(() => {
+       fetchAllFilterUsers({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch, fetchAllFilterUsers, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     return (
     <Box sx={{ px: 2, py: 1 }}>

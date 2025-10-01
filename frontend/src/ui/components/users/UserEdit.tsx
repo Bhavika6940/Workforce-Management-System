@@ -9,18 +9,19 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
 import { useEffect } from 'react';
 import { clearSelectedUser } from '../../../application/features/user/userSlice';
-import { fetchAllRoles } from '../../../application/features/role/roleThunk';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useUserActions } from '../../../application/hooks/user';
+import { useRoleActions } from '../../../application/hooks/role';
 
 const UserEdit = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const { id } = useParams<{ id: string}>();
 
     const { showMessage } = useAppSnackbar();
     const { updateUser, fetchUser }  = useUserActions();
-    const { id } = useParams<{ id: string}>();
+    const { fetchAllRoles } = useRoleActions();
     const { roles } = useAppSelector((state) => state.role);
     const { selectedUser } = useAppSelector((state) => state.user);
     const { control, handleSubmit, reset } = useForm<UserEditFormData>({ resolver: zodResolver(userEditSchema),
@@ -49,11 +50,11 @@ const UserEdit = () => {
         if(id) {
             fetchUser(id);
         }
-        dispatch(fetchAllRoles());
+        fetchAllRoles();
         return () => {
             dispatch(clearSelectedUser());
         };
-    }, [id, dispatch, fetchUser]);
+    }, [id, dispatch, fetchUser, fetchAllRoles]);
 
     useEffect(() => {
         if(selectedUser) {

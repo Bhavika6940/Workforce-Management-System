@@ -1,21 +1,19 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppDispatch } from '../../../application/store/hook';
-import { createApplicant } from '../../../application/features/applicant/applicantThunk';
 import { useNavigate } from 'react-router-dom';
 import { applicantAddSchema, type ApplicantAddFormData } from '../../../domain/validations/applicantSchema';
 import { Box, Grid, Typography } from '@mui/material';
+import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useApplicantActions } from '../../../application/hooks/applicant';
+import ControlledInputFileUpload from '../common/inputFileUpload/ControlledInputFileUpload';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
-import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import ControlledInputFileUpload from '../common/inputFileUpload/ControlledInputFileUpload';
 
 const ApplicantAdd = () => {
-
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   
   const { showMessage } = useAppSnackbar();
+  const { createApplicant } = useApplicantActions();
   const { control, handleSubmit, watch } = useForm<ApplicantAddFormData>({ resolver: zodResolver(applicantAddSchema),
     defaultValues: {
         firstName: '',
@@ -33,29 +31,13 @@ const ApplicantAdd = () => {
   const selectedCoverLetterFile = watch('coverLetter');
 
   const onSubmit = async (data: ApplicantAddFormData) => {
-    const formData = new FormData();
-    formData.append("firstName", data.firstName);
-    formData.append("middleName", data.middleName ?? '');
-    formData.append("lastName", data.lastName);
-    formData.append("email", data.email);
-    formData.append("phone", data.phone);
-    formData.append("technologyStack", data.technologyStack);
-    formData.append("totalExperience", data.totalExperience.toString());
-    if (data.resume) {
-        formData.append("resume", data.resume);
-    }
-
-    if (data.coverLetter) {
-        formData.append("coverLetter", data.coverLetter);
-    }
-
-    const result = await dispatch(createApplicant(formData));
-    if (createApplicant.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
-      navigate('/applicants');
+    const result = await createApplicant(data);
+    if (result.success) {
+        showMessage(result.message, "success");
+        navigate('/applicants');
     }
     else {
-      showMessage(result.payload as string, "error");
+        showMessage(result.message as string, "error");
     }
   };
 

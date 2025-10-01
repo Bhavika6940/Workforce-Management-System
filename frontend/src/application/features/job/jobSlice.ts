@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllJobs, createJob, updateJob, deleteJob, fetchJob, setJobStatus, fetchAllJobCodes } from "./jobThunk";
+import { fetchAllFilterJobs, createJob, updateJob, deleteJob, fetchJob, setJobStatus, fetchAllJobCodes } from "./jobThunk";
 import type { GetAllJobsDto, GetJobDto, JobCodesDto } from "../../../domain/dto/job.dto";
 
 export interface JobState {
@@ -56,10 +56,10 @@ const jobSlice = createSlice({
     extraReducers: (builder) => {
         builder
         //Fetch All
-        .addCase(fetchAllJobs.pending, (state) => {
+        .addCase(fetchAllFilterJobs.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllJobs.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterJobs.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -69,7 +69,7 @@ const jobSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchAllJobs.rejected, (state, action) => {
+        .addCase(fetchAllFilterJobs.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

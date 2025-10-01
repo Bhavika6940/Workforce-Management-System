@@ -1,20 +1,19 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useAppDispatch } from '../../../application/store/hook';
-import { createRole } from '../../../application/features/role/roleThunk';
 import { useNavigate } from 'react-router-dom';
 import { roleAddSchema, type RoleAddFormData } from '../../../domain/validations/roleSchema';
 import { Box, Grid, Typography } from '@mui/material';
 import ControlledInput from '../common/input/ControlledInput';
 import Button from '../common/button/Button';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useRoleActions } from '../../../application/hooks/role';
 
 const RoleAdd = () => {
 
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   
   const { showMessage } = useAppSnackbar();
+  const { createRole } = useRoleActions();
   const { control, handleSubmit } = useForm<RoleAddFormData>({ resolver: zodResolver(roleAddSchema),
     defaultValues: {
         name: '',
@@ -22,13 +21,13 @@ const RoleAdd = () => {
   }});
 
   const onSubmit = async (data: RoleAddFormData) => {
-    const result = await dispatch(createRole(data));
-    if (createRole.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
+    const result = await createRole(data);
+    if (result.success) {
+      showMessage(result.message, "success");
       navigate('/roles');
     }
     else {
-      showMessage(result.payload as string, "error");
+      showMessage(result.message, "error");
     }
   };
 

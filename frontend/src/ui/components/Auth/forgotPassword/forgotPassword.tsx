@@ -5,13 +5,14 @@ import Button from "../../common/button/Button";
 import Input from "../../common/input/Input";
 import { useAppSelector } from "../../../../application/store/hook";
 import { type ForgotPasswordFormData } from "../../../../domain/validations/forgotPasswordSchema";
-import { forgotPasswordUserUseCase } from "../../../../domain/usecases/forgotPasswordUseCase";
 import { useDispatch } from "react-redux";
 import { clearAuth } from "../../../../application/features/auth/authSlice";
+import { useAuthActions } from "../../../../application/hooks/auth";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { forgotPasword } = useAuthActions();
 
   const {loading, success, error, message} = useAppSelector((state) => state.auth);
   const [formData, setFormData] = useState<ForgotPasswordFormData>({
@@ -28,7 +29,7 @@ const ForgotPassword = () => {
   const handleForgotPassword = async (e : React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const result = await forgotPasswordUserUseCase(formData);
+    const result = await forgotPasword(formData);
     if(!result.success) {
       setValidationError(result.message!);
     }

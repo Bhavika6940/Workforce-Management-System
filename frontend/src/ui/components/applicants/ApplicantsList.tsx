@@ -1,29 +1,32 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteApplicant, fetchAllFilterApplicants, linkApplicant, trackApplicant } from "../../../application/features/applicant/applicantThunk";
-import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
-import Button from "../common/button/Button";
-import Input from "../common/input/Input";
-import type { GridColDef } from "@mui/x-data-grid";
 import { setSearchTerm, setPageNumber } from "../../../application/features/applicant/applicantSlice";
 import { useNavigate } from "react-router-dom";
-import type { GetAllFilterApplicantsDto } from "../../../domain/dto/applicant.dto";
 import { Box, Grid, Typography } from "@mui/material";
-import Dialog from "../common/dialog/Dialog";
-import Modal from "../common/modal/Modal";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useForm } from "react-hook-form";
 import { applicantLinkSchema, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { GridColDef } from "@mui/x-data-grid";
+import type { GetAllFilterApplicantsDto } from "../../../domain/dto/applicant.dto";
 import ControlledSelect from "../common/select/ControlledSelect";
-import { fetchAllJobCodes } from "../../../application/features/job/jobThunk";
+import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
+import Button from "../common/button/Button";
+import Input from "../common/input/Input";
+import Dialog from "../common/dialog/Dialog";
+import Modal from "../common/modal/Modal";
+import { useApplicantActions } from "../../../application/hooks/applicant";
+import { useJobActions } from "../../../application/hooks/job";
 
 const ApplicantsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
     const { showMessage } = useAppSnackbar();
+    const { fetchAllFilterApplicants, linkApplicant, trackApplicant, deleteApplicant  } = useApplicantActions();
+    const { fetchAllJobCodes } = useJobActions(); 
     const { allJobCodes } = useAppSelector((state) => state.job);
-    const {applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicant);
+    const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantId, setSelectedApplicantId] = useState<number | null>(null);
     const [openLinkApplicant, setOpenLinkApplicant] = useState(false);
@@ -56,14 +59,14 @@ const ApplicantsList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedApplicantId) return;
-        const result = await dispatch(deleteApplicant(selectedApplicantId));
+        const result = await deleteApplicant(selectedApplicantId);
 
-        if(deleteApplicant.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }
@@ -94,13 +97,13 @@ const ApplicantsList = () =>  {
         const values = getValues();
         values.applicantId = selectedApplicantId;
 
-        const result = await dispatch(linkApplicant(values));
-        if (linkApplicant.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        const result = await linkApplicant(values);
+        if (result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         }
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenLinkApplicant(false);
     };
@@ -109,16 +112,16 @@ const ApplicantsList = () =>  {
     const handleOpenApplicantTrack = async(id: number) => {
         setSelectedApplicantId(id);
         
-        const result = await dispatch(trackApplicant(String(id)));
-        if (trackApplicant.fulfilled.match(result)) {
+        const result = await trackApplicant(id);
+        if (result.message) {
             setOpenTrackApplicant(true);
         }
         else 
         {
             setSelectedApplicantId(null);
             setOpenTrackApplicant(false);
-            showMessage(result.payload as string, "error");
-            dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+            showMessage(result.message, "error");
+            fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         }
     }
 
@@ -135,14 +138,14 @@ const ApplicantsList = () =>  {
     ];
 
     useEffect(() => {
-        dispatch(fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+        fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch, fetchAllFilterApplicants,  searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     useEffect(()=> {
         if(openLinkApplicant) {
-           dispatch(fetchAllJobCodes());
+           fetchAllJobCodes();
         }
-    }, [openLinkApplicant, dispatch])
+    }, [dispatch, fetchAllJobCodes, openLinkApplicant])
 
     return (
     <Box sx={{ px: 2, py : 1 }}>

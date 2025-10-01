@@ -3,18 +3,18 @@ import type { GetAllMasterCodesDto, GetMasterCodeDto, CreateMasterCodeDto, EditM
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const masterCodeService = {
-    async getMasterCodes(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllMasterCodesDto>>> {
+    async getFilterMasterCodes(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllMasterCodesDto>>> {
         const res = await api.get<ApiResponse<PaginatedResponse<GetAllMasterCodesDto>>>("/api/masterCode/get", {params});
         return res.data;
     },
 
-    async getMasterCodeTypes(codeType: string) : Promise<ApiResponse<GetMasterCodeTypesDto[]>> {
-        const res = await api.get<ApiResponse<GetMasterCodeTypesDto[]>>("/api/masterCode/types/get", { params: { codeType }});
+    async getAllCodeTypeMasterCodes() : Promise<ApiResponse<string[]>> {
+        const res = await api.get<ApiResponse<string[]>>("/api/masterCode/types/get/all");
         return res.data;
     },
 
-    async getAllMasterCodeTypes() : Promise<ApiResponse<string[]>> {
-        const res = await api.get<ApiResponse<string[]>>("/api/masterCode/types/get/all");
+    async getCodeTypeMasterCodes(codeType: string) : Promise<ApiResponse<GetMasterCodeTypesDto[]>> {
+        const res = await api.get<ApiResponse<GetMasterCodeTypesDto[]>>("/api/masterCode/types/get", { params: { codeType }});
         return res.data;
     },
 

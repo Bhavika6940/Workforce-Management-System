@@ -16,17 +16,18 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import { useUserActions } from '../../../application/hooks/user';
 import ControlledSelect from '../common/select/ControlledSelect';
-import { fetchTypesMasterCodes } from '../../../application/features/masterCode/masterCodeThunk';
 import { MasterCodeTypeConstant } from '../../../domain/shared/constants';
+import { useMasterCodeActions } from '../../../application/hooks/masterCode';
 
 const InterviewEdit = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
+    const { id, roundNumber } = useParams<{ id: string; roundNumber: string}>();
     const { showMessage } = useAppSnackbar();
     const { updateInterview, fetchInterview }  = useInterviewActions();
     const { fetchAllUsers } = useUserActions();
-    const { id, roundNumber } = useParams<{ id: string; roundNumber: string}>();
+    const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { selectedInterview } = useAppSelector((state) => state.interview);
     const { allUsers } = useAppSelector((state) => state.user);
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
@@ -62,13 +63,13 @@ const InterviewEdit = () => {
 
         if(requestDto) {
             fetchAllUsers();
-            dispatch(fetchTypesMasterCodes(MasterCodeTypeConstant.InterviewRound));
+            fetchCodeTypeMasterCode(MasterCodeTypeConstant.InterviewRound);
             fetchInterview(requestDto);
         }
         return () => {
             dispatch(clearSelectedInterview());
         };
-    }, [dispatch, fetchInterview, fetchAllUsers, id, roundNumber]);
+    }, [dispatch, fetchAllUsers, fetchCodeTypeMasterCode, fetchInterview, id, roundNumber]);
 
     useEffect(() => {
         if(selectedInterview) {

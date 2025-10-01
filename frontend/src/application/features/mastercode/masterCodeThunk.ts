@@ -3,11 +3,11 @@ import { masterCodeService } from "../../../infrastructure/services/masterCodeSe
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
 import type { CreateMasterCodeDto, GetAllMasterCodesDto, GetMasterCodeDto, EditMasterCodeDto, GetMasterCodeTypesDto } from "../../../domain/dto/masterCode.dto";
 
-export const fetchAllMasterCodes = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllMasterCodesDto>>, PaginatedApiParams>(
-    "masterCodes/fetchAll",
+export const fetchAllFilterMasterCodes = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllMasterCodesDto>>, PaginatedApiParams>(
+    "masterCodes/fetchAllFilter",
     async (params, {rejectWithValue}) => {
         try {
-            return await masterCodeService.getMasterCodes(params);
+            return await masterCodeService.getFilterMasterCodes(params);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    
@@ -15,11 +15,11 @@ export const fetchAllMasterCodes = createAsyncThunk<ApiResponse<PaginatedRespons
     }
 );
 
-export const fetchAllCodeTypesMasterCodes = createAsyncThunk<ApiResponse<string[]>, void>(
-    "masterCodes/fetchAllCodeTypes",
+export const fetchAllCodeTypeMasterCodes = createAsyncThunk<ApiResponse<string[]>, void>(
+    "masterCodes/fetchAllCodeType",
     async (_, {rejectWithValue}) => {
         try {
-            return await masterCodeService.getAllMasterCodeTypes();
+            return await masterCodeService.getAllCodeTypeMasterCodes();
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    
@@ -27,11 +27,11 @@ export const fetchAllCodeTypesMasterCodes = createAsyncThunk<ApiResponse<string[
     }
 );
 
-export const fetchTypesMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeTypesDto[]>, string>(
-    "masterCodes/fetchTypes",
+export const fetchCodeTypeMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeTypesDto[]>, string>(
+    "masterCodes/fetchCodeType",
     async (codeType, {rejectWithValue}) => {
         try {
-            return await masterCodeService.getMasterCodeTypes(codeType);
+            return await masterCodeService.getCodeTypeMasterCodes(codeType);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    

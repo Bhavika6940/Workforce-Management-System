@@ -1,5 +1,6 @@
+import { forgotPasswordUseCase } from "../../domain/usecases/forgotPasswordUseCase";
 import { loginUserUseCase } from "../../domain/usecases/loginUserUseCase";
-import { resetPasswordUserUseCase } from "../../domain/usecases/resetPasswordUseCase";
+import { resetPasswordUseCase } from "../../domain/usecases/resetPasswordUseCase";
 import { useAppDispatch } from "../store/hook";
 
 export const useAuthActions = () => {
@@ -10,8 +11,12 @@ export const useAuthActions = () => {
     }
     
     const resetUserPasword = async(formData: any) => {
-        return await resetPasswordUserUseCase(dispatch, formData);
+        return await resetPasswordUseCase(dispatch, formData);
     }
     
-    return { loginUser, resetUserPasword };
+    const forgotPasword = async(formData: any) => {
+        return await forgotPasswordUseCase(dispatch, formData);
+    }
+    
+    return { loginUser, resetUserPasword, forgotPasword };
 }

@@ -1,0 +1,129 @@
+import { fetchAllFilterApplicants, fetchAllApplicant, fetchApplicant, linkApplicant, trackApplicant, createApplicant, updateApplicant, deleteApplicant } from "../../application/features/applicant/applicantThunk";
+import { applicantAddSchema, applicantEditSchema, applicantLinkSchema, type ApplicantAddFormData, type ApplicantEditFormData, type ApplicantLinkFormData } from "../../domain/validations/applicantSchema";
+import type { EditApplicantDto } from "../dto/applicant.dto";
+import type { PaginatedApiParams } from "../shared/apiResponse";
+
+export const fetchAllFilterApplicantUseCase = async (dispatch: any,
+      params: PaginatedApiParams
+  ) => {
+    //Dispatch thunk
+    const result = await dispatch(fetchAllFilterApplicants(params));
+    if (fetchAllFilterApplicants.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch applicant by id" };
+}
+
+export const fetchAllApplicantUseCase = async (dispatch: any) => {
+    //Dispatch thunk
+    const result = await dispatch(fetchAllApplicant());
+    if (fetchAllApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch all applicant codes" };
+}
+
+export const fetchApplicantUseCase = async (dispatch: any, id: string) => {
+    //Dispatch thunk
+    const result = await dispatch(fetchApplicant(id));
+    if (fetchApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch applicant by id" };
+}
+
+export const linkApplicantUseCase = async (dispatch: any, data: ApplicantLinkFormData) => {
+   //Validate Form
+   console.log(data);
+    const formResult = applicantLinkSchema.safeParse(data)
+    if(!formResult.success) {
+      return { 
+        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+    }
+
+    //Dispatch thunk
+    const result = await dispatch(linkApplicant(data));
+    if (linkApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to set applicant status" };
+}
+
+export const trackApplicantUseCase = async (dispatch: any, id: number) => {
+    //Dispatch thunk
+    const result = await dispatch(trackApplicant(String(id)));
+    if (trackApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to set applicant status" };
+}
+
+export const createApplicantUseCase  = async (dispatch: any, data: ApplicantAddFormData) => {
+   //Validate Form
+    const formResult = applicantAddSchema.safeParse(data)
+    if(!formResult.success) {
+      return { 
+        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+    }
+
+    //Dispatch thunk
+    const formData = new FormData();
+    formData.append("firstName", data.firstName);
+    formData.append("middleName", data.middleName ?? '');
+    formData.append("lastName", data.lastName);
+    formData.append("email", data.email);
+    formData.append("phone", data.phone);
+    formData.append("technologyStack", data.technologyStack);
+    formData.append("totalExperience", data.totalExperience.toString());
+    if (data.resume) {
+        formData.append("resume", data.resume);
+    }
+
+    if (data.coverLetter) {
+        formData.append("coverLetter", data.coverLetter);
+    }
+    console.log(formData);
+    const result = await dispatch(createApplicant(formData));
+    if (createApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to create applicant" };
+}
+
+export const updateApplicantUseCase = async (dispatch: any, data: ApplicantEditFormData) => {
+   //Validate Form
+    const formResult = applicantEditSchema.safeParse(data);
+    if(!formResult.success) {
+      return { 
+        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+    }
+
+    //Dispatch thunk
+    const payload : EditApplicantDto = {
+        ...data,
+        totalExperience: Number(data.totalExperience),
+        middleName: data.middleName ?? ''
+    };
+    const result = await dispatch(updateApplicant(payload));
+    if (updateApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to update applicant" };
+}
+
+export const deleteApplicantUseCase = async (dispatch: any, id: number) => {
+    //Dispatch thunk
+    const result = await dispatch(deleteApplicant(id));
+    if (deleteApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to delete applicant" };
+}

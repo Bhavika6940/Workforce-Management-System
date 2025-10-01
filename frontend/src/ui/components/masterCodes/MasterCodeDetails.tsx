@@ -1,26 +1,27 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchMasterCode } from "../../../application/features/masterCode/masterCodeThunk";
 import { clearSelectedMasterCode } from "../../../application/features/masterCode/masterCodeSlice";
 import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import { useMasterCodeActions } from "../../../application/hooks/masterCode";
 
 const MasterCodeDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const { fetchMasterCode } = useMasterCodeActions();
     const { selectedMasterCode, loading, error, message } = useAppSelector((state) => state.masterCode);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchMasterCode(id));
+            fetchMasterCode(id);
         }
         return () => {
             dispatch(clearSelectedMasterCode());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchMasterCode, id]);
 
     if(loading) {
         return (

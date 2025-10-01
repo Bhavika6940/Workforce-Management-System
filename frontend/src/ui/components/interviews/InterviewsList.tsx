@@ -97,7 +97,7 @@ const InterviewsList = () =>  {
     }
 
     //Add Feeback Operation
-    const { control, trigger, reset, getValues }   = useForm<InterviewFeedbackFormData>({ resolver: zodResolver(interviewFeedbackSchema),
+    const { control, trigger, reset, getValues }  = useForm<InterviewFeedbackFormData>({ resolver: zodResolver(interviewFeedbackSchema),
         defaultValues: {
             id: 0,
             feedback: '',

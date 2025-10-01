@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteRole, fetchAllRoles } from "../../../application/features/role/roleThunk";
 import Button from "../common/button/Button";
 import { useNavigate } from "react-router-dom";
 import { Accordion, AccordionDetails, AccordionSummary, Box, Grid, Typography } from "@mui/material";
@@ -8,18 +7,21 @@ import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Checkbox from "../common/checkbox/Checkbox";
+import { useRoleActions } from "../../../application/hooks/role";
 
 const RolesList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
     const { showMessage } = useAppSnackbar();
+    const { fetchAllRoles, deleteRole } = useRoleActions();
     const {roles} = useAppSelector((state) =>state.role);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllRoles());
-    }, [dispatch]);
+        fetchAllRoles();
+    }, [dispatch, fetchAllRoles]);
 
     const handleOpenDelete = async(id: number) => {
         setSelectedRoleId(id);
@@ -33,14 +35,14 @@ const RolesList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedRoleId) return;
-        const result = await dispatch(deleteRole(selectedRoleId));
+        const result = await deleteRole(selectedRoleId);
 
-        if(deleteRole.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllRoles());
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllRoles();
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }

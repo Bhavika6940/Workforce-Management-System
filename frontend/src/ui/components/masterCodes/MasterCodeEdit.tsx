@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchMasterCode, updateMasterCode } from '../../../application/features/masterCode/masterCodeThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { masterCodeEditSchema, type MasterCodeEditFormData } from '../../../domain/validations/masterCodeSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -11,13 +10,15 @@ import { useEffect } from 'react';
 import { clearSelectedMasterCode } from '../../../application/features/masterCode/masterCodeSlice';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
+import { useMasterCodeActions } from '../../../application/hooks/masterCode';
 
 const MasterCodeEdit = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const { showMessage } = useAppSnackbar();
   const { id } = useParams<{ id: string}>();
+  const { showMessage } = useAppSnackbar();
+  const { fetchMasterCode, updateMasterCode  } = useMasterCodeActions();
   const { selectedMasterCode } = useAppSelector((state) => state.masterCode);
   const { control, handleSubmit, reset } = useForm<MasterCodeEditFormData>({ resolver: zodResolver(masterCodeEditSchema),
     defaultValues: {
@@ -29,24 +30,24 @@ const MasterCodeEdit = () => {
   }});
 
   const onSubmit = async (data: MasterCodeEditFormData) => {
-  const result = await dispatch(updateMasterCode(data));
-    if (updateMasterCode.fulfilled.match(result)) {
-      showMessage(result.payload.message, "success");
+  const result = await updateMasterCode(data);
+    if (result.success) {
+      showMessage(result.message, "success");
       navigate('/mastercodes');
     }
     else {
-      showMessage(result.payload as string, "error");
+      showMessage(result.message, "error");
     }
   };
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchMasterCode(id));
+            fetchMasterCode(id);
         }
         return () => {
             dispatch(clearSelectedMasterCode());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchMasterCode, id]);
 
     useEffect(() => {
         if(selectedMasterCode) {

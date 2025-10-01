@@ -11,7 +11,7 @@ export const fetchAllFilterUserUseCase = async (dispatch: any,
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth user by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch user by id" };
 }
 
 export const fetchAllUserUseCase = async (dispatch: any) => {
@@ -21,7 +21,7 @@ export const fetchAllUserUseCase = async (dispatch: any) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth user by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch user by id" };
 }
 
 export const fetchUserUseCase = async (dispatch: any, id: string) => {
@@ -31,7 +31,7 @@ export const fetchUserUseCase = async (dispatch: any, id: string) => {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 
-    return {success: false, error: true, message: result.payload as string || "Failed to fecth user by id" };
+    return {success: false, error: true, message: result.payload as string || "Failed to fetch user by id" };
 }
 
 export const createUserUseCase  = async (dispatch: any, data: UserAddFormData) => {
