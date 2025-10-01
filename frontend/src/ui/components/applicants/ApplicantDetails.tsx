@@ -1,22 +1,24 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchApplicant } from "../../../application/features/applicant/applicantThunk";
 import { clearSelectedApplicant } from "../../../application/features/applicant/applicantSlice";
 import { Box, Paper, Alert, Typography } from "@mui/material";
-import Grid from "@mui/material/Grid";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import Button from "../common/button/Button";
 import { fetchDownloadResume, fetchViewResume } from "../../../application/features/resume/resumeThunk";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
-import ButtonLink from "../common/buttonLink/ButtonLink";
 import { fetchDownloadCoverLetter, fetchViewCoverLetter } from "../../../application/features/coverLetter/coverLetterThunk";
+import { useApplicantActions } from "../../../application/hooks/applicant";
+import Grid from "@mui/material/Grid";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import ButtonLink from "../common/buttonLink/ButtonLink";
+import Button from "../common/button/Button";
 
 const ApplicantDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    
     const { showMessage } = useAppSnackbar();
+    const { fetchApplicant } = useApplicantActions();
     const { selectedApplicant, loading, error, message } = useAppSelector((state) => state.applicant);
     
     //View and Download Resume
@@ -65,12 +67,12 @@ const ApplicantDetails = () => {
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchApplicant(id));
+            fetchApplicant(id);
         }
         return () => {
             dispatch(clearSelectedApplicant());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchApplicant, id]);
 
     if(loading) {
         return (

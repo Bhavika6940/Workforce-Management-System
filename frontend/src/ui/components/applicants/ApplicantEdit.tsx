@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchApplicant, updateApplicant } from '../../../application/features/applicant/applicantThunk';
 import { useNavigate } from 'react-router-dom';
 import  { applicantEditSchema,  type ApplicantEditFormData, } from '../../../domain/validations/applicantSchema';
 import { Box, Grid, } from '@mui/material';
@@ -11,7 +10,7 @@ import { useEffect } from 'react';
 import { clearSelectedApplicant } from '../../../application/features/applicant/applicantSlice';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
-import type { EditApplicantDto } from '../../../domain/dto/applicant.dto';
+import { useApplicantActions } from '../../../application/hooks/applicant';
 
 export interface ApplicantEditProps {
     id: string
@@ -23,6 +22,7 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
   const navigate = useNavigate();
 
   const { showMessage } = useAppSnackbar();
+  const { fetchApplicant, updateApplicant } = useApplicantActions();
   const { selectedApplicant } = useAppSelector((state) => state.applicant);
   const { control, handleSubmit, reset } = useForm<ApplicantEditFormData>({ resolver: zodResolver(applicantEditSchema),
     defaultValues: {
@@ -37,30 +37,24 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
   }});
 
   const onSubmit = async (data: ApplicantEditFormData) => {
-    const payload : EditApplicantDto = {
-        ...data,
-        totalExperience: Number(data.totalExperience),
-        middleName: data.middleName ?? ''
-    };
-
-    const result = await dispatch(updateApplicant(payload));
-        if (updateApplicant.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
+    const result = await updateApplicant(data);
+        if (result.success) {
+            showMessage(result.message, "success");
             navigate('/applicants');
         }
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
      }
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchApplicant(id));
+            fetchApplicant(id);
         }
         return () => {
             dispatch(clearSelectedApplicant());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchApplicant, id]);
 
     useEffect(() => {
         if(selectedApplicant) {

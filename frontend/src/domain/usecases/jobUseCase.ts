@@ -89,7 +89,6 @@ export const deleteJobUseCase = async (dispatch: any, id: number) => {
 
 export const setJobStatusUseCase = async (dispatch: any, data: JobSetStatusFormData) => {
    //Validate Form
-   console.log(data);
     const formResult = jobSetStatusSchema.safeParse(data)
     if(!formResult.success) {
       return { 
@@ -97,10 +96,6 @@ export const setJobStatusUseCase = async (dispatch: any, data: JobSetStatusFormD
     }
 
     //Dispatch thunk
-    // // const payload : SetJobStatusDto = {
-    // //     ...data,
-    // //     statusId: Number(data.statusId), 
-    // // };
     const result = await dispatch(setJobStatus(data));
     if (setJobStatus.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   

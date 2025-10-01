@@ -80,7 +80,7 @@ namespace JobPortal.Application.Services
             var coverLetter = await _uow.CoverLetters.CoverLetterGetByIdAsync(applicant.CoverLetterId);
             if (coverLetter == null)
             {
-                _logger.LogWarning("Cover letter not found for ID : {coverletterId}", applicant.CoverLetterId);
+                _logger.LogWarning("Cover letter not found for ID : {id}", applicant.CoverLetterId);
                 return Result<int>.Fail("Cover letter not found for the applicant");
             }
 
