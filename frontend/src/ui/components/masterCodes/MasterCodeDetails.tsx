@@ -6,12 +6,15 @@ import { useAppDispatch, useAppSelector } from "../../../application/store/hook"
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import { useMasterCodeActions } from "../../../application/hooks/masterCode";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const MasterCodeDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const { fetchMasterCode } = useMasterCodeActions();
+    const { hasPermissions } = useAuthorization();
     const { selectedMasterCode, loading, error, message } = useAppSelector((state) => state.masterCode);
 
     useEffect(() => {
@@ -85,13 +88,15 @@ const MasterCodeDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/masterCodes`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/mastercodes/edit/${selectedMasterCode.id}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.MASTERCODE.UPDATE) &&
+                            <Button
+                                label="Edit"
+                                styleType="contained"
+                                variant="primary"
+                                type="button"
+                                onClick={() => navigate(`/mastercodes/edit/${selectedMasterCode.id}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
             </Paper>

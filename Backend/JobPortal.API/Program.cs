@@ -34,6 +34,8 @@ using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Domain.Constants;
 using JobPortal.Application.Interfaces.Dashboard;
 using JobPortal.Application.Providers;
+using System.Security;
+using JobPortal.Application.Interfaces.Permissions;
 #endregion
 
 var builder = WebApplication.CreateBuilder(args);
@@ -67,6 +69,7 @@ builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddScoped<IPermissionRepository, PermissionRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
 builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
@@ -86,6 +89,7 @@ builder.Services.AddScoped<IInterviewerDashboardRepository, InterviewerDashboard
 builder.Services.AddScoped<IMasterCodeService, MasterCodeService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IPermissionService, PermissionService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<IApplicantService, ApplicantService>();
@@ -193,6 +197,7 @@ void ConfigureJwt(WebApplicationBuilder builder)
 
     builder.Services.AddAuthorization(options =>
     {
+        options.AddPolicy(Policies.AdminPolicy, policy => policy.RequireRole(RoleConstant.Admin));
         options.AddPolicy(Policies.HRPolicy, policy => policy.RequireRole(RoleConstant.HRManager));
         options.AddPolicy(Policies.HiringPolicy, policy => policy.RequireRole(RoleConstant.HiringManager));
         options.AddPolicy(Policies.AdminOrHRPolicy, policy => policy.RequireRole(RoleConstant.Admin, RoleConstant.HRManager));

@@ -11,11 +11,14 @@ import type { GetAllApplicantEvaluationsDto } from "../../../domain/dto/applican
 import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const ApplicantEvaluationsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { hasPermissions } = useAuthorization();
     const {applicantEvaluations, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicantEvaluation);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantEvaluationId, setSelectedApplicantEvaluationId] = useState<number | null>(null);
@@ -67,15 +70,17 @@ const ApplicantEvaluationsList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Applicant Evaluations</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
-                <Button 
-                    label="Assign For Evaluation" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate("/applicantEvaluations/assign")}
-                />
-            </Grid>
+            {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.ASSIGN) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                    <Button 
+                        label="Assign For Evaluation" 
+                        styleType="contained" 
+                        variant="primary" 
+                        type="button" 
+                        onClick={() => navigate("/applicantEvaluations/assign")}
+                    />
+                </Grid>
+            }
         </Grid>
 
         <Input  
@@ -97,15 +102,33 @@ const ApplicantEvaluationsList = () =>  {
             onPageChange={handlePageChange}
             actions={(row) => (
             <>
-                <Button label="View" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/applicantEvaluations/view/${row.id}`)}
-                />
-                <Button label="Edit" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/applicantEvaluations/edit/${row.id}`)}
-                />
-                <Button label="Delete" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenDelete(row.id)}
-                />
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.VIEW) &&
+                    <Button 
+                        label="View" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => navigate(`/applicantEvaluations/view/${row.id}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
+                    <Button 
+                        label="Edit" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => navigate(`/applicantEvaluations/edit/${row.id}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.DELETE) &&
+                    <Button 
+                        label="Delete" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenDelete(row.id)}
+                    />
+                }
             </>
         )} />
 

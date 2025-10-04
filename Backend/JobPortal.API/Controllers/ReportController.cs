@@ -33,6 +33,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <returns>Excel file of all job open positions</returns>
         [HttpGet("get/open-positions")]
+        [HasPermission(Permission.Report_ViewOpenPosition)]
         public async Task<IActionResult> GetOpenPositionsReport()
         {
             try

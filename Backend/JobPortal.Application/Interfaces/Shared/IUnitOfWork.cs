@@ -7,6 +7,7 @@ using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Menus;
+using JobPortal.Application.Interfaces.Permissions;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Roles;
@@ -20,6 +21,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IAuthRepository Auths { get; }
         IUserRepository Users { get; }
         IRoleRepository Roles { get; }
+        IPermissionRepository Permissions { get; } 
         IJobRepository Jobs { get; }
         IApplicantRepository Applicants { get; }
         IResumeRepository Resumes { get; }

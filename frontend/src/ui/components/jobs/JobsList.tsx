@@ -7,7 +7,7 @@ import { jobSetStatusSchema, type JobSetStatusFormData } from "../../../domain/v
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
-import { MasterCodeTypeConstant } from "../../../domain/shared/constants"
+import { MasterCodeTypeConstant, PERMISSIONSCONSTANT } from "../../../domain/shared/constants"
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -17,15 +17,17 @@ import type { GridColDef } from "@mui/x-data-grid";
 import type { GetAllJobsDto } from "../../../domain/dto/job.dto";
 import { useMasterCodeActions } from "../../../application/hooks/masterCode";
 import { useJobActions } from "../../../application/hooks/job";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
 
 const JobsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const { showMessage } = useAppSnackbar();
-    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
     const { fetchAllFilterJobs, deleteJob, setJobStatus } = useJobActions(); 
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const { hasPermissions } = useAuthorization();
     const { jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.job);
     const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
     const [selectedJobRow, setSelectedJobRow] = useState<GetAllJobsDto | null>(null);
@@ -136,15 +138,17 @@ const JobsList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Jobs</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
-                <Button 
-                    label="Add New" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate("/jobs/add")}
-                 />
-            </Grid>
+            {hasPermissions(PERMISSIONSCONSTANT.JOB.CREATE) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                    <Button 
+                        label="Add New" 
+                        styleType="contained" 
+                        variant="primary" 
+                        type="button" 
+                        onClick={() => navigate("/jobs/add")}
+                    />
+                </Grid>
+            }
         </Grid>
     
         <Input  
@@ -167,18 +171,42 @@ const JobsList = () =>  {
             actionWidth={350}
             actions={(row) => (
             <>
-                <Button label="Change Status" variant="primary" styleType="text" type="button" 
+            {hasPermissions(PERMISSIONSCONSTANT.JOB.SETSTATUS) &&
+                <Button 
+                    label="Change Status" 
+                    variant="primary" 
+                    styleType="text" 
+                    type="button" 
                     onClick={() => handleOpenChangeStatus(row)}
                 />
-                <Button label="View" variant="primary" styleType="text" type="button" 
+            }
+            {hasPermissions(PERMISSIONSCONSTANT.JOB.VIEW) &&
+                <Button 
+                    label="View" 
+                    variant="primary" 
+                    styleType="text" 
+                    type="button" 
                     onClick={() => navigate(`/jobs/view/${row.id}`)}
                 />
-                <Button label="Edit" variant="primary" styleType="text" type="button" 
+            }
+            {hasPermissions(PERMISSIONSCONSTANT.JOB.EDIT) &&
+                <Button 
+                    label="Edit" 
+                    variant="primary" 
+                    styleType="text" 
+                    type="button" 
                     onClick={() => navigate(`/jobs/edit/${row.id}`)}
                 />
-                <Button label="Delete" variant="primary" styleType="text" type="button"
+            }
+            {hasPermissions(PERMISSIONSCONSTANT.JOB.DELETE) &&
+                <Button 
+                    label="Delete" 
+                    variant="primary" 
+                    styleType="text" 
+                    type="button"
                     onClick={() => handleOpenDelete(row.id)}
                 />
+            }
             </>
         )} />
 

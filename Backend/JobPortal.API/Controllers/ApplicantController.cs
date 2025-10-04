@@ -35,6 +35,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantFilterDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of applicants with metadata.</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.Applicant_ViewAll)]
         public async Task<IActionResult> GetAllApplicants([FromQuery] ApplicantFilterDto applicantFilterDto)
         {
             try
@@ -91,6 +92,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Applicant ID.</param>
         /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.Applicant_View)]
         public async Task<IActionResult> GetApplicantById(int id)
         {
             try
@@ -144,6 +146,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Applicant id</param>
         /// <returns>Applicant details if found; otherwise not found result.</returns>
         [HttpGet("track-applicant/{id}")]
+        [HasPermission(Permission.Applicant_Track)]
         public async Task<IActionResult> TrackApplicantProgress(int id)
         {
             try
@@ -171,6 +174,7 @@ namespace JobPortal.API.Controllers
         /// <param name="linkApplicantDto">Applicant id, job id and the status code</param>
         /// <returns>Linked applicant job id</returns>
         [HttpPost("link-applicant")]
+        [HasPermission(Permission.Applicant_Link)]
         public async Task<IActionResult> LinkApplicant(LinkApplicantDto linkApplicantDto)
         {
             try
@@ -198,6 +202,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createApplicantDto">Applicant data to create</param>
         /// <returns>Created applicant id.</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.Applicant_Create)]
         public async Task<IActionResult> AddApplicant([FromForm] CreateApplicantDto createApplicantDto)
         {
             try
@@ -225,6 +230,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateApplicantDto">Updated applicant data.</param>
         /// <returns>Updated applicant id if applicant exits; otherwise not found result.</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.Applicant_Edit)]
         public async Task<IActionResult> UpdateApplicant([FromBody] UpdateApplicantDto updateApplicantDto)
         {
             try
@@ -252,6 +258,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">ID of applicant to delete.</param>
         /// <returns>Deleted applicant id if applicant exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.Applicant_Delete)]
         public async Task<IActionResult> DeleteApplicant(int id)
         {
             try

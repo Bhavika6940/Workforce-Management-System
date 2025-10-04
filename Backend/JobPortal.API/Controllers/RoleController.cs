@@ -33,6 +33,7 @@ namespace JobPortal.API.Controllers
         /// </summary>
         /// <returns>A list of roles and permissions.</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.Role_ViewAll)]
         public async Task<IActionResult> GetAllRolesWithPermissions()
         {
             try
@@ -62,6 +63,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Role ID.</param>
         /// <returns>Role details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.Role_View)]
         public async Task<IActionResult> GetByRoleIdWithPermissions(int id)
         {
             try
@@ -89,6 +91,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createRoleDto">Role data to create.</param>
         /// <returns>Created role id.</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.Role_Create)]
         public async Task<IActionResult> AddRoleWithPermission([FromBody] CreateRoleDto createRoleDto)
         {
             try
@@ -116,6 +119,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateRoleDto">Updated role data</param>
         /// <returns>Updated role id if user exits; otherwise not found result.</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.Role_Update)]
         public async Task<IActionResult> UpdateRoleAndPermission([FromBody] UpdateRoleDto updateRoleDto)
         {
             try
@@ -143,6 +147,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">ID of the role to delete</param>
         /// <returns>Deleted role id if role exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.Role_Delete)]
         public async Task<IActionResult> DeleteRoleAndPermission(int id)
         {
             try

@@ -45,7 +45,6 @@ const DataTableGrid = <T extends { id: string | number}>({
             <DataGrid 
                 rows={rows}
                 columns={[...columns, actionCoumn]}
-                getRowId={(row) => row.dataGridId ?? row.id}
                 pagination
                 paginationMode="server"
                 rowCount={totalRows}

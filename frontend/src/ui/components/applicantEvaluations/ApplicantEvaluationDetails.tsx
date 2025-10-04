@@ -6,11 +6,14 @@ import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const ApplicantEvaluationDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const { hasPermissions } = useAuthorization();
     const { selectedApplicantEvaluation, loading, error, message } = useAppSelector((state) => state.applicantEvaluation);
 
     useEffect(() => {
@@ -85,13 +88,15 @@ const ApplicantEvaluationDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/applicantEvaluations`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/applicantEvaluations/edit/${selectedApplicantEvaluation.id}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
+                            <Button
+                                label="Edit"
+                                styleType="contained"
+                                variant="primary"
+                                type="button"
+                                onClick={() => navigate(`/applicantEvaluations/edit/${selectedApplicantEvaluation.id}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
             </Paper>

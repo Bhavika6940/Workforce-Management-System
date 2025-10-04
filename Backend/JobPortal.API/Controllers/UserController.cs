@@ -35,6 +35,7 @@ namespace JobPortal.API.Controllers
         /// <param name="userFiltersDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of users with metadata.</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.User_ViewAll)]
         public async Task<IActionResult> GetAllFilterUsers([FromQuery] UserFiltersDto userFiltersDto)
         {
             try
@@ -90,6 +91,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">User ID.</param>
         /// <returns>User details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.User_View)]
         public async Task<IActionResult> GetByUserId(int id)
         {
             try
@@ -117,6 +119,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createUserDto">User data to create.</param>
         /// <returns>Created user id.</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.User_Create)]
         public async Task<IActionResult> AddUser([FromBody] CreateUserDto createUserDto)
         {
             try
@@ -144,6 +147,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateUserDto">Updated user data</param>
         /// <returns>Updated user id if user exits; otherwise not found result.</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.User_Edit)]
         public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto updateUserDto)
         {
             try
@@ -171,6 +175,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">ID of the user to delete</param>
         /// <returns>Deleted user id if user exists; otherwise not found result.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.User_Delete)]
         public async Task<IActionResult> DeleteUser(int id)
         {
             try

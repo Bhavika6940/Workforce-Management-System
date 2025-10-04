@@ -11,6 +11,8 @@ import Grid from "@mui/material/Grid";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import ButtonLink from "../common/buttonLink/ButtonLink";
 import Button from "../common/button/Button";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const ApplicantDetails = () => {
     const { id } = useParams<{ id: string}>();
@@ -19,6 +21,7 @@ const ApplicantDetails = () => {
     
     const { showMessage } = useAppSnackbar();
     const { fetchApplicant } = useApplicantActions();
+    const { hasPermissions } = useAuthorization();
     const { selectedApplicant, loading, error, message } = useAppSelector((state) => state.applicant);
     
     //View and Download Resume
@@ -140,20 +143,41 @@ const ApplicantDetails = () => {
                                     </Typography>
                                     <Grid container>
                                         <Grid size={{ xs: 12, md: 12 }}>
-                                            <ButtonLink
-                                                label="View"
-                                                onClick={() => handleViewResume(selectedApplicant.id)}
-                                                variant="body1"
-                                                sx={{ color: "primary.main", fontWeight: "bold" }}
-                                            />
+                                            {hasPermissions(PERMISSIONSCONSTANT.RESUME.VIEW) ?
+                                            (
+                                                <ButtonLink
+                                                    label="View"
+                                                    onClick={() => handleViewResume(selectedApplicant.id)}
+                                                    variant="body1"
+                                                    sx={{ color: "primary.main", fontWeight: "bold" }}
+                                                />
+                                            ) : (
+                                                <ButtonLink
+                                                    label="View Not Allowed"
+                                                    onClick={() => { }}
+                                                    variant="body1"
+                                                    sx={{ color: "grey", fontWeight: "bold" }}
+                                                />
+                                            )
+                                            }
                                         </Grid>
                                         <Grid size={{ xs: 12, md: 12 }}>
-                                            <ButtonLink
-                                                label="Download"
-                                                onClick={() => handleDownloadResume(selectedApplicant.id)}
-                                                variant="body1"
-                                                sx={{ color: "primary.main", fontWeight: "bold" }}
-                                            />  
+                                            {hasPermissions(PERMISSIONSCONSTANT.RESUME.DOWNLOAD) ? (
+                                                <ButtonLink
+                                                    label="Download"
+                                                    onClick={() => handleDownloadResume(selectedApplicant.id)}
+                                                    variant="body1"
+                                                    sx={{ color: "primary.main", fontWeight: "bold" }}
+                                                /> 
+                                            ) : (
+                                                <ButtonLink
+                                                    label="Download Not Allowed"
+                                                    onClick={() => { }}
+                                                    variant="body1"
+                                                    sx={{ color: "grey", fontWeight: "bold" }}
+                                                />
+                                            )
+                                            }
                                         </Grid>   
                                     </Grid>           
                                 </Box>
@@ -167,19 +191,41 @@ const ApplicantDetails = () => {
                                     </Typography>
                                     <Grid container>
                                         <Grid size={{ xs: 12, md: 12 }}>
-                                            <ButtonLink
-                                                label="View"
-                                                onClick={() => handleViewCoverLetter(selectedApplicant.id)}
-                                                variant="body1"
-                                                sx={{ color: "primary.main", fontWeight: "bold" }}
-                                            />
+                                            {hasPermissions(PERMISSIONSCONSTANT.COVERLETTER.VIEW) ?
+                                                (
+                                                    <ButtonLink
+                                                        label="View"
+                                                        onClick={() => handleViewCoverLetter(selectedApplicant.id)}
+                                                        variant="body1"
+                                                        sx={{ color: "primary.main", fontWeight: "bold" }}
+                                                    />
+                                                ) : (
+                                                    <ButtonLink
+                                                        label="View Not Allowed"
+                                                        onClick={() => { }}
+                                                        variant="body1"
+                                                        sx={{ color: "grey", fontWeight: "bold" }}
+                                                    />
+                                                )
+                                            }
                                         </Grid>
                                         <Grid size={{ xs: 12, md: 12 }}>
-                                            <ButtonLink   label="Download"
-                                                onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
-                                                variant="body1"
-                                                sx={{ color: "primary.main", fontWeight: "bold" }}
-                                            />  
+                                            {hasPermissions(PERMISSIONSCONSTANT.COVERLETTER.DOWNLOAD) ?
+                                                (
+                                                    <ButtonLink label="Download"
+                                                        onClick={() => handleDownloadCoverLetter(selectedApplicant.id)}
+                                                        variant="body1"
+                                                        sx={{ color: "primary.main", fontWeight: "bold" }}
+                                                    />
+                                                ) : (
+                                                    <ButtonLink
+                                                        label="Download Not Allowed"
+                                                        onClick={() => { }}
+                                                        variant="body1"
+                                                        sx={{ color: "grey", fontWeight: "bold" }}
+                                                    />
+                                                )
+                                            }
                                         </Grid>
                                     </Grid>
                                 </Box>
@@ -195,13 +241,15 @@ const ApplicantDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/applicants`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/applicants/edit/${selectedApplicant.id}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.EDIT) &&
+                            <Button
+                                label="Edit"
+                                styleType="contained"
+                                variant="primary"
+                                type="button"
+                                onClick={() => navigate(`/applicants/edit/${selectedApplicant.id}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
             </Paper>

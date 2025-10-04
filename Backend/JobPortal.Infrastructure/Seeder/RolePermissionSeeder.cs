@@ -75,8 +75,9 @@ namespace JobPortal.Infrastructure.Seeder
                 new RolePermissionMapping { Id = 32, RoleId = 1, PermissionId = 32, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
                 new RolePermissionMapping { Id = 33, RoleId = 1, PermissionId = 33, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
                 new RolePermissionMapping { Id = 34, RoleId = 1, PermissionId = 34, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-                new RolePermissionMapping { Id = 35, RoleId = 1, PermissionId = 35, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
+                new RolePermissionMapping { Id = 35, RoleId = 1, PermissionId = 35, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
 
+                new RolePermissionMapping { Id = 49, RoleId = 1, PermissionId = 46, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
             );
 
             //Role RolePermissionMapping

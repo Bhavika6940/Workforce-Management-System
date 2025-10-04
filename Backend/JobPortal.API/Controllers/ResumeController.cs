@@ -35,6 +35,7 @@ namespace JobPortal.API.Controllers
         /// <param name="fileUploadDto">Upload resume</param>
         /// <returns>Upload resume file id</returns>
         [HttpPost("upload")]
+        //[HasPermission(Permission.Resume_Upload)]
         public async Task<IActionResult> UploadResume([FromForm] FileUploadDto fileUploadDto)
         {
             try
@@ -62,6 +63,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Resume file and filename in headers; otherwise return not found</returns>
         [HttpGet("view/{applicantId}")]
+        [HasPermission(Permission.Resume_View)]
         public async Task<IActionResult> ViewResume(int applicantId)
         {
             try
@@ -90,6 +92,8 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Downloads resume, get file name in header; otherwise return not found</returns>
         [HttpGet("download/{applicantId}")]
+        [HasPermission(Permission.Resume_Download)]
+
         public async Task<IActionResult> DownloadResume(int applicantId)
         {
             try

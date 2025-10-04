@@ -17,6 +17,8 @@ import Dialog from "../common/dialog/Dialog";
 import Modal from "../common/modal/Modal";
 import { useApplicantActions } from "../../../application/hooks/applicant";
 import { useJobActions } from "../../../application/hooks/job";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const ApplicantsList = () =>  {
     const dispatch = useAppDispatch();
@@ -25,12 +27,14 @@ const ApplicantsList = () =>  {
     const { showMessage } = useAppSnackbar();
     const { fetchAllFilterApplicants, linkApplicant, trackApplicant, deleteApplicant  } = useApplicantActions();
     const { fetchAllJobCodes } = useJobActions(); 
+    const { hasPermissions } = useAuthorization();
     const { allJobCodes } = useAppSelector((state) => state.job);
-    const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantId, setSelectedApplicantId] = useState<number | null>(null);
     const [openLinkApplicant, setOpenLinkApplicant] = useState(false);
     const [openTrackApplicant, setOpenTrackApplicant] = useState(false);
+    const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
+
 
     const columns: GridColDef[] = [
         { field: 'id', headerName: 'ID', width: 50 },
@@ -153,15 +157,17 @@ const ApplicantsList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Applicants</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
-                <Button 
-                    label="Add New" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate("/applicants/add")}
-                />
-            </Grid>
+            {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.CREATE) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                    <Button 
+                        label="Add New" 
+                        styleType="contained" 
+                        variant="primary" 
+                        type="button" 
+                        onClick={() => navigate("/applicants/add")}
+                    />
+                </Grid>
+            }
         </Grid>
 
         <Input  
@@ -184,25 +190,49 @@ const ApplicantsList = () =>  {
             actionWidth={450}
             actions={(row) => (
             <>
-                {row.isLinkedToJob ? (
-                <Button label="Track Progress" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenApplicantTrack(row.id)}
-                />) : (
-                <Button label="No Job Linked" variant="primary" styleType="text" type="button" disabled />
-                )}
-                <Button label="Link to Job" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenApplicantLink(row.id)}
-                />
-                <Button label="View" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/applicants/view/${row.id}`)}
-                />
-                <Button label="Edit" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/applicants/edit/${row.id}`)}
-                />
-                <Button label="Delete" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenDelete(row.id)}
-                />
- 
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.TRACK) &&
+                    (row.isLinkedToJob ? (
+                    <Button label="Track Progress" variant="primary" styleType="text" type="button"
+                        onClick={() => handleOpenApplicantTrack(row.id)}
+                    />) : (
+                    <Button label="No Job Linked" variant="primary" styleType="text" type="button" disabled />))
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.LINK) &&
+                    <Button 
+                        label="Link to Job" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenApplicantLink(row.id)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.VIEW) &&
+                    <Button 
+                        label="View" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button" 
+                        onClick={() => navigate(`/applicants/view/${row.id}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.EDIT) &&
+                    <Button 
+                        label="Edit" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button" 
+                        onClick={() => navigate(`/applicants/edit/${row.id}`)}
+                    />
+                 }   
+                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.DELETE) &&
+                    <Button 
+                        label="Delete" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenDelete(row.id)}
+                    />
+                 }
             </>
         )} />
 

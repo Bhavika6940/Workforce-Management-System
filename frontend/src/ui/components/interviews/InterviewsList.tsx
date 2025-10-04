@@ -16,12 +16,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { type InterviewFeedbackFormData, interviewFeedbackSchema } from "../../../domain/validations/interviewSchema";
 import Modal from "../common/modal/Modal";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const InterviewsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const { addInterviewFeedback ,deleteInterview, fetchAllFilterInterviews }  = useInterviewActions();
+    const { hasPermissions } = useAuthorization();
     const {interviews, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.interview);
     const [openDelete, setOpenDelete] = useState(false);
     const [openAddFeedback, setOpenAddFeedback] = useState(false);
@@ -171,15 +174,17 @@ const InterviewsList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Interviews</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
-                <Button 
-                    label="Schedule Interview" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate("/interviews/add")}
-                />
-            </Grid>
+            {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.CREATE) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                    <Button
+                        label="Schedule Interview"
+                        styleType="contained"
+                        variant="primary"
+                        type="button"
+                        onClick={() => navigate("/interviews/add")}
+                    />
+                </Grid>
+            }
         </Grid>
 
         <Input  
@@ -201,34 +206,42 @@ const InterviewsList = () =>  {
             onPageChange={handlePageChange}
             actionWidth={350}
             actions={(row) => (
-            <>{}
-            <Button 
-                label={row.feedback || row.rating ? "View Feedback" : "Add Feedback"} 
-                variant="primary"
-                styleType="text" 
-                type="button"
-                onClick={row.feedback || row.rating ? () => handleOpenViewFeedback(row) :() => handleOpenFeedback(row)}
-            />
-            <Button 
-                label="View"
-                variant="primary" 
-                styleType="text" type="button" 
-                onClick={() => navigate(`/interviews/view/${row.id}/${row.interviewRoundNumber}`)}
-            />
-            <Button 
-                label="Edit" 
-                variant="primary" 
-                styleType="text" 
-                type="button" 
-                onClick={() => navigate(`/interviews/edit/${row.id}/${row.interviewRoundNumber}`)}
-            />
-            <Button 
-                label="Delete" 
-                variant="primary" 
-                styleType="text" 
-                type="button"
-                onClick={() => handleOpenDelete(row.interviewRoundId)}
-            />
+            <>
+                {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.FEEDBACK) &&
+                    <Button
+                        label={row.feedback || row.rating ? "View Feedback" : "Add Feedback"}
+                        variant="primary"
+                        styleType="text"
+                        type="button"
+                        onClick={row.feedback || row.rating ? () => handleOpenViewFeedback(row) : () => handleOpenFeedback(row)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.VIEW) &&
+                    <Button
+                        label="View"
+                        variant="primary"
+                        styleType="text" type="button"
+                        onClick={() => navigate(`/interviews/view/${row.id}/${row.interviewRoundNumber}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.UPDATE) &&
+                    <Button
+                        label="Edit"
+                        variant="primary"
+                        styleType="text"
+                        type="button"
+                        onClick={() => navigate(`/interviews/edit/${row.id}/${row.interviewRoundNumber}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.DELETE) &&
+                    <Button
+                        label="Delete"
+                        variant="primary"
+                        styleType="text"
+                        type="button"
+                        onClick={() => handleOpenDelete(row.interviewRoundId)}
+                    />
+                }
             </>
         )} />
 

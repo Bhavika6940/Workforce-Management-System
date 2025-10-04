@@ -13,6 +13,7 @@ import coverLetterReducer  from "../features/coverLetter/coverLetterSlice";
 import applicantEvaluationReducer  from "../features/applicantEvaluation/applicantEvaluationSlice";
 import interviewReducer from "../features/interview/interviewSlice";
 import dashboardReducer from "../features/dashboard/dashboardSlice";
+import permissionReducer from "../features/permission/permissionSlice";
 
 export const store = configureStore({
     reducer: {
@@ -22,6 +23,7 @@ export const store = configureStore({
         auth: authReducer,
         masterCode: masteCodeReducer,
         role: roleReducer,
+        permission: permissionReducer,
         menu: menuReducer,
         user: userReducer,
         job: jobReducer,

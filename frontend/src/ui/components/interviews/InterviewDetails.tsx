@@ -7,12 +7,15 @@ import Button from "../common/button/Button";
 import { useInterviewActions } from "../../../application/hooks/interview";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import type { RequestInterviewScheduleDto } from "../../../domain/dto/interview.dto";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
 
 const InterviewDetails = () => {
     const { id, roundNumber } = useParams<{ id: string; roundNumber: string}>();
     const { fetchInterview }  = useInterviewActions();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const { hasPermissions } = useAuthorization();
     const { selectedInterview, loading, error, message } = useAppSelector((state) => state.interview);
 
     useEffect(() => {
@@ -108,13 +111,15 @@ const InterviewDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/interviews`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/interviews/edit/${selectedInterview.id}/${selectedInterview.interviewRounds[0]?.interviewRoundNumber}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.INTERVIEWSCHEDULE.UPDATE) &&
+                            <Button 
+                                label="Edit" 
+                                styleType="contained" 
+                                variant="primary" 
+                                type="button" 
+                                onClick={() => navigate(`/interviews/edit/${selectedInterview.id}/${selectedInterview.interviewRounds[0]?.interviewRoundNumber}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
             </Paper>

@@ -8,6 +8,7 @@ using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
 using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Menus;
+using JobPortal.Application.Interfaces.Permissions;
 using JobPortal.Application.Interfaces.Reports;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Roles;
@@ -28,6 +29,7 @@ namespace JobPortal.Infrastructure.Services
         public IAuthRepository Auths { get; private set; }
         public IUserRepository Users { get; private set; }
         public IRoleRepository Roles { get; private set;  }
+        public IPermissionRepository Permissions { get; private set; }
         public IJobRepository Jobs { get; private set; }
         public IApplicantRepository Applicants { get; private set; }
         public IResumeRepository Resumes { get; private set; }
@@ -46,13 +48,14 @@ namespace JobPortal.Infrastructure.Services
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
             IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
             IRefreshTokenRepository refreshTokenRepository,IPasswordResetTokenRepository passwordResetTokenRepository, 
-            IMenuRepository menuRepository) 
+            IMenuRepository menuRepository, IPermissionRepository permissionRepository) 
         {
             _dbContext = dbContext;
             MasterCodes = masterCodes;
             Auths = auths;
             Users = userRepository;
             Roles = roleRepository;
+            Permissions = permissionRepository;
             Jobs = jobRepository;
             Applicants = applicantRepository;
             Resumes = resumeRepository;

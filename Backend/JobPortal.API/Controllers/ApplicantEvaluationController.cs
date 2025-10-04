@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace JobPortal.API.Controllers
 {
     /// <summary>
-    /// Handles applicantevaluations-related operations such as assigning, updating, deleting and retrieving applicant evaluations.
+    /// Handles applicant evaluations related operations such as assigning, updating, deleting and retrieving applicant evaluations.
     /// </summary>
     [EnableCors("allowSpecificOrigins")]
     [ApiController]
@@ -36,6 +36,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantEvaluationFilterDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of applicants evaluation with metadata</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.ApplicantEvaluation_ViewAll)]
         public async Task<IActionResult> GetAllApplicantEvaluation([FromQuery] ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
         {
             try
@@ -89,6 +90,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Applicant evaluation status and details</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.ApplicantEvaluation_View)]
         public async Task<IActionResult> GetApplicantEvaluation(int id)
         {
             try
@@ -116,6 +118,7 @@ namespace JobPortal.API.Controllers
         /// <param name="assignHiringManagerDto">Hiring manager id, job id and applicant id</param>
         /// <returns>Applicant Evaluation assigned id</returns>
         [HttpPost("assign")]
+        [HasPermission(Permission.ApplicantEvaluation_Assign)]
         public async Task<IActionResult> AssignHiringManager([FromBody] AssignHiringManagerDto assignHiringManagerDto)
         {
             try
@@ -143,6 +146,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateApplicantEvaluation">Id, Applicant id, job id and status</param>
         /// <returns>Applicant Id of applicant evaluation</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.ApplicantEvaluation_Update)]
         public async Task<IActionResult> UpdateApplicantEvaluation(UpdateApplicantEvaluationDto updateApplicantEvaluation)
         {
             try
@@ -170,6 +174,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant ID</param>
         /// <returns>Deleted applicant Id</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.ApplicantEvaluation_Delete)]
         public async Task<IActionResult> DeleteApplicantEvaluation(int id)
         {
             try
