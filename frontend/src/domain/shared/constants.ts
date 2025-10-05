@@ -1,10 +1,16 @@
+export const RoleConstant = {
+    Admin: "Admin",
+    HRManager: "HRManager",
+    HiringManager: "HiringManager",
+    Interviewer: "Interviewer"
+}
+
 export const MasterCodeTypeConstant = {
     JobStatus: "JobStatus",
     ApplicationStatus: "ApplicationStatus",
     ApplicantEvaluation: "ApplicantEvaluation",
     InterviewRound: "InterviewRound"
 } as const;
-
 
 export const MasterCodeIdConstant = {
     REJECTED_STATUS_ID: 111
@@ -18,7 +24,6 @@ export const DashboardConstant = {
    PendingInterviews: "PendingInterviews", 
    UpcomingInterviews: "UpcomingInterviews",
 } as const
-
 
 export const PERMISSIONSCONSTANT = {
     USER: {

@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { fetchAllFilterUserUseCase,  fetchAllUserUseCase, fetchUserUseCase, createUserUseCase, deleteUserUseCase, updateUserUseCase } from "../../domain/usecases/userUseCase";
+import { fetchAllFilterUserUseCase,  fetchUsersByRolesUseCase, fetchUserUseCase, createUserUseCase, deleteUserUseCase, updateUserUseCase } from "../../domain/usecases/userUseCase";
 import { useAppDispatch } from "../store/hook"
 import type { PaginatedApiParams } from "../../domain/shared/apiResponse";
 
@@ -12,8 +12,8 @@ export const useUserActions = () => {
         return await fetchAllFilterUserUseCase(dispatch, params);
     },[dispatch]);
 
-    const fetchAllUsers = useCallback(async() => {
-        return await fetchAllUserUseCase(dispatch);
+    const fetchUsersByRoles = useCallback(async(roleNames: string[]) => {
+        return await fetchUsersByRolesUseCase(dispatch, roleNames);
     }, [dispatch]);
 
     const fetchUser = useCallback(async(id: string) => {
@@ -32,5 +32,5 @@ export const useUserActions = () => {
         return await deleteUserUseCase(dispatch, id);
     },[dispatch]);
 
-    return {  fetchAllFilterUsers, fetchAllUsers, fetchUser, createUser, updateUser, deleteUser,  };
+    return {  fetchAllFilterUsers, fetchUsersByRoles, fetchUser, createUser, updateUser, deleteUser,  };
 }

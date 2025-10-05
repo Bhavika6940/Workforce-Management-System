@@ -326,7 +326,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             var serviceResult = Result<int>.Success(userId, message);
             
             _userServiceMock
-                .Setup(s => s.DeleteUsersync(userId))
+                .Setup(s => s.DeleteUserAsync(userId))
                 .ReturnsAsync(serviceResult);
             
             //Act
@@ -351,7 +351,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             var serviceResult = Result<int>.Fail(message);
             
             _userServiceMock
-                .Setup(s => s.DeleteUsersync(userId))
+                .Setup(s => s.DeleteUserAsync(userId))
                 .ReturnsAsync(serviceResult);
             
             //Act
@@ -373,7 +373,7 @@ namespace JobPortal.Tests.UnitTests.Controller
             string message = "Unexpected error";
             
             _userServiceMock
-                .Setup(s => s.DeleteUsersync(userId))
+                .Setup(s => s.DeleteUserAsync(userId))
                 .ThrowsAsync(new Exception(message));
             
             //Act

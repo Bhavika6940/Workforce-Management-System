@@ -45,9 +45,9 @@ namespace JobPortal.Application.Services
             return Result<PaginatedResponse<UserListDto>>.Success(result, "Users retrieved successfully.");
         }
 
-        public async Task<Result<List<GetAllUsersDto>>> GetAllUsersAsync()
+        public async Task<Result<List<GetAllUsersDto>>> GetUsersByRoleAsync(List<string> roleNames)
         {
-            var users = await _uow.Users.GetAllUsersAsync();
+            var users = await _uow.Users.GetUsersByRoleAsync(roleNames);
 
             if (users == null)
             {
@@ -166,7 +166,7 @@ namespace JobPortal.Application.Services
             return Result<int>.Success(user.Id,"User updated successfully.");
         }
 
-        public async Task<Result<int>> DeleteUsersync(int userId)
+        public async Task<Result<int>> DeleteUserAsync(int userId)
         {
             //Get user by user id and check if exists
             var user = await _uow.Users.GetByIdAsync(userId);

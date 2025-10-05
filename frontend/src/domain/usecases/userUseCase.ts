@@ -1,4 +1,4 @@
-import { fetchAllFilterUsers, fetchAllUsers, fetchUser, createUser, deleteUser, updateUser } from "../../application/features/user/userThunk";
+import { fetchAllFilterUsers, fetchUsersByRoles, fetchUser, createUser, deleteUser, updateUser } from "../../application/features/user/userThunk";
 import { userAddSchema, userEditSchema, type UserAddFormData, type UserEditFormData } from "../../domain/validations/userSchema";
 import type { PaginatedApiParams } from "../shared/apiResponse";
 
@@ -14,9 +14,9 @@ export const fetchAllFilterUserUseCase = async (dispatch: any,
     return {success: false, error: true, message: result.payload as string || "Failed to fetch user by id" };
 }
 
-export const fetchAllUserUseCase = async (dispatch: any) => {
+export const fetchUsersByRolesUseCase = async (dispatch: any, roleNames: string[]) => {
     //Dispatch thunk
-    const result = await dispatch(fetchAllUsers());
+    const result = await dispatch(fetchUsersByRoles(roleNames));
     if (fetchUser.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }

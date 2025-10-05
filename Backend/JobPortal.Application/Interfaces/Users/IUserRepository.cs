@@ -6,7 +6,7 @@ namespace JobPortal.Application.Interfaces.Users
     public interface IUserRepository
     {
         Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto);
-        Task<List<User>> GetAllUsersAsync();
+        Task<List<User>> GetUsersByRoleAsync(List<string> roleNames);
         Task<User> GetByUsernameAsync(string username);
         Task<User> GetByIdAsync(int id);
         Task<bool> IsRoleExistInUser(int id);

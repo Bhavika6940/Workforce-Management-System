@@ -16,6 +16,7 @@ import Button from '../common/button/Button';
 import ControlledSelect from '../common/select/ControlledSelect';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import ControlledInput from '../common/input/ControlledInput';
+import { RoleConstant } from '../../../domain/shared/constants';
 
 const InterviewAdd = () => {
 
@@ -24,8 +25,8 @@ const InterviewAdd = () => {
 
     const { showMessage } = useAppSnackbar();
     const { createInterview } = useInterviewActions();
-    const { fetchAllUsers } = useUserActions();
-    const { allUsers } = useAppSelector((state) => state.user);
+    const { fetchUsersByRoles } = useUserActions();
+    const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { evaluatedApplicants } = useAppSelector((state) => state.applicantEvaluation);
     const { selectedJob } = useAppSelector((state) => state.job);
     const { control, handleSubmit, setValue, watch  } = useForm<InterviewAddFormData>({
@@ -54,9 +55,9 @@ const InterviewAdd = () => {
     };
     
     useEffect(() => {
-        fetchAllUsers();
+        fetchUsersByRoles([RoleConstant.Interviewer]);
         dispatch(fetchAllEvaluatedApplicants());
-    }, [dispatch, fetchAllUsers]);
+    }, [dispatch, fetchUsersByRoles]);
 
     useEffect(() => {
         if (selectedApplicantId) {
@@ -93,7 +94,7 @@ const InterviewAdd = () => {
                     }
                     <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
-                            options={allUsers.map((user) => ({ label: user.fullName, value: user.id }))}
+                            options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
                     </Grid>   
                     <LocalizationProvider dateAdapter={AdapterDateFns}>

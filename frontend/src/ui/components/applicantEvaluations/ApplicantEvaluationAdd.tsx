@@ -11,15 +11,16 @@ import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { fetchAllLinkedJobApplicants } from '../../../application/features/applicant/applicantThunk';
 import { useUserActions } from '../../../application/hooks/user';
 import { useApplicantEvaluationActions } from '../../../application/hooks/applicantEvaluation';
+import { RoleConstant } from '../../../domain/shared/constants';
 
 const ApplicantEvaluationAdd = () => {
 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
-    const { fetchAllUsers } = useUserActions();
+    const { fetchUsersByRoles } = useUserActions();
     const { createApplicantEvaluation } = useApplicantEvaluationActions();
-    const { allUsers } = useAppSelector((state) => state.user);
+    const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { allLinkedJobApplicants } = useAppSelector((state) => state.applicant);
 
     const { control, handleSubmit, setValue, watch } = useForm<ApplicantEvaluationAddFormData>({
@@ -43,9 +44,9 @@ const ApplicantEvaluationAdd = () => {
     };
 
     useEffect(() => {
-        fetchAllUsers();
+        fetchUsersByRoles([RoleConstant.HiringManager]);
         dispatch(fetchAllLinkedJobApplicants());
-    }, [dispatch, fetchAllUsers]);
+    }, [dispatch, fetchUsersByRoles]);
 
     const selectedApplicantId = watch('applicantId');
 
@@ -61,7 +62,6 @@ const ApplicantEvaluationAdd = () => {
     }, [selectedApplicantId, allLinkedJobApplicants, setValue, dispatch])
 
     var job = allLinkedJobApplicants[0]?.job;
-    console.log(job);
 
     const jobDetails = [
         { label: "Job Code", value: job?.jobCode },
@@ -101,7 +101,7 @@ const ApplicantEvaluationAdd = () => {
                             control={control}
                             label="Choose Assigning User"
                             id='select-hiringManagerId'
-                            options={allUsers.map((user) => ({
+                            options={allUsersByRoles.map((user) => ({
                                 label: user.fullName,
                                 value: user.id
                             }))}

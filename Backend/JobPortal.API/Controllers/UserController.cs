@@ -60,15 +60,16 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
-        /// Get all users.
+        /// Get all users by roles.
         /// </summary>
-        /// <returns>Users details if found; otherwise not found result.</returns>
-        [HttpGet("get/all")]
-        public async Task<IActionResult> GetAllUsers()
+        /// <param name="roleNames">Role names to get all users.</param>
+        /// <returns>Users by role names if found; otherwise not found result.</returns>
+        [HttpGet("get/by-roles")]
+        public async Task<IActionResult> GetUsersByRoles([FromQuery] List<string> roleNames)
         {
             try
             {
-                var result = await _userService.GetAllUsersAsync();
+                var result = await _userService.GetUsersByRoleAsync(roleNames);
                 if (!result.IsSuccess)
                     return NotFound(ApiResponse<List<GetAllUsersDto>>.FailResponse(result.Message));
 
@@ -180,7 +181,7 @@ namespace JobPortal.API.Controllers
         {
             try
             {
-                var result = await _userService.DeleteUsersync(id);
+                var result = await _userService.DeleteUserAsync(id);
                 if (!result.IsSuccess)
                     return NotFound(ApiResponse<int>.FailResponse(result.Message));
 

@@ -21,10 +21,12 @@ namespace JobPortal.Infrastructure.Repositories
         }
 
         
-        public async Task<List<User>> GetAllUsersAsync()
+        public async Task<List<User>> GetUsersByRoleAsync(List<string> roleNames)
         {
-            var query = await _dbContext.Users
-             .Where(a => a.IsActive)
+            var query = await _dbContext.UserRoleMappings
+             .Where(urm => roleNames.Contains(urm.Role.Name) && urm.User.IsActive)
+             .Select(ur => ur.User)
+             .Distinct()
              .ToListAsync();
             return query;
         }
