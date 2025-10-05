@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
-import { deleteApplicantEvaluation, fetchAllApplicantEvaluations } from "../../../application/features/applicantEvaluation/applicantEvaluationThunk";
 import DataTableGrid from "../common/dataTableGrid/DataTableGrid";
 import Button from "../common/button/Button";
 import Input from "../common/input/Input";
@@ -13,22 +12,30 @@ import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useAuthorization } from "../../../application/hooks/useAuthorization";
 import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { useApplicantEvaluationActions } from "../../../application/hooks/applicantEvaluation";
 
 const ApplicantEvaluationsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const { hasPermissions } = useAuthorization();
+    const { fetchAllFilterApplicantEvaluations, deleteApplicantEvaluation } = useApplicantEvaluationActions();
     const {applicantEvaluations, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicantEvaluation);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantEvaluationId, setSelectedApplicantEvaluationId] = useState<number | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
-    }, [dispatch, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+        fetchAllFilterApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+    }, [dispatch,fetchAllFilterApplicantEvaluations, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
+
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
+    const numberedRows = applicantEvaluations.map((row, index) => ({
+        dataGridId: index + 1,
+        ...row
+    }))
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
         { field: 'hiringManagerName', headerName: 'Hiring Manager Name', width: 200 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 200 },
         { field: 'jobCode', headerName: 'Job Code', width: 200 },
@@ -52,14 +59,14 @@ const ApplicantEvaluationsList = () =>  {
 
     const handleConfirmDelete = async () => {
         if(!selectedApplicantEvaluationId) return;
-        const result = await dispatch(deleteApplicantEvaluation(selectedApplicantEvaluationId));
+        const result = await deleteApplicantEvaluation(selectedApplicantEvaluationId);
 
-        if(deleteApplicantEvaluation.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
-            dispatch(fetchAllApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize }));
+        if(result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
         } 
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
         setOpenDelete(false);
     }
@@ -94,7 +101,7 @@ const ApplicantEvaluationsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllApplicantEvaluationsDto>
-            rows={applicantEvaluations}
+            rows={numberedRows}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

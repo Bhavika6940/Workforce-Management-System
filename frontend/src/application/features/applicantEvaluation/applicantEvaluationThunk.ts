@@ -3,11 +3,11 @@ import { applicantEvaluationService } from "../../../infrastructure/services/app
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
 import type { CreateApplicantEvaluationDto, GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants } from "../../../domain/dto/applicantEvaluation.dto";
 
-export const fetchAllApplicantEvaluations = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>, PaginatedApiParams>(
+export const fetchAllFilterApplicantEvaluations = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>, PaginatedApiParams>(
     "applicantEvaluations/fetchAll",
     async (params, {rejectWithValue}) => {
         try {
-            return await applicantEvaluationService.getApplicantEvaluations(params);
+            return await applicantEvaluationService.getAllFilterApplicantEvaluations(params);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    

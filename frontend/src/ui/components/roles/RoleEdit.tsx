@@ -96,7 +96,7 @@ const RoleEdit = () => {
                                     key={p.permissionId}
                                     name={`permissions.${index}.isActive` as const} 
                                     control={control} 
-                                    label={`${p.name} - ${p.displayName}`}
+                                    label={`${p.name}`}
                                 />
                             </Grid>
                             ))

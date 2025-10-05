@@ -3,7 +3,7 @@ import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateAp
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantEvaluationService = {
-    async getApplicantEvaluations(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>> {
+    async getAllFilterApplicantEvaluations(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>> {
         const res = await api.get<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>>("/api/applicantEvaluation/get", {params});
         return res.data;
     },

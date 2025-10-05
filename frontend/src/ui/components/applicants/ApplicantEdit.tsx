@@ -76,8 +76,8 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
     <Box sx={{ px: 5, py: 1, display: "flex", justifyContent: "center", alignItems: "center" }}>
         <form onSubmit={handleSubmit(onSubmit)}>
             <Grid container spacing={2} rowSpacing={1}>
-                <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                <Grid size={{ xs: 12, md: 4 }} sx={{ display: 'none' }}>
+                    <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden" />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <ControlledInput name="firstName" control={control} label="First Name" required fullWidth/>
@@ -95,10 +95,12 @@ const ApplicantEdit: React.FC<ApplicantEditProps> = ({ id }) => {
                     <ControlledInput name="phone" control={control} label="Phone Number" required fullWidth/>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="technologyStack" control={control} label="Technology Stack" multiline={true} rows={4} required fullWidth/>
+                    <ControlledInput name="totalExperience" control={control} label="Total Experience" fullWidth/>
                 </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledInput name="totalExperience" control={control} label="Total Experience" required fullWidth/>
+                <Grid size={{ xs: 12, md: 8 }}>
+                    <ControlledInput name="technologyStack" control={control} label="Technology Stack" multiline={true} rows={2} required fullWidth/>
+                </Grid>
+                <Grid size={{ xs: 12, md: 12 }}>
                     <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
                 </Grid>
             </Grid>   

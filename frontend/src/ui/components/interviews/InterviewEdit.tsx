@@ -103,7 +103,7 @@ const InterviewEdit = () => {
                         Interview Details
                 </Typography>
                 </Grid>
-                <Grid size={{ xs: 12, md: 4 }} sx={{display: "none" }}>
+                <Grid size={{ xs: 12, md: 4 }} sx={{ display: "none" }}>
                     <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden"  />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>

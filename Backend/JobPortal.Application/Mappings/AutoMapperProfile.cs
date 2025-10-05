@@ -94,8 +94,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<FileResponseDto, Resume>().ReverseMap();
             CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
             CreateMap<ApplicantJobMapping, JobApplicantLinkDto>()
-                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
-                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"));
 
 
             //Applicant Evaluation Mapping

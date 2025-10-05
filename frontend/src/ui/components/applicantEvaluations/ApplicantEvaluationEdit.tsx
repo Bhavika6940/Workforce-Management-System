@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { fetchApplicantEvaluation, updateApplicantEvaluation } from '../../../application/features/applicantEvaluation/applicantEvaluationThunk';
 import { useNavigate, useParams } from 'react-router-dom';
 import { applicantEvaluationEditSchema, type ApplicantEvaluationEditFormData } from '../../../domain/validations/applicantEvaluationSchema';
 import { Box, Grid, Typography } from '@mui/material';
@@ -13,8 +12,8 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import Button from '../common/button/Button';
 import ControlledCheckbox from '../common/checkbox/ControlledCheckbox';
 import { MasterCodeTypeConstant, MasterCodeIdConstant } from '../../../domain/shared/constants';
-import type { EditApplicantEvaluationDto } from '../../../domain/dto/applicantEvaluation.dto';
 import { useMasterCodeActions } from '../../../application/hooks/masterCode';
+import { useApplicantEvaluationActions } from '../../../application/hooks/applicantEvaluation';
 
 
 const ApplicantEvaluationEdit = () => {
@@ -25,7 +24,7 @@ const ApplicantEvaluationEdit = () => {
     const { showMessage } = useAppSnackbar();
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
-    
+    const { fetchApplicantEvaluation, updateApplicantEvaluation } = useApplicantEvaluationActions();
     const { selectedApplicantEvaluation } = useAppSelector((state) => state.applicantEvaluation);
     const { control, handleSubmit, reset, watch } = useForm<ApplicantEvaluationEditFormData>({ resolver: zodResolver(applicantEvaluationEditSchema),
         defaultValues: {
@@ -37,31 +36,26 @@ const ApplicantEvaluationEdit = () => {
 
     const selectedStatus = watch('statusCodeId')
 
-    const onSubmit = async (data: ApplicantEvaluationEditFormData) => {
-        const payload: EditApplicantEvaluationDto = {
-            ...data,
-            rejectionReason: data.rejectionReason ?? '', 
-        }
-        
-        const result = await dispatch(updateApplicantEvaluation(payload));
-        if (updateApplicantEvaluation.fulfilled.match(reset)) {
-            showMessage(result.payload as string, "success");
+    const onSubmit = async (data: ApplicantEvaluationEditFormData) => {       
+        const result = await updateApplicantEvaluation(data);
+        if (result.success) {
+            showMessage(result.message, "success");
             navigate('/applicantEvaluations');
         }
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
     };
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchApplicantEvaluation(id));
+            fetchApplicantEvaluation(id);
         }
         fetchCodeTypeMasterCode(MasterCodeTypeConstant.ApplicantEvaluation);
         return () => {
             dispatch(clearSelectedApplicantEvaluation());
         };
-    }, [dispatch, fetchCodeTypeMasterCode, id]);
+    }, [dispatch, fetchApplicantEvaluation, fetchCodeTypeMasterCode, id]);
 
     useEffect(() => {
         if(selectedApplicantEvaluation) {
@@ -83,8 +77,8 @@ const ApplicantEvaluationEdit = () => {
                             Applicant Evaluation Details
                         </Typography>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                    <Grid size={{ xs: 12, md: 6 }} sx={{ display: "none" }}>
+                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden" />
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
                         <Box sx={{ minWidth: 350  }}>

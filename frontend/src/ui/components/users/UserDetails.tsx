@@ -51,7 +51,6 @@ const UserDetails = () => {
     }
 
     const userDetails = [
-        {label: "ID", value: selectedUser.id},
         {label: "Username", value: selectedUser.username},
         {label: "First Name", value: selectedUser.firstName},
         {label: "Last Name" , value: selectedUser.lastName},

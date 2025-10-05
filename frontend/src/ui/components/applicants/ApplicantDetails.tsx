@@ -102,7 +102,6 @@ const ApplicantDetails = () => {
     }
 
     const applicantDetails = [
-        {label: "ID", value: selectedApplicant.id},
         {label: "First Name", value: selectedApplicant.firstName},
         {label: "Middle Name", value: selectedApplicant.middleName},
         {label: "Last Name" , value: selectedApplicant.lastName},

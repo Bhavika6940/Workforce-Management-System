@@ -34,8 +34,14 @@ const JobsList = () =>  {
     const [openDelete, setOpenDelete] = useState(false);
     const [openChangeStatus, setOpenChangeStatus] = useState(false);
     
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
+    const numberedRows = jobs.map((row, index) => ({
+        dataGridId: index + 1,
+        ...row
+    }))
+
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'title', headerName: 'Title', width: 150 },
         { field: 'department', headerName: 'Department', width: 150 },
@@ -162,7 +168,7 @@ const JobsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllJobsDto>
-            rows={jobs}
+            rows={numberedRows}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

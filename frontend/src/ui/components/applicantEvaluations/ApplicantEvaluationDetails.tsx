@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchApplicantEvaluation } from "../../../application/features/applicantEvaluation/applicantEvaluationThunk";
 import { clearSelectedApplicantEvaluation } from "../../../application/features/applicantEvaluation/applicantEvaluationSlice";
 import { Box, Paper, Alert, Typography, Grid } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
@@ -8,22 +7,24 @@ import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import { useAuthorization } from "../../../application/hooks/useAuthorization";
 import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { useApplicantEvaluationActions } from "../../../application/hooks/applicantEvaluation";
 
 const ApplicantEvaluationDetails = () => {
     const { id } = useParams<{ id: string}>();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const { hasPermissions } = useAuthorization();
+    const { fetchApplicantEvaluation } = useApplicantEvaluationActions();
     const { selectedApplicantEvaluation, loading, error, message } = useAppSelector((state) => state.applicantEvaluation);
 
     useEffect(() => {
         if(id) {
-            dispatch(fetchApplicantEvaluation(id));
+            fetchApplicantEvaluation(id);
         }
         return () => {
             dispatch(clearSelectedApplicantEvaluation());
         };
-    }, [id, dispatch]);
+    }, [dispatch, fetchApplicantEvaluation, id]);
 
     if(loading) {
         return (
@@ -50,7 +51,6 @@ const ApplicantEvaluationDetails = () => {
     }
 
     const applicantEvaluationDetails = [
-        { label: 'ID', value: selectedApplicantEvaluation.id},
         { label: 'Hiring Manager Name', value: selectedApplicantEvaluation.hiringManagerName},
         { label: 'Applicant Name', value: selectedApplicantEvaluation.applicantName},
         { label: 'Job Code', value: selectedApplicantEvaluation.jobCode},

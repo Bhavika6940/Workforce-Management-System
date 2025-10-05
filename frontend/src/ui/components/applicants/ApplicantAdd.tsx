@@ -22,7 +22,7 @@ const ApplicantAdd = () => {
         email: '',
         phone: '',
         technologyStack: '',
-        totalExperience: '',
+        totalExperience: '0',
         resume: undefined,
         coverLetter: undefined
   }});

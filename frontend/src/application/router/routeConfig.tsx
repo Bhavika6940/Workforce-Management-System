@@ -31,7 +31,7 @@ import InterviewViewPage from '../../ui/pages/interviews/InterviewViewPage';
 import Dashboard from "../../ui/components/dashboard/Dashboard";
 import ProfilePage from "../../ui/pages/profile/ProfilePage";
 import ErrorPage from "../../ui/pages/errors/ErrorPage";
-import UnauthorizedPage from "../../ui/pages/unthorized/UnauthorizedPage";
+import UnauthorizedPage from "../../ui/pages/unauthorized/UnauthorizedPage";
 
 export interface AppRoute {
   path: string;

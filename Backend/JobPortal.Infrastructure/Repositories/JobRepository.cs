@@ -1,5 +1,6 @@
 ﻿using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.Jobs;
+using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.Jobs;
 using JobPortal.Domain.Entities.MasterCodes;
 using JobPortal.Infrastructure.Data;
@@ -66,8 +67,20 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<List<JobCodesDto>> GetAllAsync()
         {
             var query = await _dbContext.Jobs
-                .Where(a => a.IsActive)
-                .Select(j => new JobCodesDto { Id = j.Id, JobCode = j.JobCode })
+                .Where(j => j.IsActive)
+                .Select(j => new
+                {
+                    Job = j,
+                    LatestStatus = j.JobStatusMappings
+                        .OrderByDescending(jsm => jsm.ModifiedOn)
+                        .FirstOrDefault()
+                })
+                .Where(x => x.LatestStatus != null && x.LatestStatus.MasterCodeId == JobStatusCodes.Open)
+                .Select(j => new JobCodesDto 
+                { 
+                    Id = j.Job.Id, 
+                    JobCode = j.Job.JobCode
+                })
                 .ToListAsync();
             return query;
         }

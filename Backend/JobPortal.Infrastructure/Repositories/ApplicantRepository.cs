@@ -65,6 +65,8 @@ namespace JobPortal.Infrastructure.Repositories
         {
             var query = await _dbContext.ApplicantJobMappings
                 .Include(j => j.Job)
+                    .ThenInclude(jsm => jsm.JobStatusMappings)
+                    .ThenInclude(jsm => jsm.MasterCode)
                 .Include(a => a.Applicant)
                 .GroupBy(a => a.ApplicantId)
                 .Select(ajm => ajm.OrderByDescending(x => x.ModifiedOn).FirstOrDefault())

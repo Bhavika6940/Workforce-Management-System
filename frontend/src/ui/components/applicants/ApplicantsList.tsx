@@ -35,9 +35,14 @@ const ApplicantsList = () =>  {
     const [openTrackApplicant, setOpenTrackApplicant] = useState(false);
     const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
 
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
+    const numberedRows = applicants.map((row, index) => ({
+        dataGridId: index + 1,
+        ...row
+    }))
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
         { field: 'firstName', headerName: 'First Name', width: 150 },
         { field: 'middleName', headerName: 'Middle Name', width: 150 },
         { field: 'lastName', headerName: 'Last Name', width: 150 },
@@ -135,7 +140,6 @@ const ApplicantsList = () =>  {
     }
     
     const trackApplicantDetails = [
-        {label: "ID", value: trackSelectedApplicant?.applicantId},
         {label: "Applicant Name", value: trackSelectedApplicant?.applicantName},
         {label: "Job Code", value: trackSelectedApplicant?.jobCode},
         {label: "Status" , value: trackSelectedApplicant?.status},
@@ -181,7 +185,7 @@ const ApplicantsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllFilterApplicantsDto>
-            rows={applicants}
+            rows={numberedRows}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

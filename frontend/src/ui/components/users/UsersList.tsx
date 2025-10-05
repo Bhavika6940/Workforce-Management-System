@@ -24,8 +24,14 @@ const UsersList = () =>  {
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
+    const numberedRows = users.map((row, index) => ({
+        dataGridId: index + 1,
+        ...row
+    }))
+
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'ID', width: 50 },
         { field: 'username', headerName: 'Username', width: 200 },
         { field: 'firstName', headerName: 'First Name', width: 200 },
         { field: 'lastName', headerName: 'Last Name', width: 200 },
@@ -96,7 +102,7 @@ const UsersList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllFilterUsersDto>
-            rows={users}
+            rows={numberedRows}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

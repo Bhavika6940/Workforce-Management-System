@@ -52,7 +52,6 @@ const JobDetails = () => {
     }
 
     const jobDetails = [
-        {label: "ID", value: selectedJob.id},
         {label: "Job Code", value: selectedJob.jobCode},
         {label: "Title", value: selectedJob.title},
         {label: "Department" , value: selectedJob.department},
