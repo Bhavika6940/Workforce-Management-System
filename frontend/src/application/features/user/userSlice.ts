@@ -1,10 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllFilterUsers, createUser, updateUser, deleteUser, fetchUser, fetchAllUsers } from "./userThunk";
+import { fetchAllFilterUsers, createUser, updateUser, deleteUser, fetchUser, fetchUsersByRoles } from "./userThunk";
 import type { GetAllFilterUsersDto, GetAllUsersDto, GetUserDto } from "../../../domain/dto/user.dto";
 
 export interface UserState {
     users: GetAllFilterUsersDto[];
-    allUsers: GetAllUsersDto[];
+    allUsersByRoles: GetAllUsersDto[];
     selectedUser: GetUserDto | null;
     selectedId: number;
     totalCount: number;
@@ -21,7 +21,7 @@ export interface UserState {
 
 export const initialState: UserState = {
     users: [],
-    allUsers: [],
+    allUsersByRoles: [],
     selectedUser: null,
     selectedId: 0,
     totalCount: 0,
@@ -74,19 +74,19 @@ const userSlice = createSlice({
             state.error = true;
             state.message = action.payload as string;
         })
-        //Fetch All Users
-        .addCase(fetchAllUsers.pending, (state) => {
+        //Fetch Users By Roles
+        .addCase(fetchUsersByRoles.pending, (state) => {
             state.loading = true;
             state.error = false;
             state.success = false;
             state.message = null;
         })
-        .addCase(fetchAllUsers.fulfilled, (state, action) => {
+        .addCase(fetchUsersByRoles.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
-            state.allUsers = action.payload.data;
+            state.allUsersByRoles = action.payload.data;
         })
-        .addCase(fetchAllUsers.rejected, (state, action) => {
+        .addCase(fetchUsersByRoles.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

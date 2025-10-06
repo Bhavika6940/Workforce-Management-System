@@ -35,6 +35,7 @@ namespace JobPortal.API.Controllers
         /// <param name="masterCodeFiltersDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of master codes with metadata.</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.MasterCode_ViewAll)]
         public async Task<IActionResult> GetAllMasterCodes([FromQuery] MasterCodeFiltersDto masterCodeFiltersDto)
         {
             try
@@ -64,6 +65,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Master Code ID.</param>
         /// <returns>Master code details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.MasterCode_View)]
         public async Task<IActionResult> GetByMasterCodeId(int id)
         {
             try
@@ -144,6 +146,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createMasterCodeDto">Master code id, code type, code name and display name.</param>
         /// <returns>Id of the newly added master code.</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.MasterCode_Create)]
         public async Task<IActionResult> AddMasterCode([FromBody] CreateMasterCodeDto createMasterCodeDto)
         {
             try
@@ -172,6 +175,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateMasterCodeDto">Master code id, display name and sort order.</param>
         /// <returns>Updated master code id.</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.MasterCode_Update)]
         public async Task<IActionResult> UpdateMasterCode([FromBody] UpdateMasterCodeDto updateMasterCodeDto)
         {
             try
@@ -197,9 +201,10 @@ namespace JobPortal.API.Controllers
         /// <summary>
         /// Delete master code by using id
         /// </summary>
-        /// <param name="id">Mastercode id.</param>
+        /// <param name="id">Master code id.</param>
         /// <returns>Deleted master code id.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.MasterCode_Delete)]
         public async Task<IActionResult> DeleteMasterCode(int id)
         {
             try

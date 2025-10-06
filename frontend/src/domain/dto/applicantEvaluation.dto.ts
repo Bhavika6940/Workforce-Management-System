@@ -1,3 +1,5 @@
+import type { GetJobDto } from "./job.dto";
+
 export interface GetAllApplicantEvaluationsDto {
     id: number;
     hiringManagerName: string;
@@ -10,8 +12,7 @@ export interface GetAllApplicantEvaluationsDto {
 export interface GetAllEvaluatedApplicants {
     applicantId: number;
     applicantName: string;
-    jobId: number;
-    jobCode: string;
+    job: GetJobDto;
 }
 
 export interface GetApplicantEvaluationDto {

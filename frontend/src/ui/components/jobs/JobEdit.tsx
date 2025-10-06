@@ -76,8 +76,8 @@ const JobEdit = () => {
                             Job Details
                         </Typography>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                    <Grid size={{ xs: 12, md: 4 }} sx={{display: 'none' }}>
+                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden" />
                     </Grid>
                    <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="jobCode" control={control} label="Job Code" disabled required fullWidth/>

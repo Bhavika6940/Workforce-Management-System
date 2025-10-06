@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllApplicantEvaluations, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation, fetchApplicantEvaluation, fetchAllEvaluatedApplicants } from "./applicantEvaluationThunk";
+import { fetchAllFilterApplicantEvaluations, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation, fetchApplicantEvaluation, fetchAllEvaluatedApplicants } from "./applicantEvaluationThunk";
 import type { GetAllApplicantEvaluationsDto, GetAllEvaluatedApplicants, GetApplicantEvaluationDto } from "../../../domain/dto/applicantEvaluation.dto";
 
 export interface ApplicantEvaluationState {
@@ -56,10 +56,10 @@ const applicantEvaluationSlice = createSlice({
     extraReducers: (builder) => {
         builder
         //Fetch All
-        .addCase(fetchAllApplicantEvaluations.pending, (state) => {
+        .addCase(fetchAllFilterApplicantEvaluations.pending, (state) => {
             state.loading = true;
         })
-        .addCase(fetchAllApplicantEvaluations.fulfilled, (state, action) => {
+        .addCase(fetchAllFilterApplicantEvaluations.fulfilled, (state, action) => {
             state.loading = false;
             state.success = true;
 
@@ -69,7 +69,7 @@ const applicantEvaluationSlice = createSlice({
             state.pageNumber =apiData.pageNumber;
             state.pageSize = apiData.pageSize;
         })
-        .addCase(fetchAllApplicantEvaluations.rejected, (state, action) => {
+        .addCase(fetchAllFilterApplicantEvaluations.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

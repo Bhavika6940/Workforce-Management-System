@@ -11,18 +11,27 @@ import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useUserActions } from "../../../application/hooks/user";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const UsersList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
+    const { hasPermissions } = useAuthorization();
     const { deleteUser, fetchAllFilterUsers }  = useUserActions();
     const {users, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.user);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
+    //Data Grid Columns (Show ID's on grid as incremented numbers) 
+    const numberedRows = users.map((row, index) => ({
+        dataGridId: index + 1,
+        ...row
+    }))
+
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'username', headerName: 'Username', width: 200 },
         { field: 'firstName', headerName: 'First Name', width: 200 },
         { field: 'lastName', headerName: 'Last Name', width: 200 },
@@ -69,15 +78,17 @@ const UsersList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Users</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
-                <Button 
-                    label="Add New" 
-                    styleType="contained" 
-                    variant="primary" 
-                    type="button" 
-                    onClick={() => navigate("/users/add")}
-                />
-            </Grid>
+            {hasPermissions(PERMISSIONSCONSTANT.USER.CREATE) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+                    <Button 
+                        label="Add New" 
+                        styleType="contained" 
+                        variant="primary" 
+                        type="button" 
+                        onClick={() => navigate("/users/add")}
+                    />
+                </Grid>
+            }
         </Grid>
 
         <Input  
@@ -91,7 +102,7 @@ const UsersList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllFilterUsersDto>
-            rows={users}
+            rows={numberedRows}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}
@@ -99,15 +110,33 @@ const UsersList = () =>  {
             onPageChange={handlePageChange}
             actions={(row) => (
             <>
-                <Button label="View" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/users/view/${row.id}`)}
-                />
-                <Button label="Edit" variant="primary" styleType="text" type="button" 
-                    onClick={() => navigate(`/users/edit/${row.id}`)}
-                />
-                <Button label="Delete" variant="primary" styleType="text" type="button"
-                    onClick={() => handleOpenDelete(row.id)}
-                />
+                {hasPermissions(PERMISSIONSCONSTANT.USER.VIEW) &&
+                    <Button 
+                        label="View" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button" 
+                        onClick={() => navigate(`/users/view/${row.id}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.USER.EDIT) &&
+                    <Button 
+                        label="Edit" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button" 
+                        onClick={() => navigate(`/users/edit/${row.id}`)}
+                    />
+                }
+                {hasPermissions(PERMISSIONSCONSTANT.USER.DELETE) &&
+                    <Button 
+                        label="Delete" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenDelete(row.id)}
+                    />
+                } 
             </>
         )} />
 

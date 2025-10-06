@@ -36,6 +36,7 @@ namespace JobPortal.API.Controllers
         /// <param name="interviewFilterDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of interview schedules with metadata.</returns>
         [HttpGet("all/get")]
+        [HasPermission(Permission.InterviewSchedule_ViewAll)]
         public async Task<IActionResult> GetAllInterviewSchedule([FromQuery] InterviewFilterDto interviewFilterDto)
         {
             try
@@ -65,6 +66,7 @@ namespace JobPortal.API.Controllers
         /// <param name="requestInterviewScheduleDto">Applicant id, job id</param>
         /// <returns>Interview schedule and round details</returns>
         [HttpPost("get")]
+        [HasPermission(Permission.InterviewSchedule_View)]
         public async Task<IActionResult> GetInterviewSchedules([FromBody] RequestInterviewScheduleDto requestInterviewScheduleDto)
         {
             try
@@ -92,6 +94,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createInterviewScheduleDto">Applicant id, job id, interviewer id and details</param>
         /// <returns>Created interview schedule round id</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.InterviewSchedule_Create)]
         public async Task<IActionResult> ScheduleInterview([FromBody] CreateInterviewScheduleDto createInterviewScheduleDto)
         {
             try
@@ -119,6 +122,7 @@ namespace JobPortal.API.Controllers
         /// <param name="addRoundFeedbackDto">Applicant id, job id and round number</param>
         /// <returns>Interview round id</returns>
         [HttpPost("add/feedback")]
+        [HasPermission(Permission.InterviewSchedule_Feedback)]
         public async Task<IActionResult> AddRoundFeedbackAndRating(AddRoundFeedbackDto addRoundFeedbackDto)
         {
             try
@@ -146,6 +150,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateInterviewRoundDto">Interview round id, Interviewer id and interview date, details and status code id </param>
         /// <returns>Updated interview round id</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.InterviewSchedule_Update)]
         public async Task<IActionResult> UpdateInterviewRound([FromBody] UpdateInterviewRoundDto updateInterviewRoundDto)
         {
             try
@@ -173,6 +178,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">Interview round id.</param>
         /// <returns>Deleted interview round id.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.InterviewSchedule_Delete)]
         public async Task<IActionResult> DeleteInterviewRound(int id)
         {
             try

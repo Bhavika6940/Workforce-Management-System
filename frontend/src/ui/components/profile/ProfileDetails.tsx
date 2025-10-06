@@ -1,36 +1,36 @@
 import { Box, Grid, Typography } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
 import { useEffect } from "react";
-import { fetchUser } from "../../../application/features/user/userThunk";
 import { clearSelectedUser } from "../../../application/features/user/userSlice";
 import { getUserFromToken } from "../../../infrastructure/api/decodeToken";
+import { useAccountActions } from "../../../application/hooks/account";
 
 const ProfileDetails = () => {
+    const dispatch = useAppDispatch();
+
     const user = getUserFromToken();
     const id = user?.id;
-    const dispatch = useAppDispatch();
-    const { selectedUser } = useAppSelector((state) => state.user);
+    const { fetchUserProfile } = useAccountActions();
+    const { selectedUserProfile } = useAppSelector((state) => state.account);
     
      useEffect(() => {
           if(id) {
-              dispatch(fetchUser(id));
+              fetchUserProfile(id);
           }
           return () => {
               dispatch(clearSelectedUser());
           };
-      }, [id, dispatch]);
+      }, [dispatch, fetchUserProfile, id]);
     
     const userDetails = [
-        {label: "Id", value: selectedUser?.id},
-        {label: "Username", value: selectedUser?.username},
-        {label: "First Name", value: selectedUser?.firstName},
-        {label: "Last Name" , value: selectedUser?.lastName},
-        {label: "Email", value: selectedUser?.email},
-        {label: "Roles", value: selectedUser?.roles.map(r => r.displayName).join(",") },
+        {label: "Username", value: selectedUserProfile?.username},
+        {label: "Email", value: selectedUserProfile?.email},
+        {label: "First Name", value: selectedUserProfile?.firstName},
+        {label: "Last Name" , value: selectedUserProfile?.lastName},
+        {label: "Roles", value: selectedUserProfile?.roles.map(r => r.displayName).join(",") },
     ];
 
-
-return (
+    return (
     <Box>
         <Grid>
             <Typography variant="subtitle1" color="text.primary" sx={{ pb: 3 }}>Bio & OtherDetails</Typography>

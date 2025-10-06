@@ -72,8 +72,14 @@ const UserAdd = () => {
                     <ControlledInput name="email" control={control} label="Email" type="email" required fullWidth/>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                    <ControlledSelect name="roleIds" control={control} label="Roles" id='multi-select' multiple={true}
+                    <ControlledSelect 
+                        name="roleIds"
+                        control={control} 
+                        label="Roles" 
+                        id='multi-select' 
+                        multiple={true}
                         options={roles.map((role) => ({ label: role.displayName, value: role.id }))}
+                        required
                     />
                 </Grid>
             </Grid>   

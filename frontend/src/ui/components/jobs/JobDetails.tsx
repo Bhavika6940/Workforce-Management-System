@@ -6,6 +6,8 @@ import { useAppDispatch, useAppSelector } from "../../../application/store/hook"
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import { useJobActions } from "../../../application/hooks/job";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const JobDetails = () => {
     const navigate = useNavigate();
@@ -13,6 +15,7 @@ const JobDetails = () => {
     const { id } = useParams<{ id: string}>();
 
     const { fetchJob } = useJobActions(); 
+    const { hasPermissions } = useAuthorization();
     const { selectedJob, loading, error, message } = useAppSelector((state) => state.job);
 
     useEffect(() => {
@@ -49,7 +52,6 @@ const JobDetails = () => {
     }
 
     const jobDetails = [
-        {label: "ID", value: selectedJob.id},
         {label: "Job Code", value: selectedJob.jobCode},
         {label: "Title", value: selectedJob.title},
         {label: "Department" , value: selectedJob.department},
@@ -98,13 +100,15 @@ const JobDetails = () => {
                         type="button" 
                         onClick={() => navigate(`/jobs`)}    
                     />
-                    <Button 
-                        label="Edit" 
-                        styleType="contained" 
-                        variant="primary" 
-                        type="button" 
-                        onClick={() => navigate(`/jobs/edit/${selectedJob.id}`)}
-                    />                 
+                    {hasPermissions(PERMISSIONSCONSTANT.JOB.EDIT) &&
+                        <Button
+                            label="Edit"
+                            styleType="contained"
+                            variant="primary"
+                            type="button"
+                            onClick={() => navigate(`/jobs/edit/${selectedJob.id}`)}
+                        />
+                    }               
                     </Box>
                 </Grid>
             </Paper>

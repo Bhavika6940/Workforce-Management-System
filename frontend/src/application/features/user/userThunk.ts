@@ -15,11 +15,11 @@ export const fetchAllFilterUsers = createAsyncThunk<ApiResponse<PaginatedRespons
     }
 );
 
-export const fetchAllUsers = createAsyncThunk<ApiResponse<GetAllUsersDto[]>>(
-    "users/fetchAllUsers",
-    async (_, {rejectWithValue}) => {
+export const fetchUsersByRoles = createAsyncThunk<ApiResponse<GetAllUsersDto[]>, string[]>(
+    "users/fetchUsersByRoles",
+    async (roleNames, {rejectWithValue}) => {
         try {
-           return await userService.getAllUsers();
+           return await userService.getUsersByRoles(roleNames);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    

@@ -16,7 +16,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import { useUserActions } from '../../../application/hooks/user';
 import ControlledSelect from '../common/select/ControlledSelect';
-import { MasterCodeTypeConstant } from '../../../domain/shared/constants';
+import { MasterCodeTypeConstant, RoleConstant } from '../../../domain/shared/constants';
 import { useMasterCodeActions } from '../../../application/hooks/masterCode';
 
 const InterviewEdit = () => {
@@ -26,10 +26,10 @@ const InterviewEdit = () => {
     const { id, roundNumber } = useParams<{ id: string; roundNumber: string}>();
     const { showMessage } = useAppSnackbar();
     const { updateInterview, fetchInterview }  = useInterviewActions();
-    const { fetchAllUsers } = useUserActions();
+    const { fetchUsersByRoles } = useUserActions();
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { selectedInterview } = useAppSelector((state) => state.interview);
-    const { allUsers } = useAppSelector((state) => state.user);
+    const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
     const { control, handleSubmit, reset } = useForm<InterviewEditFormData>({ 
         resolver: zodResolver(interviewEditSchema),
@@ -62,14 +62,14 @@ const InterviewEdit = () => {
         };
 
         if(requestDto) {
-            fetchAllUsers();
+            fetchUsersByRoles([RoleConstant.Interviewer]);
             fetchCodeTypeMasterCode(MasterCodeTypeConstant.InterviewRound);
             fetchInterview(requestDto);
         }
         return () => {
             dispatch(clearSelectedInterview());
         };
-    }, [dispatch, fetchAllUsers, fetchCodeTypeMasterCode, fetchInterview, id, roundNumber]);
+    }, [dispatch, fetchUsersByRoles, fetchCodeTypeMasterCode, fetchInterview, id, roundNumber]);
 
     useEffect(() => {
         if(selectedInterview) {
@@ -103,13 +103,13 @@ const InterviewEdit = () => {
                         Interview Details
                 </Typography>
                 </Grid>
-                <Grid size={{ xs: 12, md: 4 }} sx={{display: "none" }}>
+                <Grid size={{ xs: 12, md: 4 }} sx={{ display: "none" }}>
                     <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden"  />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <Box sx={{ minWidth: 350  }}>
                         <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
-                            options={allUsers.map((user) => ({ label: user.fullName, value: user.id }))}
+                            options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
                     </Box>
                 </Grid>

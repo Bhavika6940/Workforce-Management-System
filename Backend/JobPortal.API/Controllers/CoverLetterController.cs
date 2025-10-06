@@ -34,6 +34,8 @@ namespace JobPortal.API.Controllers
         /// <param name="fileUploadDto">Upload CoverLetter</param>
         /// <returns>Uploaded cover letter file id</returns>
         [HttpPost("upload")]
+        //[HasPermission(Permission.CoverLetter_Upload)]
+
         public async Task<IActionResult> UploadCoverLetter([FromForm] FileUploadDto fileUploadDto)
         {
             try
@@ -61,6 +63,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Cover letter file and filename in headers; otherwise return not found</returns>
         [HttpGet("view/{applicantId}")]
+        [HasPermission(Permission.CoverLetter_View)]
         public async Task<IActionResult> ViewCoverLetter(int applicantId)
         {
             try
@@ -89,6 +92,7 @@ namespace JobPortal.API.Controllers
         /// <param name="applicantId">Applicant id</param>
         /// <returns>Downloads cover letter, get file name in header; otherwise return not found</returns>
         [HttpGet("download/{applicantId}")]
+        [HasPermission(Permission.CoverLetter_Download)]
         public async Task<IActionResult> DownloadCoverLetter(int applicantId)
         {
             try

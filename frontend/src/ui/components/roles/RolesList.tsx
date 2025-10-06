@@ -8,6 +8,8 @@ import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Checkbox from "../common/checkbox/Checkbox";
 import { useRoleActions } from "../../../application/hooks/role";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const RolesList = () =>  {
     const dispatch = useAppDispatch();
@@ -15,6 +17,7 @@ const RolesList = () =>  {
 
     const { showMessage } = useAppSnackbar();
     const { fetchAllRoles, deleteRole } = useRoleActions();
+    const { hasPermissions } = useAuthorization();
     const {roles} = useAppSelector((state) =>state.role);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
@@ -53,7 +56,8 @@ const RolesList = () =>  {
             <Grid size={{ xs: 12, md: 6 }}>
                 <Typography variant="h6" >Roles</Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
+            {hasPermissions(PERMISSIONSCONSTANT.ROLE.CREATE) &&
+                <Grid size={{ xs: 12, md: 6 }} className="textAlignResponsive">
                 {/* 
                     <Button 
                         label="Add New" 
@@ -63,7 +67,9 @@ const RolesList = () =>  {
                         onClick={() => navigate("/roles/add")}
                     />
                 */}
-            </Grid>
+            </Grid> 
+            }
+           
         </Grid>
 
         {roles && roles.map(role => (
@@ -78,7 +84,7 @@ const RolesList = () =>  {
                         : (role?.permissions?.map(permission => (
                             <Grid size={{ xs: 12, md: 4 }} >
                                 <Checkbox
-                                    label={`${permission.name} - ${permission.displayName}`}
+                                    label={permission.displayName}
                                     key={permission.permissionId}
                                     disabled={true} 
                                     checked={permission.isActive}      
@@ -89,15 +95,33 @@ const RolesList = () =>  {
                         }
                     </Grid>
                     <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "left", alignItems:"center"}}>
-                        <Button label="View" variant="primary" styleType="contained" type="button" 
+                        {hasPermissions(PERMISSIONSCONSTANT.ROLE.VIEW) &&
+                        <Button 
+                            label="View"
+                            variant="primary" 
+                            styleType="contained" 
+                            type="button" 
                             onClick={() => navigate(`/roles/view/${role.id}`)}
                         />
-                        <Button label="Edit" variant="primary" styleType="contained" type="button" 
-                            onClick={() => navigate(`/roles/edit/${role.id}`)}
-                        />
-                        <Button label="Delete" variant="primary" styleType="contained" type="button"
-                            onClick={() => handleOpenDelete(role.id)}
-                        />
+                        }
+                        {hasPermissions(PERMISSIONSCONSTANT.ROLE.UPDATE) &&
+                            <Button 
+                                label="Edit" 
+                                variant="primary" 
+                                styleType="contained" 
+                                type="button" 
+                                onClick={() => navigate(`/roles/edit/${role.id}`)}
+                            />
+                        }
+                        {hasPermissions(PERMISSIONSCONSTANT.ROLE.DELETE) &&
+                            <Button 
+                                label="Delete" 
+                                variant="primary" 
+                                styleType="contained" 
+                                type="button"
+                                onClick={() => handleOpenDelete(role.id)}
+                            />
+                        }
                     </Box>
                 </AccordionDetails>
             </Accordion>

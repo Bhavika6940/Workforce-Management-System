@@ -6,12 +6,15 @@ import { useAppDispatch, useAppSelector } from "../../../application/store/hook"
 import Button from "../common/button/Button";
 import { useUserActions } from "../../../application/hooks/user";
 import CircularLoader from "../common/circularLoader/CircularLoader";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const UserDetails = () => {
     const { id } = useParams<{ id: string}>();
     const { fetchUser }  = useUserActions();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const { hasPermissions } = useAuthorization();
     const { selectedUser, loading, error, message } = useAppSelector((state) => state.user);
 
     useEffect(() => {
@@ -48,7 +51,6 @@ const UserDetails = () => {
     }
 
     const userDetails = [
-        {label: "ID", value: selectedUser.id},
         {label: "Username", value: selectedUser.username},
         {label: "First Name", value: selectedUser.firstName},
         {label: "Last Name" , value: selectedUser.lastName},
@@ -86,13 +88,15 @@ const UserDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/users`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.USER.EDIT) &&
+                            <Button 
+                                label="Edit" 
+                                styleType="contained" 
+                                variant="primary" 
+                                type="button" 
+                                onClick={() => navigate(`/users/edit/${selectedUser.id}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
             </Paper>

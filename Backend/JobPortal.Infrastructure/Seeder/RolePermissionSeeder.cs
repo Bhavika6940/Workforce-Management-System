@@ -5,15 +5,19 @@ namespace JobPortal.Infrastructure.Seeder
 {
     public static class RolePermissionSeeder
     {
+        public static List<Role> Roles => new()
+        {
+              new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
+        };
+
         public static void SeedRolePermissionMappings(ModelBuilder modelBuilder)
         {
-            //Roles
-            modelBuilder.Entity<Role>().HasData(
-                  new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
-            );
+
+            //Roles list added
+            modelBuilder.Entity<Role>().HasData(Roles);
 
             //User RolePermissionMapping
             modelBuilder.Entity<RolePermissionMapping>().HasData(
@@ -76,7 +80,6 @@ namespace JobPortal.Infrastructure.Seeder
                 new RolePermissionMapping { Id = 33, RoleId = 1, PermissionId = 33, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
                 new RolePermissionMapping { Id = 34, RoleId = 1, PermissionId = 34, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
                 new RolePermissionMapping { Id = 35, RoleId = 1, PermissionId = 35, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
-
             );
 
             //Role RolePermissionMapping
@@ -90,18 +93,20 @@ namespace JobPortal.Infrastructure.Seeder
 
             //Applicant evaluations RolePermissionMapping
             modelBuilder.Entity<RolePermissionMapping>().HasData(
-                new RolePermissionMapping { Id = 41, RoleId = 1, PermissionId = 41, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-                new RolePermissionMapping { Id = 42, RoleId = 1, PermissionId = 42, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-                new RolePermissionMapping { Id = 43, RoleId = 1, PermissionId = 43, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-                new RolePermissionMapping { Id = 44, RoleId = 1, PermissionId = 44, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-                new RolePermissionMapping { Id = 45, RoleId = 1, PermissionId = 45, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
+                new RolePermissionMapping { Id = 41, RoleId = 3, PermissionId = 41, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+                new RolePermissionMapping { Id = 42, RoleId = 3, PermissionId = 42, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+                new RolePermissionMapping { Id = 43, RoleId = 3, PermissionId = 43, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+                new RolePermissionMapping { Id = 44, RoleId = 3, PermissionId = 44, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+                new RolePermissionMapping { Id = 45, RoleId = 3, PermissionId = 45, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
             );
 
             //Others
             modelBuilder.Entity<RolePermissionMapping>().HasData(
                new RolePermissionMapping { Id = 46, RoleId = 1, PermissionId = 8, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
                new RolePermissionMapping { Id = 47, RoleId = 4, PermissionId = 27, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-               new RolePermissionMapping { Id = 48, RoleId = 1, PermissionId = 31, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
+               new RolePermissionMapping { Id = 48, RoleId = 1, PermissionId = 31, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+               new RolePermissionMapping { Id = 49, RoleId = 1, PermissionId = 46, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+               new RolePermissionMapping { Id = 50, RoleId = 2, PermissionId = 11, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now }
             );
         }
     }

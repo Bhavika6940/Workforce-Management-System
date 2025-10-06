@@ -1,5 +1,8 @@
 export const ROUTES = {
+    //Common
     ROOT :"/",
+    UNAUTHORIZED :"/unauthorized",
+    ERROR :"/error",
     LOGIN : "/login",
     FORGOT_PASSWORD : "/forgot-password",
     RESET_PASSWORD : "/reset-password",

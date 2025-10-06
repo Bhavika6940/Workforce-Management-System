@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
-import { createApplicantEvaluation } from '../../../application/features/applicantEvaluation/applicantEvaluationThunk';
 import { useNavigate } from 'react-router-dom';
 import { applicantEvaluationAddSchema, type ApplicantEvaluationAddFormData } from '../../../domain/validations/applicantEvaluationSchema';
 import { Box, Grid, Paper, Typography } from '@mui/material';
@@ -11,17 +10,18 @@ import ControlledSelect from '../common/select/ControlledSelect';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { fetchAllLinkedJobApplicants } from '../../../application/features/applicant/applicantThunk';
 import { useUserActions } from '../../../application/hooks/user';
-import { fetchJob } from '../../../application/features/job/jobThunk';
+import { useApplicantEvaluationActions } from '../../../application/hooks/applicantEvaluation';
+import { RoleConstant } from '../../../domain/shared/constants';
 
 const ApplicantEvaluationAdd = () => {
 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
-    const { fetchAllUsers } = useUserActions();
-    const { allUsers } = useAppSelector((state) => state.user);
+    const { fetchUsersByRoles } = useUserActions();
+    const { createApplicantEvaluation } = useApplicantEvaluationActions();
+    const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { allLinkedJobApplicants } = useAppSelector((state) => state.applicant);
-    const { selectedJob } = useAppSelector((state) => state.job);
 
     const { control, handleSubmit, setValue, watch } = useForm<ApplicantEvaluationAddFormData>({
         resolver: zodResolver(applicantEvaluationAddSchema),
@@ -33,20 +33,20 @@ const ApplicantEvaluationAdd = () => {
     });
 
     const onSubmit = async (data: ApplicantEvaluationAddFormData) => {
-        const result = await dispatch(createApplicantEvaluation(data));
-        if (createApplicantEvaluation.fulfilled.match(result)) {
-            showMessage(result.payload.message, "success");
+        const result = await createApplicantEvaluation(data);
+        if (result.success) {
+            showMessage(result.message, "success");
             navigate('/applicantEvaluations');
         }
         else {
-            showMessage(result.payload as string, "error");
+            showMessage(result.message, "error");
         }
     };
 
     useEffect(() => {
-        fetchAllUsers();
+        fetchUsersByRoles([RoleConstant.HiringManager]);
         dispatch(fetchAllLinkedJobApplicants());
-    }, [dispatch, fetchAllUsers]);
+    }, [dispatch, fetchUsersByRoles]);
 
     const selectedApplicantId = watch('applicantId');
 
@@ -56,21 +56,20 @@ const ApplicantEvaluationAdd = () => {
                 (a) => a.applicantId === selectedApplicantId
             )
             if (mapping) {
-                dispatch(fetchJob(String(mapping.jobId)));
-                setValue("jobId", mapping.jobId);
+                setValue("jobId", mapping.job.id);
             }
         }
     }, [selectedApplicantId, allLinkedJobApplicants, setValue, dispatch])
 
+    var job = allLinkedJobApplicants[0]?.job;
     const jobDetails = [
-        { label: "ID", value: selectedJob?.id },
-        { label: "Job Code", value: selectedJob?.jobCode },
-        { label: "Title", value: selectedJob?.title },
-        { label: "Department", value: selectedJob?.department },
-        { label: "Location", value: selectedJob?.location },
-        { label: "Salary", value: selectedJob?.salary },
-        { label: "Status", value: selectedJob?.status },
-        { label: "Is Active", value: !!selectedJob?.isActive ? "Yes" : "No" },
+        { label: "Job Code", value: job?.jobCode },
+        { label: "Title", value: job?.title },
+        { label: "Department", value: job?.department },
+        { label: "Location", value: job?.location },
+        { label: "Salary", value: job?.salary },
+        { label: "Status", value: job?.status },
+        { label: "Is Active", value: !!job?.isActive ? "Yes" : "No" },
     ];
 
     return (
@@ -92,6 +91,7 @@ const ApplicantEvaluationAdd = () => {
                                 label: applicant.applicantName,
                                 value: applicant.applicantId
                             }))}
+                            required
                         />
                     </Grid>
                     <Grid size={{ xs: 12, md: 4 }}>
@@ -100,14 +100,14 @@ const ApplicantEvaluationAdd = () => {
                             control={control}
                             label="Choose Assigning User"
                             id='select-hiringManagerId'
-                            options={allUsers.map((user) => ({
+                            options={allUsersByRoles.map((user) => ({
                                 label: user.fullName,
                                 value: user.id
                             }))}
+                            required
                         />
                     </Grid>
-
-                    <Grid container size={{ xs: 12, md: 4 }} sx={{ alignItems: "flex-end" }}>
+                    <Grid container size={{ xs: 12, md: 4 }} sx={{ alignItems: "flex-end", height: "70px" }}>
                         <Grid>
                             <Button label="Save" styleType="contained" variant="primary" type="submit" />
                         </Grid>
@@ -142,7 +142,7 @@ const ApplicantEvaluationAdd = () => {
                                                         Job Description
                                                     </Typography>
                                                     <Typography variant="body1">
-                                                        {selectedJob?.jobDescription}
+                                                        {job?.jobDescription}
                                                     </Typography>
                                                 </Box>                                           
                                             </Grid>

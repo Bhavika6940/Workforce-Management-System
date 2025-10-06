@@ -8,8 +8,11 @@ export const userService = {
         return res.data;
     },
 
-    async getAllUsers() : Promise<ApiResponse<GetAllUsersDto[]>> {
-        const res = await api.get<ApiResponse<GetAllUsersDto[]>>("/api/user/get/all");
+    async getUsersByRoles(roleNames: string[]) : Promise<ApiResponse<GetAllUsersDto[]>> {
+        const params = new URLSearchParams();
+        roleNames.forEach(r => params.append("roleNames", r));
+
+        const res = await api.get<ApiResponse<GetAllUsersDto[]>>(`/api/user/get/by-roles?${params.toString()}`);
         return res.data;
     },
 

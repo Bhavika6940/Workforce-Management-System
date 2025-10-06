@@ -36,6 +36,7 @@ namespace JobPortal.API.Controllers
         /// <param name="jobFilterDto">Pagination, sorting and search parameters.</param>
         /// <returns>A paginated list of jobs with metadata.</returns>
         [HttpGet("get")]
+        [HasPermission(Permission.Job_ViewAll)]
         public async Task<IActionResult> GetAllFilterJobOpening([FromQuery] JobFilterDto jobFilterDto)
         {
             try
@@ -91,6 +92,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">The unique ID of the job.</param>
         /// <returns>Job details if found; otherwise not found result.</returns>
         [HttpGet("get/{id}")]
+        [HasPermission(Permission.Job_View)]
         public async Task<IActionResult> GetJobById(int id)
         {
             try
@@ -118,6 +120,7 @@ namespace JobPortal.API.Controllers
         /// <param name="createJobDto">The job data to create.</param>
         /// <returns>The created job with its assigned id</returns>
         [HttpPost("add")]
+        [HasPermission(Permission.Job_Create)]
         public async Task<IActionResult> AddJobs([FromBody] CreateJobDto createJobDto)
         {
             try
@@ -145,6 +148,7 @@ namespace JobPortal.API.Controllers
         /// <param name="updateJobDto">The updated job data.</param>
         /// <returns>The updated job ID if exists; otherwise not found.</returns>
         [HttpPut("update")]
+        [HasPermission(Permission.Job_Edit)]
         public async Task<IActionResult> UpdateJobs([FromBody] UpdateJobDto updateJobDto)
         {
             try
@@ -172,6 +176,7 @@ namespace JobPortal.API.Controllers
         /// <param name="id">The ID of the job to delete.</param>
         /// <returns>The deleted job ID if exists; otherwise not found.</returns>
         [HttpDelete("delete/{id}")]
+        [HasPermission(Permission.Job_Delete)]
         public async Task<IActionResult> DeleteJobs(int id)
         {
             try
@@ -199,6 +204,7 @@ namespace JobPortal.API.Controllers
         /// <param name="setJobStatusDto">The status id and type data.</param>
         /// <returns>Updates job status if found; otherwise not found.</returns>
         [HttpPatch("set-status")]
+        [HasPermission(Permission.Job_SetStatus)]
         public async Task<IActionResult> SetJobStatus([FromBody] SetJobStatusDto setJobStatusDto)
         {
             try

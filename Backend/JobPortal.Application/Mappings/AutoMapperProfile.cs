@@ -94,9 +94,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<FileResponseDto, Resume>().ReverseMap();
             CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
             CreateMap<ApplicantJobMapping, JobApplicantLinkDto>()
-                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
-                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
-
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"));
 
             //Applicant Evaluation Mapping
             CreateMap<AssignHiringManagerDto, ApplicantEvaluation>();
@@ -108,8 +106,7 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.DisplayName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
             CreateMap<ApplicantEvaluation, EvaluatedApplicantDto>()
-                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))
-                .ForMember(dest => dest.JobCode, opt => opt.MapFrom(src => src.Job.JobCode));
+                .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"));
 
             //Interview Schedule
             CreateMap<CreateInterviewScheduleDto, InterviewSchedule>();

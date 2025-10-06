@@ -15,8 +15,7 @@ import { useRoleActions } from '../../../application/hooks/role';
 const RoleEdit = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-    const { id } = useParams<{ id: string}>();
-
+  const { id } = useParams<{ id: string}>();
 
   const { showMessage } = useAppSnackbar();
   const { fetchRole, updateRole } = useRoleActions();
@@ -71,11 +70,11 @@ const RoleEdit = () => {
                             Role Details
                         </Typography>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth />
+                    <Grid size={{ xs: 12, md: 4 }} sx={{ display: "none" }}>
+                        <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden" />
                     </Grid>
-                   <Grid size={{ xs: 12, md: 6 }}>
-                        <ControlledInput name="displayName" control={control} label="Role Code" required fullWidth/>
+                   <Grid size={{ xs: 12, md: 4 }}>
+                        <ControlledInput name="displayName" control={control} label="Role Display Name" required fullWidth/>
                     </Grid>
                     <Grid size={{ xs: 12, md: 12 }}>
                          <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
@@ -96,7 +95,7 @@ const RoleEdit = () => {
                                     key={p.permissionId}
                                     name={`permissions.${index}.isActive` as const} 
                                     control={control} 
-                                    label={`${p.name} - ${p.displayName}`}
+                                    label={`${p.displayName}`}
                                 />
                             </Grid>
                             ))

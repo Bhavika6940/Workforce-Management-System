@@ -10,12 +10,12 @@ import { useInterviewActions } from '../../../application/hooks/interview';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { fetchAllEvaluatedApplicants } from '../../../application/features/applicantEvaluation/applicantEvaluationThunk';
-import { fetchJob } from '../../../application/features/job/jobThunk';
 import { useUserActions } from '../../../application/hooks/user';
 import Button from '../common/button/Button';
 import ControlledSelect from '../common/select/ControlledSelect';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import ControlledInput from '../common/input/ControlledInput';
+import { RoleConstant } from '../../../domain/shared/constants';
 
 const InterviewAdd = () => {
 
@@ -24,10 +24,9 @@ const InterviewAdd = () => {
 
     const { showMessage } = useAppSnackbar();
     const { createInterview } = useInterviewActions();
-    const { fetchAllUsers } = useUserActions();
-    const { allUsers } = useAppSelector((state) => state.user);
+    const { fetchUsersByRoles } = useUserActions();
+    const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { evaluatedApplicants } = useAppSelector((state) => state.applicantEvaluation);
-    const { selectedJob } = useAppSelector((state) => state.job);
     const { control, handleSubmit, setValue, watch  } = useForm<InterviewAddFormData>({
         resolver: zodResolver(interviewAddSchema),
         defaultValues: {
@@ -54,9 +53,9 @@ const InterviewAdd = () => {
     };
     
     useEffect(() => {
-        fetchAllUsers();
+        fetchUsersByRoles([RoleConstant.Interviewer]);
         dispatch(fetchAllEvaluatedApplicants());
-    }, [dispatch, fetchAllUsers]);
+    }, [dispatch, fetchUsersByRoles]);
 
     useEffect(() => {
         if (selectedApplicantId) {
@@ -64,12 +63,12 @@ const InterviewAdd = () => {
                 (a) => a.applicantId === selectedApplicantId
             )
             if (mapping) {
-                dispatch(fetchJob(String(mapping.jobId)));
-                setValue("jobId", mapping.jobId, { shouldValidate: true, shouldDirty: true, shouldTouch: true } );
+                setValue("jobId", mapping.job.id, { shouldValidate: true, shouldDirty: true, shouldTouch: true } );
             }
         }
     }, [ dispatch, setValue, selectedApplicantId, evaluatedApplicants])
 
+    var job = evaluatedApplicants[0]?.job;
     return (
         <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -84,16 +83,16 @@ const InterviewAdd = () => {
                             options={evaluatedApplicants.map((applicant) => ({ label: applicant.applicantName, value: applicant.applicantId }))}
                         />
                     </Grid>
-                    {selectedApplicantId !== 0 && selectedJob &&
+                    {selectedApplicantId !== 0 && job &&
                         <Grid size={{ xs: 12, md: 4 }}>
                             <ControlledSelect name="jobId" control={control} label="Job Code" id="jobId-select" disabled
-                                options={[{ label: selectedJob.jobCode, value: selectedJob.id }]}
+                                options={[{ label: job.jobCode, value: job.id }]}
                             />
                         </Grid>
                     }
                     <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
-                            options={allUsers.map((user) => ({ label: user.fullName, value: user.id }))}
+                            options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
                     </Grid>   
                     <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -102,6 +101,7 @@ const InterviewAdd = () => {
                                 name="interviewStart"
                                 control={control}
                                 label="Interview Start Date"
+                                required
                             />
                         </Grid>
                         <Grid size={{ xs: 12, md: 4 }}>
@@ -112,6 +112,7 @@ const InterviewAdd = () => {
                                 disabled={!startDate}
                                 minDateTime={startDate}
                                 maxDateTime={maxDateTime}
+                                required
                             />
                         </Grid>
                     </LocalizationProvider>

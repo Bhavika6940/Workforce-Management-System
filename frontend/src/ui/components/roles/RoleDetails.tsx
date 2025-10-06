@@ -6,6 +6,8 @@ import { useAppDispatch, useAppSelector } from "../../../application/store/hook"
 import Button from "../common/button/Button";
 import CircularLoader from "../common/circularLoader/CircularLoader";
 import { useRoleActions } from "../../../application/hooks/role";
+import { useAuthorization } from "../../../application/hooks/useAuthorization";
+import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
 const RoleDetails = () => {
     const navigate = useNavigate();
@@ -13,6 +15,7 @@ const RoleDetails = () => {
     
     const { id } = useParams<{ id: string}>();
     const { fetchRole } = useRoleActions();
+    const { hasPermissions } = useAuthorization();
     const { selectedRole, loading, error, message } = useAppSelector((state) => state.role);
 
     useEffect(() => {
@@ -49,7 +52,6 @@ const RoleDetails = () => {
     }
 
     const roleDetails = [
-        {label: "ID", value: selectedRole.id},
         {label: "Role name", value: selectedRole.name},
         {label: "Role display name", value: selectedRole.displayName},
         {label: "Is Active", value: !!selectedRole.isActive ? "Yes" : "No"}
@@ -84,13 +86,15 @@ const RoleDetails = () => {
                             type="button" 
                             onClick={() => navigate(`/roles`)}    
                         />
-                        <Button 
-                            label="Edit" 
-                            styleType="contained" 
-                            variant="primary" 
-                            type="button" 
-                            onClick={() => navigate(`/roles/edit/${selectedRole.id}`)}
-                        />
+                        {hasPermissions(PERMISSIONSCONSTANT.ROLE.UPDATE) &&
+                            <Button
+                                label="Edit"
+                                styleType="contained"
+                                variant="primary"
+                                type="button"
+                                onClick={() => navigate(`/roles/edit/${selectedRole.id}`)}
+                            />
+                        }
                     </Box>
                 </Grid>
            </Paper>

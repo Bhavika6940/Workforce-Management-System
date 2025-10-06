@@ -7,6 +7,7 @@ using JobPortal.Application.Interfaces.CoverLetters;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
+using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
@@ -115,8 +116,8 @@ namespace JobPortal.Application.Services
             bool isApplicantLinkedToJob = await _uow.Applicants.IsApplicantLinkedToJobAsync(linkApplicantDto.ApplicantId, linkApplicantDto.JobId);
             if (isApplicantLinkedToJob)
             {
-                _logger.LogWarning("Applicant is already linked to the same job id : {id} ", linkApplicantDto.JobId);
-                return Result<int>.Fail("Applicant is already linked to the same job.");
+                _logger.LogWarning("Applicant is already linked to the job id : {id} ", linkApplicantDto.JobId);
+                return Result<int>.Fail("Applicant is already linked to the job.");
             }
 
             var currentUserId = _userContext.GetCurrentUserId();
