@@ -9,16 +9,16 @@ namespace JobPortal.Infrastructure.Seeder
         {
             //Seeding Admin User & UserRoleMapping 
             modelBuilder.Entity<User>().HasData(
-                new User 
-                {
-                    Id = 1, Username = "admin", FirstName = "FNadmin", LastName = "LNadmin", Password = BCrypt.Net.BCrypt.HashPassword("admin123"), Email = "admin@jobportal.com", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true
-                });
+            new User 
+            {
+                Id = 1, Username = "JP@Admin", FirstName = "First admin user", LastName = "Last admin user", Password = BCrypt.Net.BCrypt.HashPassword("Admin@#$123"), Email = "admin@jobportal.com", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true
+            });
 
             modelBuilder.Entity<UserRoleMapping>().HasData(
-                new UserRoleMapping
-                {
-                    Id = 1, RoleId = 1, UserId = 1, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now
-                });
+            new UserRoleMapping
+            {
+                Id = 1, RoleId = 1, UserId = 1, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now
+            });
         }
     }
 }

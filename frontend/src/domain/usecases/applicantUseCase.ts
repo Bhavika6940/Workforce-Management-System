@@ -37,7 +37,6 @@ export const fetchApplicantUseCase = async (dispatch: any, id: string) => {
 
 export const linkApplicantUseCase = async (dispatch: any, data: ApplicantLinkFormData) => {
    //Validate Form
-   console.log(data);
     const formResult = applicantLinkSchema.safeParse(data)
     if(!formResult.success) {
       return { 
@@ -87,7 +86,6 @@ export const createApplicantUseCase  = async (dispatch: any, data: ApplicantAddF
     if (data.coverLetter) {
         formData.append("coverLetter", data.coverLetter);
     }
-    console.log(formData);
     const result = await dispatch(createApplicant(formData));
     if (createApplicant.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   
