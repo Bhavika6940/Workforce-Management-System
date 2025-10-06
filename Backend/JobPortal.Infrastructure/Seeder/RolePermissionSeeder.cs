@@ -5,15 +5,19 @@ namespace JobPortal.Infrastructure.Seeder
 {
     public static class RolePermissionSeeder
     {
+        public static List<Role> Roles => new()
+        {
+              new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+              new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
+        };
+
         public static void SeedRolePermissionMappings(ModelBuilder modelBuilder)
         {
-            //Roles
-            modelBuilder.Entity<Role>().HasData(
-                  new Role { Id = 1, Name = "Admin", DisplayName = "Admin", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 2, Name = "HRManager", DisplayName = "HR Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 3, Name = "HiringManager", DisplayName = "Hiring Manager", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
-                  new Role { Id = 4, Name = "Interviewer", DisplayName = "Interviewer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true }
-            );
+
+            //Roles list added
+            modelBuilder.Entity<Role>().HasData(Roles);
 
             //User RolePermissionMapping
             modelBuilder.Entity<RolePermissionMapping>().HasData(

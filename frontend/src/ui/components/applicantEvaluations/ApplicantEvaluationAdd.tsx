@@ -62,7 +62,6 @@ const ApplicantEvaluationAdd = () => {
     }, [selectedApplicantId, allLinkedJobApplicants, setValue, dispatch])
 
     var job = allLinkedJobApplicants[0]?.job;
-
     const jobDetails = [
         { label: "Job Code", value: job?.jobCode },
         { label: "Title", value: job?.title },

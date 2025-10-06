@@ -73,6 +73,8 @@ namespace JobPortal.Infrastructure.Repositories
             //Materialize and group data first
             var evaluatedApplicants = await _dbContext.ApplicantEvaluations
                 .Include(j => j.Job)
+                    .ThenInclude(jsm => jsm.JobStatusMappings)
+                    .ThenInclude(m => m.MasterCode)
                 .Include(a => a.Applicant)
                 .GroupBy(a => a.ApplicantId)
                 .Select(ae => ae.OrderByDescending(x => x.ModifiedOn).FirstOrDefault())

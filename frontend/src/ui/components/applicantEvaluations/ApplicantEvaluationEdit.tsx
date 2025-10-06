@@ -80,7 +80,7 @@ const ApplicantEvaluationEdit = () => {
                     <Grid size={{ xs: 12, md: 6 }} sx={{ display: "none" }}>
                         <ControlledInput name="id" control={control} label="ID" required disabled fullWidth type="hidden" />
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+                    <Grid size={{ xs: 12, md: 4 }} offset={{ md: 4 }}>
                         <Box sx={{ minWidth: 350  }}>
                             <ControlledSelect 
                                 name="statusCodeId"
@@ -94,7 +94,7 @@ const ApplicantEvaluationEdit = () => {
                     </Grid>
 
                     {selectedStatus === MasterCodeIdConstant.REJECTED_STATUS_ID && ( 
-                        <Grid  size={{ xs: 12, md: 6 }}>
+                        <Grid  size={{ xs: 12, md: 4 }} offset={{ md: 4 }}>
                             <ControlledInput
                                 name="rejectionReason"
                                 control={control}
@@ -103,12 +103,16 @@ const ApplicantEvaluationEdit = () => {
                             />
                         </Grid>
                     )}
-                    <Grid size={{ xs: 12, md: 12 }}>
+                    <Grid size={{ xs: 12, md: 12 }} offset={{ md: 4 }}>
                         <ControlledCheckbox name="isActive" control={control} label="Is Active"/>
                     </Grid>
                 </Grid>   
                 <Box gap={1} sx={{ pt: 2, display: "flex", justifyContent: "center", alignItems:"center"}}>
-                    <Button label="Back to List" styleType="outlined" variant="primary" type="button" 
+                    <Button 
+                        label="Back to List" 
+                        styleType="outlined" 
+                        variant="primary" 
+                        type="button" 
                         onClick={() => navigate(`/applicantEvaluations`)}    
                     />
                     <Button label="Save" styleType="contained" variant="primary" type="submit" />

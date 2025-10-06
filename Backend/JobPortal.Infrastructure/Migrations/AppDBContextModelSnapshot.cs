@@ -659,12 +659,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Open",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8161),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2787),
                             DisplayName = "Open",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8162),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2788),
                             SortOrder = 10
                         },
                         new
@@ -673,12 +673,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Closed",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8164),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2790),
                             DisplayName = "Closed",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8164),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2791),
                             SortOrder = 20
                         },
                         new
@@ -687,12 +687,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "OnHold",
                             CodeType = "JobStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8166),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2793),
                             DisplayName = "OnHold",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8166),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2793),
                             SortOrder = 30
                         },
                         new
@@ -701,12 +701,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Applied",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8187),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2815),
                             DisplayName = "Applied",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8188),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2815),
                             SortOrder = 10
                         },
                         new
@@ -715,12 +715,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Interviewing",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8189),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2817),
                             DisplayName = "Interviewing",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8190),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2818),
                             SortOrder = 20
                         },
                         new
@@ -729,12 +729,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Selected",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8192),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2820),
                             DisplayName = "Selected",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8192),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2820),
                             SortOrder = 30
                         },
                         new
@@ -743,12 +743,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rejected",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8194),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2822),
                             DisplayName = "Rejected",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8194),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2823),
                             SortOrder = 40
                         },
                         new
@@ -757,12 +757,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "OfferSent",
                             CodeType = "ApplicationStatus",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8196),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2825),
                             DisplayName = "Offer Sent",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8196),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2825),
                             SortOrder = 50
                         },
                         new
@@ -771,12 +771,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Pending",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8214),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2844),
                             DisplayName = "Pending",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8215),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2845),
                             SortOrder = 10
                         },
                         new
@@ -785,12 +785,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Selected",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8217),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2847),
                             DisplayName = "Selected",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8217),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2847),
                             SortOrder = 20
                         },
                         new
@@ -799,12 +799,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rejected",
                             CodeType = "ApplicantEvaluation",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8219),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2849),
                             DisplayName = "Rejected",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8219),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2850),
                             SortOrder = 30
                         },
                         new
@@ -813,12 +813,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Pending",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8236),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2868),
                             DisplayName = "Pending",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8237),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2868),
                             SortOrder = 10
                         },
                         new
@@ -827,12 +827,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Completed",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8239),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2870),
                             DisplayName = "Completed",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8239),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2871),
                             SortOrder = 20
                         },
                         new
@@ -841,12 +841,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "FeedbackSubmitted",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8241),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2873),
                             DisplayName = "Feedback Submitted",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8241),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2873),
                             SortOrder = 30
                         },
                         new
@@ -855,12 +855,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Cancelled",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8243),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2875),
                             DisplayName = "Cancelled",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8243),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2876),
                             SortOrder = 40
                         },
                         new
@@ -869,12 +869,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "Rescheduled",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8245),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2878),
                             DisplayName = "Rescheduled",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8246),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2878),
                             SortOrder = 50
                         },
                         new
@@ -883,12 +883,12 @@ namespace JobPortal.Infrastructure.Migrations
                             CodeName = "NoShow",
                             CodeType = "InterviewRound",
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8247),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2880),
                             DisplayName = "No Show",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8248),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2881),
                             SortOrder = 60
                         });
                 });
@@ -956,13 +956,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8288),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2924),
                             Icon = "Home",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8289),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2925),
                             Route = "/dashboard",
                             SortOrder = 10,
                             Title = "Dashboard"
@@ -971,13 +971,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8291),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2928),
                             Icon = "Groups",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8291),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2928),
                             Route = "/mastercodes",
                             SortOrder = 20,
                             Title = "Master Codes"
@@ -986,13 +986,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8293),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2930),
                             Icon = "ManageAccounts",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8294),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2931),
                             Route = "/roles",
                             SortOrder = 30,
                             Title = "Roles"
@@ -1001,13 +1001,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8295),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2933),
                             Icon = "Groups",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8296),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2933),
                             Route = "/users",
                             SortOrder = 40,
                             Title = "Users"
@@ -1016,13 +1016,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 5,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8298),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2935),
                             Icon = "Work",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8298),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2936),
                             Route = "/jobs",
                             SortOrder = 50,
                             Title = "Jobs"
@@ -1031,13 +1031,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 6,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8300),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2938),
                             Icon = "Person",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8300),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2938),
                             Route = "/applicants",
                             SortOrder = 60,
                             Title = "Applicants"
@@ -1046,13 +1046,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 7,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8302),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2940),
                             Icon = "TransferWithinAStation",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8303),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2941),
                             Route = "/applicantevaluations",
                             SortOrder = 70,
                             Title = "Applicants Evaluations"
@@ -1061,13 +1061,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 8,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8304),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2943),
                             Icon = "ScheduleSend",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8305),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2943),
                             Route = "/interviews",
                             SortOrder = 80,
                             Title = "Interviews"
@@ -1076,13 +1076,13 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 9,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8307),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2945),
                             Icon = "Logout",
                             IsActive = true,
                             IsDeleted = false,
                             IsUniversal = true,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8307),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2946),
                             Route = "/logout",
                             SortOrder = 9999,
                             Title = "Logout"
@@ -1131,165 +1131,165 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8344),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2983),
                             IsDeleted = false,
                             MenuId = 1,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8345),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2984),
                             RoleId = 1
                         },
                         new
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8354),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2986),
                             IsDeleted = false,
                             MenuId = 2,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8355),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2986),
                             RoleId = 1
                         },
                         new
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8356),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2988),
                             IsDeleted = false,
                             MenuId = 3,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8357),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2989),
                             RoleId = 1
                         },
                         new
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8358),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2990),
                             IsDeleted = false,
                             MenuId = 4,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8358),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2991),
                             RoleId = 1
                         },
                         new
                         {
                             Id = 5,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8360),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2992),
                             IsDeleted = false,
                             MenuId = 5,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8360),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2993),
                             RoleId = 1
                         },
                         new
                         {
                             Id = 6,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8362),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2994),
                             IsDeleted = false,
                             MenuId = 1,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8362),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2995),
                             RoleId = 2
                         },
                         new
                         {
                             Id = 7,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8364),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2996),
                             IsDeleted = false,
                             MenuId = 5,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8364),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2997),
                             RoleId = 2
                         },
                         new
                         {
                             Id = 8,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8366),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2999),
                             IsDeleted = false,
                             MenuId = 6,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8366),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2999),
                             RoleId = 2
                         },
                         new
                         {
                             Id = 9,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8368),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3001),
                             IsDeleted = false,
                             MenuId = 7,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8368),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3001),
                             RoleId = 2
                         },
                         new
                         {
                             Id = 10,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8370),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3003),
                             IsDeleted = false,
                             MenuId = 1,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8370),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3003),
                             RoleId = 3
                         },
                         new
                         {
                             Id = 11,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8372),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3005),
                             IsDeleted = false,
                             MenuId = 6,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8372),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3006),
                             RoleId = 3
                         },
                         new
                         {
                             Id = 12,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8374),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3007),
                             IsDeleted = false,
                             MenuId = 7,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8374),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3008),
                             RoleId = 3
                         },
                         new
                         {
                             Id = 13,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8376),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3009),
                             IsDeleted = false,
                             MenuId = 8,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8376),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3010),
                             RoleId = 3
                         },
                         new
                         {
                             Id = 14,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8377),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3011),
                             IsDeleted = false,
                             MenuId = 1,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8378),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3012),
                             RoleId = 4
                         },
                         new
                         {
                             Id = 15,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8379),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3013),
                             IsDeleted = false,
                             MenuId = 8,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8380),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(3014),
                             RoleId = 4
                         });
                 });
@@ -1375,552 +1375,552 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7823),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2396),
+                            DisplayName = "USER - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7824),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2397),
                             Name = "USER_VIEWALL"
                         },
                         new
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7826),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2399),
+                            DisplayName = "USER - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7826),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2400),
                             Name = "USER_VIEW"
                         },
                         new
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7828),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2402),
+                            DisplayName = "USER - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7828),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2402),
                             Name = "USER_CREATE"
                         },
                         new
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7830),
-                            DisplayName = "Edit",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2404),
+                            DisplayName = "USER - EDIT",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7830),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2405),
                             Name = "USER_EDIT"
                         },
                         new
                         {
                             Id = 5,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7832),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2406),
+                            DisplayName = "USER - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7832),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2407),
                             Name = "USER_DELETE"
                         },
                         new
                         {
                             Id = 6,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7854),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2432),
+                            DisplayName = "JOB - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7854),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2432),
                             Name = "JOB_VIEWALL"
                         },
                         new
                         {
                             Id = 7,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7856),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2434),
+                            DisplayName = "JOB - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7857),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2435),
                             Name = "JOB_VIEW"
                         },
                         new
                         {
                             Id = 8,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7858),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2436),
+                            DisplayName = "JOB - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7859),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2437),
                             Name = "JOB_CREATE"
                         },
                         new
                         {
                             Id = 9,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7860),
-                            DisplayName = "Edit",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2439),
+                            DisplayName = "JOB - EDIT",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7861),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2439),
                             Name = "JOB_EDIT"
                         },
                         new
                         {
                             Id = 10,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7862),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2441),
+                            DisplayName = "JOB - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7863),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2442),
                             Name = "JOB_DELETE"
                         },
                         new
                         {
                             Id = 11,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7865),
-                            DisplayName = "SetStatus",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2443),
+                            DisplayName = "JOB - SETSTATUS",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7865),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2444),
                             Name = "JOB_SETSTATUS"
                         },
                         new
                         {
                             Id = 12,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7954),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2554),
+                            DisplayName = "APPLICANT - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7955),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2555),
                             Name = "APPLICANT_VIEWALL"
                         },
                         new
                         {
                             Id = 13,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7956),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2557),
+                            DisplayName = "APPLICANT - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7957),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2557),
                             Name = "APPLICANT_VIEW"
                         },
                         new
                         {
                             Id = 14,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7958),
-                            DisplayName = "Track",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2559),
+                            DisplayName = "APPLICANT - TRACK",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7959),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2560),
                             Name = "APPLICANT_TRACK"
                         },
                         new
                         {
                             Id = 15,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7961),
-                            DisplayName = "Link",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2562),
+                            DisplayName = "APPLICANT - LINK",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7961),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2562),
                             Name = "APPLICANT_LINK"
                         },
                         new
                         {
                             Id = 16,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7963),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2564),
+                            DisplayName = "APPLICANT - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7963),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2565),
                             Name = "APPLICANT_CREATE"
                         },
                         new
                         {
                             Id = 17,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7966),
-                            DisplayName = "Edit",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2566),
+                            DisplayName = "APPLICANT - EDIT",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7966),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2567),
                             Name = "APPLICANT_EDIT"
                         },
                         new
                         {
                             Id = 18,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7968),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2569),
+                            DisplayName = "APPLICANT - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7968),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2569),
                             Name = "APPLICANT_DELETE"
                         },
                         new
                         {
                             Id = 19,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7990),
-                            DisplayName = "Upload",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2592),
+                            DisplayName = "RESUME - UPLOAD",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7990),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2592),
                             Name = "RESUME_UPLOAD"
                         },
                         new
                         {
                             Id = 20,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7992),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2594),
+                            DisplayName = "RESUME - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7992),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2595),
                             Name = "RESUME_VIEW"
                         },
                         new
                         {
                             Id = 21,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7994),
-                            DisplayName = "Download",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2597),
+                            DisplayName = "RESUME - DOWNLOAD",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7995),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2597),
                             Name = "RESUME_DOWNLOAD"
                         },
                         new
                         {
                             Id = 22,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7996),
-                            DisplayName = "Upload",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2599),
+                            DisplayName = "COVERLETTER - UPLOAD",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7997),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2600),
                             Name = "COVERLETTER_UPLOAD"
                         },
                         new
                         {
                             Id = 23,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7998),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2601),
+                            DisplayName = "COVERLETTER - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7999),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2602),
                             Name = "COVERLETTER_VIEW"
                         },
                         new
                         {
                             Id = 24,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8000),
-                            DisplayName = "Download",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2604),
+                            DisplayName = "COVERLETTER - DOWNLOAD",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8001),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2604),
                             Name = "COVERLETTER_DOWNLOAD"
                         },
                         new
                         {
                             Id = 25,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8018),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2623),
+                            DisplayName = "INTERVIEWSCHEDULE - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8019),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2623),
                             Name = "INTERVIEWSCHEDULE_VIEWALL"
                         },
                         new
                         {
                             Id = 26,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8021),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2625),
+                            DisplayName = "INTERVIEWSCHEDULE - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8021),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2626),
                             Name = "INTERVIEWSCHEDULE_VIEW"
                         },
                         new
                         {
                             Id = 27,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8023),
-                            DisplayName = "Feedback",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2627),
+                            DisplayName = "INTERVIEWSCHEDULE  - FEEDBACK",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8023),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2628),
                             Name = "INTERVIEWSCHEDULE_FEEDBACK"
                         },
                         new
                         {
                             Id = 28,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8025),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2630),
+                            DisplayName = "INTERVIEWSCHEDULE - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8025),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2630),
                             Name = "INTERVIEWSCHEDULE_CREATE"
                         },
                         new
                         {
                             Id = 29,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8027),
-                            DisplayName = "Update",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2632),
+                            DisplayName = "INTERVIEWSCHEDULE - UPDATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8027),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2633),
                             Name = "INTERVIEWSCHEDULE_UPDATE"
                         },
                         new
                         {
                             Id = 30,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8029),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2634),
+                            DisplayName = "INTERVIEWSCHEDULE - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8029),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2635),
                             Name = "INTERVIEWSCHEDULE_DELETE"
                         },
                         new
                         {
                             Id = 31,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8053),
-                            DisplayName = "ViewOpenPosition",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2655),
+                            DisplayName = "REPORT - VIEWOPENPOSITION",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8054),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2656),
                             Name = "REPORT_VIEWOPENPOSITION"
                         },
                         new
                         {
                             Id = 32,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8068),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2671),
+                            DisplayName = "MASTERCODE - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8069),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2671),
                             Name = "MASTERCODE_VIEWALL"
                         },
                         new
                         {
                             Id = 33,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8070),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2673),
+                            DisplayName = "MASTERCODE - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8071),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2674),
                             Name = "MASTERCODE_CREATE"
                         },
                         new
                         {
                             Id = 34,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8072),
-                            DisplayName = "Update",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2676),
+                            DisplayName = "MASTERCODE - UPDATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8073),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2676),
                             Name = "MASTERCODE_UPDATE"
                         },
                         new
                         {
                             Id = 35,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8074),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2678),
+                            DisplayName = "MASTERCODE - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8075),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2678),
                             Name = "MASTERCODE_DELETE"
                         },
                         new
                         {
                             Id = 46,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8077),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2680),
+                            DisplayName = "MASTERCODE - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8077),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2681),
                             Name = "MASTERCODE_VIEW"
                         },
                         new
                         {
                             Id = 36,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8093),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2699),
+                            DisplayName = "ROLE - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8093),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2699),
                             Name = "ROLE_VIEWALL"
                         },
                         new
                         {
                             Id = 37,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8095),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2701),
+                            DisplayName = "ROLE - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8096),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2702),
                             Name = "ROLE_VIEW"
                         },
                         new
                         {
                             Id = 38,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8097),
-                            DisplayName = "Create",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2703),
+                            DisplayName = "ROLE - CREATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8098),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2704),
                             Name = "ROLE_CREATE"
                         },
                         new
                         {
                             Id = 39,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8099),
-                            DisplayName = "Update",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2706),
+                            DisplayName = "ROLE - UPDATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8100),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2706),
                             Name = "ROLE_UPDATE"
                         },
                         new
                         {
                             Id = 40,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8101),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2708),
+                            DisplayName = "ROLE - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8102),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2709),
                             Name = "ROLE_DELETE"
                         },
                         new
                         {
                             Id = 41,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8119),
-                            DisplayName = "ViewAll",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2726),
+                            DisplayName = "APPLICANTEVALUATION - VIEWALL",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8119),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2726),
                             Name = "APPLICANTEVALUATION_VIEWALL"
                         },
                         new
                         {
                             Id = 42,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8121),
-                            DisplayName = "View",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2728),
+                            DisplayName = "APPLICANTEVALUATION - VIEW",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8121),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2729),
                             Name = "APPLICANTEVALUATION_VIEW"
                         },
                         new
                         {
                             Id = 43,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8123),
-                            DisplayName = "Assign",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2738),
+                            DisplayName = "APPLICANTEVALUATION - ASSIGN",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8123),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2738),
                             Name = "APPLICANTEVALUATION_ASSIGN"
                         },
                         new
                         {
                             Id = 44,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8125),
-                            DisplayName = "Update",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2740),
+                            DisplayName = "APPLICANTEVALUATION - UPDATE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8125),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2741),
                             Name = "APPLICANTEVALUATION_UPDATE"
                         },
                         new
                         {
                             Id = 45,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8127),
-                            DisplayName = "Delete",
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2743),
+                            DisplayName = "APPLICANTEVALUATION - DELETE",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(8127),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2743),
                             Name = "APPLICANTEVALUATION_DELETE"
                         });
                 });
@@ -1972,48 +1972,48 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7298),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1746),
                             DisplayName = "Admin",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7299),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1747),
                             Name = "Admin"
                         },
                         new
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7302),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1749),
                             DisplayName = "HR Manager",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7302),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1750),
                             Name = "HRManager"
                         },
                         new
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7304),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1752),
                             DisplayName = "Hiring Manager",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7304),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1753),
                             Name = "HiringManager"
                         },
                         new
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7308),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1755),
                             DisplayName = "Interviewer",
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7308),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1755),
                             Name = "Interviewer"
                         });
                 });
@@ -2063,11 +2063,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7365),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1834),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7366),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1835),
                             PermissionId = 1,
                             RoleId = 1
                         },
@@ -2075,11 +2075,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 2,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7368),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1838),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7380),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1850),
                             PermissionId = 2,
                             RoleId = 1
                         },
@@ -2087,11 +2087,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 3,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7390),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1859),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7391),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1860),
                             PermissionId = 3,
                             RoleId = 1
                         },
@@ -2099,11 +2099,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 4,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7393),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1861),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7393),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1862),
                             PermissionId = 4,
                             RoleId = 1
                         },
@@ -2111,11 +2111,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 5,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7395),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1864),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7396),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1864),
                             PermissionId = 5,
                             RoleId = 1
                         },
@@ -2123,11 +2123,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 6,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7451),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1955),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7451),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1956),
                             PermissionId = 6,
                             RoleId = 2
                         },
@@ -2135,11 +2135,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 7,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7453),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1958),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7453),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1959),
                             PermissionId = 7,
                             RoleId = 2
                         },
@@ -2147,11 +2147,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 8,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7455),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1961),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7455),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1962),
                             PermissionId = 8,
                             RoleId = 2
                         },
@@ -2159,11 +2159,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 9,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7457),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1964),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7457),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1964),
                             PermissionId = 9,
                             RoleId = 2
                         },
@@ -2171,11 +2171,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 10,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7459),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1966),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7459),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1967),
                             PermissionId = 10,
                             RoleId = 2
                         },
@@ -2183,11 +2183,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 11,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7461),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1969),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7461),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1970),
                             PermissionId = 11,
                             RoleId = 3
                         },
@@ -2195,11 +2195,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 12,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7481),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2003),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7482),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2003),
                             PermissionId = 12,
                             RoleId = 3
                         },
@@ -2207,11 +2207,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 13,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7483),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2006),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7484),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2006),
                             PermissionId = 13,
                             RoleId = 3
                         },
@@ -2219,11 +2219,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 14,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7485),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2008),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7485),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2009),
                             PermissionId = 14,
                             RoleId = 3
                         },
@@ -2231,11 +2231,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 15,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7487),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2011),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7487),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2012),
                             PermissionId = 15,
                             RoleId = 3
                         },
@@ -2243,11 +2243,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 16,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7489),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2014),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7489),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2014),
                             PermissionId = 16,
                             RoleId = 3
                         },
@@ -2255,11 +2255,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 17,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7491),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2016),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7491),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2017),
                             PermissionId = 17,
                             RoleId = 3
                         },
@@ -2267,11 +2267,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 18,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7493),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2019),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7493),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2020),
                             PermissionId = 18,
                             RoleId = 3
                         },
@@ -2279,11 +2279,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 19,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7541),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2082),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7542),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2085),
                             PermissionId = 19,
                             RoleId = 3
                         },
@@ -2291,11 +2291,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 20,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7543),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2087),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7544),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2088),
                             PermissionId = 20,
                             RoleId = 3
                         },
@@ -2303,11 +2303,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 21,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7545),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2090),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7546),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2090),
                             PermissionId = 21,
                             RoleId = 3
                         },
@@ -2315,11 +2315,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 22,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7547),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2092),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7548),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2093),
                             PermissionId = 22,
                             RoleId = 3
                         },
@@ -2327,11 +2327,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 23,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7549),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2095),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7550),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2097),
                             PermissionId = 23,
                             RoleId = 3
                         },
@@ -2339,11 +2339,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 24,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7551),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2099),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7551),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2100),
                             PermissionId = 24,
                             RoleId = 3
                         },
@@ -2351,11 +2351,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 25,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7579),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2136),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7580),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2137),
                             PermissionId = 25,
                             RoleId = 3
                         },
@@ -2363,11 +2363,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 26,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7581),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2139),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7582),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2139),
                             PermissionId = 26,
                             RoleId = 3
                         },
@@ -2375,11 +2375,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 27,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7583),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2141),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7584),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2141),
                             PermissionId = 27,
                             RoleId = 3
                         },
@@ -2387,11 +2387,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 28,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7585),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2143),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7586),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2143),
                             PermissionId = 28,
                             RoleId = 3
                         },
@@ -2399,11 +2399,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 29,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7587),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2145),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7588),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2145),
                             PermissionId = 29,
                             RoleId = 3
                         },
@@ -2411,11 +2411,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 30,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7589),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2147),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7590),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2148),
                             PermissionId = 30,
                             RoleId = 3
                         },
@@ -2423,11 +2423,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 31,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7643),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2198),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7643),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2199),
                             PermissionId = 31,
                             RoleId = 3
                         },
@@ -2435,11 +2435,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 32,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7658),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2216),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7659),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2217),
                             PermissionId = 32,
                             RoleId = 1
                         },
@@ -2447,11 +2447,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 33,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7660),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2218),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7661),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2219),
                             PermissionId = 33,
                             RoleId = 1
                         },
@@ -2459,11 +2459,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 34,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7662),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2220),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7663),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2221),
                             PermissionId = 34,
                             RoleId = 1
                         },
@@ -2471,11 +2471,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 35,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7664),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2222),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7665),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2223),
                             PermissionId = 35,
                             RoleId = 1
                         },
@@ -2483,11 +2483,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 36,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7729),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2287),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7730),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2287),
                             PermissionId = 36,
                             RoleId = 1
                         },
@@ -2495,11 +2495,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 37,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7731),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2289),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7732),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2289),
                             PermissionId = 37,
                             RoleId = 1
                         },
@@ -2507,11 +2507,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 38,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7733),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2291),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7734),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2291),
                             PermissionId = 38,
                             RoleId = 1
                         },
@@ -2519,11 +2519,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 39,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7735),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2293),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7736),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2294),
                             PermissionId = 39,
                             RoleId = 1
                         },
@@ -2531,11 +2531,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 40,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7737),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2295),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7737),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2296),
                             PermissionId = 40,
                             RoleId = 1
                         },
@@ -2543,11 +2543,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 41,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7757),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2316),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7757),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2317),
                             PermissionId = 41,
                             RoleId = 3
                         },
@@ -2555,11 +2555,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 42,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7759),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2319),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7759),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2319),
                             PermissionId = 42,
                             RoleId = 3
                         },
@@ -2567,11 +2567,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 43,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7761),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2321),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7761),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2321),
                             PermissionId = 43,
                             RoleId = 3
                         },
@@ -2579,11 +2579,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 44,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7763),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2323),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7763),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2323),
                             PermissionId = 44,
                             RoleId = 3
                         },
@@ -2591,11 +2591,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 45,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7765),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2325),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7765),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2325),
                             PermissionId = 45,
                             RoleId = 3
                         },
@@ -2603,11 +2603,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 46,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7781),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2343),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7781),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2344),
                             PermissionId = 8,
                             RoleId = 1
                         },
@@ -2615,11 +2615,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 47,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7783),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2353),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7783),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2354),
                             PermissionId = 27,
                             RoleId = 4
                         },
@@ -2627,11 +2627,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 48,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7785),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2355),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7785),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2356),
                             PermissionId = 31,
                             RoleId = 1
                         },
@@ -2639,11 +2639,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 49,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7787),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2357),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7787),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2358),
                             PermissionId = 46,
                             RoleId = 1
                         },
@@ -2651,11 +2651,11 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 50,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7789),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2360),
                             IsActive = true,
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7789),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(2360),
                             PermissionId = 11,
                             RoleId = 2
                         });
@@ -2747,15 +2747,15 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(6498),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(741),
                             Email = "admin@jobportal.com",
                             FirstName = "FNadmin",
                             IsActive = true,
                             IsDeleted = false,
                             LastName = "LNadmin",
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(6505),
-                            Password = "$2a$11$45TCwQBZpeUHzeodL1ao3eVOneWdHde8QviFePD3sCVpiX7eOugHa",
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(744),
+                            Password = "$2a$11$d2QyQxRu22NVOWMvxOvKR.Ry7eAFD3E/dMpeINCpZB7u4kGRetKMK",
                             Username = "admin"
                         });
                 });
@@ -2802,10 +2802,10 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedBy = 1,
-                            CreatedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7224),
+                            CreatedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1689),
                             IsDeleted = false,
                             ModifiedBy = 1,
-                            ModifiedOn = new DateTime(2025, 10, 5, 9, 40, 26, 375, DateTimeKind.Local).AddTicks(7226),
+                            ModifiedOn = new DateTime(2025, 10, 6, 11, 9, 14, 80, DateTimeKind.Local).AddTicks(1690),
                             RoleId = 1,
                             UserId = 1
                         });

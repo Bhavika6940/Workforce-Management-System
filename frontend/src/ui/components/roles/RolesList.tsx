@@ -84,7 +84,7 @@ const RolesList = () =>  {
                         : (role?.permissions?.map(permission => (
                             <Grid size={{ xs: 12, md: 4 }} >
                                 <Checkbox
-                                    label={`${permission.name} - ${permission.displayName}`}
+                                    label={permission.displayName}
                                     key={permission.permissionId}
                                     disabled={true} 
                                     checked={permission.isActive}      

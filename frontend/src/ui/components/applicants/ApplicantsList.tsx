@@ -196,12 +196,17 @@ const ApplicantsList = () =>  {
             <>
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.TRACK) &&
                     (row.isLinkedToJob ? (
-                    <Button label="Track Progress" variant="primary" styleType="text" type="button"
+                    <Button 
+                        label="Track Progress" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
                         onClick={() => handleOpenApplicantTrack(row.id)}
                     />) : (
                     <Button label="No Job Linked" variant="primary" styleType="text" type="button" disabled />))
                 }
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.LINK) &&
+                    (!row.isLinkedToJob ? (
                     <Button 
                         label="Link to Job" 
                         variant="primary" 
@@ -209,6 +214,9 @@ const ApplicantsList = () =>  {
                         type="button"
                         onClick={() => handleOpenApplicantLink(row.id)}
                     />
+                    ) : (
+                    <Button label="Link to Job" variant="primary" styleType="text" type="button" disabled />
+                    ))
                 }
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.VIEW) &&
                     <Button 

@@ -52,7 +52,6 @@ const RoleDetails = () => {
     }
 
     const roleDetails = [
-        {label: "ID", value: selectedRole.id},
         {label: "Role name", value: selectedRole.name},
         {label: "Role display name", value: selectedRole.displayName},
         {label: "Is Active", value: !!selectedRole.isActive ? "Yes" : "No"}
