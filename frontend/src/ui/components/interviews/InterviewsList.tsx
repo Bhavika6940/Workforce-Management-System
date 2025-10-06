@@ -57,7 +57,7 @@ const InterviewsList = () =>  {
     }))
     
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'interviewRoundNumber', headerName: 'Round Number', width: 100 },

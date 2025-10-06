@@ -35,7 +35,7 @@ const ApplicantEvaluationsList = () =>  {
     }))
 
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'hiringManagerName', headerName: 'Hiring Manager Name', width: 200 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 200 },
         { field: 'jobCode', headerName: 'Job Code', width: 200 },

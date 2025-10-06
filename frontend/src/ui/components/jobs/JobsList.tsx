@@ -41,7 +41,7 @@ const JobsList = () =>  {
     }))
 
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'title', headerName: 'Title', width: 150 },
         { field: 'department', headerName: 'Department', width: 150 },

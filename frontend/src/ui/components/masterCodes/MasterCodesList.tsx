@@ -35,7 +35,7 @@ const MasterCodesList = () =>  {
     }))
 
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 100 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'codeName', headerName: 'Code Name', width: 300 },
         { field: 'codeType', headerName: 'Code Type', width: 200 },
         { field: 'displayName', headerName: 'Display Name', width: 300 },

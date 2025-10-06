@@ -31,7 +31,7 @@ const UsersList = () =>  {
     }))
 
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'ID', width: 50 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'username', headerName: 'Username', width: 200 },
         { field: 'firstName', headerName: 'First Name', width: 200 },
         { field: 'lastName', headerName: 'Last Name', width: 200 },
