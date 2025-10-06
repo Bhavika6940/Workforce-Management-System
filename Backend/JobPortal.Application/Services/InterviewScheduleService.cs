@@ -31,10 +31,22 @@ namespace JobPortal.Application.Services
         {
              _logger.LogInformation("Get all interview schedule and round called.");
 
+            var currentUserId = _userContext.GetCurrentUserId();
+            var userRole = _userContext.GetUserRole();
+
+            if (userRole.Contains(RoleConstant.Interviewer))
+            {
+                interviewFilterDto.InterviewerId = currentUserId;
+            } 
+            else 
+            {
+                interviewFilterDto.InterviewerId = null;
+            }
+
             var (interviews, totalCount) = await _uow.InterviewSchedules.GetAllWithFilterAsync(interviewFilterDto);
             var interviewsDtos = _mapper.Map<List<InterviewListDto>>(interviews);
 
-             var result = new PaginatedResponse<InterviewListDto>(interviewsDtos, totalCount,
+            var result = new PaginatedResponse<InterviewListDto>(interviewsDtos, totalCount,
             interviewFilterDto.PageNumber, interviewFilterDto.PageSize);
 
             if (result == null)

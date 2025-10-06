@@ -1,4 +1,5 @@
-﻿using JobPortal.Application.DTOs.InterviewSchedule;
+﻿using DocumentFormat.OpenXml.Bibliography;
+using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Domain.Entities.Interview;
 using JobPortal.Domain.Entities.Interviews;
@@ -25,7 +26,7 @@ namespace JobPortal.Infrastructure.Repositories
                     .ThenInclude(u => u.Interviewer)
                 .Include(ir => ir.InterviewRounds)
                     .ThenInclude(m => m.StatusCode)
-                .Where(a => a.IsActive == true)
+                .Where(i => i.IsActive == true)
                 .AsQueryable();
 
             //Filtering applicants
@@ -49,6 +50,11 @@ namespace JobPortal.Infrastructure.Repositories
                 _ => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
             };
 
+            if(interviewFilterDto.InterviewerId.HasValue)
+            {
+                query = query.Where(i => i.InterviewRounds.Any(r => r.InterviewerId == interviewFilterDto.InterviewerId.Value));
+            }
+
             //Total count before pagination
             int totalCount = await query.CountAsync();
 
@@ -56,6 +62,18 @@ namespace JobPortal.Infrastructure.Repositories
             var interviews = await query
                 .Skip((interviewFilterDto.PageNumber - 1) * interviewFilterDto.PageSize)
                 .Take(interviewFilterDto.PageSize)
+                .Select(i => new InterviewSchedule
+                {
+                    Id = i.Id,
+                    Applicant = i.Applicant,
+                    Job = i.Job,
+                    IsActive = i.IsActive,
+                    CreatedOn = i.CreatedOn,
+                    CreatedBy = i.CreatedBy,
+                    InterviewRounds = i.InterviewRounds
+                        .Where(r => !interviewFilterDto.InterviewerId.HasValue 
+                        || r.InterviewerId == interviewFilterDto.InterviewerId.Value).ToList()
+                })
                 .ToListAsync();
 
             return (interviews, totalCount);
