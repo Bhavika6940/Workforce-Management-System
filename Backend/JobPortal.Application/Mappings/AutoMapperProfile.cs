@@ -29,7 +29,7 @@ namespace JobPortal.Application.Mappings
             CreateMap<CreateUserDto, User>();
             CreateMap<UpdateUserDto, User>();
             CreateMap<User, UserDto>()
-                .ForMember(dest => dest.Roles, opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, DisplayName = urm.Role.DisplayName }).ToList()));
+                .ForMember(dest => dest.Roles, opt => opt.MapFrom(src => src.UserRoleMapping.Select(urm => new RoleDto { Id = urm.Role.Id, Name = urm.Role.Name, DisplayName = urm.Role.DisplayName }).ToList()));
             CreateMap<User, UserListDto>()
                 .ForMember(dest => dest.RoleNames, opt => opt.MapFrom(src => src.UserRoleMapping.Select(ur => ur.Role.DisplayName).ToList()));
             CreateMap<User, GetAllUsersDto>()

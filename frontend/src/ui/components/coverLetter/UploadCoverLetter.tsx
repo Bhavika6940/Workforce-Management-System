@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Grid, Typography } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { type UploadCoverLetterFormData, uploadCoverLetterSchema } from "../../../domain/validations/fileSchema";
 import ControlledInputFileUpload from "../common/inputFileUpload/ControlledInputFileUpload";
@@ -14,7 +14,7 @@ interface CoverLetterUploadProps {
 
 const UploadCoverLetter: React.FC<CoverLetterUploadProps> = ({ applicantId, onUploaded }) => {
 
-    const { control, handleSubmit, watch } = useForm<UploadCoverLetterFormData>({ resolver: zodResolver(uploadCoverLetterSchema),
+    const { control, trigger, getValues, watch, reset } = useForm<UploadCoverLetterFormData>({ resolver: zodResolver(uploadCoverLetterSchema),
         defaultValues: {
             applicantId: 0,
             file: undefined,
@@ -22,18 +22,30 @@ const UploadCoverLetter: React.FC<CoverLetterUploadProps> = ({ applicantId, onUp
     const { uploadCoverLetter } = useCoverLetter();
     const selectedCoverLetterFile = watch('file');
 
-    const onSubmit = async (data: UploadCoverLetterFormData) => {
+    const onSubmit = async () => {
+        const valid = await trigger();
+        if(!valid) return;
+        
+        const values = getValues();
         const formData = new FormData();
-        formData.append("applicantId", String(data.applicantId));
-        if (data.file) {
-            formData.append("file", data.file);
+        formData.append("applicantId", String(values.applicantId));
+        if (values.file) {
+            formData.append("file", values.file);
         }
-        await uploadCoverLetter(formData, onUploaded);
+       await uploadCoverLetter(formData, onUploaded);
     };
+
+    useEffect(() => {
+        if(applicantId) {
+            reset({
+                applicantId: applicantId,
+                file: selectedCoverLetterFile,
+            })
+        }
+    }, [applicantId, selectedCoverLetterFile, reset]);
 
     return (
        <Box sx={{ p: 3, display: "flex", justifyContent: "initial", alignItems: "initial" }}>
-            <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={2}>
                     <Grid size={{ xs: 12, md: 12 }} >  
                         <ControlledInputFileUpload 
@@ -51,10 +63,9 @@ const UploadCoverLetter: React.FC<CoverLetterUploadProps> = ({ applicantId, onUp
                             )}
                     </Grid>
                     <Grid size={{ xs: 12, md: 12 }}>
-                        <Button label="Save File" variant="primary" styleType="contained" type="submit"  />
+                        <Button label="Save File" variant="primary" styleType="contained" type="button" onClick={onSubmit}  />
                     </Grid>
                 </Grid>
-            </form>
         </Box>
     );
 }
