@@ -1,7 +1,9 @@
-﻿namespace JobPortal.Application.Interfaces.Auth
+﻿using JobPortal.Application.Common;
+
+namespace JobPortal.Application.Interfaces.Auth
 {
     public interface IEmailService
     {
-        Task SendResetPasswordEmailAsync(string email, string resetLink);
+        Task<Result<string>> SendResetPasswordEmailAsync(string email, string token);
     }
 }

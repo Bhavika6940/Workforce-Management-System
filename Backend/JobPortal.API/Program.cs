@@ -44,7 +44,7 @@ var builder = WebApplication.CreateBuilder(args);
 ConfigureJwt(builder);
 ConfigureLogging(builder);
 ConfigureCors(builder);
-ConfigureFileSettings(builder);
+ConfigureFileAndEmailSettings(builder);
 
 #region Configure services
 builder.Services.AddDbContext<AppDBContext>(options =>
@@ -236,10 +236,13 @@ void ConfigureCors(WebApplicationBuilder builder)
 
 // Created a separate method to Configure file settings
 // Pass the builder object from the main part.
-void ConfigureFileSettings(WebApplicationBuilder builder)
+void ConfigureFileAndEmailSettings(WebApplicationBuilder builder)
 {
     builder.Services.Configure<FileStorageSettings>(
         builder.Configuration.GetSection("FileStorageSettings"));
+
+    builder.Services.Configure<EmailSettings>(
+        builder.Configuration.GetSection("Email"));
 }
 
 // Created a separate method to migrate or create database

@@ -151,7 +151,6 @@ namespace JobPortal.Application.Services
             return Convert.ToBase64String(randomBytes);
         }
 
-
         public async Task<Result<string>> ForgotPasswordAsync(ForgotPasswordDto forgotPasswordDto)
         {
             var user = await _uow.Auths.GetByUsernameAsync(forgotPasswordDto.Username);
@@ -176,8 +175,12 @@ namespace JobPortal.Application.Services
                 await _uow.PasswordResetTokens.CreateAsync(token);
                 await _uow.SaveChangesAsync();
 
-                var resetLink = $"http://localhost:3000/reset-password?token={token.Token}";
-                await _emailService.SendResetPasswordEmailAsync(user.Email, resetLink);
+                var email = await _emailService.SendResetPasswordEmailAsync(user.Email, token.Token);
+                if(email == null)
+                {
+                    _logger.LogError($"Error occurred while sending email.", email.Message);
+                    return Result<string>.Fail(email.Message);
+                }
             }
             else
             {
