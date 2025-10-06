@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import snackbarReducer from "../features/snackbar/snackbarSlice";
 import loadingReducer from "../features/loading/loadingSlice";
 import authReducer from "../features/auth/authSlice";
+import accountReducer from "../features/acccount/accountSlice";
 import menuReducer from "../features/menu/menuSlice";
 import roleReducer from "../features/role/roleSlice";
 import masteCodeReducer from "../features/masterCode/masterCodeSlice";
@@ -20,6 +21,7 @@ export const store = configureStore({
         snackbar: snackbarReducer,
         loading: loadingReducer,
         dashboard: dashboardReducer,
+        account: accountReducer,
         auth: authReducer,
         masterCode: masteCodeReducer,
         role: roleReducer,
