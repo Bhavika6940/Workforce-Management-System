@@ -77,14 +77,15 @@ export const createApplicantUseCase  = async (dispatch: any, data: ApplicantAddF
     formData.append("lastName", data.lastName);
     formData.append("email", data.email);
     formData.append("phone", data.phone);
+    formData.append("alternatePhone", data.phone ?? '');
     formData.append("technologyStack", data.technologyStack);
     formData.append("totalExperience", data.totalExperience.toString());
     if (data.resume) {
-        formData.append("resume", data.resume);
+      formData.append("resume", data.resume);
     }
 
     if (data.coverLetter) {
-        formData.append("coverLetter", data.coverLetter);
+      formData.append("coverLetter", data.coverLetter);
     }
     const result = await dispatch(createApplicant(formData));
     if (createApplicant.fulfilled.match(result)) {
@@ -106,7 +107,8 @@ export const updateApplicantUseCase = async (dispatch: any, data: ApplicantEditF
     const payload : EditApplicantDto = {
         ...data,
         totalExperience: Number(data.totalExperience),
-        middleName: data.middleName ?? ''
+        middleName: data.middleName ?? '',
+        alternatePhone: data.alternatePhone ?? '',
     };
     const result = await dispatch(updateApplicant(payload));
     if (updateApplicant.fulfilled.match(result)) {

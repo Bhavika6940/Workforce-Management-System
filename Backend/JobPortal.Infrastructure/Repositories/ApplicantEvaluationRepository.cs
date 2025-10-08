@@ -1,4 +1,5 @@
 ﻿using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
@@ -49,6 +50,11 @@ namespace JobPortal.Infrastructure.Repositories
                 "id" => isDesc ? query.OrderByDescending(a => a.Applicant.Id) : query.OrderBy(a => a.Applicant.Id),
                 _ => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
             };
+
+            if(applicantEvaluationFilterDto.HiringManagerId.HasValue)
+            {
+                query = query.Where(i => i.HiringManagerId == applicantEvaluationFilterDto.HiringManagerId);
+            }
 
             //Total count before pagination
             int totalCount = await query.CountAsync();

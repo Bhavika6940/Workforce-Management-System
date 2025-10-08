@@ -11,6 +11,7 @@ namespace JobPortal.Domain.Entities.Applicants
         public string LastName { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
+        public string? AlternatePhone { get; set; } = string.Empty;
         public string TechnologyStack { get; set; } = string.Empty;
         public decimal TotalExperience { get; set; } = 0.0m;
         public int CreatedBy { get; set; }

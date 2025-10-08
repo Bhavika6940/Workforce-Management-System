@@ -47,7 +47,8 @@ const ApplicantsList = () =>  {
         { field: 'middleName', headerName: 'Middle Name', width: 150 },
         { field: 'lastName', headerName: 'Last Name', width: 150 },
         { field: 'email', headerName: 'Email', width: 200 },
-        { field: 'phone', headerName: 'Phone', width: 150 },
+        { field: 'phone', headerName: 'Phone Number', width: 150 },
+        { field: 'alternatePhone', headerName: 'Alternate Phone Number', width: 150 },
         { field: 'technologyStack', headerName: 'Technology Stack', width: 200 },
         { field: 'totalExperience', headerName: 'Total Experience', width: 150 }
     ];

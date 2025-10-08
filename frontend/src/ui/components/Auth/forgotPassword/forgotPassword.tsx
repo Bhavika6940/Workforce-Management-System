@@ -60,7 +60,7 @@ const ForgotPassword = () => {
         {success && <Alert severity="success">{message}</Alert>}
         
         <form onSubmit={handleForgotPassword}>
-              <Input
+            <Input
               label="Username"
               type="text"
               name="username"

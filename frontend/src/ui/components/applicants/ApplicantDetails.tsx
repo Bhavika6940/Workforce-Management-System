@@ -106,7 +106,8 @@ const ApplicantDetails = () => {
         {label: "Middle Name", value: selectedApplicant.middleName},
         {label: "Last Name" , value: selectedApplicant.lastName},
         {label: "Email", value: selectedApplicant.email},
-        {label: "Phone", value: selectedApplicant.phone},
+        {label: "Phone Number", value: selectedApplicant.phone},
+        {label: "Alternate Phone Number", value: selectedApplicant.alternatePhone},
         {label: "Technology Stack", value: selectedApplicant.technologyStack},
         {label: "Total Experience", value: selectedApplicant.totalExperience },
         {label: "Is Active", value: !!selectedApplicant.isActive ? "Yes" : "No"}

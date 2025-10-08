@@ -7,6 +7,7 @@ export interface GetAllFilterApplicantsDto {
     lastName: string;
     email: string;
     phone: string;
+    alternatePhone?: string;
     technologyStack: string;
     totalExperience: number;
     isLinkedToJob: boolean;
@@ -21,8 +22,6 @@ export interface GetAllApplicantsDto {
 export interface GetAllLinkedJobApplicantsDto {
     applicantId: number;
     applicantName: string;
-    // jobId: number;
-    // jobCode: string;
     job: GetJobDto;
 }
 
@@ -33,6 +32,7 @@ export interface GetApplicantDto {
     lastName: string;
     email: string;
     phone: string;
+    alternatePhone?: string;
     technologyStack: string;
     totalExperience: number;
     isActive: boolean;
@@ -44,6 +44,7 @@ export interface CreateApplicantDto {
     lastName: string;
     email: string;
     phone: string;
+    alternatePhone?: string;
     technologyStack: string;
     totalExperience: number;
     resume: File;
@@ -57,6 +58,7 @@ export interface EditApplicantDto {
     lastName: string;
     email: string;
     phone: string;
+    alternatePhone?: string;
     technologyStack: string;
     totalExperience: number;
 }

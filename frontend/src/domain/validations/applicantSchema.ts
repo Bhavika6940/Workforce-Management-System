@@ -22,6 +22,9 @@ export const applicantEditSchema = z.object({
     phone: z.string()
         .nonempty("Phone number is required")
         .regex(/^\+?[0-9]{8,15}$/, "Phone number must be valid and atleast 8 charcters, contain only digits (optionally starting with +)"),
+    alternatePhone: z.string()
+        .regex(/^\+?[0-9]{8,15}$/, "Alternate Phone number must be valid and atleast 8 charcters, contain only digits (optionally starting with +)")
+        .optional(),
     technologyStack: z.string()
         .nonempty("Technology stack is required")
         .min(2, "Technology stack must be at least 2 characters")
@@ -55,6 +58,9 @@ export const applicantAddSchema = z.object({
     phone: z.string()
         .nonempty("Phone number is required")
         .regex(/^\+?[0-9]{8,15}$/, "Phone number must be valid and atleast 8 charcters, contain only digits (optionally starting with +)"),
+    alternatePhone: z.string()
+        .regex(/^\+?[0-9]{8,15}$/, "Alternate Phone number must be valid and atleast 8 charcters, contain only digits (optionally starting with +)")
+        .optional(),
     technologyStack: z.string()
         .nonempty("Technology stack is required")
         .min(2, "Technology stack must be at least 2 characters")
