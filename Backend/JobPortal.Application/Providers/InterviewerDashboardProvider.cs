@@ -16,7 +16,7 @@ namespace JobPortal.Application.Providers
 
         public async Task<List<DashboardModuleDto>> GetModulesAsync(int userId)
         {
-            var upcomingInterviews = _interviewerDashboardRepository.GetUpcomingInterviewsAsync(userId);
+            var upcomingInterviews = await _interviewerDashboardRepository.GetUpcomingInterviewsAsync(userId);
 
             return new List<DashboardModuleDto> 
             {
