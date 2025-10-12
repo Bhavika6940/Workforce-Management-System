@@ -2,6 +2,7 @@
 using JobPortal.Application.Common;
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.DTOs.InterviewSchedule;
 using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
@@ -28,6 +29,18 @@ namespace JobPortal.Application.Services
         public async Task<Result<PaginatedResponse<ApplicantEvaluationDto>>> GetAllApplicantEvaluationAsync(ApplicantEvaluationFilterDto applicantEvaluationFilterDto)
         {
             _logger.LogInformation("Get all applicant evaluations called.");
+            var currentUserId = _userContext.GetCurrentUserId();
+            var userRole = _userContext.GetUserRole();
+
+            if (userRole.Contains(RoleConstant.HiringManager))
+            {
+                applicantEvaluationFilterDto.HiringManagerId = currentUserId;
+            }
+            else
+            {
+                applicantEvaluationFilterDto.HiringManagerId = null;
+            }
+
             var (applicantsEvaluations, totalCount) = await _uow.ApplicantEvaluations.GetAllWithFilterAsync(applicantEvaluationFilterDto);
             var applicantsEvaluationDtos = _mapper.Map<List<ApplicantEvaluationDto>>(applicantsEvaluations);
 

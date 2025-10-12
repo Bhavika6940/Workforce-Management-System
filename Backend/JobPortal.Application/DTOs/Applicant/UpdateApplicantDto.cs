@@ -24,6 +24,8 @@ namespace JobPortal.Application.DTOs.Applicant
         [Required(ErrorMessage = "AppPhoneIsRequired")]
         public string Phone { get; set; } = string.Empty;
 
+        public string AlternatePhone { get; set; } = string.Empty;
+
         [Required(ErrorMessage = "AppTechStackIsRequired")]
         public string TechnologyStack { get; set; } = string.Empty; //Store this in comma separated
 

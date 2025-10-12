@@ -161,6 +161,12 @@ namespace JobPortal.Application.Services
                 _logger.LogWarning("Phone number already exists for applicant : {email}", createApplicantDto.Email);
                 return Result<int>.Fail("Phone number already exists for applicant");
             }
+            
+            if (createApplicantDto.Phone == createApplicantDto.AlternatePhone)
+            {
+                _logger.LogWarning("Phone number and alternate phone number cannot be same for applicant : {email}", createApplicantDto.Email);
+                return Result<int>.Fail("Phone and alternate phone number cannot be same");
+            }
 
             //BEGIN TRANSACTION
             await _uow.BeginTransactionAsync();

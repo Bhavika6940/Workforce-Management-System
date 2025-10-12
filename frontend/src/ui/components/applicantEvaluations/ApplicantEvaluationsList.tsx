@@ -109,6 +109,15 @@ const ApplicantEvaluationsList = () =>  {
             onPageChange={handlePageChange}
             actions={(row) => (
             <>
+               {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
+                    <Button 
+                        label="Change Status" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => navigate(`/applicantEvaluations/edit/${row.id}`)}
+                    />
+                }
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.VIEW) &&
                     <Button 
                         label="View" 
@@ -116,15 +125,6 @@ const ApplicantEvaluationsList = () =>  {
                         styleType="text" 
                         type="button"
                         onClick={() => navigate(`/applicantEvaluations/view/${row.id}`)}
-                    />
-                }
-                {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
-                    <Button 
-                        label="Edit" 
-                        variant="primary" 
-                        styleType="text" 
-                        type="button"
-                        onClick={() => navigate(`/applicantEvaluations/edit/${row.id}`)}
                     />
                 }
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.DELETE) &&

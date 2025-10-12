@@ -107,6 +107,16 @@ namespace JobPortal.Infrastructure.Seeder
             new RolePermissionMapping { Id = 83, RoleId = 4, PermissionId = 27, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             new RolePermissionMapping { Id = 84, RoleId = 4, PermissionId = 41, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             new RolePermissionMapping { Id = 85, RoleId = 4, PermissionId = 42, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+        
+            //Hiring Manager & Interviewer Resume & Cover letter Permissions
+            new RolePermissionMapping { Id = 86, RoleId = 3, PermissionId = 20, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 87, RoleId = 3, PermissionId = 21, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 88, RoleId = 4, PermissionId = 20, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 89, RoleId = 4, PermissionId = 21, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 90, RoleId = 3, PermissionId = 23, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 91, RoleId = 3, PermissionId = 24, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 92, RoleId = 4, PermissionId = 23, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 93, RoleId = 4, PermissionId = 24, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
         };
 
         public static void SeedRolePermissionMappings(ModelBuilder modelBuilder)
