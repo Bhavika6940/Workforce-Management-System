@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { applicantEvaluationService } from "../../../infrastructure/services/applicantEvaluationService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateApplicantEvaluationDto, GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants } from "../../../domain/dto/applicantEvaluation.dto";
+import type { CreateApplicantEvaluationDto, GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants, ChnageApplicantEvaluationStatusDto } from "../../../domain/dto/applicantEvaluation.dto";
 
 export const fetchAllFilterApplicantEvaluations = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllApplicantEvaluationsDto>>, PaginatedApiParams>(
     "applicantEvaluations/fetchAll",
@@ -35,6 +35,18 @@ export const fetchApplicantEvaluation = createAsyncThunk<ApiResponse<GetApplican
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message);    
+        }
+    }
+);
+
+export const changeApplicantEvaluation = createAsyncThunk<ApiResponse<number>, ChnageApplicantEvaluationStatusDto>(
+    "applicantEvaluations/change",
+    async (dto: ChnageApplicantEvaluationStatusDto, {rejectWithValue}) => {
+        try {
+            return await applicantEvaluationService.changeApplicantEvaluation(dto);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
         }
     }
 );

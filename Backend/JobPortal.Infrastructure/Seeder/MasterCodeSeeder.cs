@@ -1,4 +1,5 @@
-﻿using JobPortal.Domain.Entities.MasterCodes;
+﻿using DocumentFormat.OpenXml.Presentation;
+using JobPortal.Domain.Entities.MasterCodes;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Seeder
@@ -15,8 +16,8 @@ namespace JobPortal.Infrastructure.Seeder
             //ApplicationStatus
             new MasterCode { Id = 104, CodeType = "ApplicationStatus", CodeName = "Applied", DisplayName = "Applied", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
             new MasterCode { Id = 105, CodeType = "ApplicationStatus", CodeName = "Interviewing", DisplayName = "Interviewing", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 20 },
-            new MasterCode { Id = 106, CodeType = "ApplicationStatus", CodeName = "Selected", DisplayName = "Selected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
-            new MasterCode { Id = 107, CodeType = "ApplicationStatus", CodeName = "Rejected", DisplayName = "Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
+            new MasterCode { Id = 106, CodeType = "ApplicationStatus", CodeName = "Selected", DisplayName = "Shortlisted – Interview Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 30 },
+            new MasterCode { Id = 107, CodeType = "ApplicationStatus", CodeName = "Rejected", DisplayName = "Applicant Rejected", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
             new MasterCode { Id = 108, CodeType = "ApplicationStatus", CodeName = "OfferSent", DisplayName = "Offer Sent", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 },
             //InterviewDecision
             new MasterCode { Id = 109, CodeType = "ApplicantEvaluation", CodeName = "Pending", DisplayName = "Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 10 },
@@ -77,7 +78,7 @@ namespace JobPortal.Infrastructure.Seeder
             new MasterCode { Id = 161, CodeType = "IdentificationType", CodeName = "DrivingLicense", DisplayName = "Driving License", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 40 },
             new MasterCode { Id = 162, CodeType = "IdentificationType", CodeName = "VoterID", DisplayName = "Voter ID", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 50 },
             new MasterCode { Id = 167, CodeType = "IdentificationType", CodeName = "GovtID", DisplayName = "Government Issued ID", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 60 },
-            new MasterCode { Id = 173, CodeType = "IdentificationType", CodeName = "Other", DisplayName = "Other", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 70 },
+            new MasterCode { Id = 173, CodeType = "IdentificationType", CodeName = "Other", DisplayName = "Other", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 70 }
         };
 
         public static List<MasterCode> StatesMasterCodes => new()
@@ -144,13 +145,29 @@ namespace JobPortal.Infrastructure.Seeder
             new MasterCode { Id = 223, CodeType = "City", CodeName = "Other", DisplayName = "Other", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 19 },
         };
 
+        public static List<MasterCode> OtherMasterCodes => new()
+        { 
+            //ApplicationStatus
+            new MasterCode { Id = 224, CodeType = "ApplicationStatus", CodeName = "EvaluationPending", DisplayName = "Applicant Evaluation Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 60 },
+            new MasterCode { Id = 225, CodeType = "ApplicationStatus", CodeName = "OfferAcceptancePending", DisplayName = "Offer Acceptance Pending", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 70 },
+            new MasterCode { Id = 226, CodeType = "ApplicationStatus", CodeName = "OfferAcceptedJoiningPending", DisplayName = "Offer Accepted But Pending For Joining", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 80 },
+            new MasterCode { Id = 227, CodeType = "ApplicationStatus", CodeName = "OfferAcceptedButNotJoin", DisplayName = "Offer Accepted But Did Not Join", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 90 },
+            new MasterCode { Id = 228, CodeType = "ApplicationStatus", CodeName = "ResentOffered", DisplayName = "Offer Resent", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 100 },
+            new MasterCode { Id = 229, CodeType = "ApplicationStatus", CodeName = "ApplicantDeclinedOffer", DisplayName = "Applicant Declined Offer", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 110 },
+            new MasterCode { Id = 230, CodeType = "ApplicationStatus", CodeName = "OfferRevoked", DisplayName = "Offer Revoked", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 120 },
+            new MasterCode { Id = 231, CodeType = "ApplicationStatus", CodeName = "OfferWithdrawn", DisplayName = "Offer Withdrawn", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 130 },
+            new MasterCode { Id = 232, CodeType = "ApplicationStatus", CodeName = "Joined", DisplayName = "Joined", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 140 },
+            new MasterCode { Id = 234, CodeType = "ApplicationStatus", CodeName = "PreparingOffer", DisplayName = "Preparing Offer Letter", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 150 },
+            new MasterCode { Id = 235, CodeType = "ApplicationStatus", CodeName = "OfferOnHold", DisplayName = "Offer On Hold", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true, SortOrder = 160 },
+        };
+
         public static void SeedMasterCodes(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<MasterCode>().HasData(MasterCodes);
             modelBuilder.Entity<MasterCode>().HasData(StatesMasterCodes);
             modelBuilder.Entity<MasterCode>().HasData(CountriesMasterCodes);
             modelBuilder.Entity<MasterCode>().HasData(CitiesMasterCodes);
-
+            modelBuilder.Entity<MasterCode>().HasData(OtherMasterCodes);
         }
     }
 }

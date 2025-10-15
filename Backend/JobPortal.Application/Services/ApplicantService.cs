@@ -92,7 +92,7 @@ namespace JobPortal.Application.Services
             }
 
             var result = _mapper.Map<ApplicantDto>(applicant);
-            return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
+            return Result<ApplicantDto>.Success(result, "Applicant profile retrieved successfully");
         }
 
         public async Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto)

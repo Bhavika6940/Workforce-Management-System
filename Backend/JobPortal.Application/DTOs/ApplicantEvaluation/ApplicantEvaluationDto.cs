@@ -3,6 +3,7 @@
     public class ApplicantEvaluationDto
     {
         public int Id { get; set; }
+        public int HiringManagerId { get; set; }
         public string HiringManagerName { get; set; } = string.Empty;
         public string ApplicantName { get; set; } = string.Empty;
         public string JobCode { get; set; } = string.Empty;

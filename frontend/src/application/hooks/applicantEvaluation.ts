@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import {fetchAllFilterApplicantEvaluationUseCase, fetchAllEvaluatedApplicantsUseCase, fetchApplicantEvaluationUseCase, createApplicantEvaluationUseCase, updateApplicantEvaluationUseCase, deleteApplicantEvaluationUseCase } from "../../domain/usecases/applicantEvaluationUseCase";
+import {fetchAllFilterApplicantEvaluationUseCase, fetchAllEvaluatedApplicantsUseCase, fetchApplicantEvaluationUseCase, changeApplicantEvaluationUseCase, createApplicantEvaluationUseCase, updateApplicantEvaluationUseCase, deleteApplicantEvaluationUseCase } from "../../domain/usecases/applicantEvaluationUseCase";
 import { useAppDispatch } from "../store/hook"
 import type { PaginatedApiParams } from "../../domain/shared/apiResponse";
 
@@ -20,6 +20,10 @@ export const useApplicantEvaluationActions = () => {
         return await fetchApplicantEvaluationUseCase(dispatch, id);
     }, [dispatch]);
 
+    const changeApplicantEvaluation = useCallback(async(formData: any) => {
+        return await changeApplicantEvaluationUseCase(dispatch, formData);
+    },[dispatch]);
+
     const createApplicantEvaluation = useCallback(async(formData: any) => {
         return await createApplicantEvaluationUseCase(dispatch, formData);
     },[dispatch]);
@@ -32,5 +36,5 @@ export const useApplicantEvaluationActions = () => {
         return await deleteApplicantEvaluationUseCase(dispatch, id);
     },[dispatch]);
 
-    return { fetchAllFilterApplicantEvaluations, fetchAllEvaluatedApplicants, fetchApplicantEvaluation, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation,  };
+    return { fetchAllFilterApplicantEvaluations, fetchAllEvaluatedApplicants, fetchApplicantEvaluation, changeApplicantEvaluation, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation,  };
 }

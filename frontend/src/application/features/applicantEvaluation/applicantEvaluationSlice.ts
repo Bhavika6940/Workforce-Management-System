@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { fetchAllFilterApplicantEvaluations, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation, fetchApplicantEvaluation, fetchAllEvaluatedApplicants } from "./applicantEvaluationThunk";
+import { fetchAllFilterApplicantEvaluations, fetchAllEvaluatedApplicants, fetchApplicantEvaluation, changeApplicantEvaluation, createApplicantEvaluation, updateApplicantEvaluation, deleteApplicantEvaluation} from "./applicantEvaluationThunk";
 import type { GetAllApplicantEvaluationsDto, GetAllEvaluatedApplicants, GetApplicantEvaluationDto } from "../../../domain/dto/applicantEvaluation.dto";
 
 export interface ApplicantEvaluationState {
@@ -98,6 +98,20 @@ const applicantEvaluationSlice = createSlice({
             state.selectedApplicantEvaluation = action.payload.data;
         })
         .addCase(fetchApplicantEvaluation.rejected, (state, action) => {
+            state.loading = false;
+            state.error = true;
+            state.message = action.payload as string;
+        })
+        //Change Status
+        .addCase(changeApplicantEvaluation.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(changeApplicantEvaluation.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.selectedId = action.payload.data;
+        })
+        .addCase(changeApplicantEvaluation.rejected, (state, action) => {
             state.loading = false;
             state.error = true;
             state.message = action.payload as string;

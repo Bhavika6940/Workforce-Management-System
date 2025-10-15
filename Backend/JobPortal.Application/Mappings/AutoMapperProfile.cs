@@ -125,6 +125,7 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.StatusCodeId, opt => opt.MapFrom(src => src.StatusCode.Id))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.StatusCode.DisplayName));
             CreateMap<UpdateApplicantEvaluationDto, ApplicantEvaluation>();
+            CreateMap<ChangeApplicantEvaluationStatusDto, ApplicantEvaluation>();
             CreateMap<ApplicantEvaluation, EvaluatedApplicantDto>()
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"));
 

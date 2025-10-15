@@ -7,6 +7,7 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -119,24 +120,16 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
             }
 
-            if (applicantEvaluation.StatusCodeId == ApplicantEvaluationCodes.Rejected)
+            if (applicantEvaluation.StatusCodeId == ApplicantEvaluationCodes.Rejected 
+                || applicantEvaluation.StatusCodeId == ApplicantEvaluationCodes.Selected)
             {
-                _logger.LogWarning("Applicant is already rejected : {id} ", updateApplicantEvaluationDto.Id);
-                return Result<int>.Fail("This applicant has already been rejected. You cannot change the status of a rejected applicant.");
-            }
-
-            if (updateApplicantEvaluationDto.StatusCodeId == ApplicantEvaluationCodes.Rejected)
-            {
-                if (updateApplicantEvaluationDto.RejectionReason == null)
-                {
-                    _logger.LogWarning("Applicant evaluation rejection reason not entered for id : {id}", updateApplicantEvaluationDto.Id);
-                    return Result<int>.Fail("Applicant evaluation rejection reason not entered.");
-                }
+                _logger.LogWarning("Applicant is already selected / rejected you cannot update details : {id} ", updateApplicantEvaluationDto.Id);
+                return Result<int>.Fail("Applicant is already selected / rejected you cannot update details.");
             }
 
             var currentUserId = _userContext.GetCurrentUserId();
             var date = DateTime.Now;
-            
+
             _mapper.Map(updateApplicantEvaluationDto, applicantEvaluation);
             applicantEvaluation.ModifiedBy = currentUserId;
             applicantEvaluation.ModifiedOn = date;
@@ -147,9 +140,46 @@ namespace JobPortal.Application.Services
             return Result<int>.Success(updateApplicantEvaluationDto.Id, "Update applicant assigned evaluation.");
         }
 
+        public async Task<Result<int>> ChangeApplicantEvaluationStatusAsync(ChangeApplicantEvaluationStatusDto changeApplicantEvaluationStatusDto)
+        {
+            var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(changeApplicantEvaluationStatusDto.Id);
+            if (applicantEvaluation == null)
+            {
+                _logger.LogWarning("Applicant evaluation not found for applicant applicant Id : {id} ", changeApplicantEvaluationStatusDto.Id);
+                return Result<int>.Fail("Applicant evaluation not found for applicant.");
+            }
+
+            if (applicantEvaluation.StatusCodeId == ApplicantEvaluationCodes.Rejected)
+            {
+                _logger.LogWarning("Applicant is already rejected : {id} ", changeApplicantEvaluationStatusDto.Id);
+                return Result<int>.Fail("This applicant has already been rejected. You cannot change the status of a rejected applicant.");
+            }
+
+            if (changeApplicantEvaluationStatusDto.StatusCodeId == ApplicantEvaluationCodes.Rejected)
+            {
+                if (changeApplicantEvaluationStatusDto.RejectionReason == null)
+                {
+                    _logger.LogWarning("Applicant evaluation rejection reason not entered for id : {id}", changeApplicantEvaluationStatusDto.Id);
+                    return Result<int>.Fail("Applicant evaluation rejection reason not entered.");
+                }
+            }
+
+            var currentUserId = _userContext.GetCurrentUserId();
+            var date = DateTime.Now;
+
+            _mapper.Map(changeApplicantEvaluationStatusDto, applicantEvaluation);
+            applicantEvaluation.ModifiedBy = currentUserId;
+            applicantEvaluation.ModifiedOn = date;
+
+            _uow.ApplicantEvaluations.UpdateAsync(applicantEvaluation);
+            await _uow.SaveChangesAsync();
+
+            return Result<int>.Success(changeApplicantEvaluationStatusDto.Id, "Update applicant assigned evaluation.");
+        }
+
         public async Task<Result<int>> DeleteApplicantEvaluationAsync(int id)
         {
-            //Check if applicant evalution exist
+            //Check if applicant evaluation exist
             var applicantEvaluation = await _uow.ApplicantEvaluations.GetByIdAsync(id);
             if (applicantEvaluation == null)
             {
@@ -157,12 +187,12 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant evaluation not found for applicant.");
             }
 
-            //Check if applicant evalition is linked to interview schedule
+            //Check if applicant evaluation is linked to interview schedule
             bool IsAppEvalLinked = await _uow.InterviewSchedules.IsAppEvaluationLinkedToIntSchedules(applicantEvaluation.Id);
             if (IsAppEvalLinked)
             {
-                _logger.LogWarning("Cannot delete the applicant evalutaions as interview is schedule with applicant evaluation id : {id} ", id);
-                return Result<int>.Fail("Cannot delete the applicant evalutaions as interview is schedule with this id.");
+                _logger.LogWarning("Cannot delete the applicant evaluation as interview is schedule with applicant evaluation id : {id} ", id);
+                return Result<int>.Fail("Cannot delete the applicant evaluation as interview is schedule with this id.");
             }
 
             //Soft delete applicant evaluations

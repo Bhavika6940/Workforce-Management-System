@@ -13,7 +13,8 @@
         public const int Interviewing = 105;
         public const int Selected = 106;
         public const int Rejected = 107;
-        public const int OfferSent = 108;
+        public const int EvaluationPending = 224;
+        public const int Joined = 232;
     }
 
     public static class ApplicantEvaluationCodes

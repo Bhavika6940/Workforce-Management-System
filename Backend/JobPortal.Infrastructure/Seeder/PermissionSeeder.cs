@@ -73,6 +73,7 @@ namespace JobPortal.Infrastructure.Seeder
 
             //OTHERS
             new Permission { Id = 46, Name = "MASTERCODE_VIEW", DisplayName = "MASTERCODE - VIEW", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
+            new Permission { Id = 47, Name = "APPLICANTEVALUATION_CHANGE_STATUS", DisplayName = "APPLICANTEVALUATION - CHANGE STATUS", CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now, IsActive = true },
         };
 
         public static void SeedPermissions(ModelBuilder modelBuilder)
