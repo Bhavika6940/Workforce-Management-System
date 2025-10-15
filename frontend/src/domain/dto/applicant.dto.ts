@@ -128,6 +128,11 @@ export interface LinkApplicantDto {
     jobId: number;
 }
 
+export interface ChangeApplicantStatusDto {
+    applicantId: number;
+    statusCodeId: number;
+}
+
 export interface TrackApplicantDto {
     applicantId: number;
     applicantName: string; 

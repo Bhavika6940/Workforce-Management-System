@@ -7,7 +7,6 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
-using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
 
 namespace JobPortal.Application.Services
@@ -107,6 +106,12 @@ namespace JobPortal.Application.Services
 
             await _uow.ApplicantEvaluations.AddAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
+
+
+            if (applicantEvaluation.Id > 0)
+            {
+
+            }
 
             return Result<int>.Success(applicantEvaluation.Id, "Applicant assigned to hiring manager successfully.");
         }

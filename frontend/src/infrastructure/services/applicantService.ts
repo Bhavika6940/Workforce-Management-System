@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto } from "../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto, ChangeApplicantStatusDto } from "../../domain/dto/applicant.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantService = {
@@ -25,6 +25,11 @@ export const applicantService = {
 
     async linkApplicant(dto: LinkApplicantDto) : Promise<ApiResponse<number>> {
         const res = await api.post<ApiResponse<number>>("/api/applicant/link-applicant", dto);
+        return res.data;
+    },
+
+    async changeApplicantStatus(dto: ChangeApplicantStatusDto) : Promise<ApiResponse<number>> {
+        const res = await api.post<ApiResponse<number>>("/api/applicant/set-status", dto);
         return res.data;
     },
 

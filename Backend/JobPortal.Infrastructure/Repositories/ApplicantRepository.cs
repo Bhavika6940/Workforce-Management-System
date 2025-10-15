@@ -87,6 +87,7 @@ namespace JobPortal.Infrastructure.Repositories
                 .Include(m => m.CityCode)
                 .Include(m => m.StateCode)
                 .Include(m => m.CountryCode)
+                .Include(ajm => ajm.ApplicantJobMappings)
                 .Include(arm => arm.ApplicantResumeMappings)
                     .ThenInclude(r => r.Resume)
                 .Include(acm => acm.ApplicantCoverLetterMappings)
@@ -95,7 +96,16 @@ namespace JobPortal.Infrastructure.Repositories
 
             return query;
         }
-   
+
+        public async Task<ApplicantJobMapping> GetApplicantJobMappingByApplicantIdAsync(int applicantId)
+        {
+            var query = await _dbContext.ApplicantJobMappings
+                .Where(ajm => ajm.ApplicantId == applicantId)
+                .OrderByDescending(ajm => ajm.ModifiedOn)
+                .FirstOrDefaultAsync();
+            return query;
+        }
+
         public async Task<bool> isExistingEmailId(string emailId)
         {
             return await _dbContext.Applicants.AnyAsync(applicant => applicant.Email == emailId);
@@ -121,6 +131,11 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping)
         {
             await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);
+        }
+
+        public void ChangeApplicantStatusAsync(ApplicantJobMapping applicantJobMapping)
+        {
+            _dbContext.ApplicantJobMappings.Update(applicantJobMapping);
         }
 
         public async Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id)

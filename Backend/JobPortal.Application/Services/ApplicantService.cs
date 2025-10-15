@@ -131,6 +131,22 @@ namespace JobPortal.Application.Services
             return Result<int>.Success(linkApplicantDto.JobId, "Applicant linked successfully to the job.");
         }
 
+
+        public async Task<Result<int>> ChangeApplicantStatusAsync(ChangeApplicantStatusDto changeApplicantStatusDto)
+        {
+            var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(changeApplicantStatusDto.ApplicantId);
+
+            var currentUserId = _userContext.GetCurrentUserId();
+            _mapper.Map(changeApplicantStatusDto, applicantJobMappings);
+            applicantJobMappings.CreatedBy = currentUserId;
+            applicantJobMappings.ModifiedBy = currentUserId;
+            applicantJobMappings.StatusCodeId = changeApplicantStatusDto.StatusCodeId;
+
+            _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(changeApplicantStatusDto.ApplicantId, "Applicant status changed successfully.");
+        }
+
         public async Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id)
         {
             //Check if applicant details exist with job mapping
@@ -263,7 +279,7 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateApplicantAsync(UpdateApplicantDto updateApplicantDto)
         {
-            //Fing applicant and get details using id
+            //Find applicant and get details using id
             var applicant = await _uow.Applicants.GetByIdAsync(updateApplicantDto.Id);
 
             if (applicant == null)

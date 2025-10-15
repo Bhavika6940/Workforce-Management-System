@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { applicantService } from "../../../infrastructure/services/applicantService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto } from "../../../domain/dto/applicant.dto";
+import type { GetAllFilterApplicantsDto, GetApplicantDto, EditApplicantDto, LinkApplicantDto, TrackApplicantDto, GetAllApplicantsDto, GetAllLinkedJobApplicantsDto, ChangeApplicantStatusDto } from "../../../domain/dto/applicant.dto";
 
 export const fetchAllFilterApplicants = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterApplicantsDto>>, PaginatedApiParams>(
     "applicants/fetchAllFilterApplicants",
@@ -56,6 +56,18 @@ export const linkApplicant = createAsyncThunk<ApiResponse<number>, LinkApplicant
     async (dto, {rejectWithValue}) => {
         try {
             return await applicantService.linkApplicant(dto);
+        } 
+        catch (error: any) {
+            return rejectWithValue(error.message.message || "Something went wrong");    
+        }
+    }
+);
+
+export const changeApplicantStatus = createAsyncThunk<ApiResponse<number>, ChangeApplicantStatusDto>(
+    "applicants/changeStatus",
+    async (dto, {rejectWithValue}) => {
+        try {
+            return await applicantService.changeApplicantStatus(dto);
         } 
         catch (error: any) {
             return rejectWithValue(error.message.message || "Something went wrong");    

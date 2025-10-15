@@ -269,3 +269,10 @@ export const applicantLinkSchema = z.object({
 });
 
 export type ApplicantLinkFormData = z.infer<typeof applicantLinkSchema>;
+
+export const applicantChangeStatusSchema = z.object({
+    applicantId: z.number().min(1, "Applicant ID is required"),
+    statusCodeId: z.number().min(1, "Status Code ID is required")
+});
+
+export type ApplicantChangeStatusFormData = z.infer<typeof applicantChangeStatusSchema>;

@@ -122,7 +122,7 @@ const ApplicantEvaluationsList = () =>  {
         if(openChangeApplicantStatus) {
             fetchCodeTypeMasterCode([MasterCodeTypeConstant.ApplicantEvaluation]);
         }
-    }, [fetchCodeTypeMasterCode, openChangeApplicantStatus]);
+    }, [dispatch, fetchCodeTypeMasterCode, openChangeApplicantStatus]);
 
     return (
     <Box sx={{ px: 2, py : 1 }}>

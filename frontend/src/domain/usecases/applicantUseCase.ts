@@ -1,5 +1,5 @@
-import { fetchAllFilterApplicants, fetchAllApplicant, fetchApplicant, linkApplicant, trackApplicant, createApplicant, updateApplicant, deleteApplicant } from "../../application/features/applicant/applicantThunk";
-import { applicantAddSchema, applicantEditSchema, applicantLinkSchema, type ApplicantAddFormData, type ApplicantEditFormData, type ApplicantLinkFormData } from "../../domain/validations/applicantSchema";
+import { fetchAllFilterApplicants, fetchAllApplicant, fetchApplicant, linkApplicant, changeApplicantStatus, trackApplicant, createApplicant, updateApplicant, deleteApplicant } from "../../application/features/applicant/applicantThunk";
+import { applicantAddSchema, applicantChangeStatusSchema, applicantEditSchema, applicantLinkSchema, type ApplicantAddFormData, type ApplicantChangeStatusFormData, type ApplicantEditFormData, type ApplicantLinkFormData } from "../../domain/validations/applicantSchema";
 import type { EditApplicantDto } from "../dto/applicant.dto";
 import type { PaginatedApiParams } from "../shared/apiResponse";
 
@@ -46,6 +46,23 @@ export const linkApplicantUseCase = async (dispatch: any, data: ApplicantLinkFor
     //Dispatch thunk
     const result = await dispatch(linkApplicant(data));
     if (linkApplicant.fulfilled.match(result)) {
+      return { success: true, data: result.payload.data, message: result.payload.message };   
+    }
+
+    return {success: false, error: true, message: result.payload as string || "Failed to set applicant status" };
+}
+
+export const changeApplicantStatusUseCase = async (dispatch: any, data: ApplicantChangeStatusFormData) => {
+   //Validate Form
+    const formResult = applicantChangeStatusSchema.safeParse(data)
+    if(!formResult.success) {
+      return { 
+        success: false, error: true, message: formResult.error?.issues[0]?.message || "Invalid Input" };
+    }
+
+    //Dispatch thunk
+    const result = await dispatch(changeApplicantStatus(data));
+    if (changeApplicantStatus.fulfilled.match(result)) {
       return { success: true, data: result.payload.data, message: result.payload.message };   
     }
 

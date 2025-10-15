@@ -96,6 +96,7 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.Country, opt => opt.MapFrom(src => src.CountryCode.DisplayName));
 
             CreateMap<LinkApplicantDto, ApplicantJobMapping>();
+            CreateMap<ChangeApplicantStatusDto, ApplicantJobMapping>();
             CreateMap<ApplicantJobMapping, TrackApplicantDto>()
                 .ForMember(dest => dest.ApplicantId, opt => opt.MapFrom(src => src.ApplicantId))
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.Applicant.FirstName} {src.Applicant.MiddleName} {src.Applicant.LastName}"))

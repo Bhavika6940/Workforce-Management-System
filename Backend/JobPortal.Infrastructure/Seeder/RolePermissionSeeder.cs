@@ -125,6 +125,8 @@ namespace JobPortal.Infrastructure.Seeder
         {
             new RolePermissionMapping { Id = 94, RoleId = 1, PermissionId = 47, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             new RolePermissionMapping { Id = 95, RoleId = 3, PermissionId = 47, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 96, RoleId = 1, PermissionId = 48, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 97, RoleId = 2, PermissionId = 48, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
         };
 
         public static void SeedRolePermissionMappings(ModelBuilder modelBuilder)
