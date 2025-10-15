@@ -28,14 +28,9 @@ const ApplicantEvaluationsList = () =>  {
         fetchAllFilterApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
     }, [dispatch,fetchAllFilterApplicantEvaluations, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = applicantEvaluations.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
 
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
+        { field: 'id', headerName: 'ID', width: 75 },
         { field: 'hiringManagerName', headerName: 'Hiring Manager Name', width: 200 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 200 },
         { field: 'jobCode', headerName: 'Job Code', width: 200 },
@@ -101,7 +96,7 @@ const ApplicantEvaluationsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllApplicantEvaluationsDto>
-            rows={numberedRows}
+            rows={applicantEvaluations}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

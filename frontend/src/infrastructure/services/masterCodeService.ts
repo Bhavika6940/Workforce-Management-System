@@ -13,8 +13,8 @@ export const masterCodeService = {
         return res.data;
     },
 
-    async getCodeTypeMasterCodes(codeType: string) : Promise<ApiResponse<GetMasterCodeTypesDto[]>> {
-        const res = await api.get<ApiResponse<GetMasterCodeTypesDto[]>>("/api/masterCode/types/get", { params: { codeType }});
+    async getCodeTypeMasterCodes(codeTypes: string[]) : Promise<ApiResponse<GetMasterCodeTypesDto>> {
+        const res = await api.post<ApiResponse<GetMasterCodeTypesDto>>("/api/masterCode/types/get", codeTypes);
         return res.data;
     },
 

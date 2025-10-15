@@ -4,7 +4,7 @@ import type { GetAllMasterCodesDto, GetMasterCodeDto, GetMasterCodeTypesDto } fr
 
 export interface MasterCodeState {
     masterCodes: GetAllMasterCodesDto[];
-    masterCodeTypes: GetMasterCodeTypesDto[];
+    masterCodeTypes: GetMasterCodeTypesDto | null;
     masterCodeAllTypes : string[];
     selectedMasterCode: GetMasterCodeDto | null;
     selectedId: number;
@@ -22,7 +22,7 @@ export interface MasterCodeState {
 
 export const initialState: MasterCodeState = {
     masterCodes: [],
-    masterCodeTypes: [],
+    masterCodeTypes: null,
     masterCodeAllTypes: [],
     selectedMasterCode: null,
     selectedId: 0,

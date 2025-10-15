@@ -203,7 +203,6 @@ namespace JobPortal.Application.Services
                         ModifiedBy = currentUserId,
                     }
                 };
-
          
                 if (createApplicantDto.CoverLetter != null && createApplicantDto.CoverLetter.Length > 0)
                 {
@@ -213,7 +212,7 @@ namespace JobPortal.Application.Services
                         File = createApplicantDto.CoverLetter
                     };
 
-                    //STEP 2: Add Cover letter if exist
+                    //STEP 2: Add Cover Letter if exist
                     var coverLetter = await _coverLetterService.AddCoverLetterAsync(coverLetterFileUploadDto);
                     if (!coverLetter.IsSuccess)
                     {
@@ -233,7 +232,7 @@ namespace JobPortal.Application.Services
                     };
                 }
 
-                //STEP 3: Add applicant
+                //STEP 3: Add Applicant
                 await _uow.Applicants.AddAsync(applicant);
                 await _uow.SaveChangesAsync();
 

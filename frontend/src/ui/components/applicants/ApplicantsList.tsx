@@ -35,20 +35,27 @@ const ApplicantsList = () =>  {
     const [openTrackApplicant, setOpenTrackApplicant] = useState(false);
     const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
 
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = applicants.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
-
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
+        { field: 'id', headerName: 'ID', width: 75 },
         { field: 'firstName', headerName: 'First Name', width: 150 },
         { field: 'middleName', headerName: 'Middle Name', width: 150 },
         { field: 'lastName', headerName: 'Last Name', width: 150 },
         { field: 'email', headerName: 'Email', width: 200 },
         { field: 'phone', headerName: 'Phone Number', width: 150 },
         { field: 'alternatePhone', headerName: 'Alternate Phone Number', width: 150 },
+        { field: 'dob', headerName: 'Date of Birth', width: 100 },
+        { field: 'pan', headerName: 'PAN', width: 150 },
+        { field: 'identification', headerName: 'Identification Type', width: 150 },
+        { field: 'identificationNumber', headerName: 'Identification Number', width: 150 },
+        { field: 'addressLine1', headerName: 'AddressLine1', width: 150 },
+        { field: 'addressLine2', headerName: 'AddressLine2', width: 150 },
+        { field: 'city', headerName: 'City', width: 150 },
+        { field: 'otherCity', headerName: 'Other City', width: 150 },
+        { field: 'pinCode', headerName: 'Pin Code', width: 150 },
+        { field: 'state', headerName: 'State', width: 150 },
+        { field: 'otherState', headerName: 'Other State', width: 150 },
+        { field: 'country', headerName: 'Country', width: 150 },
+        { field: 'otherCountry', headerName: 'Other Country', width: 150 },
         { field: 'technologyStack', headerName: 'Technology Stack', width: 200 },
         { field: 'totalExperience', headerName: 'Total Experience', width: 150 }
     ];
@@ -57,6 +64,7 @@ const ApplicantsList = () =>  {
         dispatch(setPageNumber(newPage));
     }
 
+    //Delete Operation
     const handleOpenDelete = async(id: number) => {
         setSelectedApplicantId(id);
         setOpenDelete(true);
@@ -186,7 +194,7 @@ const ApplicantsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllFilterApplicantsDto>
-            rows={numberedRows}
+            rows={applicants}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

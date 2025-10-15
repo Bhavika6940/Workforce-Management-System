@@ -22,10 +22,11 @@ const ApplicantEvaluationEdit = () => {
 
     const { id } = useParams<{ id: string}>();
     const { showMessage } = useAppSnackbar();
-    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { fetchApplicantEvaluation, updateApplicantEvaluation } = useApplicantEvaluationActions();
     const { selectedApplicantEvaluation } = useAppSelector((state) => state.applicantEvaluation);
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const applicantEvaluationList = masterCodeTypes?.[MasterCodeTypeConstant.ApplicantEvaluation] ?? [];
     const { control, handleSubmit, reset, watch } = useForm<ApplicantEvaluationEditFormData>({ resolver: zodResolver(applicantEvaluationEditSchema),
         defaultValues: {
             id: 0,
@@ -51,7 +52,7 @@ const ApplicantEvaluationEdit = () => {
         if(id) {
             fetchApplicantEvaluation(id);
         }
-        fetchCodeTypeMasterCode(MasterCodeTypeConstant.ApplicantEvaluation);
+        fetchCodeTypeMasterCode([MasterCodeTypeConstant.ApplicantEvaluation]);
         return () => {
             dispatch(clearSelectedApplicantEvaluation());
         };
@@ -87,7 +88,7 @@ const ApplicantEvaluationEdit = () => {
                                 control={control}
                                 label="Status" 
                                 id='select-statusCodeId'
-                                options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id 
+                                options={applicantEvaluationList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id 
                             }))}
                             />  
                         </Box>

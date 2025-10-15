@@ -3,17 +3,28 @@ export const RoleConstant = {
     HRManager: "HRManager",
     HiringManager: "HiringManager",
     Interviewer: "Interviewer"
-}
+} 
 
 export const MasterCodeTypeConstant = {
     JobStatus: "JobStatus",
     ApplicationStatus: "ApplicationStatus",
+    Education: "Education",
     ApplicantEvaluation: "ApplicantEvaluation",
-    InterviewRound: "InterviewRound"
+    InterviewRound: "InterviewRound",
+    IdentificationType: "IdentificationType",
+    City: "City",
+    State: "State",
+    Country: "Country",
 } as const;
 
 export const MasterCodeIdConstant = {
-    REJECTED_STATUS_ID: 111
+    REJECTED_STATUS_ID: 111,
+    IDENTIFICATION_AADHAR: 158,
+    IDENTIFICATION_UAN: 159,
+    IDENTIFICATION_PASSPORT: 160,
+    OTHER_STATE: 202,
+    OTHER_COUNTRY: 204,
+    OTHER_CITY: 223 
 } as const
 
 export const DashboardConstant = {

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { clearSelectedApplicant } from "../../../application/features/applicant/applicantSlice";
 import { Box, Paper, Alert, Typography } from "@mui/material";
 import { useAppDispatch, useAppSelector } from "../../../application/store/hook";
@@ -14,8 +14,12 @@ import Button from "../common/button/Button";
 import { useAuthorization } from "../../../application/hooks/useAuthorization";
 import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 
-const ApplicantDetails = () => {
-    const { id } = useParams<{ id: string}>();
+export interface ApplicantDetailsProps {
+    id: string;
+}
+
+const ApplicantDetails: React.FC<ApplicantDetailsProps> = ({ id }) => {
+
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     
@@ -108,21 +112,31 @@ const ApplicantDetails = () => {
         {label: "Email", value: selectedApplicant.email},
         {label: "Phone Number", value: selectedApplicant.phone},
         {label: "Alternate Phone Number", value: selectedApplicant.alternatePhone},
+        {label: "Date of Birth", value: selectedApplicant.dob},
+        {label: "PAN", value: selectedApplicant.pan},
+        {label: "Identification Type", value: selectedApplicant.identification},
+        {label: "Identification Number", value: selectedApplicant.identificationNumber},
+        {label: "AddressLine1", value: selectedApplicant.addressLine1},
+        {label: "AddressLine2", value: selectedApplicant.addressLine2},
+        {label: "City", value: selectedApplicant.city},
+        {label: "Other City", value: selectedApplicant.otherCity},
+        {label: "Pin Code", value: selectedApplicant.pinCode},
+        {label: "State", value: selectedApplicant.state},
+        {label: "Other State", value: selectedApplicant.otherState},
+        {label: "Country", value: selectedApplicant.country},
+        {label: "Other Country", value: selectedApplicant.otherCountry},
         {label: "Technology Stack", value: selectedApplicant.technologyStack},
         {label: "Total Experience", value: selectedApplicant.totalExperience },
         {label: "Is Active", value: !!selectedApplicant.isActive ? "Yes" : "No"}
     ];
 
     return (
-        <Box  sx={{ p: 4 }}>
+        <Box sx={{ px: 4, pb: 2 }}>
             <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
                 <Grid size={{ xs: 12, md: 6 }}>
-                    <Grid>
-                        <Typography variant="subtitle1" color="text.primary" sx={{ pb: 3 }}>Applicant Details</Typography>
-                    </Grid>
                     <Grid container spacing={2}>
                         {applicantDetails.map((item) => (
-                            <Grid size={{ xs: 12, md: 4}}>
+                            <Grid size={{ xs: 12, md: 3}}>
                                 <Box>
                                     <Typography variant="subtitle2" color="text.secondary">
                                         {item.label}

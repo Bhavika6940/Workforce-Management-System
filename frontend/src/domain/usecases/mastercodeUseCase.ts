@@ -24,7 +24,7 @@ export const fetchAllCodeTypeMasterCodeUseCase = async (dispatch: any) => {
     return {success: false, error: true, message: result.payload as string || "Failed to fetch all code types of master code" };
 }
 
-export const fetchCodeTypeMasterCodesUseCase = async (dispatch: any, type: string) => {
+export const fetchCodeTypeMasterCodesUseCase = async (dispatch: any, type: string[]) => {
     //Dispatch thunk
     const result = await dispatch(fetchCodeTypeMasterCodes(type));
     if (fetchCodeTypeMasterCodes.fulfilled.match(result)) {

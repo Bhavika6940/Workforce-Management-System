@@ -7,8 +7,6 @@ import { interviewAddSchema, type InterviewAddFormData } from '../../../domain/v
 import { Box, Grid, Typography } from '@mui/material';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useInterviewActions } from '../../../application/hooks/interview';
-import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { fetchAllEvaluatedApplicants } from '../../../application/features/applicantEvaluation/applicantEvaluationThunk';
 import { useUserActions } from '../../../application/hooks/user';
 import Button from '../common/button/Button';
@@ -67,8 +65,8 @@ const InterviewAdd = () => {
             }
         }
     }, [ dispatch, setValue, selectedApplicantId, evaluatedApplicants])
+    const job = evaluatedApplicants[0]?.job;
 
-    var job = evaluatedApplicants[0]?.job;
     return (
         <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -95,7 +93,6 @@ const InterviewAdd = () => {
                             options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
                     </Grid>   
-                    <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <Grid size={{ xs: 12, md: 4 }}>
                             <ControlledDateTimePicker
                                 name="interviewStart"
@@ -115,7 +112,6 @@ const InterviewAdd = () => {
                                 required
                             />
                         </Grid>
-                    </LocalizationProvider>
                     <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
                     </Grid>

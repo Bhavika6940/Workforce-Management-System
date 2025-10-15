@@ -77,9 +77,23 @@ export const createApplicantUseCase  = async (dispatch: any, data: ApplicantAddF
     formData.append("lastName", data.lastName);
     formData.append("email", data.email);
     formData.append("phone", data.phone);
-    formData.append("alternatePhone", data.phone ?? '');
+    formData.append("alternatePhone", data.alternatePhone ?? '');
+    formData.append("dob", data.dob.toISOString());
+    formData.append("pan", data.pan);
+    formData.append("identificationId", String(data.identificationId));
+    formData.append("identificationNumber", String(data.identificationNumber));
+    formData.append("addressLine1", data.addressLine1);
+    formData.append("addressLine2", data.addressLine2 ?? '');
+    formData.append("cityId", String(data.cityId));
+    formData.append("otherCity", data.otherCity ?? '');
+    formData.append("pinCode", data.pinCode);
+    formData.append("stateId", String(data.stateId));
+    formData.append("otherState", data.otherState ?? '');
+    formData.append("countryId", String(data.countryId));
+    formData.append("otherCountry", data.otherCountry ?? '');
     formData.append("technologyStack", data.technologyStack);
     formData.append("totalExperience", data.totalExperience.toString());
+
     if (data.resume) {
       formData.append("resume", data.resume);
     }
@@ -106,9 +120,15 @@ export const updateApplicantUseCase = async (dispatch: any, data: ApplicantEditF
     //Dispatch thunk
     const payload : EditApplicantDto = {
         ...data,
-        totalExperience: Number(data.totalExperience),
         middleName: data.middleName ?? '',
         alternatePhone: data.alternatePhone ?? '',
+        identificationId: Number(data.identificationId),
+        identificationNumber: data.identificationNumber ?? '',
+        addressLine2: data.addressLine2 ?? '',
+        otherCity: data.otherCity ?? '',
+        otherState: data.otherState ?? '',
+        otherCountry: data.otherCountry ?? '',
+        totalExperience: Number(data.totalExperience),
     };
     const result = await dispatch(updateApplicant(payload));
     if (updateApplicant.fulfilled.match(result)) {

@@ -9,6 +9,23 @@
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string AlternatePhone { get; set; } = string.Empty;
+        public string DOB { get; set; } = string.Empty;
+        public string Pan { get; set; } = string.Empty;
+        public int? IdentificationId { get; set; }
+        public string Identification { get; set; } = string.Empty;
+        public string? IdentificationNumber { get; set; } = string.Empty;
+        public string AddressLine1 { get; set; } = string.Empty;
+        public string? AddressLine2 { get; set; } = string.Empty;
+        public int CityId { get; set; }
+        public string City { get; set; } = string.Empty;
+        public string? OtherCity { get; set; } = string.Empty;
+        public string PinCode { get; set; } = string.Empty;
+        public int StateId { get; set; }
+        public string State { get; set; } = string.Empty;
+        public string? OtherState { get; set; } = string.Empty;
+        public int CountryId { get; set; }
+        public string Country { get; set; } = string.Empty;
+        public string? OtherCountry { get; set; } = string.Empty;
         public string TechnologyStack { get; set; } = string.Empty; //Store this in comma separated
         public string totalExperience { get; set; } = string.Empty;
         public bool isActive { get; set; } = false;

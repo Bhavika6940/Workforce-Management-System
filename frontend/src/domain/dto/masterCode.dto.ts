@@ -6,12 +6,17 @@ export interface GetAllMasterCodesDto {
     sortOrder: number;
 }
 
-export interface GetMasterCodeTypesDto {
+export interface GetMasterCodeResponseDto {
     id: number;
     codeType: string;
     codeName: string;
     displayName: string;
     sortOrder: number;
+    isActive: boolean;
+}
+
+export interface GetMasterCodeTypesDto {
+    [key: string] : GetMasterCodeResponseDto[]; 
 }
 
 export interface GetMasterCodeDto {

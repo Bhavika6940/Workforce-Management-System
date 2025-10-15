@@ -1,4 +1,3 @@
-// components/ControlledDateTimePicker.tsx
 import React from "react";
 import { Controller, type Control } from "react-hook-form";
 import DateTimePicker from "../dateTimePicker/DateTimePicker"; 

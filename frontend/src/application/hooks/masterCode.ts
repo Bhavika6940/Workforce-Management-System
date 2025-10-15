@@ -16,7 +16,7 @@ export const useMasterCodeActions = () => {
         return await fetchAllCodeTypeMasterCodeUseCase(dispatch);
     }, [dispatch]);
 
-    const fetchCodeTypeMasterCode = useCallback(async(type: string) => {
+    const fetchCodeTypeMasterCode = useCallback(async(type: string[]) => {
         return await fetchCodeTypeMasterCodesUseCase(dispatch, type);
     }, [dispatch]);
 

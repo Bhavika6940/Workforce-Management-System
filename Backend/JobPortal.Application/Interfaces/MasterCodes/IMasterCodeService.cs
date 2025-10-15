@@ -7,7 +7,7 @@ namespace JobPortal.Application.Interfaces.MasterCodes
     {
         Task<Result<PaginatedResponse<MasterCodeListDto>>> GetAllAsync(MasterCodeFiltersDto masterCodeFiltersDto);
         Task<Result<MasterCodeDto>> GetByMasterCodeIdAsync(int id);
-        Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string CodeType);
+        Task<Result<Dictionary<string, List<MasterCodeDto>>>> GetMasterCodesByTypeAsync(List<string> CodeTypes);
         Task<Result<List<string>>> GetAllMasterCodeTypes();
         Task<Result<bool>> CheckValidMasterCodeAsync(int id, string codeType);
         Task<Result<int>> AddMasterCodeAsync(CreateMasterCodeDto createMasterCodeDto);

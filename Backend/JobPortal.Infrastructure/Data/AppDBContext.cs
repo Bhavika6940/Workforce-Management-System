@@ -19,6 +19,7 @@ using JobPortal.Infrastructure.Configurations.Menus;
 using JobPortal.Infrastructure.Seeder;
 using Microsoft.EntityFrameworkCore;
 using JobPortal.Domain.Entities.Tokens;
+using JobPortal.Infrastructure.Configurations.Educations;
 
 namespace JobPortal.Infrastructure.Data
 {
@@ -37,8 +38,10 @@ namespace JobPortal.Infrastructure.Data
         public DbSet<Job> Jobs { get; set; }
         public DbSet<JobStatusMapping> JobStatusMapping { get; set; }
         public DbSet<Applicant> Applicants { get; set; }
+        public DbSet<Education> Educations { get; set; }
         public DbSet<Resume> Resumes { get; set; }
         public DbSet<CoverLetter> CoverLetters { get; set; }
+        public DbSet<ApplicantEducationMapping> ApplicantEducationMappings { get; set; }
         public DbSet<ApplicantResumeMapping> ApplicantResumeMappings { get; set; }
         public DbSet<ApplicantCoverLetterMapping> ApplicantCoverLetterMappings { get; set; }
         public DbSet<ApplicantJobMapping> ApplicantJobMappings { get; set; }
@@ -70,6 +73,7 @@ namespace JobPortal.Infrastructure.Data
             ConfigureSeqeunce<Job>(modelBuilder, "JobSeq", 1);
             ConfigureSeqeunce<JobStatusMapping>(modelBuilder, "JobStatusMappingSeq", 1);
             ConfigureSeqeunce<Applicant>(modelBuilder, "ApplicantSeq", 1);
+            ConfigureSeqeunce<Education>(modelBuilder, "EducationSeq", 1);
             ConfigureSeqeunce<Resume>(modelBuilder, "ResumeSeq", 1);
             ConfigureSeqeunce<CoverLetter>(modelBuilder, "CoverLetterSeq", 1);
             ConfigureSeqeunce<ApplicantResumeMapping>(modelBuilder, "ApplicantResumeMappingSeq", 1);
@@ -91,9 +95,11 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new JobEntityConfiguration());
             modelBuilder.ApplyConfiguration(new JobStatusMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEntityConfiguration());
-            modelBuilder.ApplyConfiguration(new ApplicantJobMappingEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new EducationEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ResumeEntityConfiguration());
             modelBuilder.ApplyConfiguration(new CoverLetterEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantJobMappingEntityConfiguration());
+            modelBuilder.ApplyConfiguration(new ApplicantEducationMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantResumeMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantCoverLetterMappingEntityConfiguration());
             modelBuilder.ApplyConfiguration(new ApplicantEvaluationEntityConfiguration());
@@ -113,8 +119,10 @@ namespace JobPortal.Infrastructure.Data
             modelBuilder.Entity<Job>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<JobStatusMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<Applicant>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<Education>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<Resume>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<CoverLetter>().HasQueryFilter(u => !u.IsDeleted);
+            modelBuilder.Entity<ApplicantEducationMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<ApplicantResumeMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<ApplicantCoverLetterMapping>().HasQueryFilter(u => !u.IsDeleted);
             modelBuilder.Entity<ApplicantJobMapping>().HasQueryFilter(u => !u.IsDeleted);

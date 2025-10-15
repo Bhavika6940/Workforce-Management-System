@@ -15,7 +15,7 @@ namespace JobPortal.Infrastructure.Configurations.Applicants
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(acm => acm.CoverLetter)
-                .WithMany(r => r.ApplicantCoverLetterMappings)
+                .WithMany(c => c.ApplicantCoverLetterMappings)
                 .HasForeignKey(acm => acm.CoverLetterId)
                 .OnDelete(DeleteBehavior.Restrict);
 

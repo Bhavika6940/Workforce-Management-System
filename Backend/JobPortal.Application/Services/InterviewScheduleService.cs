@@ -203,7 +203,7 @@ namespace JobPortal.Application.Services
             var date = DateTime.Now;
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;
-            interviewRound.StatusCodeId = InterviewRoundCodes.FeedbackSumbitted;
+            interviewRound.StatusCodeId = InterviewRoundCodes.FeedbackSubmitted;
 
             var result = _mapper.Map(addRoundFeedbackDto, interviewRound);
             _uow.InterviewRounds.Update(result);

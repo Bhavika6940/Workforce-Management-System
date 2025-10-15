@@ -58,17 +58,26 @@ namespace JobPortal.Application.Services
             return Result<MasterCodeDto>.Success(result, "Master Code by id retrieved successfully.");
         }
 
-        public async Task<Result<List<MasterCodeDto>>> GetMasterCodesByTypeAsync(string codeType)
+        public async Task<Result<Dictionary<string, List<MasterCodeDto>>>> GetMasterCodesByTypeAsync(List<string> codeTypes)
         {
-            string cacheKey = $"MasterCodes_{codeType}";
+            string cacheKey = $"MasterCodes_{string.Join("_", codeTypes.OrderBy(x => x))}";
 
             var result = await _cache.GetOrAddAsync(cacheKey, async() =>
             {
-                var masterCodes = await _uow.MasterCodes.GetByCodeTypeAsync(codeType);
-                return _mapper.Map<List<MasterCodeDto>>(masterCodes);
+                var masterCodes = await _uow.MasterCodes.GetByCodeTypeAsync(codeTypes);
+                //return _mapper.Map<List<MasterCodeDto>>(masterCodes);
+
+                return masterCodes
+                        .Where(sc => !string.IsNullOrWhiteSpace(sc.CodeType))
+                        .GroupBy(sc => sc.CodeType)
+                        .ToDictionary(
+                            g => g.Key,
+                            g => _mapper.Map<List<MasterCodeDto>>(g.ToList())
+                        );
+
             });
 
-            return Result<List<MasterCodeDto>>.Success(result, "Master code with type fetched successfully.");
+            return Result<Dictionary<string, List<MasterCodeDto>>>.Success(result, "Master code with type fetched successfully.");
         }
 
         public async Task<Result<List<string>>> GetAllMasterCodeTypes()

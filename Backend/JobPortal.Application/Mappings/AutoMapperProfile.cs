@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using JobPortal.Application.DTOs.Applicant;
 using JobPortal.Application.DTOs.ApplicantEvaluation;
+using JobPortal.Application.DTOs.Education;
 using JobPortal.Application.DTOs.File;
 using JobPortal.Application.DTOs.Interview;
 using JobPortal.Application.DTOs.InterviewSchedule;
@@ -78,11 +79,22 @@ namespace JobPortal.Application.Mappings
             CreateMap<JobFilterDto, Job>();
 
             //Applicant Mapping
-            CreateMap<CreateApplicantDto, Applicant>();
-            CreateMap<UpdateApplicantDto, Applicant>();
-            CreateMap<Applicant, ApplicantDto>();
+            CreateMap<CreateApplicantDto, Applicant>()
+                .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => DateOnly.FromDateTime(src.DOB)));
+            CreateMap<UpdateApplicantDto, Applicant>()
+                .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => DateOnly.FromDateTime(src.DOB)));
+            CreateMap<Applicant, ApplicantDto>()
+                .ForMember(dest => dest.Identification, opt => opt.MapFrom(src => src.IdentificationCode.DisplayName))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.CityCode.DisplayName))
+                .ForMember(dest => dest.State, opt => opt.MapFrom(src => src.StateCode.DisplayName))
+                .ForMember(dest => dest.Country, opt => opt.MapFrom(src => src.CountryCode.DisplayName));
             CreateMap<Applicant, ApplicantListDto>()
-                .ForMember(dest => dest.IsLinkedToJob, opt => opt.MapFrom(src => src.ApplicantJobMappings.Any()));
+                .ForMember(dest => dest.IsLinkedToJob, opt => opt.MapFrom(src => src.ApplicantJobMappings.Any()))
+                .ForMember(dest => dest.Identification, opt => opt.MapFrom(src => src.IdentificationCode.DisplayName))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.CityCode.DisplayName))
+                .ForMember(dest => dest.State, opt => opt.MapFrom(src => src.StateCode.DisplayName))
+                .ForMember(dest => dest.Country, opt => opt.MapFrom(src => src.CountryCode.DisplayName));
+
             CreateMap<LinkApplicantDto, ApplicantJobMapping>();
             CreateMap<ApplicantJobMapping, TrackApplicantDto>()
                 .ForMember(dest => dest.ApplicantId, opt => opt.MapFrom(src => src.ApplicantId))
@@ -91,6 +103,14 @@ namespace JobPortal.Application.Mappings
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.MasterCode.DisplayName));
             CreateMap<Applicant, GetAllApplicantDto>()
                 .ForMember(dest => dest.ApplicantName, opt => opt.MapFrom(src => $"{src.FirstName} {src.MiddleName} {src.LastName}"));
+            CreateMap<CreateEducationDto, Education>();
+            CreateMap<UpdateEducationDto, Education>();
+            CreateMap<Education, EducationListDto>()
+                .ForMember(dest => dest.EducationCodeId, opt => opt.MapFrom(src => src.ApplicantEducationMappings.FirstOrDefault().EducationCode.Id))
+                .ForMember(dest => dest.EducationType, opt => opt.MapFrom(src => src.ApplicantEducationMappings.FirstOrDefault().EducationCode.DisplayName));
+            CreateMap<Education, EducationDto>()
+                .ForMember(dest => dest.EducationCodeId, opt => opt.MapFrom(src => src.ApplicantEducationMappings.FirstOrDefault().EducationCode.Id))
+                .ForMember(dest => dest.EducationType, opt => opt.MapFrom(src => src.ApplicantEducationMappings.FirstOrDefault().EducationCode.DisplayName));
             CreateMap<FileResponseDto, Resume>().ReverseMap();
             CreateMap<FileResponseDto, CoverLetter>().ReverseMap();
             CreateMap<ApplicantJobMapping, JobApplicantLinkDto>()
