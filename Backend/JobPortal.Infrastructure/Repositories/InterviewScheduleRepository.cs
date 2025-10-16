@@ -101,7 +101,10 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<InterviewSchedule> GetByIdAsync(int Id)
         {
-            return await _dbContext.InterviewSchedules.FirstAsync(x => x.Id == Id);
+            var query =  await _dbContext.InterviewSchedules
+                .Include(irs => irs.InterviewRounds)
+                .FirstOrDefaultAsync(x => x.Id == Id);
+            return query;
         }
 
         public async Task<bool> IsAppEvaluationLinkedToIntSchedules(int applicantEvaluationId)

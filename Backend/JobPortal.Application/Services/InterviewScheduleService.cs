@@ -261,32 +261,30 @@ namespace JobPortal.Application.Services
             interviewRound.ModifiedBy = currentUserId;
             interviewRound.ModifiedOn = date;
             interviewRound.IsDeleted = true;
+            _uow.InterviewRounds.Delete(interviewRound);
+            await _uow.SaveChangesAsync();
 
-            if (interviewRound.InterviewRoundNumber == 1)
+            //Soft delete interview schedule after last round
+            var interviewSchedule = await _uow.InterviewSchedules.GetByIdAsync(interviewRound.InterviewScheduleId);
+            var totalRounds = interviewSchedule.InterviewRounds.Count;
+            if (totalRounds == 1)
             {
-                //Soft delete interview schedule
-                _logger.LogInformation("Soft deleting interview schedule of round number 1. of id : {interviewScheduleId}", interviewRound.InterviewScheduleId);
-                var interviewSchedule = await _uow.InterviewSchedules.GetByIdAsync(interviewRound.InterviewScheduleId);
                 interviewSchedule.ModifiedBy = currentUserId;
                 interviewSchedule.ModifiedOn = date;
                 interviewSchedule.IsDeleted = true;
                 _uow.InterviewSchedules.Delete(interviewSchedule);
                 await _uow.SaveChangesAsync();
+                _logger.LogInformation("Soft deleting interview schedule after last round of id : {interviewScheduleId}", interviewRound.InterviewScheduleId);
 
                 //Change Application Status Back To Pending
-                if (interviewRound.Id > 0)
-                {
-                    var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(interviewSchedule.ApplicantId);
-                    applicantJobMappings.ModifiedBy = currentUserId;
-                    applicantJobMappings.ModifiedOn = date;
-                    applicantJobMappings.StatusCodeId = ApplicationStatusCodes.Selected;
-                    _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
-                   await _uow.SaveChangesAsync();
-                }
+                var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(interviewSchedule.ApplicantId);
+                applicantJobMappings.ModifiedBy = currentUserId;
+                applicantJobMappings.ModifiedOn = date;
+                applicantJobMappings.StatusCodeId = ApplicationStatusCodes.Selected;
+                _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
+                await _uow.SaveChangesAsync();
             }
 
-            _uow.InterviewRounds.Delete(interviewRound);
-            await _uow.SaveChangesAsync();
             return Result<int>.Success(interviewRound.Id, "Interview round deleted successfully.");
         }
     }
