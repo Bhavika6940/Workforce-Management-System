@@ -108,15 +108,25 @@ const InterviewEdit = () => {
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <Box sx={{ minWidth: 350  }}>
-                        <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
+                        <ControlledSelect 
+                            name="interviewerId" 
+                            control={control} 
+                            label="Interviewer" 
+                            id="interviewerId-select"
                             options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
+                            required
                         />
                     </Box>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <Box sx={{ minWidth: 350  }}>
-                        <ControlledSelect name="statusCodeId" control={control} label="Status" id='statusCodeId-select'
+                        <ControlledSelect 
+                            name="statusCodeId" 
+                            control={control} 
+                            label="Status" 
+                            id='statusCodeId-select'
                             options={interviewRoundList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                            required
                         />  
                     </Box>
                 </Grid>
@@ -141,7 +151,7 @@ const InterviewEdit = () => {
                 </Grid>
                 <Grid size={{ xs: 12, md: 12 }}>
                     <Button
-                        label="Reschedule Interview Round"
+                        label="Enable DateTime"
                         onClick={() => setIsRescheduling(true)}
                         variant="primary"
                         styleType="contained"

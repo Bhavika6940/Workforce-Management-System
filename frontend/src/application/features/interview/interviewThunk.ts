@@ -1,9 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { interviewService } from "../../../infrastructure/services/interviewService";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../../domain/shared/apiResponse";
-import type { CreateInterviewDto, GetAllFilterInterviewsDto, GetInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
+import type { FlatDataGridInterviewsDto, GetInterviewDto, CreateInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
 
-export const fetchAllFilterInterviews = createAsyncThunk<ApiResponse<PaginatedResponse<GetAllFilterInterviewsDto>>, PaginatedApiParams>(
+export const fetchAllFilterInterviews = createAsyncThunk<ApiResponse<PaginatedResponse<FlatDataGridInterviewsDto>>, PaginatedApiParams>(
     "interviews/fetchAllFilterInterviews",
     async (params, {rejectWithValue}) => {
         try {

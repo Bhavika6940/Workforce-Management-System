@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { fetchAllFilterInterviews, createInterview, updateInterview, deleteInterview, fetchInterview, fetchAllInterviews, addInterviewFeedback } from "./interviewThunk";
-import type { GetAllFilterInterviewsDto, GetAllInterviewsDto, GetInterviewDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
+import type { FlatDataGridInterviewsDto, GetAllInterviewsDto, GetInterviewDto, InterviewFeedbackDto } from "../../../domain/dto/interview.dto";
 
 export interface InterviewState {
-    interviews: GetAllFilterInterviewsDto[];
+    interviews: FlatDataGridInterviewsDto[];
     allInterviews: GetAllInterviewsDto[];
     selectedInterview: GetInterviewDto | null;
     interviewFeedback : InterviewFeedbackDto | null;

@@ -12,25 +12,25 @@ export interface InterviewRounds {
     status: string;
 }
 
-export interface GetAllFilterInterviewsDto {
-    id: number;
-    applicantId: number;
-    applicantName: string;
-    jobCode: string;
-    interviewRounds: InterviewRounds[];
-}
+// export interface GetAllFilterInterviewsDto {
+//     id: number;
+//     applicantId: number;
+//     applicantName: string;
+//     jobCode: string;
+//     interviewRounds: InterviewRounds[];
+// }
 
 export interface FlatDataGridInterviewsDto {
     id: number;
-    interviewScheduleId: number;
     applicantId: number;
     applicantName: string;
     jobCode: string;
-    //Interview Round 
+
+    //Interview Round Fields
     interviewRoundId: number;
-    interviewerName: string;
     interviewRoundNumber: string;
     interviewerId: number;
+    interviewerName: string;
     interviewStartDateFormatted: string;
     interviewEndDateFormatted: string;
     interviewDetails: string;

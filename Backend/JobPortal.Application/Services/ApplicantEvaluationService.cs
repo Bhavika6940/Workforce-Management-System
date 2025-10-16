@@ -7,9 +7,7 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
-using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace JobPortal.Application.Services
 {

@@ -31,28 +31,10 @@ const InterviewsList = () =>  {
     const [openViewFeedback, setOpenViewFeedback] = useState(false);
     const [selectedInterviewId, setSelectedInterviewId] = useState<number | null>(null);
     const [selectedInterviewRow, setSelectedInterviewRow] = useState<FlatDataGridInterviewsDto | null>(null);
-    
-    const rows = interviews.flatMap((interviewSchedule: any) => 
-        interviewSchedule.interviewRounds.map((round: any, index: number) => ({
-            id: interviewSchedule.id,
-            applicantName: interviewSchedule.applicantName,
-            jobCode: interviewSchedule.jobCode,
-
-            //Interview round fields
-            interviewRoundId: round.id,
-            interviewRoundNumber: round.interviewRoundNumber,
-            interviewerName: round.interviewerName,
-            interviewStartDateFormatted: round.interviewStartDateFormatted,
-            interviewEndDateFormatted: round.interviewEndDateFormatted,
-            interviewDetails: round.interviewDetails,
-            feedback: round.feedback,
-            rating: round.rating,
-            status: round.status
-    })));
 
     //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = rows.map((row, index) => ({
-        dataGridId: index + 1,
+    const numberedRows = interviews.map((row, index) => ({
+        dataGridId: pageNumber === 1 ? (index + 1) : ((index + 1) + ((pageNumber - 1) * 10)),
         ...row
     }))
     
@@ -190,7 +172,7 @@ const InterviewsList = () =>  {
         <Input  
             label="Search"
             name="search"
-            placeholder="Enter first name, last name or email"
+            placeholder="Enter applicant name, interviewer name or job code"
             value={searchTerm}
             onChange={(e) => dispatch(setSearchTerm(e.target.value))}
             fullWidth

@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
 import { useNavigate } from 'react-router-dom';
@@ -13,7 +13,8 @@ import Button from '../common/button/Button';
 import ControlledSelect from '../common/select/ControlledSelect';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import ControlledInput from '../common/input/ControlledInput';
-import { RoleConstant } from '../../../domain/shared/constants';
+import { MAX_INTERVIEW_SCHEDULE_TIME, RoleConstant } from '../../../domain/shared/constants';
+import type { GetJobDto } from '../../../domain/dto/job.dto';
 
 const InterviewAdd = () => {
 
@@ -35,9 +36,12 @@ const InterviewAdd = () => {
         }
     });
 
+    const[job, setJob] = useState<GetJobDto>();
     const startDate = watch('interviewStart');
     const selectedApplicantId = watch('applicantId');
-    const maxDateTime = startDate ? new Date(startDate.getTime() + 24 * 60 * 60 * 1000) : undefined;
+
+    //Same validation added in schema as well if you change here then change in schema as well 
+    const maxEndDate = startDate ? new Date(startDate.getTime() + MAX_INTERVIEW_SCHEDULE_TIME) : undefined; 
 
     const onSubmit = async (data: InterviewAddFormData) => {
         const result = await createInterview(data);
@@ -57,15 +61,13 @@ const InterviewAdd = () => {
 
     useEffect(() => {
         if (selectedApplicantId) {
-            const mapping = evaluatedApplicants.find(
-                (a) => a.applicantId === selectedApplicantId
-            )
+            const mapping = evaluatedApplicants.find((a) => a.applicantId === selectedApplicantId)
             if (mapping) {
-                setValue("jobId", mapping.job.id, { shouldValidate: true, shouldDirty: true, shouldTouch: true } );
+                setValue("jobId", mapping.job.id);
+                setJob(mapping.job)
             }
         }
-    }, [ dispatch, setValue, selectedApplicantId, evaluatedApplicants])
-    const job = evaluatedApplicants[0]?.job;
+    }, [ dispatch, setValue, setJob, selectedApplicantId, evaluatedApplicants])
 
     return (
         <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
@@ -108,7 +110,7 @@ const InterviewAdd = () => {
                                 label="Interview End Date"
                                 disabled={!startDate}
                                 minDateTime={startDate}
-                                maxDateTime={maxDateTime}
+                                maxDateTime={maxEndDate}
                                 required
                             />
                         </Grid>

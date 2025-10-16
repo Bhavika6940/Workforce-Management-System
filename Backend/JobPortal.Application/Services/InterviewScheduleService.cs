@@ -27,7 +27,7 @@ namespace JobPortal.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<Result<PaginatedResponse<InterviewListDto>>> GetInterviewScheduleAndRoundAsync(InterviewFilterDto interviewFilterDto)
+        public async Task<Result<PaginatedResponse<InterviewFlatDto>>> GetInterviewScheduleAndRoundAsync(InterviewFilterDto interviewFilterDto)
         {
              _logger.LogInformation("Get all interview schedule and round called.");
 
@@ -44,18 +44,18 @@ namespace JobPortal.Application.Services
             }
 
             var (interviews, totalCount) = await _uow.InterviewSchedules.GetAllWithFilterAsync(interviewFilterDto);
-            var interviewsDtos = _mapper.Map<List<InterviewListDto>>(interviews);
+            var interviewsDtos = _mapper.Map<List<InterviewFlatDto>>(interviews);
 
-            var result = new PaginatedResponse<InterviewListDto>(interviewsDtos, totalCount,
+            var result = new PaginatedResponse<InterviewFlatDto>(interviews, totalCount,
             interviewFilterDto.PageNumber, interviewFilterDto.PageSize);
 
             if (result == null)
             {
                 _logger.LogWarning("Interview schedules and rounds not found");
-                return Result<PaginatedResponse<InterviewListDto>>.Fail("Interview schedules and rounds not found");
+                return Result<PaginatedResponse<InterviewFlatDto>>.Fail("Interview schedules and rounds not found");
             }
 
-            return Result<PaginatedResponse<InterviewListDto>>.Success(result, "interview schedules and rounds retrieved successfully.");
+            return Result<PaginatedResponse<InterviewFlatDto>>.Success(result, "interview schedules and rounds retrieved successfully.");
         }
 
         public async Task<Result<InterviewScheduleDto>> GetByApplicantAndJobAsync(RequestInterviewScheduleDto requestInterviewScheduleDto)

@@ -1,9 +1,10 @@
 ﻿using DocumentFormat.OpenXml.Bibliography;
 using JobPortal.Application.DTOs.InterviewSchedule;
+using JobPortal.Application.DTOs.Job;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Domain.Entities.Interview;
-using JobPortal.Domain.Entities.Interviews;
 using JobPortal.Infrastructure.Data;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobPortal.Infrastructure.Repositories
@@ -17,63 +18,85 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<(List<InterviewSchedule>, int count)> GetAllWithFilterAsync(InterviewFilterDto interviewFilterDto)
+        public async Task<(List<InterviewFlatDto>, int count)> GetAllWithFilterAsync(InterviewFilterDto interviewFilterDto)
         {
-            var query = _dbContext.InterviewSchedules
+            var schedules = _dbContext.InterviewSchedules
                 .Include(a => a.Applicant)
                 .Include(j => j.Job)
                 .Include(ir => ir.InterviewRounds)
                     .ThenInclude(u => u.Interviewer)
                 .Include(ir => ir.InterviewRounds)
                     .ThenInclude(m => m.StatusCode)
-                .Where(i => i.IsActive == true)
-                .AsQueryable();
+                .AsNoTracking()
+                .Where(i => i.IsActive == true);
 
             //Filtering applicants
             if (!string.IsNullOrWhiteSpace(interviewFilterDto.SearchTerm))
             {
                 var search = interviewFilterDto.SearchTerm.ToLower();
-                query = query.Where(irs =>
+                schedules = schedules.Where(irs =>
                  irs.Applicant.FirstName.Contains(search) ||
                  irs.Applicant.LastName.Contains(search) ||
                  irs.Applicant.Email.ToLower().Contains(search) ||
                  irs.Job.JobCode.ToLower().Contains(search) ||
-                 irs.Job.Title.ToLower().Contains(search)
+                 irs.Job.Title.ToLower().Contains(search) ||
+                 irs.InterviewRounds.Any(i => i.Interviewer.FirstName.Contains(search) || i.Interviewer.LastName.Contains(search))
                 );
             }
 
+            var flatQuery = schedules
+                .SelectMany(i => i.InterviewRounds.Where(r => r.IsActive)
+                .Select(r => new InterviewFlatDto
+                {
+                    Id = i.Id,
+                    ApplicantId = i.ApplicantId,
+                    ApplicantName = (i.Applicant.FirstName) + " " + (i.Applicant.MiddleName) + " " + (i.Applicant.LastName),
+                    JobCode = i.Job.JobCode,
+                    InterviewRoundId = r.Id,
+                    InterviewRoundNumber = r.InterviewRoundNumber,
+                    InterviewerId = r.InterviewerId,
+                    InterviewerName = (r.Interviewer.FirstName) + " " + (r.Interviewer.LastName),
+                    InterviewStartDateFormatted = r.InterviewStart.Value.ToString("dd-MMM-yyyy HH:mm"),
+                    InterviewEndDateFormatted = r.InterviewEnd.Value.ToString("dd-MMM-yyyy HH:mm"),
+                    InterviewDetails = r.InterviewDetails,
+                    Feedback = r.Feedback,
+                    Rating = r.Rating,
+                    StatusCodeId = r.StatusCodeId,
+                    Status = r.StatusCode.DisplayName,
+                }));
+
             //Sorting applicants
             bool isDesc = interviewFilterDto.SortDirection?.ToLower() == "desc";
-            query = interviewFilterDto.SortBy?.ToLower() switch
+            flatQuery = interviewFilterDto.SortBy?.ToLower() switch
             {
-                "id" => isDesc ? query.OrderByDescending(a => a.Applicant.Id) : query.OrderBy(a => a.Applicant.Id),
-                _ => isDesc ? query.OrderByDescending(a => a.Applicant.FirstName) : query.OrderBy(a => a.Applicant.FirstName),
+                "id" => isDesc ? flatQuery.OrderByDescending(a => a.Id) : flatQuery.OrderBy(a => a.Id),
+                _ => isDesc ? flatQuery.OrderByDescending(a => a.ApplicantName) : flatQuery.OrderBy(a => a.ApplicantName),
             };
 
-            if(interviewFilterDto.InterviewerId.HasValue)
+            if (interviewFilterDto.InterviewerId.HasValue)
             {
-                query = query.Where(i => i.InterviewRounds.Any(r => r.InterviewerId == interviewFilterDto.InterviewerId.Value));
+                flatQuery = flatQuery.Where(r => r.InterviewerId == interviewFilterDto.InterviewerId.Value);
             }
 
             //Total count before pagination
-            int totalCount = await query.CountAsync();
+            int totalCount = await flatQuery.CountAsync();
 
             //Pagination
-            var interviews = await query
+            var interviews = await flatQuery
                 .Skip((interviewFilterDto.PageNumber - 1) * interviewFilterDto.PageSize)
                 .Take(interviewFilterDto.PageSize)
-                .Select(i => new InterviewSchedule
-                {
-                    Id = i.Id,
-                    Applicant = i.Applicant,
-                    Job = i.Job,
-                    IsActive = i.IsActive,
-                    CreatedOn = i.CreatedOn,
-                    CreatedBy = i.CreatedBy,
-                    InterviewRounds = i.InterviewRounds
-                        .Where(r => !interviewFilterDto.InterviewerId.HasValue 
-                        || r.InterviewerId == interviewFilterDto.InterviewerId.Value).ToList()
-                })
+                //.Select(i => new InterviewSchedule
+                //{
+                //    Id = i.Id,
+                //    Applicant = i.Applicant,
+                //    Job = i.Job,
+                //    IsActive = i.IsActive,
+                //    CreatedOn = i.CreatedOn,
+                //    CreatedBy = i.CreatedBy,
+                //    InterviewRounds = i.InterviewRounds
+                //        .Where(r => !interviewFilterDto.InterviewerId.HasValue 
+                //        || r.InterviewerId == interviewFilterDto.InterviewerId.Value).ToList()
+                //})
                 .ToListAsync();
 
             return (interviews, totalCount);

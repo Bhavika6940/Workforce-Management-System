@@ -1,10 +1,10 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllFilterInterviewsDto, GetInterviewDto, CreateInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../domain/dto/interview.dto";
+import type { FlatDataGridInterviewsDto, GetInterviewDto, CreateInterviewDto, EditInterviewDto, GetAllInterviewsDto, RequestInterviewScheduleDto, InterviewFeedbackDto } from "../../domain/dto/interview.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const interviewService = {
-    async getAllFilterInterviews(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<GetAllFilterInterviewsDto>>> {
-        const res = await api.get<ApiResponse<PaginatedResponse<GetAllFilterInterviewsDto>>>("/api/interviewschedule/all/get", {params});
+    async getAllFilterInterviews(params: PaginatedApiParams) : Promise<ApiResponse<PaginatedResponse<FlatDataGridInterviewsDto>>> {
+        const res = await api.get<ApiResponse<PaginatedResponse<FlatDataGridInterviewsDto>>>("/api/interviewschedule/all/get", {params});
         return res.data;
     },
 

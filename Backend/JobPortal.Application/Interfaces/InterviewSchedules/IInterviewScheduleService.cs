@@ -7,7 +7,7 @@ namespace JobPortal.Application.Interfaces.InterviewSchedules
 {
     public interface IInterviewScheduleService
     {
-        Task<Result<PaginatedResponse<InterviewListDto>>> GetInterviewScheduleAndRoundAsync(InterviewFilterDto interviewFilterDto);
+        Task<Result<PaginatedResponse<InterviewFlatDto>>> GetInterviewScheduleAndRoundAsync(InterviewFilterDto interviewFilterDto);
         Task<Result<InterviewScheduleDto>> GetByApplicantAndJobAsync(RequestInterviewScheduleDto requestInterviewScheduleDto);
         Task<Result<int>> AddInterviewScheduleAsync(CreateInterviewScheduleDto createInterviewScheduleDto);
         Task<Result<int>> UpdateInterviewRoundAsync(UpdateInterviewRoundDto updateInterviewRoundDto);

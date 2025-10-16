@@ -107,8 +107,7 @@ export const PERMISSIONSCONSTANT = {
     }
 } as const
 
-
-
+export const MAX_INTERVIEW_SCHEDULE_TIME = 4 * 60 * 60 * 1000;
 
 
 
