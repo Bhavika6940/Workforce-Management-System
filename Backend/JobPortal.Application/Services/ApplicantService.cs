@@ -10,6 +10,7 @@ using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace JobPortal.Application.Services
 {
@@ -130,7 +131,6 @@ namespace JobPortal.Application.Services
             await _uow.SaveChangesAsync();
             return Result<int>.Success(linkApplicantDto.JobId, "Applicant linked successfully to the job.");
         }
-
 
         public async Task<Result<int>> ChangeApplicantStatusAsync(ChangeApplicantStatusDto changeApplicantStatusDto)
         {

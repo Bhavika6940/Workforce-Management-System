@@ -7,7 +7,9 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Shared;
 using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
+using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace JobPortal.Application.Services
 {
@@ -98,6 +100,7 @@ namespace JobPortal.Application.Services
                 return Result<int>.Fail("Applicant evaluation already exists for same job id.");
             }
 
+            var date = DateTime.Now;
             var currentUserId = _userContext.GetCurrentUserId();
             var applicantEvaluation = _mapper.Map<ApplicantEvaluation>(assignHiringManagerDto);
             applicantEvaluation.CreatedBy = currentUserId;
@@ -107,10 +110,15 @@ namespace JobPortal.Application.Services
             await _uow.ApplicantEvaluations.AddAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
 
-
+            //Change Application Status
             if (applicantEvaluation.Id > 0)
             {
-
+                var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(applicantEvaluation.ApplicantId);
+                applicantJobMappings.ModifiedBy = currentUserId;
+                applicantJobMappings.ModifiedOn = date;
+                applicantJobMappings.StatusCodeId = ApplicationStatusCodes.EvaluationPending;
+                _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
+                await _uow.SaveChangesAsync();
             }
 
             return Result<int>.Success(applicantEvaluation.Id, "Applicant assigned to hiring manager successfully.");
@@ -141,7 +149,6 @@ namespace JobPortal.Application.Services
 
             _uow.ApplicantEvaluations.UpdateAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
-
             return Result<int>.Success(updateApplicantEvaluationDto.Id, "Update applicant assigned evaluation.");
         }
 
@@ -179,7 +186,30 @@ namespace JobPortal.Application.Services
             _uow.ApplicantEvaluations.UpdateAsync(applicantEvaluation);
             await _uow.SaveChangesAsync();
 
-            return Result<int>.Success(changeApplicantEvaluationStatusDto.Id, "Update applicant assigned evaluation.");
+            //Change Application Status
+            if (applicantEvaluation.Id > 0)
+            {
+                var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(applicantEvaluation.ApplicantId);
+                applicantJobMappings.ModifiedBy = currentUserId;
+                applicantJobMappings.ModifiedOn = date;
+
+                if (changeApplicantEvaluationStatusDto.StatusCodeId == ApplicantEvaluationCodes.Selected)
+                {
+                    applicantJobMappings.StatusCodeId = ApplicationStatusCodes.Selected;
+                }
+                if (changeApplicantEvaluationStatusDto.StatusCodeId == ApplicantEvaluationCodes.Rejected)
+                {
+                    applicantJobMappings.StatusCodeId = ApplicationStatusCodes.Rejected;
+                }
+                if (changeApplicantEvaluationStatusDto.StatusCodeId == ApplicantEvaluationCodes.Pending)
+                {
+                    applicantJobMappings.StatusCodeId = ApplicationStatusCodes.EvaluationPending;
+                }
+                _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
+                await _uow.SaveChangesAsync();
+            }
+
+            return Result<int>.Success(changeApplicantEvaluationStatusDto.Id, "Status Changed successfully.");
         }
 
         public async Task<Result<int>> DeleteApplicantEvaluationAsync(int id)
