@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAppDispatch, useAppSelector } from '../../../application/store/hook';
 import { useNavigate } from 'react-router-dom';
@@ -7,15 +7,14 @@ import { interviewAddSchema, type InterviewAddFormData } from '../../../domain/v
 import { Box, Grid, Typography } from '@mui/material';
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useInterviewActions } from '../../../application/hooks/interview';
-import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { fetchAllEvaluatedApplicants } from '../../../application/features/applicantEvaluation/applicantEvaluationThunk';
 import { useUserActions } from '../../../application/hooks/user';
 import Button from '../common/button/Button';
 import ControlledSelect from '../common/select/ControlledSelect';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import ControlledInput from '../common/input/ControlledInput';
-import { RoleConstant } from '../../../domain/shared/constants';
+import { MAX_INTERVIEW_SCHEDULE_TIME, RoleConstant } from '../../../domain/shared/constants';
+import type { GetJobDto } from '../../../domain/dto/job.dto';
 
 const InterviewAdd = () => {
 
@@ -37,9 +36,12 @@ const InterviewAdd = () => {
         }
     });
 
+    const[job, setJob] = useState<GetJobDto>();
     const startDate = watch('interviewStart');
     const selectedApplicantId = watch('applicantId');
-    const maxDateTime = startDate ? new Date(startDate.getTime() + 24 * 60 * 60 * 1000) : undefined;
+
+    //Same validation added in schema as well if you change here then change in schema as well 
+    const maxEndDate = startDate ? new Date(startDate.getTime() + MAX_INTERVIEW_SCHEDULE_TIME) : undefined; 
 
     const onSubmit = async (data: InterviewAddFormData) => {
         const result = await createInterview(data);
@@ -59,16 +61,14 @@ const InterviewAdd = () => {
 
     useEffect(() => {
         if (selectedApplicantId) {
-            const mapping = evaluatedApplicants.find(
-                (a) => a.applicantId === selectedApplicantId
-            )
+            const mapping = evaluatedApplicants.find((a) => a.applicantId === selectedApplicantId)
             if (mapping) {
-                setValue("jobId", mapping.job.id, { shouldValidate: true, shouldDirty: true, shouldTouch: true } );
+                setValue("jobId", mapping.job.id);
+                setJob(mapping.job)
             }
         }
-    }, [ dispatch, setValue, selectedApplicantId, evaluatedApplicants])
+    }, [ dispatch, setValue, setJob, selectedApplicantId, evaluatedApplicants])
 
-    var job = evaluatedApplicants[0]?.job;
     return (
         <Box sx={{ px: 8, py: 3, display: "flex", justifyContent: "center", alignItems: "center" }}>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -95,7 +95,6 @@ const InterviewAdd = () => {
                             options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
                         />
                     </Grid>   
-                    <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <Grid size={{ xs: 12, md: 4 }}>
                             <ControlledDateTimePicker
                                 name="interviewStart"
@@ -111,11 +110,10 @@ const InterviewAdd = () => {
                                 label="Interview End Date"
                                 disabled={!startDate}
                                 minDateTime={startDate}
-                                maxDateTime={maxDateTime}
+                                maxDateTime={maxEndDate}
                                 required
                             />
                         </Grid>
-                    </LocalizationProvider>
                     <Grid size={{ xs: 12, md: 4 }}>
                         <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
                     </Grid>

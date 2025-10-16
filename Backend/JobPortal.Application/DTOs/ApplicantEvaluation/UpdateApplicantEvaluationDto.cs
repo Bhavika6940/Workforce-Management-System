@@ -7,9 +7,11 @@ namespace JobPortal.Application.DTOs.ApplicantEvaluation
         [Required(ErrorMessage = "IdIsRequired")]
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "HiringMangerIdIsRequired")]
+        public int HiringManagerId { get; set; }
+
         [Required(ErrorMessage = "StatusCodeIdIsRequired")]
         public int StatusCodeId { get; set; }
-        public string? RejectionReason { get; set; }
         public bool IsActive { get; set; } = true;
     }
 }

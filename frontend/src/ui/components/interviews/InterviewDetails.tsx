@@ -77,6 +77,7 @@ const InterviewDetails = () => {
         {label: "Interview Round Number", value: interviewRound[0]?.interviewRoundNumber},
         {label: 'Interview Start Date', value: interviewRound[0]?.interviewStartDateFormatted },
         {label: 'Interview End Date', value: interviewRound[0]?.interviewEndDateFormatted },
+        {label: "Interview Details", value: interviewRound[0]?.interviewDetails},
         {label: "Feedback", value: interviewRound[0]?.feedback ?? "-"},
         {label: "Rating", value: interviewRound[0]?.rating ?? "-"},
         {label: "Status", value: interviewRound[0]?.status ?? "-"}

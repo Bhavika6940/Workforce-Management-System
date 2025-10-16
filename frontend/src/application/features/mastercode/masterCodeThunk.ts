@@ -27,7 +27,7 @@ export const fetchAllCodeTypeMasterCodes = createAsyncThunk<ApiResponse<string[]
     }
 );
 
-export const fetchCodeTypeMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeTypesDto[]>, string>(
+export const fetchCodeTypeMasterCodes = createAsyncThunk<ApiResponse<GetMasterCodeTypesDto>, string[]>(
     "masterCodes/fetchCodeType",
     async (codeType, {rejectWithValue}) => {
         try {

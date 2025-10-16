@@ -8,6 +8,23 @@ export interface GetAllFilterApplicantsDto {
     email: string;
     phone: string;
     alternatePhone?: string;
+    dob: string;
+    pan: string;
+    identificationId: number;
+    identification: string;
+    identificationNumber: string;
+    addressLine1: string;
+    addressLine2: string;
+    cityId: number;
+    city: string;
+    otherCity: string;
+    pinCode: string;
+    stateId: number;
+    state: string;
+    otherState: string;
+    countryId: number;
+    country: string;
+    otherCountry: string;
     technologyStack: string;
     totalExperience: number;
     isLinkedToJob: boolean;
@@ -32,7 +49,24 @@ export interface GetApplicantDto {
     lastName: string;
     email: string;
     phone: string;
-    alternatePhone?: string;
+    alternatePhone: string;
+    dob: string;
+    pan: string;
+    identificationId: number;
+    identification: string;
+    identificationNumber: string;
+    addressLine1: string;
+    addressLine2?: string;
+    cityId: number;
+    city: string;
+    otherCity?: string;
+    pinCode: string;
+    stateId: number;
+    state: string
+    otherState: string;
+    countryId: number;
+    country: string;
+    otherCountry: string;
     technologyStack: string;
     totalExperience: number;
     isActive: boolean;
@@ -45,6 +79,19 @@ export interface CreateApplicantDto {
     email: string;
     phone: string;
     alternatePhone?: string;
+    dob: string;
+    pan: string;
+    identificationId: number;
+    identificationNumber: string;
+    addressLine1: string;
+    addressLine2?: string;
+    cityId: number;
+    otherCity?: string;
+    pinCode: string;
+    stateId: number;
+    otherState?: string;
+    countryId: number;
+    otherCountry?: string;
     technologyStack: string;
     totalExperience: number;
     resume: File;
@@ -58,7 +105,20 @@ export interface EditApplicantDto {
     lastName: string;
     email: string;
     phone: string;
-    alternatePhone?: string;
+    alternatePhone: string;
+    dob: Date;
+    pan: string;
+    identificationId: number;
+    identificationNumber: string;
+    addressLine1: string;
+    addressLine2?: string;
+    cityId: number;
+    otherCity?: string;
+    pinCode: string;
+    stateId: number;
+    otherState?: string;
+    countryId: number;
+    otherCountry?: string;
     technologyStack: string;
     totalExperience: number;
 }
@@ -66,6 +126,11 @@ export interface EditApplicantDto {
 export interface LinkApplicantDto {
     applicantId: number;
     jobId: number;
+}
+
+export interface ChangeApplicantStatusDto {
+    applicantId: number;
+    statusCodeId: number;
 }
 
 export interface TrackApplicantDto {

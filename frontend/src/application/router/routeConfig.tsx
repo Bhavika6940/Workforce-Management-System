@@ -16,6 +16,9 @@ import ApplicantsListPage from '../../ui/pages/applicants/ApplicantListPage';
 import ApplicantAddPage from '../../ui/pages/applicants/ApplicantAddPage';
 import ApplicantEditPage from '../../ui/pages/applicants/ApplicantEditPage';
 import ApplicantViewPage from '../../ui/pages/applicants/ApplicantViewPage';
+import EducationAddPage from '../../ui/pages/educations/EducationAddPage';
+import EducationEditPage from '../../ui/pages/educations/EducationEditPage';
+import EducationViewPage from '../../ui/pages/educations/EducationViewPage';
 import RolesListPage from '../../ui/pages/roles/RoleListPage';
 import RoleAddPage from '../../ui/pages/roles/RoleAddPage';
 import RoleEditPage from '../../ui/pages/roles/RoleEditPage';
@@ -71,6 +74,10 @@ export const protectedRoutes: AppRoute[] = [
     { path: ROUTES.APPLICANTVIEW, element:  <ApplicantViewPage />, permission: PERMISSIONSCONSTANT.APPLICANT.VIEW },
     { path: ROUTES.APPLICANTADD, element:  <ApplicantAddPage />, permission: PERMISSIONSCONSTANT.APPLICANT.CREATE },
     { path: ROUTES.APPLICANTEDIT, element:  <ApplicantEditPage />, permission: PERMISSIONSCONSTANT.APPLICANT.EDIT },
+    //Educations Route
+    { path: ROUTES.EDUCATIONVIEW, element:  <EducationViewPage />, permission: PERMISSIONSCONSTANT.APPLICANT.VIEW },
+    { path: ROUTES.EDUCATIONADD, element:  <EducationAddPage />, permission: PERMISSIONSCONSTANT.APPLICANT.CREATE },
+    { path: ROUTES.EDUCATIONEDIT, element:  <EducationEditPage />, permission: PERMISSIONSCONSTANT.APPLICANT.EDIT },
     //Applicant Evaluation Routes
     { path: ROUTES.APPLICANTEVALUATIONS, element:  <ApplicantEvaluationsListPage />, permission: PERMISSIONSCONSTANT.APPLICANTEVALUATION.VIEWALL },
     { path: ROUTES.APPLICANTEVALUATIONVIEW, element:  <ApplicantEvaluationViewPage />, permission: PERMISSIONSCONSTANT.APPLICANTEVALUATION.VIEW },

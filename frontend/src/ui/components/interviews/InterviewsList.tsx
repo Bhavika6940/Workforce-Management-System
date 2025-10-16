@@ -31,31 +31,7 @@ const InterviewsList = () =>  {
     const [openViewFeedback, setOpenViewFeedback] = useState(false);
     const [selectedInterviewId, setSelectedInterviewId] = useState<number | null>(null);
     const [selectedInterviewRow, setSelectedInterviewRow] = useState<FlatDataGridInterviewsDto | null>(null);
-    
-    const rows = interviews.flatMap((interviewSchedule: any) => 
-        interviewSchedule.interviewRounds.map((round: any, index: number) => ({
-            id: interviewSchedule.id,
-            applicantName: interviewSchedule.applicantName,
-            jobCode: interviewSchedule.jobCode,
 
-            //Interview round fields
-            interviewRoundId: round.id,
-            interviewRoundNumber: round.interviewRoundNumber,
-            interviewerName: round.interviewerName,
-            interviewStartDateFormatted: round.interviewStartDateFormatted,
-            interviewEndDateFormatted: round.interviewEndDateFormatted,
-            interviewDetails: round.interviewDetails,
-            feedback: round.feedback,
-            rating: round.rating,
-            status: round.status
-    })));
-
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = rows.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
-    
     const columns: GridColDef[] = [
         { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
@@ -190,7 +166,7 @@ const InterviewsList = () =>  {
         <Input  
             label="Search"
             name="search"
-            placeholder="Enter first name, last name or email"
+            placeholder="Enter applicant name, interviewer name or job code"
             value={searchTerm}
             onChange={(e) => dispatch(setSearchTerm(e.target.value))}
             fullWidth
@@ -198,7 +174,7 @@ const InterviewsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<FlatDataGridInterviewsDto>
-            rows={numberedRows}
+            rows={interviews}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

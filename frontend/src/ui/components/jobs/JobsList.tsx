@@ -26,19 +26,14 @@ const JobsList = () =>  {
     const { showMessage } = useAppSnackbar();
     const { fetchAllFilterJobs, deleteJob, setJobStatus } = useJobActions(); 
     const { fetchCodeTypeMasterCode } = useMasterCodeActions();
-    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
     const { hasPermissions } = useAuthorization();
     const { jobs, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.job);
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const jobStatusList = masterCodeTypes?.[MasterCodeTypeConstant.JobStatus] ?? [];
     const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
     const [selectedJobRow, setSelectedJobRow] = useState<GetAllJobsDto | null>(null);
     const [openDelete, setOpenDelete] = useState(false);
     const [openChangeStatus, setOpenChangeStatus] = useState(false);
-    
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = jobs.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
 
     const columns: GridColDef[] = [
         { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
@@ -123,7 +118,7 @@ const JobsList = () =>  {
 
     useEffect(() => {
         if(openChangeStatus) {
-            fetchCodeTypeMasterCode(MasterCodeTypeConstant.JobStatus);
+            fetchCodeTypeMasterCode([MasterCodeTypeConstant.JobStatus]);
         }
     }, [dispatch, fetchCodeTypeMasterCode, openChangeStatus]);
        
@@ -168,7 +163,7 @@ const JobsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllJobsDto>
-            rows={numberedRows}
+            rows={jobs}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}
@@ -235,7 +230,7 @@ const JobsList = () =>  {
                     label="Status" 
                     id='job-statusCodeType'
                     name="statusId"
-                    options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
+                    options={jobStatusList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))} 
                 />
             }
             onClose={handleCloseChangeStatus}

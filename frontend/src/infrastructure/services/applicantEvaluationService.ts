@@ -1,5 +1,5 @@
 import api from "../../infrastructure/api/apiClient";
-import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants } from "../../domain/dto/applicantEvaluation.dto";
+import type { GetAllApplicantEvaluationsDto, GetApplicantEvaluationDto, CreateApplicantEvaluationDto, EditApplicantEvaluationDto, GetAllEvaluatedApplicants, ChnageApplicantEvaluationStatusDto } from "../../domain/dto/applicantEvaluation.dto";
 import type { ApiResponse, PaginatedResponse, PaginatedApiParams } from "../../domain/shared/apiResponse";
 
 export const applicantEvaluationService = {
@@ -15,6 +15,11 @@ export const applicantEvaluationService = {
 
     async getApplicantEvaluation(id: string) : Promise<ApiResponse<GetApplicantEvaluationDto>> {
         const res = await api.get<ApiResponse<GetApplicantEvaluationDto>>(`/api/applicantEvaluation/get/${id}`);
+        return res.data;
+    },
+
+    async changeApplicantEvaluation(dto: ChnageApplicantEvaluationStatusDto) : Promise<ApiResponse<number>> {
+        const res = await api.put<ApiResponse<number>>("/api/applicantEvaluation/set-status", dto);
         return res.data;
     },
 

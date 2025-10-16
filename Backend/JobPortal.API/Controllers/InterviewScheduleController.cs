@@ -45,14 +45,14 @@ namespace JobPortal.API.Controllers
 
                 var result = await _interviewScheduleService.GetInterviewScheduleAndRoundAsync(interviewFilterDto);
                 if (!result.IsSuccess)
-                    return BadRequest(ApiResponse<PaginatedResponse<InterviewListDto>>.FailResponse(result.Message));
+                    return BadRequest(ApiResponse<PaginatedResponse<InterviewFlatDto>>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<PaginatedResponse<InterviewListDto>>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<PaginatedResponse<InterviewFlatDto>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occurred while fetching all interview schedule and round : " + ex.Message);
-                return BadRequest(ApiResponse<PaginatedResponse<InterviewListDto>>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<PaginatedResponse<InterviewFlatDto>>.FailResponse(ex.Message));
             }
             finally
             {

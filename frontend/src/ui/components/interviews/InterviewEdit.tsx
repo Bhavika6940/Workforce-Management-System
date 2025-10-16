@@ -11,8 +11,6 @@ import { clearSelectedInterview } from '../../../application/features/interview/
 import { useAppSnackbar } from '../../../application/hooks/useAppSnackbar';
 import { useInterviewActions } from '../../../application/hooks/interview';
 import type { RequestInterviewScheduleDto } from '../../../domain/dto/interview.dto';
-import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import ControlledDateTimePicker from '../common/dateTimePicker/ControlledDateTimePicker';
 import { useUserActions } from '../../../application/hooks/user';
 import ControlledSelect from '../common/select/ControlledSelect';
@@ -31,6 +29,8 @@ const InterviewEdit = () => {
     const { selectedInterview } = useAppSelector((state) => state.interview);
     const { allUsersByRoles } = useAppSelector((state) => state.user);
     const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const interviewRoundList = masterCodeTypes?.[MasterCodeTypeConstant.InterviewRound] ?? [];
+    
     const { control, handleSubmit, reset } = useForm<InterviewEditFormData>({ 
         resolver: zodResolver(interviewEditSchema),
         defaultValues: {
@@ -63,7 +63,7 @@ const InterviewEdit = () => {
 
         if(requestDto) {
             fetchUsersByRoles([RoleConstant.Interviewer]);
-            fetchCodeTypeMasterCode(MasterCodeTypeConstant.InterviewRound);
+            fetchCodeTypeMasterCode([MasterCodeTypeConstant.InterviewRound]);
             fetchInterview(requestDto);
         }
         return () => {
@@ -108,42 +108,50 @@ const InterviewEdit = () => {
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <Box sx={{ minWidth: 350  }}>
-                        <ControlledSelect name="interviewerId" control={control} label="Interviewer" id="interviewerId-select"
+                        <ControlledSelect 
+                            name="interviewerId" 
+                            control={control} 
+                            label="Interviewer" 
+                            id="interviewerId-select"
                             options={allUsersByRoles.map((user) => ({ label: user.fullName, value: user.id }))}
+                            required
                         />
                     </Box>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <Box sx={{ minWidth: 350  }}>
-                        <ControlledSelect name="statusCodeId" control={control} label="Status" id='statusCodeId-select'
-                            options={masterCodeTypes.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                        <ControlledSelect 
+                            name="statusCodeId" 
+                            control={control} 
+                            label="Status" 
+                            id='statusCodeId-select'
+                            options={interviewRoundList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                            required
                         />  
                     </Box>
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <ControlledInput name="interviewDetails" control={control} label="Interview Details" required fullWidth />
                 </Grid>
-                <LocalizationProvider dateAdapter={AdapterDateFns}>
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <ControlledDateTimePicker
-                            name="interviewStart"
-                            control={control}
-                            label="Interview Start Date"
-                            disabled={!isRescheduling}
-                        />
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <ControlledDateTimePicker
-                            name="interviewEnd"
-                            control={control}
-                            label="Interview Start End"
-                            disabled={!isRescheduling}
-                        />
-                    </Grid>
-                </LocalizationProvider>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledDateTimePicker
+                        name="interviewStart"
+                        control={control}
+                        label="Interview Start Date"
+                        disabled={!isRescheduling}
+                    />
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                    <ControlledDateTimePicker
+                        name="interviewEnd"
+                        control={control}
+                        label="Interview Start End"
+                        disabled={!isRescheduling}
+                    />
+                </Grid>
                 <Grid size={{ xs: 12, md: 12 }}>
                     <Button
-                        label="Reschedule Interview Round"
+                        label="Enable DateTime"
                         onClick={() => setIsRescheduling(true)}
                         variant="primary"
                         styleType="contained"

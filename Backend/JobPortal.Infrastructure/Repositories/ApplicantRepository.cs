@@ -18,7 +18,13 @@ namespace JobPortal.Infrastructure.Repositories
 
         public async Task<(List<Applicant>, int count)> GetAllWithFilterAsync(ApplicantFilterDto applicantFilterDto)
         {
-            var query = _dbContext.Applicants.Include(ajm => ajm.ApplicantJobMappings).AsQueryable();
+            var query = _dbContext.Applicants
+                .Include(ajm => ajm.ApplicantJobMappings)
+                .Include(m => m.IdentificationCode)
+                .Include(m => m.CityCode)
+                .Include(m => m.StateCode)
+                .Include(m => m.CountryCode)
+                .AsQueryable();
 
             //Filtering applicants
             if (!string.IsNullOrWhiteSpace(applicantFilterDto.SearchTerm))
@@ -77,15 +83,29 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task<Applicant> GetByIdAsync(int id)
         {
             var query = await _dbContext.Applicants
-                                .Include(arm => arm.ApplicantResumeMappings)
-                                    .ThenInclude(r => r.Resume)
-                                .Include(acm => acm.ApplicantCoverLetterMappings)
-                                    .ThenInclude(r => r.CoverLetter)
-                                .FirstOrDefaultAsync(a => a.Id == id);
+                .Include(m => m.IdentificationCode)
+                .Include(m => m.CityCode)
+                .Include(m => m.StateCode)
+                .Include(m => m.CountryCode)
+                .Include(ajm => ajm.ApplicantJobMappings)
+                .Include(arm => arm.ApplicantResumeMappings)
+                    .ThenInclude(r => r.Resume)
+                .Include(acm => acm.ApplicantCoverLetterMappings)
+                    .ThenInclude(r => r.CoverLetter)
+                .FirstOrDefaultAsync(a => a.Id == id);
 
             return query;
         }
-   
+
+        public async Task<ApplicantJobMapping> GetApplicantJobMappingByApplicantIdAsync(int applicantId)
+        {
+            var query = await _dbContext.ApplicantJobMappings
+                .Where(ajm => ajm.ApplicantId == applicantId)
+                .OrderByDescending(ajm => ajm.ModifiedOn)
+                .FirstOrDefaultAsync();
+            return query;
+        }
+
         public async Task<bool> isExistingEmailId(string emailId)
         {
             return await _dbContext.Applicants.AnyAsync(applicant => applicant.Email == emailId);
@@ -111,6 +131,11 @@ namespace JobPortal.Infrastructure.Repositories
         public async Task LinkApplicantAsync(ApplicantJobMapping applicantJobMapping)
         {
             await _dbContext.ApplicantJobMappings.AddAsync(applicantJobMapping);
+        }
+
+        public void ChangeApplicantStatusAsync(ApplicantJobMapping applicantJobMapping)
+        {
+            _dbContext.ApplicantJobMappings.Update(applicantJobMapping);
         }
 
         public async Task<ApplicantJobMapping> TrackApplicantStatusAsync(int id)

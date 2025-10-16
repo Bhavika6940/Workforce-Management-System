@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { fetchAllFilterApplicantUseCase, fetchAllApplicantUseCase, fetchApplicantUseCase, linkApplicantUseCase, trackApplicantUseCase, createApplicantUseCase,  updateApplicantUseCase, deleteApplicantUseCase } from "../../domain/usecases/applicantUseCase";
+import { fetchAllFilterApplicantUseCase, fetchAllApplicantUseCase, fetchApplicantUseCase, linkApplicantUseCase, changeApplicantStatusUseCase, trackApplicantUseCase, createApplicantUseCase,  updateApplicantUseCase, deleteApplicantUseCase } from "../../domain/usecases/applicantUseCase";
 import { useAppDispatch } from "../store/hook"
 import type { PaginatedApiParams } from "../../domain/shared/apiResponse";
 
@@ -24,6 +24,10 @@ export const useApplicantActions = () => {
         return await linkApplicantUseCase(dispatch, formData);
     },[dispatch]);
 
+    const changeApplicantStatus = useCallback(async(formData: any) => {
+        return await changeApplicantStatusUseCase(dispatch, formData);
+    },[dispatch]);
+
     const trackApplicant = useCallback(async(id: number) => {
         return await trackApplicantUseCase(dispatch, id);
     },[dispatch]);
@@ -40,5 +44,5 @@ export const useApplicantActions = () => {
         return await deleteApplicantUseCase(dispatch, id);
     },[dispatch]);
 
-    return { fetchAllFilterApplicants, fetchAllApplicantCodes, fetchApplicant, trackApplicant, linkApplicant, createApplicant, updateApplicant, deleteApplicant };
+    return { fetchAllFilterApplicants, fetchAllApplicantCodes, fetchApplicant, linkApplicant, changeApplicantStatus, trackApplicant, createApplicant, updateApplicant, deleteApplicant };
 }

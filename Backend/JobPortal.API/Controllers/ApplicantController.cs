@@ -197,6 +197,34 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        /// Change a applicant status of job opening
+        /// </summary>
+        /// <param name="changeApplicantStatusDto">Applicant id and status code id</param>
+        /// <returns>Changed status of  applicant job id</returns>
+        [HttpPost("set-status")]
+        [HasPermission(Permission.ApplicantEvaluation_Change_Status)]
+        public async Task<IActionResult> ChangeApplicantStatus(ChangeApplicantStatusDto changeApplicantStatusDto)
+        {
+            try
+            {
+                var result = await _applicantService.ChangeApplicantStatusAsync(changeApplicantStatusDto);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while changing applicant status : " + ex.Message);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Link applicant progress request completed.");
+            }
+        }
+
+        /// <summary>
         /// Create a new applicant.
         /// </summary>
         /// <param name="createApplicantDto">Applicant data to create</param>

@@ -90,23 +90,23 @@ namespace JobPortal.API.Controllers
         /// <summary>
         /// Get master code from type
         /// </summary>
-        /// <param name="codeType">CodeType of master code</param>
+        /// <param name="codeTypes">CodeTypes of master code</param>
         /// <returns>List of master codes with same code types</returns>
-        [HttpGet("types/get")]
-        public async Task<IActionResult> GetMasterCodes([FromQuery] string codeType)
+        [HttpPost("types/get")]
+        public async Task<IActionResult> GetMasterCodes([FromBody] List<string> codeTypes)
         {
             try
             {
-                var result = await _masterCodeService.GetMasterCodesByTypeAsync(codeType);
+                var result = await _masterCodeService.GetMasterCodesByTypeAsync(codeTypes);
                 if (!result.IsSuccess)
-                    return BadRequest(ApiResponse<List<MasterCodeDto>>.FailResponse(result.Message));
+                    return BadRequest(ApiResponse<Dictionary<string, List<MasterCodeDto>>>.FailResponse(result.Message));
 
-                return Ok(ApiResponse<List<MasterCodeDto>>.SuccessResponse(result.Data, result.Message));
+                return Ok(ApiResponse<Dictionary<string, List<MasterCodeDto>>>.SuccessResponse(result.Data, result.Message));
             }
             catch (Exception ex)
             {
                 _logger.LogError("Exception occurred while fetching master codes by type : " + ex.Message);
-                return BadRequest(ApiResponse<List<MasterCodeDto>>.FailResponse(ex.Message));
+                return BadRequest(ApiResponse<Dictionary<string, List<MasterCodeDto>>>.FailResponse(ex.Message));
             }
             finally
             {

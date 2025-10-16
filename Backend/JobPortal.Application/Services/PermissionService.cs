@@ -13,6 +13,7 @@ namespace JobPortal.Application.Services
 
         public PermissionService(IUnitOfWork uow, ILogger<PermissionService> logger) 
         {
+            _logger = logger;
             _uow = uow;
         }
 

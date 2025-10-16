@@ -11,28 +11,35 @@ import { Box, Grid, Typography } from "@mui/material";
 import Dialog from "../common/dialog/Dialog";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useAuthorization } from "../../../application/hooks/useAuthorization";
-import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { MasterCodeIdConstant, MasterCodeTypeConstant, PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
 import { useApplicantEvaluationActions } from "../../../application/hooks/applicantEvaluation";
+import ControlledSelect from "../common/select/ControlledSelect";
+import { applicantEvaluationChangeStatusSchema, type ApplicantEvaluationChangeStatusFormData } from "../../../domain/validations/applicantEvaluationSchema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMasterCodeActions } from "../../../application/hooks/masterCode";
+import ControlledInput from "../common/input/ControlledInput";
 
 const ApplicantEvaluationsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showMessage } = useAppSnackbar();
     const { hasPermissions } = useAuthorization();
-    const { fetchAllFilterApplicantEvaluations, deleteApplicantEvaluation } = useApplicantEvaluationActions();
-    const {applicantEvaluations, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading} = useAppSelector((state) =>state.applicantEvaluation);
-    const [openDelete, setOpenDelete] = useState(false);
+    const { fetchCodeTypeMasterCode } = useMasterCodeActions();
+    const { fetchAllFilterApplicantEvaluations, changeApplicantEvaluation, deleteApplicantEvaluation } = useApplicantEvaluationActions();
+    
+    const { applicantEvaluations, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicantEvaluation);
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const applicantEvaluationList = masterCodeTypes?.[MasterCodeTypeConstant.ApplicantEvaluation] ?? [];
+
     const [selectedApplicantEvaluationId, setSelectedApplicantEvaluationId] = useState<number | null>(null);
+    const [openChangeApplicantStatus, setOpenChangeApplicantStatus] = useState(false);
+    const [openDelete, setOpenDelete] = useState(false);
 
     useEffect(() => {
         fetchAllFilterApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
     }, [dispatch,fetchAllFilterApplicantEvaluations, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = applicantEvaluations.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
 
     const columns: GridColDef[] = [
         { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
@@ -47,6 +54,7 @@ const ApplicantEvaluationsList = () =>  {
         dispatch(setPageNumber(newPage));
     }
 
+    //Delete Operation
     const handleOpenDelete = async(id: number) => {
         setSelectedApplicantEvaluationId(id);
         setOpenDelete(true);
@@ -70,6 +78,51 @@ const ApplicantEvaluationsList = () =>  {
         }
         setOpenDelete(false);
     }
+
+    //Change Status Operation - 
+    const { control, trigger, getValues, watch }  = useForm<ApplicantEvaluationChangeStatusFormData>({ resolver: zodResolver(applicantEvaluationChangeStatusSchema),
+        defaultValues: {
+            id: 0,
+            statusCodeId: 0,
+        }
+    });
+    const selectedStatus = watch('statusCodeId')
+
+    const handleOpenApplicantChangeStatus = async(id: number) => {
+        setSelectedApplicantEvaluationId(id);
+        setOpenChangeApplicantStatus(true);
+    }
+
+    const handleCloseApplicantChangeStatus= () => {
+        setSelectedApplicantEvaluationId(null);
+        setOpenChangeApplicantStatus(false);
+    }
+
+    const handleConfirmApplicantChangeStatus = async () => {
+        const valid = await trigger("statusCodeId");
+        if(!valid) return;
+        if(!selectedApplicantEvaluationId) return;
+
+        const values = getValues();
+        values.id = selectedApplicantEvaluationId;
+
+        const result = await changeApplicantEvaluation(values);
+        if (result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterApplicantEvaluations({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+            setOpenChangeApplicantStatus(false);
+        }
+        else {
+            showMessage(result.message, "error");
+        }
+        setOpenChangeApplicantStatus(false);
+    };
+
+    useEffect(() => {
+        if(openChangeApplicantStatus) {
+            fetchCodeTypeMasterCode([MasterCodeTypeConstant.ApplicantEvaluation]);
+        }
+    }, [dispatch, fetchCodeTypeMasterCode, openChangeApplicantStatus]);
 
     return (
     <Box sx={{ px: 2, py : 1 }}>
@@ -101,17 +154,27 @@ const ApplicantEvaluationsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllApplicantEvaluationsDto>
-            rows={numberedRows}
+            rows={applicantEvaluations}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
+            actionWidth={350}
             actions={(row) => (
             <>
-               {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.CHANGE_STATUS) &&
                     <Button 
                         label="Change Status" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenApplicantChangeStatus(row.id)}
+                    />
+                }
+               {hasPermissions(PERMISSIONSCONSTANT.APPLICANTEVALUATION.UPDATE) &&
+                    <Button 
+                        label="Edit" 
                         variant="primary" 
                         styleType="text" 
                         type="button"
@@ -139,12 +202,42 @@ const ApplicantEvaluationsList = () =>  {
             </>
         )} />
 
+        {/* Delete Applicant Dialog */}
         <Dialog 
             open={openDelete} 
             title="Delete Applicant Evaluation"
             description={"Are you sure you want to delete this Applicant Evaluation? This action cannot be undone."}
             onClose={handleCloseDelete}
             onConfirm={handleConfirmDelete}
+        />
+
+        {/* Change Status Dialog */}
+        <Dialog 
+            open={openChangeApplicantStatus} 
+            title="Change Status"
+            description={"Please check the selected option before save. This action cannot be undone."}
+            content = {
+                <Box sx={{ p: 1 }}>
+                    <Grid container spacing={1}>
+                        <Grid size={{ xs: 12, md: 12 }}>
+                            <ControlledSelect
+                                name="statusCodeId"
+                                control={control}
+                                label="Status"
+                                id='select-statusCodeId'
+                                options={applicantEvaluationList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                            />
+                        </Grid>
+                        <Grid size={{ xs: 12, md: 12 }}>
+                            {selectedStatus === MasterCodeIdConstant.REJECTED_STATUS_ID && (
+                                <ControlledInput name="rejectionReason" control={control} label="Rejection Reason" required fullWidth />
+                            )}
+                        </Grid>
+                    </Grid>
+                </Box>
+            }
+            onClose={handleCloseApplicantChangeStatus}
+            onConfirm={handleConfirmApplicantChangeStatus}
         />
     </Box>)
 

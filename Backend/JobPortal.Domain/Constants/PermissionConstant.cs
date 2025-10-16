@@ -17,6 +17,7 @@
         public const string Applicant_View = "APPLICANT_VIEW";
         public const string Applicant_Track = "APPLICANT_TRACK";
         public const string Applicant_Link = "APPLICANT_LINK";
+        public const string Applicant_Change_Status = "APPLICANT_CHANGE_STATUS";
         public const string Applicant_Create = "APPLICANT_CREATE";
         public const string Applicant_Edit = "APPLICANT_EDIT";
         public const string Applicant_Delete = "APPLICANT_DELETE";
@@ -45,6 +46,7 @@
         public const string Role_Delete = "ROLE_DELETE";
         public const string ApplicantEvaluation_ViewAll = "APPLICANTEVALUATION_VIEWALL";
         public const string ApplicantEvaluation_View = "APPLICANTEVALUATION_VIEW";
+        public const string ApplicantEvaluation_Change_Status = "APPLICANTEVALUATION_CHANGE_STATUS";
         public const string ApplicantEvaluation_Assign = "APPLICANTEVALUATION_ASSIGN";
         public const string ApplicantEvaluation_Update = "APPLICANTEVALUATION_UPDATE";
         public const string ApplicantEvaluation_Delete = "APPLICANTEVALUATION_DELETE";

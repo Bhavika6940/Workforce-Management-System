@@ -3,6 +3,7 @@ using JobPortal.Application.Interfaces.ApplicantEvaluations;
 using JobPortal.Application.Interfaces.Applicants;
 using JobPortal.Application.Interfaces.Auth;
 using JobPortal.Application.Interfaces.CoverLetters;
+using JobPortal.Application.Interfaces.Educations;
 using JobPortal.Application.Interfaces.InterviewRounds;
 using JobPortal.Application.Interfaces.InterviewSchedules;
 using JobPortal.Application.Interfaces.Jobs;
@@ -32,6 +33,7 @@ namespace JobPortal.Infrastructure.Services
         public IPermissionRepository Permissions { get; private set; }
         public IJobRepository Jobs { get; private set; }
         public IApplicantRepository Applicants { get; private set; }
+        public IEducationRepository Educations { get; private set; }
         public IResumeRepository Resumes { get; private set; }
         public IApplicantEvaluationRepository ApplicantEvaluations { get; private set; }
         public IInterviewScheduleRepository InterviewSchedules { get; private set; }
@@ -44,7 +46,7 @@ namespace JobPortal.Infrastructure.Services
 
         public UnitOfWork(AppDBContext dbContext, IMasterCodeRepository masterCodes, 
             IAuthRepository auths, IUserRepository userRepository, IRoleRepository roleRepository, IJobRepository jobRepository, 
-            IApplicantRepository applicantRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
+            IApplicantRepository applicantRepository, IEducationRepository educationRepository, IResumeRepository resumeRepository, ICoverLetterRepository coverLetterRepository,
             IApplicantEvaluationRepository applicantEvaluationRepository, IInterviewScheduleRepository interviewScheduleRepository,
             IInterviewRoundRepository interviewRoundRepository, IReportRepository reportRepository,
             IRefreshTokenRepository refreshTokenRepository,IPasswordResetTokenRepository passwordResetTokenRepository, 
@@ -58,6 +60,7 @@ namespace JobPortal.Infrastructure.Services
             Permissions = permissionRepository;
             Jobs = jobRepository;
             Applicants = applicantRepository;
+            Educations = educationRepository;
             Resumes = resumeRepository;
             CoverLetters = coverLetterRepository;
             ApplicantEvaluations = applicantEvaluationRepository;

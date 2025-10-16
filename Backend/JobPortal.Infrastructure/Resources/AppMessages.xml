@@ -61,7 +61,20 @@
 	<AppEmailIsRequired>Applicant email address field is required.</AppEmailIsRequired>
 	<AppEmailLengthInvalid>Applicant email length must not exceed 200 characters.</AppEmailLengthInvalid>
 	<AppEmailFormatInvalid>Invalid email format.</AppEmailFormatInvalid>
+	<AddressLengthInvalid>Adress length must not exceed 200 characters.</AddressLengthInvalid>
+	<OtherCityLengthInvalid>Other city must not exceed 200 characters.</OtherCityLengthInvalid>
+	<OtherStateLengthInvalid>Other state must not exceed 200 characters.</OtherStateLengthInvalid>
+	<OtherCountryLengthInvalid>Other country must not exceed 200 characters.</OtherCountryLengthInvalid>
 
+	<IdentificationIdIsRequired>Identification ID field is required</IdentificationIdIsRequired>
+	<IdentificationNumberIsRequired>Identification Number field is required</IdentificationNumberIsRequired>
+	<DOBIsRequired>Date of birth field is required.</DOBIsRequired>
+	<PANIsRequired>PAN field is required.</PANIsRequired>
+	<AddressLineIsRequired>AddressLine is required.</AddressLineIsRequired>
+	<CityIsRequired>City is required.</CityIsRequired>
+	<PINCodeIsRequired>PIN Code is required</PINCodeIsRequired>
+	<StateIsRequired>State is required.</StateIsRequired>
+	<CountryIsRequired>Country is required.</CountryIsRequired>
 	<AppPhoneIsRequired>Applicant phone number field is required.</AppPhoneIsRequired>
 	<AppTechStackIsRequired>Applicant technology stack is required.</AppTechStackIsRequired>
 	<AppTotalExpIsRequired>Applicant total experience field is required.</AppTotalExpIsRequired>
@@ -94,5 +107,6 @@
 	<DisplayNameLengthInvalid>Display Name must not exceed 200 characters.</DisplayNameLengthInvalid>
 
 	<SortOrderIsRequired>Sort order is required.</SortOrderIsRequired>
+
 
 </messages>

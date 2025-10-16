@@ -28,14 +28,9 @@ const MasterCodesList = () =>  {
         fetchAllFilterMasterCodes({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
     }, [dispatch, fetchAllFilterMasterCodes, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = masterCodes.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
-
     const columns: GridColDef[] = [
-        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
+        { field: 'dataGridId', headerName: 'Sr .No', width: 75 },
+        { field: 'id', headerName: 'Code ID', width: 75 },
         { field: 'codeName', headerName: 'Code Name', width: 300 },
         { field: 'codeType', headerName: 'Code Type', width: 200 },
         { field: 'displayName', headerName: 'Display Name', width: 300 },
@@ -100,7 +95,7 @@ const MasterCodesList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllMasterCodesDto>
-            rows={numberedRows}
+            rows={masterCodes}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}

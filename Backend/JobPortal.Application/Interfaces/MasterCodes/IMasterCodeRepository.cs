@@ -6,7 +6,7 @@ namespace JobPortal.Application.Interfaces.MasterCodes
     public interface IMasterCodeRepository
     {
         Task<MasterCode> GetByIdAsync(int Id);
-        Task<List<MasterCode>> GetByCodeTypeAsync(string codeType);
+        Task<List<MasterCode>> GetByCodeTypeAsync(List<string> codeTypes);
         Task<List<string>> GetAllCodeTypesAsync();
         Task<bool> IsValidCodeIdAsync(int id, string codeType);
         Task<(List<MasterCode>, int count)> GetAllAsync(MasterCodeFiltersDto masterCodeFiltersDto);

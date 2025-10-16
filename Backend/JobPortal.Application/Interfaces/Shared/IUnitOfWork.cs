@@ -9,6 +9,7 @@ using JobPortal.Application.Interfaces.MasterCodes;
 using JobPortal.Application.Interfaces.Menus;
 using JobPortal.Application.Interfaces.Permissions;
 using JobPortal.Application.Interfaces.Reports;
+using JobPortal.Application.Interfaces.Educations;
 using JobPortal.Application.Interfaces.Resumes;
 using JobPortal.Application.Interfaces.Roles;
 using JobPortal.Application.Interfaces.Users;
@@ -24,6 +25,7 @@ namespace JobPortal.Application.Interfaces.Shared
         IPermissionRepository Permissions { get; } 
         IJobRepository Jobs { get; }
         IApplicantRepository Applicants { get; }
+        IEducationRepository Educations { get; }
         IResumeRepository Resumes { get; }
         IApplicantEvaluationRepository ApplicantEvaluations { get;  }
         IInterviewScheduleRepository InterviewSchedules { get; }

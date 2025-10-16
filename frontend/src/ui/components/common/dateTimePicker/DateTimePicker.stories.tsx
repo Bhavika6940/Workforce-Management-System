@@ -18,7 +18,6 @@ export const Default: Story = {
     const [value, setValue] = useState<Date | null>(new Date());
 
     return (
-      <LocalizationProvider dateAdapter={AdapterDateFns}>
         <DateTimePickerField
           label="Select Interview Date"
           value={value}
@@ -30,7 +29,6 @@ export const Default: Story = {
               : ""
           }
         />
-      </LocalizationProvider>
     );
   },
 };

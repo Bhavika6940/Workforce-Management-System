@@ -14,35 +14,6 @@ namespace JobPortal.Infrastructure.Repositories
             _dbContext = dbcontext;   
         }
 
-        public async Task<User> GetByUsernameAsync(string username)
-        {
-            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
-                .FirstOrDefaultAsync(u => u.Username == username);
-        }
-
-        
-        public async Task<List<User>> GetUsersByRoleAsync(List<string> roleNames)
-        {
-            var query = await _dbContext.UserRoleMappings
-             .Where(urm => roleNames.Contains(urm.Role.Name) && urm.User.IsActive)
-             .Select(ur => ur.User)
-             .Distinct()
-             .ToListAsync();
-            return query;
-        }
-
-        public async Task<User> GetByIdAsync(int id)
-        {
-            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
-                .FirstOrDefaultAsync(u => u.Id == id);
-        }
-
-        public async Task<bool> IsRoleExistInUser(int id)
-        {
-            return await _dbContext.UserRoleMappings
-            .AnyAsync(ajm => ajm.RoleId == id);
-        }
-
         public async Task<(List<User>, int count)> GetAllAsync(UserFiltersDto userFiltersDto)
         {
             var query = _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
@@ -77,6 +48,34 @@ namespace JobPortal.Infrastructure.Repositories
                 .ToListAsync();
 
             return (users,  totalCount);
+        }
+
+        public async Task<User> GetByUsernameAsync(string username)
+        {
+            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+                .FirstOrDefaultAsync(u => u.Username == username);
+        }
+
+        public async Task<List<User>> GetUsersByRoleAsync(List<string> roleNames)
+        {
+            var query = await _dbContext.UserRoleMappings
+             .Where(urm => roleNames.Contains(urm.Role.Name) && urm.User.IsActive)
+             .Select(ur => ur.User)
+             .Distinct()
+             .ToListAsync();
+            return query;
+        }
+
+        public async Task<User> GetByIdAsync(int id)
+        {
+            return await _dbContext.Users.Include(u => u.UserRoleMapping).ThenInclude(urm => urm.Role)
+                .FirstOrDefaultAsync(u => u.Id == id);
+        }
+
+        public async Task<bool> IsRoleExistInUser(int id)
+        {
+            return await _dbContext.UserRoleMappings
+            .AnyAsync(ajm => ajm.RoleId == id);
         }
 
         public async Task AddAsync(User user)

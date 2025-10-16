@@ -10,6 +10,7 @@ using JobPortal.Domain.Constants;
 using JobPortal.Domain.Entities.ApplicantEvaluations;
 using JobPortal.Domain.Entities.Applicants;
 using Microsoft.Extensions.Logging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace JobPortal.Application.Services
 {
@@ -92,7 +93,7 @@ namespace JobPortal.Application.Services
             }
 
             var result = _mapper.Map<ApplicantDto>(applicant);
-            return Result<ApplicantDto>.Success(result, "Applicant profile retrievd successfully");
+            return Result<ApplicantDto>.Success(result, "Applicant profile retrieved successfully");
         }
 
         public async Task<Result<int>> LinkApplicantAsync(LinkApplicantDto linkApplicantDto)
@@ -129,6 +130,21 @@ namespace JobPortal.Application.Services
             await _uow.Applicants.LinkApplicantAsync(jobApplicant);
             await _uow.SaveChangesAsync();
             return Result<int>.Success(linkApplicantDto.JobId, "Applicant linked successfully to the job.");
+        }
+
+        public async Task<Result<int>> ChangeApplicantStatusAsync(ChangeApplicantStatusDto changeApplicantStatusDto)
+        {
+            var applicantJobMappings = await _uow.Applicants.GetApplicantJobMappingByApplicantIdAsync(changeApplicantStatusDto.ApplicantId);
+
+            var currentUserId = _userContext.GetCurrentUserId();
+            _mapper.Map(changeApplicantStatusDto, applicantJobMappings);
+            applicantJobMappings.CreatedBy = currentUserId;
+            applicantJobMappings.ModifiedBy = currentUserId;
+            applicantJobMappings.StatusCodeId = changeApplicantStatusDto.StatusCodeId;
+
+            _uow.Applicants.ChangeApplicantStatusAsync(applicantJobMappings);
+            await _uow.SaveChangesAsync();
+            return Result<int>.Success(changeApplicantStatusDto.ApplicantId, "Applicant status changed successfully.");
         }
 
         public async Task<Result<TrackApplicantDto>> TrackApplicantProgressAsync(int id)
@@ -203,7 +219,6 @@ namespace JobPortal.Application.Services
                         ModifiedBy = currentUserId,
                     }
                 };
-
          
                 if (createApplicantDto.CoverLetter != null && createApplicantDto.CoverLetter.Length > 0)
                 {
@@ -213,7 +228,7 @@ namespace JobPortal.Application.Services
                         File = createApplicantDto.CoverLetter
                     };
 
-                    //STEP 2: Add Cover letter if exist
+                    //STEP 2: Add Cover Letter if exist
                     var coverLetter = await _coverLetterService.AddCoverLetterAsync(coverLetterFileUploadDto);
                     if (!coverLetter.IsSuccess)
                     {
@@ -233,7 +248,7 @@ namespace JobPortal.Application.Services
                     };
                 }
 
-                //STEP 3: Add applicant
+                //STEP 3: Add Applicant
                 await _uow.Applicants.AddAsync(applicant);
                 await _uow.SaveChangesAsync();
 
@@ -264,7 +279,7 @@ namespace JobPortal.Application.Services
 
         public async Task<Result<int>> UpdateApplicantAsync(UpdateApplicantDto updateApplicantDto)
         {
-            //Fing applicant and get details using id
+            //Find applicant and get details using id
             var applicant = await _uow.Applicants.GetByIdAsync(updateApplicantDto.Id);
 
             if (applicant == null)

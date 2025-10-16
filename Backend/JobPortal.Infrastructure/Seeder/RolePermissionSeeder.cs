@@ -97,7 +97,9 @@ namespace JobPortal.Infrastructure.Seeder
             new RolePermissionMapping { Id = 75, RoleId = 3, PermissionId = 13, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             new RolePermissionMapping { Id = 76, RoleId = 3, PermissionId = 41, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             new RolePermissionMapping { Id = 77, RoleId = 3, PermissionId = 42, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
-            new RolePermissionMapping { Id = 78, RoleId = 3, PermissionId = 44, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            
+            //Changed Permissions For Role ID 2
+            new RolePermissionMapping { Id = 78, RoleId = 2, PermissionId = 44, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
             
             //Interview Role
             new RolePermissionMapping { Id = 79, RoleId = 4, PermissionId = 6, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
@@ -119,6 +121,14 @@ namespace JobPortal.Infrastructure.Seeder
             new RolePermissionMapping { Id = 93, RoleId = 4, PermissionId = 24, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
         };
 
+        public static List<RolePermissionMapping> OtherRolePermission => new()
+        {
+            new RolePermissionMapping { Id = 94, RoleId = 1, PermissionId = 47, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 95, RoleId = 3, PermissionId = 47, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 96, RoleId = 1, PermissionId = 48, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+            new RolePermissionMapping { Id = 97, RoleId = 2, PermissionId = 48, CreatedBy = 1, CreatedOn = DateTime.Now, ModifiedBy = 1, ModifiedOn = DateTime.Now },
+        };
+
         public static void SeedRolePermissionMappings(ModelBuilder modelBuilder)
         {
 
@@ -127,6 +137,7 @@ namespace JobPortal.Infrastructure.Seeder
 
             //Roles Permissions Mappings list
             modelBuilder.Entity<RolePermissionMapping>().HasData(RolePermission);
+            modelBuilder.Entity<RolePermissionMapping>().HasData(OtherRolePermission);
         }
     }
 }

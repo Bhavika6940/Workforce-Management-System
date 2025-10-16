@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Box, Grid, Typography } from "@mui/material";
 import { useAppSnackbar } from "../../../application/hooks/useAppSnackbar";
 import { useForm } from "react-hook-form";
-import { applicantLinkSchema, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
+import { applicantChangeStatusSchema, applicantLinkSchema, type ApplicantChangeStatusFormData, type ApplicantLinkFormData } from "../../../domain/validations/applicantSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { GridColDef } from "@mui/x-data-grid";
 import type { GetAllFilterApplicantsDto } from "../../../domain/dto/applicant.dto";
@@ -18,29 +18,28 @@ import Modal from "../common/modal/Modal";
 import { useApplicantActions } from "../../../application/hooks/applicant";
 import { useJobActions } from "../../../application/hooks/job";
 import { useAuthorization } from "../../../application/hooks/useAuthorization";
-import { PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { MasterCodeTypeConstant, PERMISSIONSCONSTANT } from "../../../domain/shared/constants";
+import { useMasterCodeActions } from "../../../application/hooks/masterCode";
 
 const ApplicantsList = () =>  {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const { showMessage } = useAppSnackbar();
-    const { fetchAllFilterApplicants, linkApplicant, trackApplicant, deleteApplicant  } = useApplicantActions();
+    const { fetchAllFilterApplicants, linkApplicant, changeApplicantStatus, trackApplicant, deleteApplicant  } = useApplicantActions();
     const { fetchAllJobCodes } = useJobActions(); 
     const { hasPermissions } = useAuthorization();
+    const { fetchCodeTypeMasterCode } = useMasterCodeActions();
     const { allJobCodes } = useAppSelector((state) => state.job);
     const [openDelete, setOpenDelete] = useState(false);
     const [selectedApplicantId, setSelectedApplicantId] = useState<number | null>(null);
     const [openLinkApplicant, setOpenLinkApplicant] = useState(false);
+    const [openChangeApplicantStatus, setOpenChangeApplicantStatus] = useState(false);
     const [openTrackApplicant, setOpenTrackApplicant] = useState(false);
     const { applicants, trackSelectedApplicant, searchTerm, sortBy, sortDirection, pageNumber, pageSize, totalCount, loading } = useAppSelector((state) =>state.applicant);
-
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = applicants.map((row, index) => ({
-        dataGridId: index + 1,
-        ...row
-    }))
-
+    const { masterCodeTypes } = useAppSelector((state) => state.masterCode);
+    const applicantEvaluationList = masterCodeTypes?.[MasterCodeTypeConstant.ApplicationStatus] ?? [];
+    
     const columns: GridColDef[] = [
         { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'firstName', headerName: 'First Name', width: 150 },
@@ -49,6 +48,19 @@ const ApplicantsList = () =>  {
         { field: 'email', headerName: 'Email', width: 200 },
         { field: 'phone', headerName: 'Phone Number', width: 150 },
         { field: 'alternatePhone', headerName: 'Alternate Phone Number', width: 150 },
+        { field: 'dob', headerName: 'Date of Birth', width: 100 },
+        { field: 'pan', headerName: 'PAN', width: 150 },
+        { field: 'identification', headerName: 'Identification Type', width: 150 },
+        { field: 'identificationNumber', headerName: 'Identification Number', width: 150 },
+        { field: 'addressLine1', headerName: 'AddressLine1', width: 150 },
+        { field: 'addressLine2', headerName: 'AddressLine2', width: 150 },
+        { field: 'city', headerName: 'City', width: 150 },
+        { field: 'otherCity', headerName: 'Other City', width: 150 },
+        { field: 'pinCode', headerName: 'Pin Code', width: 150 },
+        { field: 'state', headerName: 'State', width: 150 },
+        { field: 'otherState', headerName: 'Other State', width: 150 },
+        { field: 'country', headerName: 'Country', width: 150 },
+        { field: 'otherCountry', headerName: 'Other Country', width: 150 },
         { field: 'technologyStack', headerName: 'Technology Stack', width: 200 },
         { field: 'totalExperience', headerName: 'Total Experience', width: 150 }
     ];
@@ -57,6 +69,7 @@ const ApplicantsList = () =>  {
         dispatch(setPageNumber(newPage));
     }
 
+    //Delete Operation
     const handleOpenDelete = async(id: number) => {
         setSelectedApplicantId(id);
         setOpenDelete(true);
@@ -81,7 +94,7 @@ const ApplicantsList = () =>  {
         setOpenDelete(false);
     }
 
-    //Link applicant dialog box
+    //Link Applicant Operation
     const { control, trigger, getValues }  = useForm<ApplicantLinkFormData>({ resolver: zodResolver(applicantLinkSchema),
         defaultValues: {
             applicantId: 0,
@@ -116,6 +129,44 @@ const ApplicantsList = () =>  {
             showMessage(result.message, "error");
         }
         setOpenLinkApplicant(false);
+    };
+
+    //Change Applicant Status Operation
+    const { control : changeStatusControl, trigger: changeStatusTrigger, getValues: getChangeStatusValues }  = useForm<ApplicantChangeStatusFormData>({ resolver: zodResolver(applicantChangeStatusSchema),
+        defaultValues: {
+            applicantId: 0,
+            statusCodeId: 0,
+        }
+    });
+
+    const handleOpenApplicantChangeStatus = async(id: number) => {
+        setSelectedApplicantId(id);
+        setOpenChangeApplicantStatus(true);
+    }
+
+    const handleCloseApplicantChangeStatus = () => {
+        setSelectedApplicantId(null);
+        setOpenChangeApplicantStatus(false);
+    }
+
+    const handleConfirmApplicantChangeStatus = async () => {
+        const valid = await changeStatusTrigger("statusCodeId");
+        if(!valid) return;
+        if(!selectedApplicantId) return;
+
+        const values = getChangeStatusValues();
+        values.applicantId = selectedApplicantId;
+        console.log(values);
+
+        const result = await changeApplicantStatus(values);
+        if (result.success) {
+            showMessage(result.message, "success");
+            fetchAllFilterApplicants({ searchTerm, sortBy, sortDirection, pageNumber, pageSize });
+        }
+        else {
+            showMessage(result.message, "error");
+        }
+        setOpenChangeApplicantStatus(false);
     };
 
    //Track applicant modal
@@ -156,6 +207,12 @@ const ApplicantsList = () =>  {
         }
     }, [dispatch, fetchAllJobCodes, openLinkApplicant])
 
+    useEffect(() => {
+        if(openChangeApplicantStatus) {
+            fetchCodeTypeMasterCode([MasterCodeTypeConstant.ApplicationStatus]);
+        }
+    }, [dispatch, fetchCodeTypeMasterCode, openChangeApplicantStatus]);
+
     return (
     <Box sx={{ px: 2, py : 1 }}>
          <Grid container sx={{ py: 1 }}>
@@ -186,15 +243,28 @@ const ApplicantsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<GetAllFilterApplicantsDto>
-            rows={numberedRows}
+            rows={applicants}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}
             pageSize={pageSize}
             onPageChange={handlePageChange}
-            actionWidth={450}
+            actionWidth={600}
             actions={(row) => (
             <>
+                {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.CHANGE_STATUS) &&
+                (row.isLinkedToJob ? (
+                    <Button 
+                        label="Change Status" 
+                        variant="primary" 
+                        styleType="text" 
+                        type="button"
+                        onClick={() => handleOpenApplicantChangeStatus(row.id)}
+                    />
+                ) : (
+                    <Button label="Change Status" variant="primary" styleType="text" type="button" disabled />
+                ))
+                }
                 {hasPermissions(PERMISSIONSCONSTANT.APPLICANT.TRACK) &&
                     (row.isLinkedToJob ? (
                     <Button 
@@ -257,7 +327,7 @@ const ApplicantsList = () =>  {
             onConfirm={handleConfirmDelete}
         />
 
-        {/* Job Link Dialog */}
+        {/*Link Job Applicant Dialog */}
         <Dialog 
             open={openLinkApplicant} 
             title="Link Applicant"
@@ -275,6 +345,30 @@ const ApplicantsList = () =>  {
             }
             onClose={handleCloseApplicantLink}
             onConfirm={handleConfirmApplicantLink}
+        />
+
+        {/* Change Status Dialog */}
+        <Dialog 
+            open={openChangeApplicantStatus} 
+            title="Link Applicant"
+            description={"Please check the applicant status before confirmation."}
+            content = {
+                 <Box sx={{ p: 1 }}>
+                    <Grid container spacing={1}>
+                        <Grid size={{ xs: 12, md: 12 }}>
+                            <ControlledSelect
+                                name="statusCodeId"
+                                control={changeStatusControl}
+                                label="Status"
+                                id='select-statusCodeId'
+                                options={applicantEvaluationList.map((masterCode) => ({ label: masterCode.displayName, value: masterCode.id }))}
+                            />
+                        </Grid>
+                    </Grid>
+                </Box>
+            }
+            onClose={handleCloseApplicantChangeStatus}
+            onConfirm={handleConfirmApplicantChangeStatus}
         />
 
         {/* Track Applicant Progress */}

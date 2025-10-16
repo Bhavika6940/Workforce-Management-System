@@ -19,9 +19,13 @@ namespace JobPortal.Infrastructure.Repositories
             return await _dbContext.MasterCodes.FirstOrDefaultAsync(mc => mc.Id == Id);
         }
 
-        public async Task<List<MasterCode>> GetByCodeTypeAsync(string codeType)
+        public async Task<List<MasterCode>> GetByCodeTypeAsync(List<string> codeTypes)
         {
-            return await _dbContext.MasterCodes.Where(mc => mc.CodeType == codeType && mc.IsActive == true).ToListAsync();
+            return await _dbContext.MasterCodes
+                .Where(mc => codeTypes.Contains(mc.CodeType) 
+                && !string.IsNullOrWhiteSpace(mc.CodeType) 
+                && mc.IsActive == true)
+                .ToListAsync();
         }
 
         public async Task<List<string>> GetAllCodeTypesAsync()

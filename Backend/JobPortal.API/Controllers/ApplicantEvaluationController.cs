@@ -113,6 +113,35 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
+        /// Change application evaluation status 
+        /// </summary>
+        /// <param name="changeApplicantEvaluation">Id, Status Code Id</param>
+        /// <returns>Applicant Id of applicant evaluation</returns>
+        [HttpPut("set-status")]
+        [HasPermission(Permission.ApplicantEvaluation_Change_Status)]
+        public async Task<IActionResult> ChangeApplicantEvaluationStatus(ChangeApplicantEvaluationStatusDto changeApplicantEvaluation)
+        {
+            try
+            {
+                var result = await _applicantEvaluationService.ChangeApplicantEvaluationStatusAsync(changeApplicantEvaluation);
+                if (!result.IsSuccess)
+                    return BadRequest(ApiResponse<int>.FailResponse(result.Message));
+
+                return Ok(ApiResponse<int>.SuccessResponse(result.Data, result.Message));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Exception occurred while change applicant evaluation : " + ex);
+                return BadRequest(ApiResponse<int>.FailResponse(ex.Message));
+            }
+            finally
+            {
+                _logger.LogInformation("Change applicant evaluation attempt completed for applicant: {applicantId}", changeApplicantEvaluation.Id);
+            }
+        }
+
+
+        /// <summary>
         /// Assign applicant and job profile to manager for screening 
         /// </summary>
         /// <param name="assignHiringManagerDto">Hiring manager id, job id and applicant id</param>
@@ -141,9 +170,9 @@ namespace JobPortal.API.Controllers
         }
 
         /// <summary>
-        /// Update application evaluation status and other details 
+        /// Update application evaluation hiring manager and other details 
         /// </summary>
-        /// <param name="updateApplicantEvaluation">Id, Applicant id, job id and status</param>
+        /// <param name="updateApplicantEvaluation">Id, Hiring Manager id, status id</param>
         /// <returns>Applicant Id of applicant evaluation</returns>
         [HttpPut("update")]
         [HasPermission(Permission.ApplicantEvaluation_Update)]
@@ -171,7 +200,7 @@ namespace JobPortal.API.Controllers
         /// <summary>
         /// Delete applicant evaluation
         /// </summary>
-        /// <param name="applicantId">Applicant ID</param>
+        /// <param name="id">Applicant ID</param>
         /// <returns>Deleted applicant Id</returns>
         [HttpDelete("delete/{id}")]
         [HasPermission(Permission.ApplicantEvaluation_Delete)]

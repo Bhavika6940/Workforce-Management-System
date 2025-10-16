@@ -2,6 +2,7 @@ import type { GetJobDto } from "./job.dto";
 
 export interface GetAllApplicantEvaluationsDto {
     id: number;
+    hiringManagerId: number;
     hiringManagerName: string;
     applicantName: string;
     jobCode: string;
@@ -17,6 +18,7 @@ export interface GetAllEvaluatedApplicants {
 
 export interface GetApplicantEvaluationDto {
     id: number;
+    hiringManagerId: number;
     hiringManagerName: string;
     applicantName: string;
     jobCode: string;
@@ -34,7 +36,13 @@ export interface CreateApplicantEvaluationDto {
 
 export interface EditApplicantEvaluationDto {
     id: number;
+    hiringManagerId: number;
     statusCodeId: number;
-    rejectionReason: string;
     isActive: boolean;
+}
+
+export interface ChnageApplicantEvaluationStatusDto {
+    id: number;
+    statusCodeId: number;
+    rejectionReason?: string;
 }

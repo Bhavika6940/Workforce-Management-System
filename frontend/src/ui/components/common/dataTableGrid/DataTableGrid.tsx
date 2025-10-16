@@ -26,6 +26,14 @@ const DataTableGrid = <T extends { id: string | number}>({
     actionWidth
 } : DataTableGridProps<T>) => {
 
+    //dataGridId - Data Grid ID (Show ID's on grid as incremented numbers ID/Sr.No Column)
+    //id - Data Grid ID (Shows the api id fields 1st ID/Sr.No Column) 
+    //Change on list page instead field: 'dataGridId' to field: 'id' if needed
+    const numberedRows = rows.map((row, index) => ({
+        dataGridId: currentPage === 1 ? (index + 1) : ((index + 1) + ((currentPage - 1) * 10)),
+        ...row
+    }))
+
     const actionCoumn : GridColDef = {
         field: "actions",
         headerName: "Actions",
@@ -43,7 +51,7 @@ const DataTableGrid = <T extends { id: string | number}>({
     return (
         <Box sx={{ width: "100%", height: { xs:'auto', md: 350 } }}>
             <DataGrid 
-                rows={rows}
+                rows={numberedRows}
                 getRowId={(row) => row.dataGridId ?? row.id}
                 columns={[...columns, actionCoumn]}
                 pagination
