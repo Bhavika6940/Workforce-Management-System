@@ -41,7 +41,7 @@ const ApplicantsList = () =>  {
     const applicantEvaluationList = masterCodeTypes?.[MasterCodeTypeConstant.ApplicationStatus] ?? [];
     
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 75 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'firstName', headerName: 'First Name', width: 150 },
         { field: 'middleName', headerName: 'Middle Name', width: 150 },
         { field: 'lastName', headerName: 'Last Name', width: 150 },

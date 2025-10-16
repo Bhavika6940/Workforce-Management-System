@@ -36,7 +36,7 @@ const JobsList = () =>  {
     const [openChangeStatus, setOpenChangeStatus] = useState(false);
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 75 },
+        { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'jobCode', headerName: 'Job Code', width: 150 },
         { field: 'title', headerName: 'Title', width: 150 },
         { field: 'department', headerName: 'Department', width: 150 },

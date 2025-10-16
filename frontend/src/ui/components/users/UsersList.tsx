@@ -25,7 +25,7 @@ const UsersList = () =>  {
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 75 },
+        { field: 'dataGridId', headerName: 'Sr. No', width: 75 },
         { field: 'username', headerName: 'Username', width: 200 },
         { field: 'firstName', headerName: 'First Name', width: 200 },
         { field: 'lastName', headerName: 'Last Name', width: 200 },

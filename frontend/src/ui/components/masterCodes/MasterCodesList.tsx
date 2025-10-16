@@ -29,7 +29,8 @@ const MasterCodesList = () =>  {
     }, [dispatch, fetchAllFilterMasterCodes, searchTerm, sortBy, sortDirection,  pageNumber, pageSize]);
 
     const columns: GridColDef[] = [
-        { field: 'id', headerName: 'ID', width: 75 },
+        { field: 'dataGridId', headerName: 'Sr .No', width: 75 },
+        { field: 'id', headerName: 'Code ID', width: 75 },
         { field: 'codeName', headerName: 'Code Name', width: 300 },
         { field: 'codeType', headerName: 'Code Type', width: 200 },
         { field: 'displayName', headerName: 'Display Name', width: 300 },

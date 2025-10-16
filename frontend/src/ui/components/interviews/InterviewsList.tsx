@@ -32,12 +32,6 @@ const InterviewsList = () =>  {
     const [selectedInterviewId, setSelectedInterviewId] = useState<number | null>(null);
     const [selectedInterviewRow, setSelectedInterviewRow] = useState<FlatDataGridInterviewsDto | null>(null);
 
-    //Data Grid Columns (Show ID's on grid as incremented numbers) 
-    const numberedRows = interviews.map((row, index) => ({
-        dataGridId: pageNumber === 1 ? (index + 1) : ((index + 1) + ((pageNumber - 1) * 10)),
-        ...row
-    }))
-    
     const columns: GridColDef[] = [
         { field: 'dataGridId', headerName: 'Sr No.', width: 75 },
         { field: 'applicantName', headerName: 'Applicant Name', width: 250 },
@@ -180,7 +174,7 @@ const InterviewsList = () =>  {
 
         {loading && <p>Loading...</p>}
         <DataTableGrid<FlatDataGridInterviewsDto>
-            rows={numberedRows}
+            rows={interviews}
             columns={columns}
             totalRows={totalCount}
             currentPage={pageNumber}
